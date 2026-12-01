@@ -548,18 +548,32 @@ def summarize(cases, scenes, empty_configs) -> dict:
 # Commands
 
 
-def git_head(upstream: Path) -> str:
-    return subprocess.run(
-        ["git", "-C", str(upstream), "rev-parse", "HEAD"], check=True, capture_output=True, text=True
-    ).stdout.strip()
+def verify_upstream(upstream: Path, language: str) -> Path:
+    """Return the upstream case root, refusing anything but the pinned, clean tree.
+
+    HEAD alone is not enough: a checkout at the pin can still hold edited,
+    untracked or ignored files, which would then be vendored and attributed
+    to the pinned commit.
+    """
+
+    def git(*args):
+        return subprocess.run(
+            ["git", "-C", str(upstream), *args], check=True, capture_output=True, text=True
+        ).stdout
+
+    head = git("rev-parse", "HEAD").strip()
+    if head != COMMIT:
+        raise ImportError_(f"upstream checkout is at {head}, expected pinned {COMMIT}")
+    root = UPSTREAM_ROOTS[language]
+    dirty = git("status", "--porcelain", "--ignored", "--untracked-files=all", "--", root).strip()
+    if dirty:
+        raise ImportError_(f"upstream {root} differs from the pinned tree:\n{dirty}")
+    return upstream / root
 
 
 def command_import(args) -> int:
     root, upstream = Path(args.root), Path(args.upstream)
-    head = git_head(upstream)
-    if head != COMMIT:
-        raise ImportError_(f"upstream checkout is at {head}, expected pinned {COMMIT}")
-    source = upstream / UPSTREAM_ROOTS[args.language]
+    source = verify_upstream(upstream, args.language)
     target = root / POPULATION_DIR / args.language / "cases"
     if target.exists():
         if not args.replace:
@@ -620,10 +634,7 @@ def check_isolation(root: Path) -> None:
 
 
 def compare_with_upstream(root: Path, upstream: Path, language: str, manifest: dict) -> None:
-    head = git_head(upstream)
-    if head != COMMIT:
-        raise ImportError_(f"upstream checkout is at {head}, expected pinned {COMMIT}")
-    source = upstream / UPSTREAM_ROOTS[language]
+    source = verify_upstream(upstream, language)
     upstream_files = {
         p.relative_to(source).as_posix(): sha256_bytes(p.read_bytes()) for p in source.rglob("*") if p.is_file()
     }

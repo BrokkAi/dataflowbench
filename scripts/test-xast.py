@@ -5,12 +5,15 @@ import contextlib
 import importlib.util
 import io
 import shutil
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("xast", Path(__file__).with_name("xast.py"))
 xast = importlib.util.module_from_spec(spec)
+# Dataclasses resolve postponed annotations through sys.modules.
+sys.modules["xast"] = xast
 spec.loader.exec_module(xast)
 
 ROOT = Path(__file__).resolve().parent.parent
