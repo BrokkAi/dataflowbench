@@ -60,8 +60,9 @@ populations/xast-v1/
     cases/...             verbatim copy of upstream sast-go/cases/
 adapters/bifrost/xast/
   README.md               the __taint_src / __taint_sink convention
-  xast-go.rqlp            benchmark-controlled policy for that convention
-scripts/xast.py           import / check / score
+  xast-go.rqlp.in         policy template, rendered per case from the manifest
+scripts/xast.py           import / check / score / bifrost-policy
+scripts/test-xast.py      regressions, run in CI
 ```
 
 Java, JavaScript, Python 2/3 and PHP follow the same shape: one
@@ -79,10 +80,31 @@ through a parameter named `__taint_src`. It reaches a local function
 
 **Polarity comes from the `_T`/`_F` suffix.** At this pin, 26 case headers
 contradict their suffix (`real case = true` on an `_F` case, or the
-reverse). The scene files agree with the suffix: the `!` negation sits on
-`_F` cases. A reading of those cases confirms the suffix. The manifest keeps
-the header value and flags `header_conflicts_with_suffix`. The header never
-decides the label.
+reverse). The scene files agree with the suffix: apart from the two
+corrected scenes below, the `!` negation sits on `_F` cases. Each of the 26
+case bodies was read at import, and each one matches its suffix. Examples:
+`alias_002_T` writes taint through an alias and reads it back, and the
+`interface_class_*_F` negatives call the method that returns a constant. The
+manifest keeps the header value and flags `header_conflicts_with_suffix`. The
+header never decides the label.
+
+### Endpoints
+
+Upstream does not apply its own names uniformly. The importer records the
+exact endpoints of each case under `endpoints`, and adapters use those, not
+the names:
+
+- 44 cases name the sink `taint_sink` or `___taint_sink`.
+- Entry functions are not always named after the case. For example,
+  `subclass/field_write_001_T` is entered through `subclass_field_write_005_T`.
+  The entry is the function that `main` or `init` calls and that declares the
+  source formal.
+- Four cross-directory cases (`cross_directory_021_T` to `024_F`) start
+  from a package-level variable, not a parameter. In `cross_directory_022_F`
+  the variable is still named `__taint_src` but holds a clean literal. The
+  negative label therefore rests on the value, not on the absence of a flow.
+  These four are marked `package-variable`, and the Bifrost adapter reports
+  them as `unsupported`.
 
 ## Scenes and scoring
 
@@ -145,10 +167,45 @@ other model. Tool-native results, where a tool flags `exec.Command` itself,
 are a separate profile and are never mixed in. The Bifrost policy roots each
 case function that declares a `__taint_src` formal as an entry point.
 
+## Validation
+
+`python3 -B scripts/xast.py check --language go` rebuilds the manifest from
+the vendored bytes, compares it byte for byte with the committed one, and
+prints the counts per class and per category. CI runs it together with
+`scripts/test-xast.py`. Passing `--upstream <checkout>` also compares every
+vendored byte with a checkout at the pinned commit. At import this check
+reported:
+
+```text
+cases: 238 positive, 242 negative
+scenes: 239 paired (members 239 T / 239 F), 2 negative-only, 0 other
+header labels contradicting the suffix: 26
+corrected scenes: 2
+convention deviations: {'package-variable-source': 4, 'sink-name': 44, 'source-formal-name': 2}
+empty config files: ['completeness/single_app_tracing/asynchronous_tracing/second_order/config.json']
+```
+
+| Dimension | T | F | Paired scenes | Negative-only scenes |
+| --- | ---: | ---: | ---: | ---: |
+| `accuracy/context_sensitive` | 14 | 14 | 14 | 0 |
+| `accuracy/field_sensitive` | 16 | 17 | 17 | 0 |
+| `accuracy/flow_sensitive` | 5 | 5 | 5 | 0 |
+| `accuracy/object_sensitive` | 20 | 19 | 20 | 0 |
+| `accuracy/path_sensitive` | 13 | 17 | 13 | 2 |
+| `completeness/dynamic_tracing` | 1 | 1 | 1 | 0 |
+| `completeness/single_app_tracing` | 169 | 169 | 169 | 0 |
+
+The 56 leaf-category rows are in `summary.by_category` of the manifest.
+Upstream has 480 case directories at this pin, not the 482 cited in some
+summaries of the suite, which most likely counted files. The pinned tree is
+authoritative.
+
 ## Metadata translation
 
 Upstream metadata is Chinese. `translations.json` is a reviewed glossary for
-every evaluation-item path segment and every scene introduction at the pin.
+every evaluation-item path segment, every scene introduction and every scene
+label at the pin. A numbered label such as `结构体2` reuses the entry for its
+base text.
 The importer fails on any string it cannot translate. The manifest stores the
 original and the English side by side.
 

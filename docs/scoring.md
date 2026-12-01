@@ -87,6 +87,16 @@ such. Its claims are bounded to the named repositories: no rate over the slice
 generalizes, nothing in it is ranked, and no real-project outcome ever changes a
 core denominator.
 
+The [xAST external population](xast-population.md) is a further separate
+population, on the `external` tier. Its inputs are third-party fixtures
+vendored at a pinned upstream commit, and its unit is the upstream scene, a
+positive and a negative case scored together. A scene passes only when the
+positive is reported and the negative stays silent, so its blind baseline is
+0, not 50%. Per category it also publishes the true-positive rate over
+positives and the false-positive rate over negatives, never a pooled
+accuracy. Its results never enter a kernel denominator and are never
+compared with kernel results as one population.
+
 An analyzer may report a candidate finding with incomplete discovery or an
 incomplete witness. That evidence remains `inconclusive` until the tool proves
 the required path. It must not be normalized to `not-reached` merely because

@@ -123,6 +123,10 @@ jobs:
           python3 -B scripts/test-restore-bifrost-v0144-ci-baseline.py
           python3 -B scripts/restore-bifrost-v0144-ci-baseline.py --root .
       - run: cargo fmt --check
+      - name: Check the xAST external population (vendored bytes, manifest, counts)
+        run: |
+          python3 -B scripts/xast.py check --language go
+          python3 -B scripts/test-xast.py
       - name: Check prospective precision additions stay outside historical populations
         run: |
           python3 -B scripts/refresh-precision-inventory.py

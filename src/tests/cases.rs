@@ -194,3 +194,28 @@ pub(crate) fn swift_anchor_validation_rejects_duplicate_and_missing_locations() 
 pub(crate) fn swift_is_not_added_to_bifrost_language_inventory() {
     assert!(bifrost_anchor_dialect("swift").is_err());
 }
+
+/// xAST is a separate external population (docs/xast-population.md). Its
+/// vendored inputs must stay invisible to the kernel corpus loader, so no
+/// kernel denominator, named population or freeze can ever include them.
+#[test]
+pub(crate) fn xast_population_stays_outside_the_kernel_corpus() {
+    let root = Path::new("populations/xast-v1");
+    assert!(root.join("go/manifest.json").is_file());
+    assert!(
+        crate::cases::all_case_paths()
+            .iter()
+            .all(|path| !path.starts_with(root)),
+        "the corpus loader must not walk populations/xast-v1"
+    );
+    let stray: Vec<_> = walkdir::WalkDir::new(root)
+        .into_iter()
+        .filter_map(Result::ok)
+        .filter(|entry| entry.file_name() == "case.json")
+        .map(|entry| entry.into_path())
+        .collect();
+    assert!(
+        stray.is_empty(),
+        "case.json under populations/xast-v1: {stray:?}"
+    );
+}

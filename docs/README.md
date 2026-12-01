@@ -36,7 +36,8 @@ see the glossary entry below.
 | [real-project-review.md](real-project-review.md) | The provenance-bound two-lab review packet, disagreement/adjudication rules, fail-closed analyzer/freeze gate, and the separate real-project latency/LoC measurement contract. |
 | [real-project-r2-preregistration.md](real-project-r2-preregistration.md) | The prospective R2 replacement protocol. It fixes the R1 provenance defect by binding raw advisory response pages and complete E1-E8 decision evidence before selection or review; no R2 population query is allowed until this contract merges. |
 | [fixture-provenance.md](fixture-provenance.md) | The required provenance fields for every fixture and the MIT/CC0 licensing split. |
-| [benchmark-sources.md](benchmark-sources.md) | The external suites treated as design inputs, and why none is imported as ground truth. |
+| [xast-population.md](xast-population.md) | The xAST external population: the pinned Apache-2.0 import, the suffix ground truth, scene-level paired scoring with per-class rates, the kernel mapping as metadata only, and the rule that xAST results never pool with the kernel. |
+| [benchmark-sources.md](benchmark-sources.md) | The external suites treated as design inputs. Only xAST is imported, as its own external population, never as kernel ground truth. |
 
 ## Per-language kernel contracts
 
