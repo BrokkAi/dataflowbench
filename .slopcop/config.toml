@@ -1,5 +1,12 @@
 [check]
-# Third-party fixtures vendored byte for byte (xAST, Apache-2.0). They are
-# deliberately vulnerable benchmark inputs and are never edited here; the
-# importer verifies them by digest instead.
-exclude = ["populations/xast-v1/*/cases/"]
+# populations/xast-v1/*/cases/: third-party fixtures vendored byte for byte
+# (xAST, Apache-2.0). They are deliberately vulnerable benchmark inputs, never
+# edited here; scripts/xast.py verifies them by digest instead.
+# reports/, evidence/, evidence-archives/: recorded run evidence and archives
+# (data, not source). Without them the repository exceeds SlopCop's size limit.
+exclude = [
+  "populations/xast-v1/*/cases/",
+  "reports/**",
+  "evidence/**",
+  "evidence-archives/**",
+]
