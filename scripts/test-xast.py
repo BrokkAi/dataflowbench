@@ -29,7 +29,7 @@ class SceneExpressionTests(unittest.TestCase):
         self.assertEqual(xast.atoms_of(tree), ["a_001_T/x.go", "a_001_T/y.go", "b_002_F/x.go", "b_002_F/y.go"])
         self.assertEqual(xast.negated_atoms(tree), {"b_002_F/x.go", "b_002_F/y.go"})
         self.assertTrue(xast.evaluate(tree, lambda atom: atom.startswith("a_")))
-        self.assertFalse(xast.evaluate(tree, lambda atom: True))
+        self.assertFalse(xast.evaluate(tree, lambda _: True))
 
     def test_double_space_and_leading_negation(self):
         tree = xast.parse_expression("!x_001_F/x.go &&  y_002_T/y.go")
@@ -182,6 +182,9 @@ class ScoringTests(unittest.TestCase):
         pooled = [k for k in keys(report) if "/" not in k and ("accuracy" in k or k in ("overall", "correct"))]
         self.assertEqual(pooled, [])
         self.assertEqual(set(self.scenes(report, "paired")), {"incomplete"})
+        for dimension in report["dimensions"].values():
+            self.assertIsNone(dimension["macro_paired_pass_rate"])
+            self.assertEqual(dimension["macro_paired_pass_rate_categories"], 0)
 
     def test_rejects_unknown_cases_and_outcomes(self):
         with self.assertRaises(xast.ImportError_):

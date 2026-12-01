@@ -111,6 +111,7 @@ TOKEN_RE = re.compile(r"\s*(?:(?P<op>&&|\|\||!|\(|\))|(?P<atom>[A-Za-z0-9_./-]+)
 
 
 def tokenize(expression: str) -> list[tuple[str, str]]:
+    """Split a scene expression into operator and atom tokens."""
     tokens, position = [], 0
     expression = expression.strip()
     while position < len(expression):
@@ -179,12 +180,14 @@ def parse_expression(expression: str):
 
 
 def atoms_of(tree) -> list[str]:
+    """Every atom of a parsed scene expression, in order."""
     if tree[0] == "atom":
         return [tree[1]]
     return [atom for child in tree[1:] for atom in atoms_of(child)]
 
 
 def negated_atoms(tree, negated=False) -> set[str]:
+    """Atoms that sit under an odd number of negations."""
     if tree[0] == "atom":
         return {tree[1]} if negated else set()
     if tree[0] == "not":
@@ -193,6 +196,7 @@ def negated_atoms(tree, negated=False) -> set[str]:
 
 
 def evaluate(tree, truth) -> bool:
+    """Evaluate a parsed scene expression with `truth(atom)` for each atom."""
     kind = tree[0]
     if kind == "atom":
         return truth(tree[1])
@@ -231,6 +235,7 @@ def go_parameters(params: str) -> list[str]:
 
 
 def go_functions(text: str):
+    """Yield (name, parameter names, body text) for each top-level Go function."""
     matches = list(GO_FUNC_RE.finditer(text))
     for index, match in enumerate(matches):
         end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
@@ -311,6 +316,7 @@ EXTRACTORS = {"go": extract_go}
 
 
 def read_header(text: str) -> dict:
+    """The fields of an upstream `evaluation information` comment block."""
     match = re.search(r"evaluation information start(.*?)evaluation information end", text, re.S)
     if not match:
         return {}
@@ -338,6 +344,7 @@ def primary_file(case_dir: Path, files: list[Path]) -> Path:
 
 
 def build_manifest(root: Path, language: str) -> dict:
+    """Build the manifest for one language from the vendored bytes alone."""
     cases_root = root / POPULATION_DIR / language / "cases"
     if not cases_root.is_dir():
         raise ImportError_(f"{cases_root} does not exist; run `import` first")
@@ -464,6 +471,7 @@ def build_manifest(root: Path, language: str) -> dict:
 
 
 def build_scene(base, key, item, level, ordinal, scene, case_index, glossary) -> dict:
+    """One scene record: members by polarity, shape, and any import correction."""
     compose = scene["compose"]
     tree = parse_expression(compose)
     members = []
@@ -508,6 +516,7 @@ def build_scene(base, key, item, level, ordinal, scene, case_index, glossary) ->
 
 
 def summarize(cases, scenes, empty_configs) -> dict:
+    """Counts per class, per scene shape and per category, plus the import findings."""
     by_category = defaultdict(lambda: Counter())
     for case in cases:
         by_category[case["category"]][case["polarity"]] += 1
@@ -572,6 +581,7 @@ def verify_upstream(upstream: Path, language: str) -> Path:
 
 
 def command_import(args) -> int:
+    """Vendor the pinned upstream tree for a language and write its manifest."""
     root, upstream = Path(args.root), Path(args.upstream)
     source = verify_upstream(upstream, args.language)
     target = root / POPULATION_DIR / args.language / "cases"
@@ -588,6 +598,7 @@ def command_import(args) -> int:
 
 
 def command_check(args) -> int:
+    """Verify the vendored tree, manifest, mapping and isolation; print counts."""
     root = Path(args.root)
     manifest_path = root / POPULATION_DIR / args.language / "manifest.json"
     committed = manifest_path.read_text(encoding="utf-8")
@@ -598,13 +609,14 @@ def command_check(args) -> int:
     check_mapping(root, rebuilt)
     check_isolation(root)
     if args.upstream:
-        compare_with_upstream(root, Path(args.upstream), args.language, rebuilt)
+        compare_with_upstream(Path(args.upstream), args.language, rebuilt)
     print(f"{manifest_path}: matches {len(rebuilt['files'])} vendored files at {COMMIT}")
     print_counts(rebuilt)
     return 0
 
 
 def check_mapping(root: Path, manifest: dict) -> None:
+    """Every category is mapped, and every mapped template exists in the kernel."""
     mapping = load_json(root / POPULATION_DIR / "kernel-mapping.json")
     kernel = set()
     for case in (root / "cases" / "taint").glob("*/*/case.json"):
@@ -633,7 +645,8 @@ def check_isolation(root: Path) -> None:
         raise ImportError_(f"case.json under {POPULATION_DIR} would join the kernel corpus: {stray}")
 
 
-def compare_with_upstream(root: Path, upstream: Path, language: str, manifest: dict) -> None:
+def compare_with_upstream(upstream: Path, language: str, manifest: dict) -> None:
+    """Compare every vendored byte with a clean checkout at the pin."""
     source = verify_upstream(upstream, language)
     upstream_files = {
         p.relative_to(source).as_posix(): sha256_bytes(p.read_bytes()) for p in source.rglob("*") if p.is_file()
@@ -648,6 +661,7 @@ def compare_with_upstream(root: Path, upstream: Path, language: str, manifest: d
 
 
 def print_counts(manifest: dict) -> None:
+    """Print the per-class, per-category and per-dimension counts."""
     summary = manifest["summary"]
     print(f"cases: {summary['cases']['positive']} positive, {summary['cases']['negative']} negative")
     print(
@@ -738,8 +752,21 @@ def score(manifest: dict, outcomes: dict) -> dict:
         }
 
     def macro(key, keys):
+        """Mean over the categories that have a rate, and how many those are."""
         values = [rows[k][key] for k in keys if rows[k][key] is not None]
-        return None if not values else sum(values) / len(values)
+        return (None if not values else sum(values) / len(values)), len(values)
+
+    def dimension_row(members):
+        """Macro rates, each with the number of categories that had a rate.
+
+        A category whose members were all unsupported, inconclusive or
+        runner-error has no rate and is left out; the `*_categories` counts
+        make that coverage gap visible beside the rate.
+        """
+        row = {"categories": len(members)}
+        for name, key in (("paired_pass_rate", "paired_pass_rate"), ("tpr", "tpr"), ("fpr", "fpr")):
+            row[f"macro_{name}"], row[f"macro_{name}_categories"] = macro(key, members)
+        return row
 
     dimensions = defaultdict(list)
     for category in rows:
@@ -748,22 +775,15 @@ def score(manifest: dict, outcomes: dict) -> dict:
         "population": manifest["population"],
         "language": manifest["language"],
         "source_commit": manifest["source"]["commit"],
-        "note": "Macro-averages are over leaf categories. There is no pooled case accuracy; TPR and FPR are separate.",
+        "note": "Macro-averages are over the leaf categories that have a rate; each macro_* has a *_categories count of them. There is no pooled case accuracy; TPR and FPR are separate.",
         "scenes": scene_results,
         "categories": rows,
-        "dimensions": {
-            dimension: {
-                "categories": len(members),
-                "macro_paired_pass_rate": macro("paired_pass_rate", members),
-                "macro_tpr": macro("tpr", members),
-                "macro_fpr": macro("fpr", members),
-            }
-            for dimension, members in sorted(dimensions.items())
-        },
+        "dimensions": {dimension: dimension_row(members) for dimension, members in sorted(dimensions.items())},
     }
 
 
 def command_score(args) -> int:
+    """Print the scene and per-class score of a JSON file of per-case outcomes."""
     root = Path(args.root)
     manifest = load_json(root / POPULATION_DIR / args.language / "manifest.json")
     outcomes = load_json(Path(args.outcomes))
@@ -787,6 +807,7 @@ class Unsupported(Exception):
 
 
 def render_bifrost_policy(root: Path, language: str, case: dict) -> str:
+    """Render the benchmark-controlled Bifrost policy for one case."""
     endpoints = case["endpoints"]
     if endpoints["source_form"] != "parameter":
         raise Unsupported(
@@ -811,6 +832,7 @@ def render_bifrost_policy(root: Path, language: str, case: dict) -> str:
 
 
 def command_bifrost_policy(args) -> int:
+    """Print the rendered Bifrost policy for one case, or exit 3 when unsupported."""
     root = Path(args.root)
     manifest = load_json(root / POPULATION_DIR / args.language / "manifest.json")
     case = next((c for c in manifest["cases"] if c["path"] == args.case), None)
