@@ -1,0 +1,11 @@
+(policy
+  :schema-version 1
+  :id "dataflowbench.xast.go-taint"
+  :name "DataFlowBench xAST Go taint convention"
+  :message "xAST source reaches the xAST sink"
+  :severity warning
+  :analysis (analysis :type taint :mode may
+    :call-modeling (call-modeling :unmodeled optimistic)
+    :sources (endpoint-set :entries [(source :id inert-placeholder :display-name "inert placeholder" :categories [input.user-controlled] :selector (rql :schema-version 1 (language go (call :callee (name "__dfb_xast_no_such_source")))) :bind return-value :labels [attacker-controlled])])
+    :entry-points (endpoint-set :entries [@ENTRY_POINTS@])
+    :sinks (endpoint-set :entries [(sink :id xast-sink :display-name "xAST sink" :categories [data.sensitive] :selector (rql :schema-version 1 (language go (call :callee (name/regex "@SINK_REGEX@")))) :dangerous-operand (argument :index @SINK_OPERAND@) :accepts [attacker-controlled])])) )
