@@ -20,7 +20,8 @@ use crate::native::{
     BIFROST_V0_12_0_VERSION, BIFROST_V0_13_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_13_VERSION,
     BIFROST_V0_14_0_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_14_0_VERSION,
     BIFROST_V0_14_4_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_14_4_VERSION,
-    BIFROST_V0_15_1_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_15_1_VERSION, NATIVE_CASE_COUNT,
+    BIFROST_V0_15_1_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_15_1_VERSION,
+    BIFROST_V0_15_5_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_15_5_VERSION, NATIVE_CASE_COUNT,
     NATIVE_MODEL_PROFILE, NATIVE_PARTITION, NATIVE_PARTITION_AMENDMENTS, NATIVE_TEMPLATE_IDS,
     NATIVE_TEMPLATE_PREFIX, benchmark_model_artifacts, native_activation,
     native_anchor_tally_outcome, native_case, native_category, native_configuration_hash,
@@ -645,9 +646,10 @@ pub(crate) fn bifrost_v0144_native_amendment_binds_fresh_evidence_and_env() {
 #[test]
 pub(crate) fn bifrost_v0151_native_amendment_binds_fresh_evidence_and_env() {
     assert_eq!(BIFROST_V0_15_1_VERSION, "bifrost 0.15.1");
-    assert_eq!(
+    assert_ne!(
         BIFROST_V0_15_1_VERSION,
-        crate::adapters::pins::BIFROST_VERSION
+        crate::adapters::pins::BIFROST_VERSION,
+        "v0.15.1 is historical once the profile moves to v0.15.5"
     );
 
     let v0151 = native_activation(
@@ -699,6 +701,61 @@ pub(crate) fn bifrost_v0151_native_amendment_binds_fresh_evidence_and_env() {
     assert!(reason.contains("bifrost-v0151-01"));
     assert!(reason.contains("90d820b9ee3b1bcca9e3dd2a049b1b51dc854b69"));
     assert!(!reason.contains("bifrost-v0144-01"));
+    assert!(!reason.contains("bifrost-v0155-01"));
+}
+
+/// The v0.15.5 native activation is bound to its own acquisition receipt and
+/// identity probes. v0.15.1 keeps its own controls and cannot borrow them.
+#[test]
+pub(crate) fn bifrost_v0155_native_activation_binds_acquisition_probes_and_env() {
+    assert_eq!(BIFROST_V0_15_5_VERSION, "bifrost 0.15.5");
+    assert_eq!(
+        BIFROST_V0_15_5_VERSION,
+        crate::adapters::pins::BIFROST_VERSION
+    );
+
+    let v0155 = native_activation(
+        ModelingTool::Bifrost,
+        ModelingLanguage::Python,
+        BIFROST_V0_15_5_VERSION,
+    )
+    .unwrap();
+    assert_eq!(
+        v0155.identity,
+        format!(
+            "{BIFROST_V0_15_5_VERSION} — {BIFROST_V0_15_5_NATIVE_ACTIVATION_IDENTITY}; BIFROST_OPEN_PACKS_DISABLE=1"
+        )
+    );
+    assert_eq!(
+        v0155.arguments,
+        vec![BIFROST_NATIVE_DEFAULT_PACKS_FLAG.to_string()]
+    );
+    let acquisition = "reports/releases/v0.10.0/acquisition/bifrost-v0155-01";
+    let expected_paths = BTreeSet::from([
+        PathBuf::from(format!("{acquisition}/version.stdout.txt")),
+        PathBuf::from(format!("{acquisition}/build-identity.stdout.txt")),
+        PathBuf::from(format!("{acquisition}/catalog-list-policies.stdout.txt")),
+        PathBuf::from(format!("{acquisition}/help.stdout.txt")),
+        PathBuf::from(format!("{acquisition}/acquisition-receipt.json")),
+        PathBuf::from("adapters/pins/v0.10.0-bifrost-v0155.json"),
+    ]);
+    assert_eq!(v0155.configuration_paths, expected_paths);
+    assert!(v0155.configuration_paths.iter().all(|path| path.is_file()));
+
+    let reason = native_unsupported_reason(
+        ModelingTool::Bifrost,
+        ModelingLanguage::Python,
+        "dfb-template-native-source-sink",
+        BIFROST_V0_15_5_VERSION,
+    )
+    .unwrap()
+    .expect("the empty v0.15.5 catalog still declines the native cell");
+    assert!(reason.contains("schema version 2 with `packs: []`"));
+    assert!(reason.contains("BIFROST_OPEN_PACKS_DISABLE=1"));
+    assert!(reason.contains("unsupported"));
+    assert!(reason.contains("bifrost-v0155-01"));
+    assert!(reason.contains("5fddba999212cb83f5e44a7df5675bb13de4e83b"));
+    assert!(!reason.contains("bifrost-v0151-01"));
 }
 
 /// A declined cell writes its retained decision beside the report without

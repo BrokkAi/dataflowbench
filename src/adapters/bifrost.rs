@@ -100,10 +100,10 @@ pub(crate) const BIFROST_SCALA_DEPENDENCY_EVIDENCE: &str =
 /// positive without the propagator declaration ever being read. A modeling
 /// policy that kept that default would not be measuring activation.
 pub(crate) const BIFROST_MODELING_CALL_MODELING: &str = "require-model";
-const BIFROST_V0_9_2_ACQUISITION_EVIDENCE: &str =
-    "reports/releases/v0.9.2/acquisition/bifrost-v0151-01/acquisition-receipt.json";
+const BIFROST_ACQUISITION_EVIDENCE: &str =
+    "reports/releases/v0.10.0/acquisition/bifrost-v0155-01/acquisition-receipt.json";
 
-/// Apply the prospective v0.9.2 process boundary that prevents Bifrost 0.15.1
+/// Apply the prospective process boundary that prevents Bifrost 0.15.5
 /// from implicitly acquiring host open packs. The benchmark's shipped-catalog
 /// profile is measured with acquisition disabled; explicitly supplied files
 /// and native catalog evidence remain separate inputs.
@@ -208,11 +208,11 @@ pub(crate) fn parse_bifrost_version_banner(banner: &str) -> Result<BifrostVersio
 
 /// Witness and enforce the exact prospective Bifrost release build. A version
 /// banner alone does not distinguish locally rebuilt artifacts from the
-/// acquisition whose shipped catalog was reviewed for v0.9.2.
+/// acquisition whose shipped catalog was reviewed for the profile.
 pub(crate) fn witness_bifrost_identity(binary: &Path) -> Result<ToolIdentity> {
     witness_bifrost_identity_against(
         binary,
-        Path::new(BIFROST_V0_9_2_ACQUISITION_EVIDENCE),
+        Path::new(BIFROST_ACQUISITION_EVIDENCE),
         PROFILE_BIFROST_PIN,
     )
 }

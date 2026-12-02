@@ -79,11 +79,12 @@ fn fake_bifrost_binary(
 #[test]
 pub(crate) fn bifrost_identity_requires_exact_version_and_catalog_banner() {
     let evidence_path =
-        Path::new("reports/releases/v0.9.2/acquisition/bifrost-v0151-01/acquisition-receipt.json");
+        Path::new("reports/releases/v0.10.0/acquisition/bifrost-v0155-01/acquisition-receipt.json");
     let evidence: Value = serde_json::from_slice(&fs::read(evidence_path).unwrap()).unwrap();
     let version_banner = evidence["binary"]["version_output"].as_str().unwrap();
+    assert_eq!(version_banner.trim_end(), BIFROST_0155_BANNER);
     let lines: Vec<_> = version_banner.lines().collect();
-    assert_eq!(lines.len(), 2);
+    assert_eq!(lines.len(), 3);
     assert_eq!(lines[0], crate::adapters::pins::BIFROST_VERSION);
     assert_eq!(
         evidence["binary"]["build_identity_output"]
@@ -97,7 +98,7 @@ pub(crate) fn bifrost_identity_requires_exact_version_and_catalog_banner() {
         crate::adapters::pins::BIFROST_BINARY_SHA256
     );
     assert_eq!(
-        lines[1]
+        lines[2]
             .strip_prefix("builtin-policy-catalog sha256=")
             .unwrap(),
         crate::adapters::pins::BIFROST_CATALOG_SHA256
@@ -119,16 +120,20 @@ pub(crate) fn bifrost_identity_requires_exact_version_and_catalog_banner() {
     );
 
     let near_miss_banners = [
-        format!("bifrost 0.13.1\n{}", lines[1]),
-        format!("bifrost 0.14.0-dev\n{}", lines[1]),
-        format!("bifrost 0.14.4\n{}", lines[1]),
-        format!("bifrost 0.15.0\n{}", lines[1]),
+        format!("bifrost 0.15.1\n{}", lines[2]),
+        format!("bifrost 0.15.4\n{}\n{}", lines[1], lines[2]),
+        format!("bifrost 0.15.6-dev\n{}\n{}", lines[1], lines[2]),
+        format!("{}\n{}", lines[0], lines[2]),
         format!(
-            "{}\nbuiltin-policy-catalog sha256={}",
+            "{}\n{}\nbuiltin-policy-catalog sha256={}",
             lines[0],
+            lines[1],
             "0".repeat(64)
         ),
-        format!("{}\n{}\nextra catalog data", lines[0], lines[1]),
+        format!(
+            "{}\n{}\n{}\nextra catalog data",
+            lines[0], lines[1], lines[2]
+        ),
     ];
     for (index, banner) in near_miss_banners.iter().enumerate() {
         let binary = fake_bifrost_binary(
@@ -301,14 +306,15 @@ pub(crate) fn bifrost_identity_witnesses_the_three_line_0155_banner() {
     assert!(error.to_string().contains("build identity"));
 
     // The evidence must itself record the pin: a 0.15.5 receipt cannot vouch
-    // for the profile's 0.15.1 pin, whatever the binary prints.
-    let profile_pin = BifrostIdentityPin {
-        version: crate::adapters::pins::BIFROST_VERSION,
-        build_identity: crate::adapters::pins::BIFROST_BUILD_IDENTITY,
-        binary_sha256: crate::adapters::pins::BIFROST_BINARY_SHA256,
-        catalog_sha256: crate::adapters::pins::BIFROST_CATALOG_SHA256,
+    // for the historical 0.15.1 pin, whatever the binary prints.
+    let historical_pin = BifrostIdentityPin {
+        version: "bifrost 0.15.1",
+        build_identity: "90d820b9ee3b1bcca9e3dd2a049b1b51dc854b69",
+        binary_sha256: "00b279126297d5e9f7805390799493e915eaf4a2d5940dc3e755138a577a6df9",
+        catalog_sha256: BIFROST_0155_PIN.catalog_sha256,
     };
-    let error = witness_bifrost_identity_against(&exact, &evidence_path, profile_pin).unwrap_err();
+    let error =
+        witness_bifrost_identity_against(&exact, &evidence_path, historical_pin).unwrap_err();
     assert!(error.to_string().contains("records build identity"));
     let error = witness_bifrost_identity_against(
         &exact,
