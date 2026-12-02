@@ -114,24 +114,130 @@ pub(crate) fn configure_bifrost_environment(command: &mut Command) {
     );
 }
 
+/// The identity a Bifrost acquisition is pinned to: the version line, build
+/// identity, release-binary digest and built-in catalog digest.
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct BifrostIdentityPin<'a> {
+    pub(crate) version: &'a str,
+    pub(crate) build_identity: &'a str,
+    pub(crate) binary_sha256: &'a str,
+    pub(crate) catalog_sha256: &'a str,
+}
+
+/// The identity the prospective measurement profile pins in `pins.rs`.
+const PROFILE_BIFROST_PIN: BifrostIdentityPin<'static> = BifrostIdentityPin {
+    version: pins::BIFROST_VERSION,
+    build_identity: pins::BIFROST_BUILD_IDENTITY,
+    binary_sha256: pins::BIFROST_BINARY_SHA256,
+    catalog_sha256: pins::BIFROST_CATALOG_SHA256,
+};
+
+/// The parts of a Bifrost `--version` banner the witness checks.
+#[derive(Debug, PartialEq, Eq)]
+pub(crate) struct BifrostVersionBanner<'a> {
+    pub(crate) version: &'a str,
+    /// The `pack-approval-inventory` line Bifrost 0.15.5 prints between the
+    /// version and catalog lines; absent from older banners.
+    pub(crate) pack_approval_inventory: Option<&'a str>,
+    pub(crate) catalog_sha256: &'a str,
+}
+
+fn is_lower_hex_digest(value: &str) -> bool {
+    value.len() == 64
+        && value
+            .bytes()
+            .all(|byte| byte.is_ascii_digit() || (b'a'..=b'f').contains(&byte))
+}
+
+/// Check the one fixed shape of the pack-approval inventory line:
+/// `pack-approval-inventory source=<name> sha256=<digest> approval_identity=<digest>`.
+fn is_pack_approval_inventory_line(line: &str) -> bool {
+    let Some(fields) = line.strip_prefix("pack-approval-inventory ") else {
+        return false;
+    };
+    let fields: Vec<_> = fields.split(' ').collect();
+    let [source, sha256, approval_identity] = fields.as_slice() else {
+        return false;
+    };
+    source.strip_prefix("source=").is_some_and(|source| {
+        !source.is_empty()
+            && source
+                .bytes()
+                .all(|byte| byte.is_ascii_alphanumeric() || byte == b'_' || byte == b'-')
+    }) && sha256
+        .strip_prefix("sha256=")
+        .is_some_and(is_lower_hex_digest)
+        && approval_identity
+            .strip_prefix("approval_identity=")
+            .is_some_and(is_lower_hex_digest)
+}
+
+/// Parse a Bifrost `--version` banner. Releases up to 0.15.4 print the version
+/// line and then the built-in catalog witness. Bifrost 0.15.5 prints a
+/// `pack-approval-inventory` line between them. Any other line count, an
+/// inventory line of another shape, or a malformed catalog witness is refused.
+pub(crate) fn parse_bifrost_version_banner(banner: &str) -> Result<BifrostVersionBanner<'_>> {
+    let lines: Vec<_> = banner.trim_end().lines().collect();
+    let (version, pack_approval_inventory, catalog_line) = match lines.as_slice() {
+        [version, catalog] => (*version, None, *catalog),
+        [version, inventory, catalog] => {
+            if !is_pack_approval_inventory_line(inventory) {
+                bail!(
+                    "the Bifrost version banner's middle line {inventory:?} is not a pack-approval-inventory witness"
+                );
+            }
+            (*version, Some(*inventory), *catalog)
+        }
+        _ => bail!(
+            "a Bifrost version banner must hold the version line, an optional pack-approval-inventory line and the catalog witness, not {} line(s)",
+            lines.len()
+        ),
+    };
+    let Some(catalog_sha256) = catalog_line.strip_prefix("builtin-policy-catalog sha256=") else {
+        bail!("the Bifrost version banner lacks the exact built-in catalog witness");
+    };
+    if !is_lower_hex_digest(catalog_sha256) {
+        bail!("the Bifrost version banner has a malformed catalog digest");
+    }
+    Ok(BifrostVersionBanner {
+        version,
+        pack_approval_inventory,
+        catalog_sha256,
+    })
+}
+
 /// Witness and enforce the exact prospective Bifrost release build. A version
 /// banner alone does not distinguish locally rebuilt artifacts from the
 /// acquisition whose shipped catalog was reviewed for v0.9.2.
 pub(crate) fn witness_bifrost_identity(binary: &Path) -> Result<ToolIdentity> {
+    witness_bifrost_identity_against(
+        binary,
+        Path::new(BIFROST_V0_9_2_ACQUISITION_EVIDENCE),
+        PROFILE_BIFROST_PIN,
+    )
+}
+
+/// Witness `binary` against the acquisition evidence at `evidence_path`, which
+/// must itself record exactly `pin`. The binary's whole banner must equal the
+/// recorded one, so neither the catalog nor the pack-approval inventory can
+/// drift from what was acquired.
+pub(crate) fn witness_bifrost_identity_against(
+    binary: &Path,
+    evidence_path: &Path,
+    pin: BifrostIdentityPin<'_>,
+) -> Result<ToolIdentity> {
+    let evidence_display = evidence_path.display();
     let version = command_output(Command::new(binary).arg("--version")).with_context(|| {
         format!(
             "witness the pinned Bifrost version with {} --version; a report may not assert a version it could not read",
             binary.display()
         )
     })?;
-    let evidence: Value = serde_json::from_slice(
-        &fs::read(BIFROST_V0_9_2_ACQUISITION_EVIDENCE).with_context(|| {
-            format!("read Bifrost v0.9.2 acquisition evidence from {BIFROST_V0_9_2_ACQUISITION_EVIDENCE}")
-        })?,
-    )
-    .with_context(|| {
-        format!("parse Bifrost v0.9.2 acquisition evidence at {BIFROST_V0_9_2_ACQUISITION_EVIDENCE}")
-    })?;
+    let evidence: Value =
+        serde_json::from_slice(&fs::read(evidence_path).with_context(|| {
+            format!("read Bifrost acquisition evidence from {evidence_display}")
+        })?)
+        .with_context(|| format!("parse Bifrost acquisition evidence at {evidence_display}"))?;
     let evidence_version = evidence["binary"]["version_output"]
         .as_str()
         .context("Bifrost acquisition evidence lacks its recorded version output")?;
@@ -139,48 +245,45 @@ pub(crate) fn witness_bifrost_identity(binary: &Path) -> Result<ToolIdentity> {
         .as_str()
         .context("Bifrost acquisition evidence lacks its recorded build identity")?
         .trim_end();
-    if evidence_build_identity != pins::BIFROST_BUILD_IDENTITY {
+    if evidence_build_identity != pin.build_identity {
         bail!(
-            "Bifrost acquisition evidence at {BIFROST_V0_9_2_ACQUISITION_EVIDENCE} records build identity {evidence_build_identity:?}, but profile {} pins {}; refusing to publish a report for another build",
+            "Bifrost acquisition evidence at {evidence_display} records build identity {evidence_build_identity:?}, but profile {} pins {}; refusing to publish a report for another build",
             pins::PROFILE,
-            pins::BIFROST_BUILD_IDENTITY
+            pin.build_identity
         );
     }
     let evidence_binary_sha256 = evidence["binary"]["sha256"]
         .as_str()
         .context("Bifrost acquisition evidence lacks its binary SHA-256")?;
-    if evidence_binary_sha256 != pins::BIFROST_BINARY_SHA256 {
+    if evidence_binary_sha256 != pin.binary_sha256 {
         bail!(
-            "Bifrost acquisition evidence at {BIFROST_V0_9_2_ACQUISITION_EVIDENCE} records binary SHA-256 {evidence_binary_sha256:?}, but profile {} pins {}; refusing to publish a report for another binary",
+            "Bifrost acquisition evidence at {evidence_display} records binary SHA-256 {evidence_binary_sha256:?}, but profile {} pins {}; refusing to publish a report for another binary",
             pins::PROFILE,
-            pins::BIFROST_BINARY_SHA256
+            pin.binary_sha256
         );
     }
-    let evidence_lines: Vec<_> = evidence_version.lines().collect();
-    if evidence_lines.len() != 2 || evidence_lines[0] != pins::BIFROST_VERSION {
+    let evidence_banner = parse_bifrost_version_banner(evidence_version).with_context(|| {
+        format!(
+            "Bifrost acquisition evidence at {evidence_display} records a malformed version banner"
+        )
+    })?;
+    if evidence_banner.version != pin.version {
         bail!(
-            "Bifrost v0.9.2 acquisition evidence at {BIFROST_V0_9_2_ACQUISITION_EVIDENCE} must contain exactly the pinned version line and one catalog witness"
-        );
-    }
-    let Some(catalog_digest) = evidence_lines[1].strip_prefix("builtin-policy-catalog sha256=")
-    else {
-        bail!(
-            "Bifrost v0.9.2 acquisition evidence at {BIFROST_V0_9_2_ACQUISITION_EVIDENCE} lacks the exact built-in catalog witness"
-        );
-    };
-    if catalog_digest.len() != 64 || !catalog_digest.bytes().all(|byte| byte.is_ascii_hexdigit()) {
-        bail!(
-            "Bifrost v0.9.2 acquisition evidence at {BIFROST_V0_9_2_ACQUISITION_EVIDENCE} has a malformed catalog digest"
-        );
-    }
-    if catalog_digest != pins::BIFROST_CATALOG_SHA256 {
-        bail!(
-            "Bifrost acquisition evidence at {BIFROST_V0_9_2_ACQUISITION_EVIDENCE} records catalog digest {catalog_digest:?}, but profile {} pins {}; refusing to publish a report for another catalog",
+            "Bifrost acquisition evidence at {evidence_display} records version {:?}, but profile {} pins {:?}",
+            evidence_banner.version,
             pins::PROFILE,
-            pins::BIFROST_CATALOG_SHA256
+            pin.version
         );
     }
-    let expected_version = format!("{}\n{}", evidence_lines[0], evidence_lines[1]);
+    if evidence_banner.catalog_sha256 != pin.catalog_sha256 {
+        bail!(
+            "Bifrost acquisition evidence at {evidence_display} records catalog digest {:?}, but profile {} pins {}; refusing to publish a report for another catalog",
+            evidence_banner.catalog_sha256,
+            pins::PROFILE,
+            pin.catalog_sha256
+        );
+    }
+    let expected_version = evidence_version.trim_end();
     if version != expected_version {
         bail!(
             "the Bifrost binary at {} witnessed version banner {version:?}, but profile {} requires the exact version and catalog banner {expected_version:?}; refusing to publish a report for another release or catalog",
@@ -195,19 +298,19 @@ pub(crate) fn witness_bifrost_identity(binary: &Path) -> Result<ToolIdentity> {
                 binary.display()
             )
         })?;
-    if build_identity != pins::BIFROST_BUILD_IDENTITY {
+    if build_identity != pin.build_identity {
         bail!(
             "the Bifrost binary at {} witnessed build identity {build_identity:?}, but profile {} pins {}; refusing to publish a report for another build",
             binary.display(),
             pins::PROFILE,
-            pins::BIFROST_BUILD_IDENTITY
+            pin.build_identity
         );
     }
     // Keep the complete banner bound to acquisition evidence and validate it
     // above, but normalized reports identify the product by its pinned first
-    // line. The catalog digest is a separate compatibility witness, not part
-    // of the report's tool_version field.
-    Ok(ToolIdentity::new(pins::BIFROST_VERSION, build_identity))
+    // line. The catalog digest and pack-approval inventory are separate
+    // compatibility witnesses, not part of the report's tool_version field.
+    Ok(ToolIdentity::new(pin.version, build_identity))
 }
 
 /// Enforce the load-bearing-model requirement on a Bifrost modeling policy.
@@ -1217,8 +1320,48 @@ pub(crate) fn incompleteness_reasons(value: &Value) -> Vec<String> {
     reasons
 }
 
-/// Validate the report-contract guarantees needed to interpret schema 5/6
-/// obligations. Schema 4 is retained for historical reports and focused
+/// The run-level completion and obligation contract a reviewed Bifrost report
+/// schema carries. Only the fields the adapter reads are classified here.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum BifrostReportContract {
+    /// Schema 4: no obligation records and no typed completion scope.
+    Historical,
+    /// Schema 5: obligation records on every run.
+    Obligations,
+    /// Schema 6, and schema 26 (Bifrost 0.15.5): obligation records plus a
+    /// typed completion scope on every inconclusive run.
+    ScopedObligations,
+}
+
+/// The report schemas this adapter has been reviewed against. Schema 26 was
+/// reviewed for Bifrost 0.15.5 (issue #312). Every report-level change since
+/// schema 6 that its release notes name lies outside what the adapter reads:
+///
+/// - The top-level `scope` (`kind` `selected-roots`, and the resident fallback
+///   a workspace scope attributes) is a resident MCP request selection. The
+///   cold `--root` CLI run writes `scope: []`, and the adapter never reads it.
+///   The run-level `completion.scope` the adapter does validate keeps the
+///   schema-6 `run` and `files` shapes; any other shape is still a contract
+///   error.
+/// - `evaluation.budget.batch_remaining_ms` is `null` in the CLI. The adapter
+///   reads no `evaluation` field.
+/// - `rule_deadline_exceeded` is a new inconclusive completion reason. The
+///   adapter passes no `--policy-deadlines-ms`, and an inconclusive run stays
+///   inconclusive whatever its reasons are.
+/// - A taint policy with an unresolved endpoint identity now completes as
+///   `not_run` rather than `failed`. Any completion other than `complete`
+///   counts as incompleteness, so it can never normalize to a clean miss.
+fn reviewed_report_contract(schema_version: u64) -> Option<BifrostReportContract> {
+    match schema_version {
+        4 => Some(BifrostReportContract::Historical),
+        5 => Some(BifrostReportContract::Obligations),
+        6 | 26 => Some(BifrostReportContract::ScopedObligations),
+        _ => None,
+    }
+}
+
+/// Validate the report-contract guarantees needed to interpret schema 5, 6
+/// and 26 obligations. Schema 4 is retained for historical reports and focused
 /// adapter fixtures. Missing schema versions are accepted only for the small
 /// unit fixtures that exercise normalization independently of acquisition.
 fn report_contract_errors(value: &Value) -> Vec<String> {
@@ -1228,16 +1371,16 @@ fn report_contract_errors(value: &Value) -> Vec<String> {
                 .to_string(),
         ];
     };
-    if !(4..=6).contains(&schema_version) {
+    let Some(contract) = reviewed_report_contract(schema_version) else {
         return vec![format!(
-            "Bifrost report schema version {schema_version} is not reviewed by the v0.9.2 adapter (supported: 4, 5, 6)"
+            "Bifrost report schema version {schema_version} is not reviewed by the adapter (supported: 4, 5, 6, 26)"
         )];
-    }
+    };
 
-    let obligations_required = schema_version >= 5;
+    let obligations_required = contract != BifrostReportContract::Historical;
     let mut errors = Vec::new();
     for (index, run) in value["runs"].as_array().into_iter().flatten().enumerate() {
-        if schema_version >= 6 {
+        if contract == BifrostReportContract::ScopedObligations {
             let completion_type = run["completion"]["type"].as_str();
             match (completion_type, run["completion"].get("scope")) {
                 (Some("inconclusive"), Some(scope)) => {
