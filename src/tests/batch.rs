@@ -30,7 +30,7 @@ struct TestIdentity {
 
 fn fake_bifrost_binary_contents() -> String {
     let acquisition: Value = serde_json::from_slice(
-        &fs::read("reports/releases/v0.9.2/acquisition/bifrost-v0151-01/acquisition-receipt.json")
+        &fs::read("reports/releases/v0.10.0/acquisition/bifrost-v0155-01/acquisition-receipt.json")
             .expect("read the pinned Bifrost acquisition receipt for the test binary"),
     )
     .unwrap();
@@ -40,8 +40,8 @@ fn fake_bifrost_binary_contents() -> String {
     let version_lines: Vec<_> = version_banner.lines().collect();
     assert_eq!(
         version_lines.len(),
-        2,
-        "Bifrost banner has exactly two lines"
+        3,
+        "the Bifrost 0.15.5 banner has the version, pack-approval-inventory and catalog lines"
     );
     assert_eq!(version_lines[0], IDENTITY.version);
     assert_eq!(
@@ -52,8 +52,8 @@ fn fake_bifrost_binary_contents() -> String {
         IDENTITY.build_identity
     );
     format!(
-        "#!/bin/sh\ncase \"$1\" in\n  --version) printf '%s\\n' '{}' '{}' ;;\n  --build-identity) echo '{}' ;;\nesac\n",
-        version_lines[0], version_lines[1], IDENTITY.build_identity
+        "#!/bin/sh\ncase \"$1\" in\n  --version) printf '%s\\n' '{}' '{}' '{}' ;;\n  --build-identity) echo '{}' ;;\nesac\n",
+        version_lines[0], version_lines[1], version_lines[2], IDENTITY.build_identity
     )
 }
 

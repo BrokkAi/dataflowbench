@@ -10,10 +10,10 @@ use crate::adapters::pysa::{PYSA_PINNED_PYRE_VERSION, PYSA_PINNED_PYREFLY_VERSIO
 use serde_json::Value;
 use std::{ffi::OsStr, process::Command};
 
-const PROFILE: &str = include_str!("../../../adapters/pins/v0.9.2-bifrost-v0151.json");
+const PROFILE: &str = include_str!("../../../adapters/pins/v0.10.0-bifrost-v0155.json");
 
 #[test]
-pub(crate) fn v092_pin_profile_matches_runtime_guards_and_unchanged_pins() {
+pub(crate) fn v0100_pin_profile_matches_runtime_guards_and_unchanged_pins() {
     let profile: Value = serde_json::from_str(PROFILE).unwrap();
     assert_eq!(profile["schema"], "dataflowbench-adapter-pin-profile/v1");
     assert_eq!(profile["profile"], pins::PROFILE);
@@ -35,7 +35,11 @@ pub(crate) fn v092_pin_profile_matches_runtime_guards_and_unchanged_pins() {
     );
     assert_eq!(
         profile["tools"]["bifrost"]["native_evidence"],
-        "reports/releases/v0.9.2/qualification/bifrost-v0151-01"
+        "reports/releases/v0.10.0/acquisition/bifrost-v0155-01"
+    );
+    assert_eq!(
+        profile["tools"]["bifrost"]["acquisition_receipt"],
+        "reports/releases/v0.10.0/acquisition/bifrost-v0155-01/acquisition-receipt.json"
     );
     assert_eq!(profile["tools"]["codeql"]["version"], pins::CODEQL_VERSION);
     assert_eq!(profile["tools"]["joern"]["version"], pins::JOERN_VERSION);
@@ -73,7 +77,7 @@ pub(crate) fn v092_pin_profile_matches_runtime_guards_and_unchanged_pins() {
         "fresh-engine-qualification-required"
     );
     assert_eq!(profile["swift_common_108"]["scored_activation"], false);
-    assert_eq!(ModelingTool::Bifrost.pinned_identity(), "Bifrost v0.15.1");
+    assert_eq!(ModelingTool::Bifrost.pinned_identity(), "Bifrost v0.15.5");
     assert_eq!(ModelingTool::Codeql.pinned_identity(), "CodeQL CLI 2.27.2");
     assert_eq!(ModelingTool::Joern.pinned_identity(), "Joern 4.0.660");
     assert_eq!(

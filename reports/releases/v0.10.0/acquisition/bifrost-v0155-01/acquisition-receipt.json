@@ -1,0 +1,86 @@
+{
+  "acquisition_origin": "Fresh download of the official GitHub release assets with gh release download; archive digest verified against the release API digest and the published .sha256 sidecar. No scored evidence promotion.",
+  "api_capture_files": {
+    "release.json": {
+      "path": "reports/releases/v0.10.0/acquisition/bifrost-v0155-01/release.json",
+      "sha256": "0ffb128a67b30d43ca7474bbabc5c57667cd17a40f7187815cabffeda5cdb7e4",
+      "size_bytes": 52413
+    },
+    "tag-ref.json": {
+      "path": "reports/releases/v0.10.0/acquisition/bifrost-v0155-01/tag-ref.json",
+      "sha256": "f3a353c09698ca2e9b32d504584a87e11359005543e6180ab09ba9a24ab8cf23",
+      "size_bytes": 335
+    }
+  },
+  "assets": {
+    "macos_universal_archive": {
+      "api_digest": "sha256:686b1183f9e3a79ea7a94c9298f8bdbb70cb721f7efd4120a804a42fb2302600",
+      "download_url": "https://github.com/BrokkAi/bifrost/releases/download/v0.15.5/bifrost-v0.15.5-universal-apple-darwin.tar.gz",
+      "local": {
+        "path": "execution-state/v0100/tools/bifrost0155/bifrost-v0.15.5-universal-apple-darwin.tar.gz",
+        "sha256": "686b1183f9e3a79ea7a94c9298f8bdbb70cb721f7efd4120a804a42fb2302600",
+        "size_bytes": 261113841
+      },
+      "name": "bifrost-v0.15.5-universal-apple-darwin.tar.gz"
+    },
+    "sha256_sidecar": {
+      "api_digest": "sha256:6397038dc6dd53f8db4d1cb5b8d58494035161326ff6f069b28bbe73335ebf2b",
+      "content": "686b1183f9e3a79ea7a94c9298f8bdbb70cb721f7efd4120a804a42fb2302600  bifrost-v0.15.5-universal-apple-darwin.tar.gz",
+      "download_url": "https://github.com/BrokkAi/bifrost/releases/download/v0.15.5/bifrost-v0.15.5-universal-apple-darwin.tar.gz.sha256",
+      "local": {
+        "path": "execution-state/v0100/tools/bifrost0155/bifrost-v0.15.5-universal-apple-darwin.tar.gz.sha256",
+        "sha256": "6397038dc6dd53f8db4d1cb5b8d58494035161326ff6f069b28bbe73335ebf2b",
+        "size_bytes": 112
+      },
+      "name": "bifrost-v0.15.5-universal-apple-darwin.tar.gz.sha256"
+    }
+  },
+  "binary": {
+    "build_identity_equals_public_tag_commit": false,
+    "build_identity_output": "5fddba999212cb83f5e44a7df5675bb13de4e83b",
+    "path": "execution-state/v0100/tools/bifrost0155/extracted/bifrost-v0.15.5-universal-apple-darwin/bifrost",
+    "sha256": "a313a589abe5094f5692c23003e25b1e76803d81b6d91c4ca46ffadb82c2254a",
+    "size_bytes": 752391648,
+    "version_output": "bifrost 0.15.5\npack-approval-inventory source=compiled_default sha256=970b1659e73389eb64117aba981bfc0cf9bf38d562ea16c53ecda9139d81afad approval_identity=c1edcbd3bb6765b0745acdc8d1fede91569eca73a7d65924f2083376ee274a15\nbuiltin-policy-catalog sha256=f9d3b4efcf20e0ca8e8a976d6524556f114f4a4ccab3f4b0cc761f0b9248d206\n"
+  },
+  "probe_captures": {
+    "build-identity.stdout.txt": {
+      "path": "reports/releases/v0.10.0/acquisition/bifrost-v0155-01/build-identity.stdout.txt",
+      "sha256": "2384cb915944910822dd8baaf0925af5beb36dc44806c4b9a866795e70c4e46f",
+      "size_bytes": 41
+    },
+    "catalog-list-policies.stdout.txt": {
+      "path": "reports/releases/v0.10.0/acquisition/bifrost-v0155-01/catalog-list-policies.stdout.txt",
+      "sha256": "d94fc23317c6236039e456319f97973f560c3ff55d86a6fb1c2d9d5bd42a5927",
+      "size_bytes": 41
+    },
+    "help.stderr.txt": {
+      "path": "reports/releases/v0.10.0/acquisition/bifrost-v0155-01/help.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    },
+    "help.stdout.txt": {
+      "path": "reports/releases/v0.10.0/acquisition/bifrost-v0155-01/help.stdout.txt",
+      "sha256": "bdafa4c6c7c9a1b2bcebdc3fa0971035b9d1ba933ea58b3662411eb664087016",
+      "size_bytes": 18282
+    },
+    "version.stdout.txt": {
+      "path": "reports/releases/v0.10.0/acquisition/bifrost-v0155-01/version.stdout.txt",
+      "sha256": "c99b12393d15566f9d5c3945e08ce96aaf9d13ee035d06de6dbd0b4a4b4d2f9d",
+      "size_bytes": 313
+    }
+  },
+  "probe_environment": {
+    "BIFROST_CACHE_ROOT": "fresh empty temporary directory",
+    "BIFROST_OPEN_PACKS_DISABLE": "1"
+  },
+  "probe_scope": "Version, build identity, CLI help and built-in policy catalog listing only. No analyzer dispatch.",
+  "recorded_at_utc": "2026-12-02T09:49:10.510273+00:00",
+  "source": {
+    "public_tag_commit": "cfe20b4efbea5039625983bf82baf1dd9dc76e89",
+    "published_at": "2026-11-29T19:04:31Z",
+    "release_url": "https://github.com/BrokkAi/bifrost/releases/tag/v0.15.5",
+    "repository": "BrokkAi/bifrost",
+    "tag": "v0.15.5"
+  }
+}

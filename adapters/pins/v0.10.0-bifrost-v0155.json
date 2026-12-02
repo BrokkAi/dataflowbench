@@ -1,0 +1,46 @@
+{
+  "schema": "dataflowbench-adapter-pin-profile/v1",
+  "profile": "v0.10.0",
+  "tools": {
+    "bifrost": {
+      "version": "bifrost 0.15.5",
+      "build_identity": "5fddba999212cb83f5e44a7df5675bb13de4e83b",
+      "environment": {
+        "BIFROST_OPEN_PACKS_DISABLE": "1"
+      },
+      "native_evidence": "reports/releases/v0.10.0/acquisition/bifrost-v0155-01",
+      "binary_sha256": "a313a589abe5094f5692c23003e25b1e76803d81b6d91c4ca46ffadb82c2254a",
+      "catalog_sha256": "f9d3b4efcf20e0ca8e8a976d6524556f114f4a4ccab3f4b0cc761f0b9248d206",
+      "acquisition_receipt": "reports/releases/v0.10.0/acquisition/bifrost-v0155-01/acquisition-receipt.json"
+    },
+    "codeql": {
+      "version": "2.27.2"
+    },
+    "joern": {
+      "version": "4.0.660"
+    },
+    "semgrep_ce": {
+      "version": "1.181.0",
+      "native_rules_profile": "adapters/semgrep/native/v0.9.2/profile.json"
+    },
+    "pysa": {
+      "pyre_check": "0.10.0",
+      "pyrefly": "1.4.0"
+    },
+    "opentaint": {
+      "version": "0.4.6"
+    },
+    "infer": {
+      "version": "v1.3.0"
+    },
+    "flowdroid": {
+      "version": "2.15.1"
+    }
+  },
+  "swift_common_108": {
+    "codeql_qualification": "adapters/codeql/swift-common-v2/plan-v092-01",
+    "joern_qualification": "adapters/joern/swift-common-v2/plan-v092-01",
+    "status": "fresh-engine-qualification-required",
+    "scored_activation": false
+  }
+}
