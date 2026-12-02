@@ -6,10 +6,12 @@ use crate::adapters::bifrost::{
     BIFROST_DIRECT_POLICY, BIFROST_DIRECT_POSITIVE_POLICY, BIFROST_EXPLICIT_NEGATIVE_POLICY,
     BIFROST_JAVA_POLICY, BIFROST_JAVASCRIPT_POLICY, BIFROST_KOTLIN_POLICY,
     BIFROST_MODELING_CALL_MODELING, BIFROST_SCALA_DEPENDENCY_EVIDENCE, BIFROST_SCALA_POLICY,
-    BifrostRun, CaseWorkspace, bifrost_anchor_dialect, bifrost_dependency_evidence_for,
-    bifrost_policy_for, bifrost_policy_paths, incompleteness_reasons,
-    materialize_bifrost_workspace, normalize_bifrost as normalize_bifrost_report,
+    BifrostIdentityPin, BifrostRun, BifrostVersionBanner, CaseWorkspace, bifrost_anchor_dialect,
+    bifrost_dependency_evidence_for, bifrost_policy_for, bifrost_policy_paths,
+    incompleteness_reasons, materialize_bifrost_workspace,
+    normalize_bifrost as normalize_bifrost_report, parse_bifrost_version_banner,
     require_bifrost_modeling_load_bearing, selected_bifrost_case, witness_bifrost_identity,
+    witness_bifrost_identity_against,
 };
 use crate::adapters::codeql::rust_kernel_case;
 use crate::cases::{case_paths, ruby_core_case, scala_core_case, validate_kernel_population_with};
@@ -152,6 +154,172 @@ pub(crate) fn bifrost_identity_requires_exact_version_and_catalog_banner() {
     );
     let error = witness_bifrost_identity(&wrong_build).unwrap_err();
     assert!(error.to_string().contains("build identity"));
+
+    fs::remove_dir_all(root).unwrap();
+}
+
+/// The Bifrost 0.15.5 `--version` banner, as the release binary prints it.
+const BIFROST_0155_BANNER: &str = "bifrost 0.15.5\npack-approval-inventory source=compiled_default sha256=970b1659e73389eb64117aba981bfc0cf9bf38d562ea16c53ecda9139d81afad approval_identity=c1edcbd3bb6765b0745acdc8d1fede91569eca73a7d65924f2083376ee274a15\nbuiltin-policy-catalog sha256=f9d3b4efcf20e0ca8e8a976d6524556f114f4a4ccab3f4b0cc761f0b9248d206";
+const BIFROST_0155_PIN: BifrostIdentityPin<'static> = BifrostIdentityPin {
+    version: "bifrost 0.15.5",
+    build_identity: "5fddba999212cb83f5e44a7df5675bb13de4e83b",
+    binary_sha256: "a313a589abe5094f5692c23003e25b1e76803d81b6d91c4ca46ffadb82c2254a",
+    catalog_sha256: "f9d3b4efcf20e0ca8e8a976d6524556f114f4a4ccab3f4b0cc761f0b9248d206",
+};
+
+/// Bifrost 0.15.5 adds a pack-approval-inventory line between the version and
+/// catalog lines. The parser accepts exactly that shape and nothing looser.
+#[test]
+pub(crate) fn bifrost_banner_parser_accepts_the_pack_approval_inventory_line() {
+    let lines: Vec<_> = BIFROST_0155_BANNER.lines().collect();
+    assert_eq!(
+        parse_bifrost_version_banner(BIFROST_0155_BANNER).unwrap(),
+        BifrostVersionBanner {
+            version: "bifrost 0.15.5",
+            pack_approval_inventory: Some(lines[1]),
+            catalog_sha256: BIFROST_0155_PIN.catalog_sha256,
+        }
+    );
+    let two_line = format!("{}\n{}", lines[0], lines[2]);
+    assert_eq!(
+        parse_bifrost_version_banner(&two_line)
+            .unwrap()
+            .pack_approval_inventory,
+        None
+    );
+
+    let inventory_digest = "970b1659e73389eb64117aba981bfc0cf9bf38d562ea16c53ecda9139d81afad";
+    for malformed in [
+        lines[0].to_string(),
+        format!("{}\n{}\n{}\n{}", lines[0], lines[1], lines[1], lines[2]),
+        format!("{}\nsome-other-witness\n{}", lines[0], lines[2]),
+        format!("{}\n{}\n{}", lines[0], lines[2], lines[1]),
+        format!(
+            "{}\n{}\n{}",
+            lines[0],
+            lines[1].replace(inventory_digest, &inventory_digest[..63]),
+            lines[2]
+        ),
+        format!(
+            "{}\n{}\n{}",
+            lines[0],
+            lines[1].replace(" approval_identity=", " identity="),
+            lines[2]
+        ),
+        format!("{}\n{} extra=1\n{}", lines[0], lines[1], lines[2]),
+        format!("{}\n{}\n{}", lines[0], lines[1], lines[2].to_uppercase()),
+        format!(
+            "{}\n{}\nbuiltin-policy-catalog sha256={}",
+            lines[0],
+            lines[1],
+            "f".repeat(63)
+        ),
+    ] {
+        assert!(
+            parse_bifrost_version_banner(&malformed).is_err(),
+            "accepted malformed banner {malformed:?}"
+        );
+    }
+}
+
+/// The witness accepts a three-line 0.15.5 banner when the acquisition
+/// evidence records that same banner, and still refuses any other release,
+/// catalog, inventory or build.
+#[cfg(unix)]
+#[test]
+pub(crate) fn bifrost_identity_witnesses_the_three_line_0155_banner() {
+    let root = unique_test_dir("dataflowbench-bifrost-0155-witness");
+    let evidence_path = root.join("acquisition-receipt.json");
+    fs::write(
+        &evidence_path,
+        serde_json::to_vec(&json!({
+            "binary": {
+                "version_output": format!("{BIFROST_0155_BANNER}\n"),
+                "build_identity_output": format!("{}\n", BIFROST_0155_PIN.build_identity),
+                "sha256": BIFROST_0155_PIN.binary_sha256,
+            }
+        }))
+        .unwrap(),
+    )
+    .unwrap();
+
+    let exact = fake_bifrost_binary(
+        &root,
+        "bifrost-0155",
+        BIFROST_0155_BANNER,
+        BIFROST_0155_PIN.build_identity,
+    );
+    let identity =
+        witness_bifrost_identity_against(&exact, &evidence_path, BIFROST_0155_PIN).unwrap();
+    assert_eq!(identity.version, "bifrost 0.15.5");
+    assert_eq!(identity.build_identity, BIFROST_0155_PIN.build_identity);
+
+    let lines: Vec<_> = BIFROST_0155_BANNER.lines().collect();
+    for (index, banner) in [
+        format!("{}\n{}", lines[0], lines[2]),
+        format!("bifrost 0.15.4\n{}\n{}", lines[1], lines[2]),
+        format!(
+            "{}\n{}\n{}",
+            lines[0],
+            lines[1].replace("compiled_default", "host_override"),
+            lines[2]
+        ),
+        format!(
+            "{}\n{}\nbuiltin-policy-catalog sha256={}",
+            lines[0],
+            lines[1],
+            "0".repeat(64)
+        ),
+    ]
+    .iter()
+    .enumerate()
+    {
+        let binary = fake_bifrost_binary(
+            &root,
+            &format!("bifrost-0155-near-miss-{index}"),
+            banner,
+            BIFROST_0155_PIN.build_identity,
+        );
+        let error = witness_bifrost_identity_against(&binary, &evidence_path, BIFROST_0155_PIN)
+            .unwrap_err();
+        assert!(
+            error
+                .to_string()
+                .contains("exact version and catalog banner"),
+            "unexpected rejection: {error:#}"
+        );
+    }
+
+    let wrong_build = fake_bifrost_binary(
+        &root,
+        "bifrost-0155-wrong-build",
+        BIFROST_0155_BANNER,
+        "90d820b9ee3b1bcca9e3dd2a049b1b51dc854b69",
+    );
+    let error = witness_bifrost_identity_against(&wrong_build, &evidence_path, BIFROST_0155_PIN)
+        .unwrap_err();
+    assert!(error.to_string().contains("build identity"));
+
+    // The evidence must itself record the pin: a 0.15.5 receipt cannot vouch
+    // for the profile's 0.15.1 pin, whatever the binary prints.
+    let profile_pin = BifrostIdentityPin {
+        version: crate::adapters::pins::BIFROST_VERSION,
+        build_identity: crate::adapters::pins::BIFROST_BUILD_IDENTITY,
+        binary_sha256: crate::adapters::pins::BIFROST_BINARY_SHA256,
+        catalog_sha256: crate::adapters::pins::BIFROST_CATALOG_SHA256,
+    };
+    let error = witness_bifrost_identity_against(&exact, &evidence_path, profile_pin).unwrap_err();
+    assert!(error.to_string().contains("records build identity"));
+    let error = witness_bifrost_identity_against(
+        &exact,
+        &evidence_path,
+        BifrostIdentityPin {
+            version: "bifrost 0.15.4",
+            ..BIFROST_0155_PIN
+        },
+    )
+    .unwrap_err();
+    assert!(error.to_string().contains("records version"));
 
     fs::remove_dir_all(root).unwrap();
 }
@@ -444,6 +612,149 @@ pub(crate) fn bifrost_rejects_inconsistent_schema6_obligation_contracts() {
                 .1
                 .iter()
                 .any(|reason| reason.contains("Bifrost schema 6"))
+        );
+    }
+}
+
+fn schema26_fixture(name: &str) -> Value {
+    let raw = match name {
+        "complete" => include_str!("fixtures/bifrost-schema26/complete.json"),
+        "inconclusive-files-scope" => {
+            include_str!("fixtures/bifrost-schema26/inconclusive-files-scope.json")
+        }
+        "inconclusive-run-scope" => {
+            include_str!("fixtures/bifrost-schema26/inconclusive-run-scope.json")
+        }
+        "failed" => include_str!("fixtures/bifrost-schema26/failed.json"),
+        other => panic!("no schema-26 fixture named {other}"),
+    };
+    let report: Value = serde_json::from_str(raw).unwrap();
+    assert_eq!(report["schema_version"], 26);
+    report
+}
+
+fn normalize_schema26(report: &Value, status: Option<i32>) -> (&'static str, Vec<String>) {
+    let (outcome, diagnostics, _) = normalize_bifrost_report(
+        Path::new("cases/never/case.json"),
+        &json!({"expected_flows": []}),
+        report,
+        status,
+        AnchorDialect::Java,
+    )
+    .unwrap();
+    (outcome, diagnostics)
+}
+
+/// A real Bifrost 0.15.5 complete run with no findings and an explicit empty
+/// obligation tuple is a decisive miss, as it is under schema 6.
+#[test]
+pub(crate) fn bifrost_schema26_complete_report_is_a_decisive_miss() {
+    let (outcome, diagnostics) = normalize_schema26(&schema26_fixture("complete"), Some(0));
+    assert_eq!(outcome, "not-reached", "{diagnostics:#?}");
+    assert!(
+        diagnostics
+            .iter()
+            .all(|diagnostic| !diagnostic.contains("schema")),
+        "{diagnostics:#?}"
+    );
+}
+
+/// Real Bifrost 0.15.5 inconclusive runs carry the schema-6 typed completion
+/// scope, in both its `files` and `run` shapes. The scope is kept beside the
+/// typed reason, and the run never normalizes to a clean miss.
+#[test]
+pub(crate) fn bifrost_schema26_inconclusive_reports_keep_their_completion_scope() {
+    let (outcome, diagnostics) =
+        normalize_schema26(&schema26_fixture("inconclusive-files-scope"), Some(2));
+    assert_eq!(outcome, "inconclusive", "{diagnostics:#?}");
+    assert!(diagnostics.iter().any(|diagnostic| {
+        diagnostic == "Bifrost reported incomplete analysis: capability_incomplete"
+    }));
+    assert!(diagnostics.iter().any(|diagnostic| {
+        diagnostic
+            == "Bifrost incomplete analysis scope: files=[exception_catch_negative.cpp], truncated=false"
+    }));
+
+    let (outcome, diagnostics) =
+        normalize_schema26(&schema26_fixture("inconclusive-run-scope"), Some(2));
+    assert_eq!(outcome, "inconclusive", "{diagnostics:#?}");
+    assert!(diagnostics.iter().any(|diagnostic| {
+        diagnostic == "Bifrost reported incomplete analysis: partial_discovery"
+    }));
+    assert!(
+        diagnostics
+            .iter()
+            .any(|diagnostic| diagnostic.starts_with("Bifrost incomplete analysis scope: "))
+    );
+
+    // Schema 26 keeps the schema-6 scope contract: an inconclusive run
+    // without its typed scope is a contract error, not an inconclusive row.
+    let mut unscoped = schema26_fixture("inconclusive-files-scope");
+    unscoped["runs"][0]["completion"]
+        .as_object_mut()
+        .unwrap()
+        .remove("scope");
+    let (outcome, diagnostics) = normalize_schema26(&unscoped, Some(2));
+    assert_eq!(outcome, "runner-error");
+    assert!(diagnostics.iter().any(|diagnostic| {
+        diagnostic == "Bifrost schema 26 run 0 lacks the typed inconclusive completion scope"
+    }));
+
+    // A completion-scope shape the adapter has not reviewed stays an error.
+    let mut unknown_scope = schema26_fixture("inconclusive-files-scope");
+    unknown_scope["runs"][0]["completion"]["scope"] =
+        json!({"type": "selected-roots", "files": ["exception_catch_negative.cpp"]});
+    let (outcome, _) = normalize_schema26(&unknown_scope, Some(2));
+    assert_eq!(outcome, "runner-error");
+
+    // Schema 26 keeps the schema-5 obligation fields mandatory.
+    let mut no_obligations = schema26_fixture("inconclusive-files-scope");
+    no_obligations["runs"][0]
+        .as_object_mut()
+        .unwrap()
+        .remove("obligations");
+    let (outcome, diagnostics) = normalize_schema26(&no_obligations, Some(2));
+    assert_eq!(outcome, "runner-error");
+    assert!(
+        diagnostics.iter().any(|diagnostic| {
+            diagnostic == "Bifrost schema 26 run 0 lacks an obligations array"
+        })
+    );
+}
+
+/// A real Bifrost 0.15.5 failed run is a runner error.
+#[test]
+pub(crate) fn bifrost_schema26_failed_report_is_a_runner_error() {
+    let (outcome, diagnostics) = normalize_schema26(&schema26_fixture("failed"), Some(1));
+    assert_eq!(outcome, "runner-error", "{diagnostics:#?}");
+    assert!(
+        diagnostics
+            .iter()
+            .any(|diagnostic| diagnostic == "Bifrost reported runner failure: failed")
+    );
+    assert!(
+        diagnostics
+            .iter()
+            .all(|diagnostic| !diagnostic.contains("not reviewed")),
+        "{diagnostics:#?}"
+    );
+}
+
+/// Accepting schema 26 does not widen the range: the schemas between 6 and 26,
+/// and any later one, are still refused before their runs are read.
+#[test]
+pub(crate) fn bifrost_rejects_unreviewed_report_schemas() {
+    for schema_version in [3, 7, 25, 27] {
+        let mut report = schema26_fixture("complete");
+        report["schema_version"] = json!(schema_version);
+        let (outcome, diagnostics) = normalize_schema26(&report, Some(0));
+        assert_eq!(outcome, "runner-error", "schema {schema_version}");
+        assert!(
+            diagnostics.iter().any(|diagnostic| diagnostic
+                == &format!(
+                    "Bifrost report schema version {schema_version} is not reviewed by the adapter (supported: 4, 5, 6, 26)"
+                )),
+            "{diagnostics:#?}"
         );
     }
 }
