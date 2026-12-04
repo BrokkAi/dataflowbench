@@ -1538,8 +1538,8 @@
      "path-sensitivity": 0.5,
      "recursion": 0.2
     },
-    "macro_fpr": 0.1952380952380952,
-    "macro_tpr": 0.7681657848324515,
+    "macro_fpr": 0.19523809523809524,
+    "macro_tpr": 0.7681657848324516,
     "raw": {
      "FN": 4,
      "FP": 4,
@@ -1632,7 +1632,7 @@
      "path-sensitivity": 0.5,
      "recursion": 0.3333333333333333
     },
-    "macro_fpr": 0.1991273432449903,
+    "macro_fpr": 0.19912734324499032,
     "macro_tpr": 0.5728896430367019,
     "raw": {
      "FN": 13,
@@ -1835,8 +1835,8 @@
      "path-sensitivity": 0.5,
      "recursion": 0.16666666666666666
     },
-    "macro_fpr": 0.21241405653170356,
-    "macro_tpr": 0.6730867498514557,
+    "macro_fpr": 0.2124140565317036,
+    "macro_tpr": 0.6730867498514558,
     "raw": {
      "FN": 10,
      "FP": 5,
@@ -1934,7 +1934,7 @@
      "recursion": 0.16666666666666666
     },
     "macro_fpr": 0.26953296703296703,
-    "macro_tpr": 0.7945482295482295,
+    "macro_tpr": 0.7945482295482296,
     "raw": {
      "FN": 6,
      "FP": 7,
@@ -2405,7 +2405,7 @@
      "path-sensitivity": 0.3333333333333333,
      "recursion": 0.16666666666666666
     },
-    "macro_fpr": 0.2377033930981299,
+    "macro_fpr": 0.23770339309812996,
     "macro_tpr": 0.6920419638840691,
     "raw": {
      "FN": 9,
@@ -2616,112 +2616,425 @@
    "wall_s": 129.081
   },
   "codeql-python-native": {
-   "all": null,
-   "case_ms_median": null,
-   "case_ms_sum": null,
-   "configuration_hash": null,
-   "core": null,
-   "evidence_dir": "rerun-quiet/codeql-python-native",
+   "all": {
+    "FP": 2,
+    "TN": 4,
+    "TP": 6,
+    "n": 12
+   },
+   "case_ms_median": 6085.0,
+   "case_ms_sum": 73227,
+   "configuration_hash": "153ba44c287f9c9b984287ae3dd6ad16ea4d7ce1c2f7550c06f9fc511a0d3cdd",
+   "core": {
+    "FP": 2,
+    "TN": 4,
+    "TP": 6,
+    "n": 12
+   },
+   "evidence_dir": "rerun-codeql/codeql-python-native",
    "exit": 0,
-   "fixture_revision": null,
-   "flip_cases": null,
-   "flips_vs_v092": null,
+   "fixture_revision": "sha256:f927500175beccbae48545daab3796217adae6adbc4f8effe961aec363712c23",
+   "flip_cases": [
+    [
+     "dfb-taint-python-native-entrypoint-negative",
+     "runner-error",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-python-native-entrypoint-positive",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-python-native-persistence-negative",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-python-native-persistence-positive",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-python-native-propagator-negative",
+     "runner-error",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-python-native-propagator-positive",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-python-native-sanitizer-negative",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-python-native-sanitizer-positive",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-python-native-source-sink-negative",
+     "runner-error",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-python-native-source-sink-positive",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-python-native-summary-negative",
+     "runner-error",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-python-native-summary-positive",
+     "runner-error",
+     "reached"
+    ]
+   ],
+   "flips_vs_v092": {
+    "runner-error->not-reached": 4,
+    "runner-error->reached": 8
+   },
    "gap": null,
-   "gap_cases": null,
+   "gap_cases": {},
    "kind": "native",
    "language": "python",
    "population": "moving-main",
    "quiet_gate": true,
-   "report_sha256": null,
-   "shared_with_v092": null,
-   "status": "pending",
+   "report_sha256": "220cb850220890361af82bf2dabc48ff9448aaa54bb9eec6bec63bfc8a2ec643",
+   "shared_with_v092": 12,
+   "status": "measured",
    "tool": "codeql",
    "tool_version": "2.27.2",
    "v092_timing_cases": 12,
    "v092_timing_quiet_certified": true,
    "v092_timing_wall_s": 59.8174114579997,
-   "wall_s": 32.878
+   "wall_s": 74.802
   },
   "codeql-ruby-kernel": {
-   "all": null,
-   "case_ms_median": null,
-   "case_ms_sum": null,
-   "configuration_hash": null,
-   "core": null,
-   "evidence_dir": "full/codeql-ruby-kernel",
+   "all": {
+    "FN": 8,
+    "FP": 9,
+    "TN": 32,
+    "TP": 34,
+    "inconclusive": 1,
+    "n": 84
+   },
+   "case_ms_median": 4085.0,
+   "case_ms_sum": 399611,
+   "configuration_hash": "a025be532e1fb610a95e743d8afe13d8e502dd347a685ef11fdf64d1566891e1",
+   "contract_core": {
+    "coverage": 0.9857142857142858,
+    "fpr_by_dimension": {
+     "context-sensitivity": 0.0,
+     "dynamic-dispatch": 0.0,
+     "exceptional-flow": 0.6666666666666666,
+     "flow-sensitivity": 0.4444444444444444,
+     "heap-field-sensitivity": 0.23076923076923078,
+     "interprocedural-flow": 0.15789473684210525,
+     "local-flow": 0.14285714285714285,
+     "object-sensitivity": 0.0,
+     "path-sensitivity": 0.5,
+     "recursion": 0.3333333333333333
+    },
+    "macro_fpr": 0.2475965554912923,
+    "macro_tpr": 0.731367360709466,
+    "raw": {
+     "FN": 8,
+     "FP": 4,
+     "TN": 30,
+     "TP": 27,
+     "inconclusive": 1,
+     "n": 70
+    },
+    "templates": 35,
+    "templates_with_fpr": 34,
+    "templates_with_tpr": 35,
+    "tpr_by_dimension": {
+     "context-sensitivity": 0.6,
+     "dynamic-dispatch": 0.14285714285714285,
+     "exceptional-flow": 0.6666666666666666,
+     "flow-sensitivity": 1.0,
+     "heap-field-sensitivity": 0.6923076923076923,
+     "interprocedural-flow": 0.7368421052631579,
+     "local-flow": 0.875,
+     "object-sensitivity": 0.6,
+     "path-sensitivity": 1.0,
+     "recursion": 1.0
+    }
+   },
+   "core": {
+    "FN": 8,
+    "FP": 4,
+    "TN": 30,
+    "TP": 27,
+    "inconclusive": 1,
+    "n": 70
+   },
+   "evidence_dir": "rerun-codeql/codeql-ruby-kernel",
    "exit": 0,
-   "fixture_revision": null,
-   "flip_cases": null,
-   "flips_vs_v092": null,
-   "gap": null,
-   "gap_cases": null,
+   "fixture_revision": "sha256:f927500175beccbae48545daab3796217adae6adbc4f8effe961aec363712c23",
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 5,
+    "TN": 2,
+    "TP": 7,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-ruby-constant-string-selector-negative": "reached",
+    "dfb-taint-ruby-constant-string-selector-positive": "reached",
+    "dfb-taint-ruby-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-ruby-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-ruby-folded-local-constant-if-negative": "reached",
+    "dfb-taint-ruby-folded-local-constant-if-positive": "reached",
+    "dfb-taint-ruby-list-removal-index-shift-negative": "reached",
+    "dfb-taint-ruby-list-removal-index-shift-positive": "reached",
+    "dfb-taint-ruby-same-map-computed-key-negative": "reached",
+    "dfb-taint-ruby-same-map-computed-key-positive": "reached",
+    "dfb-taint-ruby-same-map-constant-keys-negative": "not-reached",
+    "dfb-taint-ruby-same-map-constant-keys-positive": "reached",
+    "dfb-taint-ruby-same-map-escaping-callee-negative": "not-reached",
+    "dfb-taint-ruby-same-map-escaping-callee-positive": "reached"
+   },
    "kind": "kernel",
    "language": "ruby",
    "population": "moving-main",
    "quiet_gate": true,
-   "report_sha256": null,
-   "shared_with_v092": null,
-   "status": "pending",
+   "report_sha256": "9579d773c5bd9f7b51a7a7db9830c9991f0219ff16f4012912268d8089577e00",
+   "shared_with_v092": 70,
+   "status": "measured",
    "tool": "codeql",
    "tool_version": "2.27.2",
    "v092_timing_cases": 70,
    "v092_timing_quiet_certified": true,
    "v092_timing_wall_s": 399.9231875410005,
-   "wall_s": 471.868
+   "wall_s": 401.073
   },
   "codeql-rust-kernel": {
-   "all": null,
-   "case_ms_median": null,
-   "case_ms_sum": null,
-   "configuration_hash": null,
-   "core": null,
-   "evidence_dir": "full/codeql-rust-kernel",
+   "all": {
+    "FN": 14,
+    "FP": 5,
+    "TN": 34,
+    "TP": 25,
+    "n": 78
+   },
+   "case_ms_median": 42633.5,
+   "case_ms_sum": 3381691,
+   "configuration_hash": "9b793e214be4ae2df8b29d182bf5767274efe7ea7e8ea04b54717d2647e5e9c5",
+   "contract_core": {
+    "coverage": 1.0,
+    "fpr_by_dimension": {
+     "context-sensitivity": 0.0,
+     "dynamic-dispatch": 0.0,
+     "flow-sensitivity": 0.14285714285714285,
+     "heap-field-sensitivity": 0.1111111111111111,
+     "interprocedural-flow": 0.0,
+     "local-flow": 0.14285714285714285,
+     "object-sensitivity": 0.0,
+     "path-sensitivity": 0.3333333333333333,
+     "recursion": 0.0
+    },
+    "macro_fpr": 0.08112874779541446,
+    "macro_tpr": 0.6696649029982363,
+    "raw": {
+     "FN": 9,
+     "FP": 2,
+     "TN": 29,
+     "TP": 22,
+     "n": 62
+    },
+    "templates": 31,
+    "templates_with_fpr": 31,
+    "templates_with_tpr": 31,
+    "tpr_by_dimension": {
+     "context-sensitivity": 0.6,
+     "dynamic-dispatch": 0.0,
+     "flow-sensitivity": 0.8571428571428571,
+     "heap-field-sensitivity": 0.5555555555555556,
+     "interprocedural-flow": 0.7142857142857143,
+     "local-flow": 1.0,
+     "object-sensitivity": 0.5,
+     "path-sensitivity": 1.0,
+     "recursion": 0.8
+    }
+   },
+   "core": {
+    "FN": 10,
+    "FP": 2,
+    "TN": 30,
+    "TP": 22,
+    "n": 64
+   },
+   "evidence_dir": "rerun-codeql/codeql-rust-kernel",
    "exit": 0,
-   "fixture_revision": null,
-   "flip_cases": null,
-   "flips_vs_v092": null,
-   "gap": null,
-   "gap_cases": null,
+   "fixture_revision": "sha256:f927500175beccbae48545daab3796217adae6adbc4f8effe961aec363712c23",
+   "flip_cases": [
+    [
+     "dfb-taint-rust-alias-propagation-positive",
+     "not-reached",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-array-element-negative",
+     "not-reached",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-array-element-positive",
+     "not-reached",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-expression-positive",
+     "not-reached",
+     "reached"
+    ]
+   ],
+   "flips_vs_v092": {
+    "not-reached->reached": 4
+   },
+   "gap": {
+    "FN": 4,
+    "FP": 3,
+    "TN": 4,
+    "TP": 3,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-rust-constant-string-selector-negative": "reached",
+    "dfb-taint-rust-constant-string-selector-positive": "reached",
+    "dfb-taint-rust-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-rust-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-rust-folded-local-constant-if-negative": "reached",
+    "dfb-taint-rust-folded-local-constant-if-positive": "reached",
+    "dfb-taint-rust-list-removal-index-shift-negative": "not-reached",
+    "dfb-taint-rust-list-removal-index-shift-positive": "not-reached",
+    "dfb-taint-rust-same-map-computed-key-negative": "not-reached",
+    "dfb-taint-rust-same-map-computed-key-positive": "not-reached",
+    "dfb-taint-rust-same-map-constant-keys-negative": "not-reached",
+    "dfb-taint-rust-same-map-constant-keys-positive": "not-reached",
+    "dfb-taint-rust-same-map-escaping-callee-negative": "not-reached",
+    "dfb-taint-rust-same-map-escaping-callee-positive": "not-reached"
+   },
    "kind": "kernel",
    "language": "rust",
    "population": "moving-main",
    "quiet_gate": true,
-   "report_sha256": null,
-   "shared_with_v092": null,
-   "status": "pending",
+   "report_sha256": "626e2da0c7fb7ef4bcadb8c0c0043ef601693e6f2ea8ecf2d2a9953f0700c19c",
+   "shared_with_v092": 64,
+   "status": "measured",
    "tool": "codeql",
    "tool_version": "2.27.2",
    "v092_timing_cases": 64,
    "v092_timing_quiet_certified": false,
    "v092_timing_wall_s": 438.7478540000011,
-   "wall_s": 1887.193
+   "wall_s": 3383.134
   },
   "codeql-typescript-kernel": {
-   "all": null,
-   "case_ms_median": null,
-   "case_ms_sum": null,
-   "configuration_hash": null,
-   "core": null,
-   "evidence_dir": "full/codeql-typescript-kernel",
+   "all": {
+    "FN": 9,
+    "FP": 11,
+    "TN": 31,
+    "TP": 33,
+    "n": 84
+   },
+   "case_ms_median": 7409.5,
+   "case_ms_sum": 642705,
+   "configuration_hash": "0783717948d459da6d6f649602dd1caa72575d3df17d0420c0e626b52150758f",
+   "contract_core": {
+    "coverage": 1.0,
+    "fpr_by_dimension": {
+     "context-sensitivity": 0.0,
+     "dynamic-dispatch": 0.0,
+     "exceptional-flow": 0.6666666666666666,
+     "flow-sensitivity": 0.4444444444444444,
+     "heap-field-sensitivity": 0.3333333333333333,
+     "interprocedural-flow": 0.17647058823529413,
+     "local-flow": 0.125,
+     "object-sensitivity": 0.0,
+     "path-sensitivity": 0.3333333333333333,
+     "recursion": 0.3333333333333333
+    },
+    "macro_fpr": 0.2412581699346405,
+    "macro_tpr": 0.7915196078431372,
+    "raw": {
+     "FN": 8,
+     "FP": 5,
+     "TN": 30,
+     "TP": 27,
+     "n": 70
+    },
+    "templates": 35,
+    "templates_with_fpr": 35,
+    "templates_with_tpr": 35,
+    "tpr_by_dimension": {
+     "context-sensitivity": 0.8,
+     "dynamic-dispatch": 0.3333333333333333,
+     "exceptional-flow": 1.0,
+     "flow-sensitivity": 1.0,
+     "heap-field-sensitivity": 0.75,
+     "interprocedural-flow": 0.8235294117647058,
+     "local-flow": 0.875,
+     "object-sensitivity": 0.3333333333333333,
+     "path-sensitivity": 1.0,
+     "recursion": 1.0
+    }
+   },
+   "core": {
+    "FN": 8,
+    "FP": 5,
+    "TN": 30,
+    "TP": 27,
+    "n": 70
+   },
+   "evidence_dir": "rerun-codeql/codeql-typescript-kernel",
    "exit": 0,
-   "fixture_revision": null,
-   "flip_cases": null,
-   "flips_vs_v092": null,
-   "gap": null,
-   "gap_cases": null,
+   "fixture_revision": "sha256:f927500175beccbae48545daab3796217adae6adbc4f8effe961aec363712c23",
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FN": 1,
+    "FP": 6,
+    "TN": 1,
+    "TP": 6,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-typescript-constant-string-selector-negative": "reached",
+    "dfb-taint-typescript-constant-string-selector-positive": "reached",
+    "dfb-taint-typescript-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-typescript-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-typescript-folded-local-constant-if-negative": "reached",
+    "dfb-taint-typescript-folded-local-constant-if-positive": "reached",
+    "dfb-taint-typescript-list-removal-index-shift-negative": "not-reached",
+    "dfb-taint-typescript-list-removal-index-shift-positive": "not-reached",
+    "dfb-taint-typescript-same-map-computed-key-negative": "reached",
+    "dfb-taint-typescript-same-map-computed-key-positive": "reached",
+    "dfb-taint-typescript-same-map-constant-keys-negative": "reached",
+    "dfb-taint-typescript-same-map-constant-keys-positive": "reached",
+    "dfb-taint-typescript-same-map-escaping-callee-negative": "reached",
+    "dfb-taint-typescript-same-map-escaping-callee-positive": "reached"
+   },
    "kind": "kernel",
    "language": "typescript",
    "population": "moving-main",
    "quiet_gate": true,
-   "report_sha256": null,
-   "shared_with_v092": null,
-   "status": "pending",
+   "report_sha256": "82ad01e22a7d5811f97361070f94abfe00224eef1918a238764608db0240bf51",
+   "shared_with_v092": 70,
+   "status": "measured",
    "tool": "codeql",
    "tool_version": "2.27.2",
    "v092_timing_cases": 70,
    "v092_timing_quiet_certified": false,
    "v092_timing_wall_s": 643.7220041249966,
-   "wall_s": 336.706
+   "wall_s": 644.258
   },
   "flowdroid-java-kernel": {
    "all": {
@@ -2896,7 +3209,7 @@
      "path-sensitivity": 0.3333333333333333,
      "recursion": 0.0
     },
-    "macro_fpr": 0.17911911188226975,
+    "macro_fpr": 0.17911911188226978,
     "macro_tpr": 0.8993753614806247,
     "raw": {
      "FN": 4,
@@ -2973,8 +3286,8 @@
      "path-sensitivity": 0.0,
      "recursion": 0.0
     },
-    "macro_fpr": 0.07275132275132273,
-    "macro_tpr": 0.6437389770723105,
+    "macro_fpr": 0.07275132275132275,
+    "macro_tpr": 0.6437389770723104,
     "raw": {
      "FN": 8,
      "FP": 1,
@@ -3066,7 +3379,7 @@
      "recursion": 0.0
     },
     "macro_fpr": 0.0,
-    "macro_tpr": 0.4464115133232781,
+    "macro_tpr": 0.446411513323278,
     "raw": {
      "FN": 15,
      "TN": 34,
@@ -3162,7 +3475,7 @@
      "recursion": 0.0
     },
     "macro_fpr": 0.0,
-    "macro_tpr": 0.567087912087912,
+    "macro_tpr": 0.5670879120879121,
     "raw": {
      "FN": 13,
      "TN": 35,
@@ -3308,7 +3621,7 @@
      "recursion": 0.16666666666666666
     },
     "macro_fpr": 0.19348595848595848,
-    "macro_tpr": 0.7418101343101342,
+    "macro_tpr": 0.7418101343101343,
     "raw": {
      "FN": 8,
      "FP": 5,
@@ -3915,7 +4228,7 @@
      "path-sensitivity": 0.6666666666666666,
      "recursion": 1.0
     },
-    "macro_fpr": 0.4685344772186877,
+    "macro_fpr": 0.4685344772186878,
     "macro_tpr": 0.645456429535377,
     "raw": {
      "FN": 12,
@@ -4014,8 +4327,8 @@
      "path-sensitivity": 0.6666666666666666,
      "recursion": 0.2
     },
-    "macro_fpr": 0.1677248677248677,
-    "macro_tpr": 0.6617283950617283,
+    "macro_fpr": 0.16772486772486772,
+    "macro_tpr": 0.6617283950617284,
     "raw": {
      "FN": 10,
      "FP": 3,
@@ -4427,7 +4740,7 @@
      "path-sensitivity": 0.3333333333333333,
      "recursion": 0.0
     },
-    "macro_fpr": 0.14859279609279608,
+    "macro_fpr": 0.1485927960927961,
     "macro_tpr": 0.7979151404151403,
     "raw": {
      "FN": 4,
@@ -4654,7 +4967,7 @@
      "recursion": 0.0
     },
     "macro_fpr": 0.05694444444444444,
-    "macro_tpr": 0.5119264507422403,
+    "macro_tpr": 0.5119264507422402,
     "raw": {
      "FN": 13,
      "FP": 1,
@@ -6006,74 +6319,74 @@
   },
   "codeql": {
    "core": {
-    "coverage": 0.9908088235294118,
+    "coverage": 0.9919571045576407,
     "fpr_by_dimension": {
-     "context-sensitivity": 0.025,
-     "dynamic-dispatch": 0.07397959183673468,
-     "exceptional-flow": 0.4761904761904761,
-     "flow-sensitivity": 0.380952380952381,
-     "heap-field-sensitivity": 0.3324175824175824,
-     "interprocedural-flow": 0.14755639097744364,
+     "context-sensitivity": 0.01818181818181818,
+     "dynamic-dispatch": 0.06753246753246754,
+     "exceptional-flow": 0.5185185185185185,
+     "flow-sensitivity": 0.3849607182940516,
+     "heap-field-sensitivity": 0.30986790986790985,
+     "interprocedural-flow": 0.14407230196703882,
      "local-flow": 0.125,
-     "object-sensitivity": 0.16666666666666666,
+     "object-sensitivity": 0.12121212121212122,
      "path-sensitivity": 0.3333333333333333,
-     "recursion": 0.2619047619047619
+     "recursion": 0.2626262626262626
     },
-    "macro_fpr": 0.232300118427938,
-    "macro_tpr": 0.7225877910205918,
+    "macro_fpr": 0.2285305451533522,
+    "macro_tpr": 0.7232819827995266,
     "raw": {
-     "FN": 66,
-     "FP": 42,
-     "TN": 225,
-     "TP": 206,
-     "inconclusive": 5,
-     "n": 544
+     "FN": 91,
+     "FP": 53,
+     "TN": 314,
+     "TP": 282,
+     "inconclusive": 6,
+     "n": 746
     },
     "templates": 35,
     "templates_with_fpr": 35,
     "templates_with_tpr": 35,
     "tpr_by_dimension": {
-     "context-sensitivity": 0.7142857142857142,
-     "dynamic-dispatch": 0.2933673469387755,
-     "exceptional-flow": 0.5238095238095238,
-     "flow-sensitivity": 0.9365079365079365,
-     "heap-field-sensitivity": 0.6414835164835165,
-     "interprocedural-flow": 0.7481203007518796,
-     "local-flow": 0.8147321428571429,
-     "object-sensitivity": 0.625,
+     "context-sensitivity": 0.7,
+     "dynamic-dispatch": 0.2649350649350649,
+     "exceptional-flow": 0.5925925925925926,
+     "flow-sensitivity": 0.9405162738496071,
+     "heap-field-sensitivity": 0.6416472416472416,
+     "interprocedural-flow": 0.7383306751727804,
+     "local-flow": 0.8345959595959596,
+     "object-sensitivity": 0.5909090909090909,
      "path-sensitivity": 1.0,
-     "recursion": 0.9285714285714285
+     "recursion": 0.9292929292929294
     }
    },
    "gap": {
-    "coverage": 0.9230769230769231,
+    "coverage": 0.9452054794520548,
     "fpr_by_dimension": {
-     "heap-field-sensitivity": 0.7544642857142858,
-     "interprocedural-flow": 0.7142857142857143,
-     "local-flow": 0.9583333333333334,
-     "path-sensitivity": 0.8973214285714286
+     "heap-field-sensitivity": 0.6568181818181817,
+     "interprocedural-flow": 0.6,
+     "local-flow": 0.9696969696969697,
+     "path-sensitivity": 0.9022727272727272
     },
-    "macro_fpr": 0.8311011904761905,
-    "macro_tpr": 0.8846726190476191,
+    "macro_fpr": 0.7821969696969697,
+    "macro_tpr": 0.8571969696969697,
     "raw": {
-     "FN": 6,
-     "FP": 36,
-     "TN": 8,
-     "TP": 46,
+     "FN": 11,
+     "FP": 50,
+     "TN": 15,
+     "TP": 62,
      "inconclusive": 8,
-     "n": 104
+     "n": 146
     },
     "templates": 7,
     "templates_with_fpr": 7,
     "templates_with_tpr": 7,
     "tpr_by_dimension": {
-     "heap-field-sensitivity": 0.8258928571428572,
-     "interprocedural-flow": 0.8571428571428571,
-     "local-flow": 0.9583333333333334,
-     "path-sensitivity": 0.8973214285714286
+     "heap-field-sensitivity": 0.7568181818181818,
+     "interprocedural-flow": 0.8,
+     "local-flow": 0.9696969696969697,
+     "path-sensitivity": 0.9022727272727272
     }
    },
-   "groups": 8
+   "groups": 11
   },
   "flowdroid": {
    "core": {
@@ -6156,14 +6469,14 @@
     "templates_with_fpr": 35,
     "templates_with_tpr": 35,
     "tpr_by_dimension": {
-     "context-sensitivity": 0.8666666666666668,
-     "dynamic-dispatch": 0.4047619047619047,
+     "context-sensitivity": 0.8666666666666666,
+     "dynamic-dispatch": 0.40476190476190477,
      "exceptional-flow": 0.3333333333333333,
      "flow-sensitivity": 0.2777777777777778,
-     "heap-field-sensitivity": 0.641025641025641,
-     "interprocedural-flow": 0.4901960784313725,
+     "heap-field-sensitivity": 0.6410256410256411,
+     "interprocedural-flow": 0.4901960784313726,
      "local-flow": 0.6875,
-     "object-sensitivity": 0.8666666666666668,
+     "object-sensitivity": 0.8666666666666666,
      "path-sensitivity": 0.6666666666666666,
      "recursion": 0.0
     }
@@ -6210,7 +6523,7 @@
      "local-flow": 0.25,
      "object-sensitivity": 0.027777777777777776,
      "path-sensitivity": 0.6666666666666666,
-     "recursion": 0.2555555555555556
+     "recursion": 0.25555555555555554
     },
     "macro_fpr": 0.21543581175160123,
     "macro_tpr": 0.6797809159651265,
@@ -6229,23 +6542,23 @@
      "dynamic-dispatch": 0.3095238095238095,
      "exceptional-flow": 0.3333333333333333,
      "flow-sensitivity": 0.8703703703703703,
-     "heap-field-sensitivity": 0.6025641025641025,
-     "interprocedural-flow": 0.6403508771929826,
+     "heap-field-sensitivity": 0.6025641025641026,
+     "interprocedural-flow": 0.6403508771929824,
      "local-flow": 0.875,
      "object-sensitivity": 0.5277777777777778,
      "path-sensitivity": 1.0,
-     "recursion": 0.9388888888888888
+     "recursion": 0.938888888888889
     }
    },
    "gap": {
     "coverage": 0.9285714285714286,
     "fpr_by_dimension": {
-     "heap-field-sensitivity": 0.7083333333333333,
+     "heap-field-sensitivity": 0.7083333333333334,
      "interprocedural-flow": 0.8,
      "local-flow": 0.8888888888888888,
      "path-sensitivity": 0.8166666666666667
     },
-    "macro_fpr": 0.8034722222222221,
+    "macro_fpr": 0.8034722222222223,
     "macro_tpr": 0.8527777777777779,
     "raw": {
      "FN": 5,
@@ -6336,7 +6649,7 @@
      "recursion": 0.0
     },
     "macro_fpr": 0.05694444444444444,
-    "macro_tpr": 0.5119264507422403,
+    "macro_tpr": 0.5119264507422402,
     "raw": {
      "FN": 13,
      "FP": 1,
