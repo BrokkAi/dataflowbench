@@ -2,8 +2,8 @@
 
 use crate::adapters::bifrost::bifrost_anchor_dialect;
 use crate::cases::{
-    php_core_case, validate_balanced_core_pairs, validate_cases, validate_markers,
-    validate_swift_metadata,
+    php_core_case, validate_balanced_core_pairs, validate_cases, validate_jvm_fixture_package,
+    validate_markers, validate_swift_metadata,
 };
 use crate::cases::{schema, validate_value};
 use serde_json::{Value, json};
@@ -218,4 +218,38 @@ pub(crate) fn xast_population_stays_outside_the_kernel_corpus() {
         stray.is_empty(),
         "case.json under populations/xast-v1: {stray:?}"
     );
+}
+
+#[test]
+fn jvm_core_fixtures_must_declare_the_kernel_package() {
+    let root = crate::tests::support::unique_test_dir("dfb-jvm-package");
+    let case_path = root.join("case.json");
+    let case = |language: &str, fixture: &str| json!({"language": language, "track": "taint", "score_tier": "core", "fixture_files": [fixture]});
+
+    fs::write(root.join("Missing.java"), "public final class Missing {}\n").unwrap();
+    let error = validate_jvm_fixture_package(&case_path, &case("java", "Missing.java"))
+        .unwrap_err()
+        .to_string();
+    assert!(
+        error.contains("package dataflowbench.taint") && error.contains("no package"),
+        "{error}"
+    );
+
+    fs::write(root.join("Wrong.kt"), "package other\nfun main() {}\n").unwrap();
+    let error = validate_jvm_fixture_package(&case_path, &case("kotlin", "Wrong.kt"))
+        .unwrap_err()
+        .to_string();
+    assert!(error.contains("`package other`"), "{error}");
+
+    fs::write(
+        root.join("Ok.java"),
+        "package dataflowbench.taint;\nfinal class Ok {}\n",
+    )
+    .unwrap();
+    validate_jvm_fixture_package(&case_path, &case("java", "Ok.java")).unwrap();
+    fs::write(root.join("Ok.kt"), "package dataflowbench\nfun ok() {}\n").unwrap();
+    validate_jvm_fixture_package(&case_path, &case("kotlin", "Ok.kt")).unwrap();
+    // Other languages and tiers are out of scope.
+    validate_jvm_fixture_package(&case_path, &case("python", "Missing.java")).unwrap();
+    let _ = fs::remove_dir_all(root);
 }

@@ -1,3 +1,4 @@
+package dataflowbench.taint;
 final class ConstantStringSelectorNegative {
     private static String dfb_source() { // DFB-SOURCE: constant-selector-input
         return "source-one";
