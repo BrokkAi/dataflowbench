@@ -1,0 +1,45 @@
+{
+  "schema": "v0100-human-authorization/v1",
+  "profile": "v0.10.0",
+  "authorized_by": "David Baker Effendi",
+  "channel": "Claude Code session chat, 2026-12-04 (SAST)",
+  "verbatim": [
+    {
+      "context": "Proposal: bump CodeQL 2.27.6, Joern 4.0.699, Semgrep 1.188.0, Pyrefly 1.5.2",
+      "reply": "Yes go ahead"
+    },
+    {
+      "context": "Proposal: the formal v0.10.0 run, which needs authorization and an independent review",
+      "reply": "Go ahead - we dont need independent reviews?"
+    },
+    {
+      "context": "Standing instruction for the run",
+      "reply": "Im going to bed, please run everything on new pins, fixing bugs alogn the way as you need to unblock yourself"
+    }
+  ],
+  "scope": {
+    "pin_bumps": {
+      "codeql": "2.27.2 -> 2.27.6",
+      "joern": "4.0.660 -> 4.0.699",
+      "semgrep_ce": "1.181.0 -> 1.188.0",
+      "pyrefly": "1.4.0 -> 1.5.2"
+    },
+    "unchanged_pins": {
+      "bifrost": "0.15.5",
+      "pyre_check": "0.10.0",
+      "opentaint": "0.4.6",
+      "infer": "v1.3.0",
+      "flowdroid": "2.15.1"
+    },
+    "run": "every runnable v0.10.0 group (the two common-108 Swift groups stay blocked pending their own qualification), serial, quiet-gated",
+    "bug_fixes": "fixes needed to unblock the run, landed in the same change and listed in the run record"
+  },
+  "independent_review": {
+    "performed": false,
+    "note": "Not performed. David asked whether one is needed and said to go ahead, so the run proceeds without it. Whether v0.10.0 publication needs one is still his decision."
+  },
+  "publication": {
+    "approved": false,
+    "note": "This authorizes the pin bumps and the run only. Freezing or publishing v0.10.0 is a separate decision."
+  }
+}

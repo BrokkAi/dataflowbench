@@ -17,6 +17,7 @@ use crate::adapters::codeql::{
     codeql_kotlin_configuration_paths, codeql_python_kernel_configuration_paths,
     codeql_ruby_configuration_paths, codeql_rust_configuration_paths,
     codeql_swift_configuration_paths, codeql_v092_configuration_paths,
+    codeql_v092_historical_configuration_paths,
 };
 use crate::adapters::flowdroid::flowdroid_template_paths;
 use crate::adapters::infer::infer_config_paths;
@@ -220,8 +221,8 @@ pub(crate) fn configuration_hash_state(
 
 /// Compare a retained report against the configuration for the exact analyzer
 /// version it records. Historical CodeQL 2.27.0 and 2.27.1 reports keep their
-/// original configuration paths; the prospective 2.27.2 profile hashes
-/// versioned configuration copies. Common Swift reports from other historical
+/// original configuration paths; v0.9.2 (2.27.2) reports hash the versioned
+/// copies with the v0.9.2 profile, and the current pin with its own profile. Common Swift reports from other historical
 /// versions remain `NotDerivable` when no version-specific closure is known.
 pub(crate) fn configuration_hash_state_for_report(
     stem: &str,
@@ -252,10 +253,10 @@ pub(crate) fn configuration_hash_state_for_report(
     if is_codeql_swift_normal_stem(stem) {
         let paths = match (tool_version, adapter_version) {
             ("2.27.0" | "2.27.1", _) => declared_configuration_paths(stem, case_scan)?,
-            (crate::adapters::pins::CODEQL_VERSION, "swift-normal-v092") => {
+            (crate::adapters::pins::CODEQL_V092_VERSION, "swift-normal-v092") => {
                 Some(swift_v092_configuration_paths("codeql")?)
             }
-            (crate::adapters::pins::CODEQL_VERSION, adapter) => bail!(
+            (crate::adapters::pins::CODEQL_V092_VERSION, adapter) => bail!(
                 "CodeQL Swift 2.27.2 report {stem} has unrecognized adapter version {adapter:?}"
             ),
             // Historical common-Swift plans can bind run-specific runtime
@@ -268,10 +269,10 @@ pub(crate) fn configuration_hash_state_for_report(
     if is_joern_swift_normal_stem(stem) {
         let paths = match (tool_version, adapter_version) {
             ("4.0.628", _) => declared_configuration_paths(stem, case_scan)?,
-            (crate::adapters::pins::JOERN_VERSION, "joern-normal-v092") => {
+            (crate::adapters::pins::JOERN_V092_VERSION, "joern-normal-v092") => {
                 Some(swift_v092_configuration_paths("joern")?)
             }
-            (crate::adapters::pins::JOERN_VERSION, adapter) => bail!(
+            (crate::adapters::pins::JOERN_V092_VERSION, adapter) => bail!(
                 "Joern Swift 4.0.660 report {stem} has unrecognized adapter version {adapter:?}"
             ),
             _ => None,
@@ -281,6 +282,10 @@ pub(crate) fn configuration_hash_state_for_report(
     if stem.starts_with("codeql-") {
         let paths = match tool_version {
             "2.27.0" | "2.27.1" => declared_configuration_paths(stem, case_scan)?,
+            crate::adapters::pins::CODEQL_V092_VERSION => {
+                declared_configuration_paths(stem, case_scan)?
+                    .map(|paths| codeql_v092_historical_configuration_paths(&paths))
+            }
             crate::adapters::pins::CODEQL_VERSION => current_configuration_paths(stem, case_scan)?,
             other => {
                 let historical = declared_configuration_paths(stem, case_scan)?;
@@ -421,14 +426,14 @@ fn swift_v092_configuration_paths(engine: &str) -> Result<BTreeSet<PathBuf>> {
         "codeql" => (
             "adapters/codeql/swift-common-v2/plan-v092-01/execution-plan.json",
             "swift-common-execution-plan/v092",
-            crate::adapters::pins::CODEQL_VERSION,
+            crate::adapters::pins::CODEQL_V092_VERSION,
             "swift-normal-v092",
             "patched-codeql",
         ),
         "joern" => (
             "adapters/joern/swift-common-v2/plan-v092-01/execution-plan.json",
             "joern-common-execution-plan/v092",
-            crate::adapters::pins::JOERN_VERSION,
+            crate::adapters::pins::JOERN_V092_VERSION,
             "joern-normal-v092",
             "joern-current108",
         ),

@@ -301,7 +301,7 @@ pub(crate) fn codeql_configuration_hashes_follow_the_reported_tool_version() {
     let prospective = current_configuration_paths("codeql-java-kernel", &mut case_scan)
         .unwrap()
         .expect("the current CodeQL kernel profile is derivable");
-    assert!(prospective.contains(Path::new("adapters/codeql/v0.9.2/profile.json")));
+    assert!(prospective.contains(Path::new("adapters/codeql/v0.10.0/profile.json")));
     assert_ne!(hash_paths(&prospective).unwrap(), stamped);
     let prospective_hash = hash_paths(&prospective).unwrap();
     assert_eq!(
@@ -350,7 +350,7 @@ pub(crate) fn codeql_configuration_hashes_follow_the_reported_tool_version() {
     assert!(
         configuration_hash_state_for_report(
             "codeql-swift-kernel",
-            crate::adapters::pins::CODEQL_VERSION,
+            crate::adapters::pins::CODEQL_V092_VERSION,
             "not-the-v092-adapter",
             stamped,
             &mut case_scan,
@@ -379,62 +379,62 @@ pub(crate) fn v092_common_swift_partition_hashes_follow_the_registered_plan_with
     let current_partitions = [
         (
             "codeql-swift-kernel",
-            crate::adapters::pins::CODEQL_VERSION,
+            crate::adapters::pins::CODEQL_V092_VERSION,
             "swift-normal-v092",
         ),
         (
             "codeql-swift-core",
-            crate::adapters::pins::CODEQL_VERSION,
+            crate::adapters::pins::CODEQL_V092_VERSION,
             "swift-normal-v092",
         ),
         (
             "codeql-swift-modeling",
-            crate::adapters::pins::CODEQL_VERSION,
+            crate::adapters::pins::CODEQL_V092_VERSION,
             "swift-normal-v092",
         ),
         (
             "codeql-swift-calibration",
-            crate::adapters::pins::CODEQL_VERSION,
+            crate::adapters::pins::CODEQL_V092_VERSION,
             "swift-normal-v092",
         ),
         (
             "codeql-swift-native",
-            crate::adapters::pins::CODEQL_VERSION,
+            crate::adapters::pins::CODEQL_V092_VERSION,
             "swift-normal-v092",
         ),
         (
             "codeql-swift-language-extension",
-            crate::adapters::pins::CODEQL_VERSION,
+            crate::adapters::pins::CODEQL_V092_VERSION,
             "swift-normal-v092",
         ),
         (
             "joern-swift-kernel",
-            crate::adapters::pins::JOERN_VERSION,
+            crate::adapters::pins::JOERN_V092_VERSION,
             "joern-normal-v092",
         ),
         (
             "joern-swift-core",
-            crate::adapters::pins::JOERN_VERSION,
+            crate::adapters::pins::JOERN_V092_VERSION,
             "joern-normal-v092",
         ),
         (
             "joern-swift-modeling",
-            crate::adapters::pins::JOERN_VERSION,
+            crate::adapters::pins::JOERN_V092_VERSION,
             "joern-normal-v092",
         ),
         (
             "joern-swift-calibration",
-            crate::adapters::pins::JOERN_VERSION,
+            crate::adapters::pins::JOERN_V092_VERSION,
             "joern-normal-v092",
         ),
         (
             "joern-swift-native",
-            crate::adapters::pins::JOERN_VERSION,
+            crate::adapters::pins::JOERN_V092_VERSION,
             "joern-normal-v092",
         ),
         (
             "joern-swift-language-extension",
-            crate::adapters::pins::JOERN_VERSION,
+            crate::adapters::pins::JOERN_V092_VERSION,
             "joern-normal-v092",
         ),
     ];
