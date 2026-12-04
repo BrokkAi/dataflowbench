@@ -1,0 +1,5194 @@
+{
+ "bifrost": "0.15.5",
+ "binding": false,
+ "controls": {
+  "identical": 24,
+  "primary_span_narrowed": [
+   "policy-java-declared-sink-positive-with",
+   "policy-java-declared-source-positive-with",
+   "policy-javascript-declared-sink-positive-with",
+   "policy-javascript-declared-source-positive-with",
+   "policy-python-declared-sink-positive-with",
+   "policy-python-declared-source-positive-with",
+   "sanitizer-java-sanitizer-kill-negative-without",
+   "sanitizer-java-sanitizer-kill-positive-with",
+   "sanitizer-java-sanitizer-selectivity-positive-with",
+   "sanitizer-javascript-sanitizer-kill-negative-without",
+   "sanitizer-javascript-sanitizer-kill-positive-with",
+   "sanitizer-javascript-sanitizer-selectivity-positive-with",
+   "sanitizer-python-sanitizer-kill-negative-without",
+   "sanitizer-python-sanitizer-kill-positive-with",
+   "sanitizer-python-sanitizer-selectivity-positive-with"
+  ],
+  "reports": 39,
+  "strict_v013_qualifier": "failed: reports are schema 26, the frozen qualifier requires schema 5 (0.15.1 failed the same way on schema 6)"
+ },
+ "date": "2026-12-04",
+ "groups": {
+  "bifrost-c-kernel": {
+   "all": {
+    "TN": 21,
+    "TP": 22,
+    "inconclusive": 23,
+    "n": 66
+   },
+   "case_ms_median": 584.5,
+   "case_ms_sum": 38976,
+   "core": {
+    "TN": 21,
+    "TP": 22,
+    "inconclusive": 15,
+    "n": 58
+   },
+   "core_metrics": {
+    "coverage": 0.7413793103448276,
+    "decided": 43,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "inconclusive": 8,
+    "n": 8
+   },
+   "gap_cases": {
+    "dfb-taint-c-constant-string-selector-negative": "inconclusive",
+    "dfb-taint-c-constant-string-selector-positive": "inconclusive",
+    "dfb-taint-c-folded-local-constant-conditional-expression-negative": "inconclusive",
+    "dfb-taint-c-folded-local-constant-conditional-expression-positive": "inconclusive",
+    "dfb-taint-c-folded-local-constant-if-negative": "inconclusive",
+    "dfb-taint-c-folded-local-constant-if-positive": "inconclusive",
+    "dfb-taint-c-list-removal-index-shift-negative": "inconclusive",
+    "dfb-taint-c-list-removal-index-shift-positive": "inconclusive"
+   },
+   "kind": "kernel",
+   "language": "c",
+   "metrics": {
+    "coverage": 0.6515151515151515,
+    "decided": 43,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 58,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 58,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 48.324659583999164,
+   "wall_s": 40.128
+  },
+  "bifrost-cpp-kernel": {
+   "all": {
+    "TN": 15,
+    "TP": 15,
+    "inconclusive": 52,
+    "n": 82
+   },
+   "case_ms_median": 590.5,
+   "case_ms_sum": 48710,
+   "core": {
+    "TN": 15,
+    "TP": 15,
+    "inconclusive": 38,
+    "n": 68
+   },
+   "core_metrics": {
+    "coverage": 0.4411764705882353,
+    "decided": 30,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "inconclusive": 14,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-cpp-constant-string-selector-negative": "inconclusive",
+    "dfb-taint-cpp-constant-string-selector-positive": "inconclusive",
+    "dfb-taint-cpp-folded-local-constant-conditional-expression-negative": "inconclusive",
+    "dfb-taint-cpp-folded-local-constant-conditional-expression-positive": "inconclusive",
+    "dfb-taint-cpp-folded-local-constant-if-negative": "inconclusive",
+    "dfb-taint-cpp-folded-local-constant-if-positive": "inconclusive",
+    "dfb-taint-cpp-list-removal-index-shift-negative": "inconclusive",
+    "dfb-taint-cpp-list-removal-index-shift-positive": "inconclusive",
+    "dfb-taint-cpp-same-map-computed-key-negative": "inconclusive",
+    "dfb-taint-cpp-same-map-computed-key-positive": "inconclusive",
+    "dfb-taint-cpp-same-map-constant-keys-negative": "inconclusive",
+    "dfb-taint-cpp-same-map-constant-keys-positive": "inconclusive",
+    "dfb-taint-cpp-same-map-escaping-callee-negative": "inconclusive",
+    "dfb-taint-cpp-same-map-escaping-callee-positive": "inconclusive"
+   },
+   "kind": "kernel",
+   "language": "cpp",
+   "metrics": {
+    "coverage": 0.36585365853658536,
+    "decided": 30,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 68,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 68,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 48.532006999999794,
+   "wall_s": 49.893
+  },
+  "bifrost-csharp-kernel": {
+   "all": {
+    "TN": 22,
+    "TP": 22,
+    "inconclusive": 40,
+    "n": 84
+   },
+   "case_ms_median": 592.0,
+   "case_ms_sum": 49887,
+   "core": {
+    "TN": 22,
+    "TP": 22,
+    "inconclusive": 26,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 0.6285714285714286,
+    "decided": 44,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [
+    [
+     "dfb-taint-csharp-recursive-heap-unwind-negative",
+     "reached",
+     "not-reached"
+    ]
+   ],
+   "flips_vs_v092": {
+    "reached->not-reached": 1
+   },
+   "gap": {
+    "inconclusive": 14,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-csharp-constant-string-selector-negative": "inconclusive",
+    "dfb-taint-csharp-constant-string-selector-positive": "inconclusive",
+    "dfb-taint-csharp-folded-local-constant-conditional-expression-negative": "inconclusive",
+    "dfb-taint-csharp-folded-local-constant-conditional-expression-positive": "inconclusive",
+    "dfb-taint-csharp-folded-local-constant-if-negative": "inconclusive",
+    "dfb-taint-csharp-folded-local-constant-if-positive": "inconclusive",
+    "dfb-taint-csharp-list-removal-index-shift-negative": "inconclusive",
+    "dfb-taint-csharp-list-removal-index-shift-positive": "inconclusive",
+    "dfb-taint-csharp-same-map-computed-key-negative": "inconclusive",
+    "dfb-taint-csharp-same-map-computed-key-positive": "inconclusive",
+    "dfb-taint-csharp-same-map-constant-keys-negative": "inconclusive",
+    "dfb-taint-csharp-same-map-constant-keys-positive": "inconclusive",
+    "dfb-taint-csharp-same-map-escaping-callee-negative": "inconclusive",
+    "dfb-taint-csharp-same-map-escaping-callee-positive": "inconclusive"
+   },
+   "kind": "kernel",
+   "language": "csharp",
+   "metrics": {
+    "coverage": 0.5238095238095238,
+    "decided": 44,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 48.56282495800042,
+   "wall_s": 51.038
+  },
+  "bifrost-go-kernel": {
+   "all": {
+    "FP": 1,
+    "TN": 20,
+    "TP": 21,
+    "inconclusive": 40,
+    "n": 82
+   },
+   "case_ms_median": 904.5,
+   "case_ms_sum": 75300,
+   "core": {
+    "TN": 20,
+    "TP": 20,
+    "inconclusive": 30,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 0.5714285714285714,
+    "decided": 40,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [
+    [
+     "dfb-taint-go-closure-capture-negative",
+     "not-reached",
+     "inconclusive"
+    ],
+    [
+     "dfb-taint-go-closure-capture-positive",
+     "reached",
+     "inconclusive"
+    ],
+    [
+     "dfb-taint-go-nested-access-path-negative",
+     "not-reached",
+     "inconclusive"
+    ],
+    [
+     "dfb-taint-go-nested-access-path-positive",
+     "reached",
+     "inconclusive"
+    ]
+   ],
+   "flips_vs_v092": {
+    "not-reached->inconclusive": 2,
+    "reached->inconclusive": 2
+   },
+   "gap": {
+    "FP": 1,
+    "TP": 1,
+    "inconclusive": 10,
+    "n": 12
+   },
+   "gap_cases": {
+    "dfb-taint-go-constant-string-selector-negative": "inconclusive",
+    "dfb-taint-go-constant-string-selector-positive": "inconclusive",
+    "dfb-taint-go-folded-local-constant-if-negative": "reached",
+    "dfb-taint-go-folded-local-constant-if-positive": "reached",
+    "dfb-taint-go-list-removal-index-shift-negative": "inconclusive",
+    "dfb-taint-go-list-removal-index-shift-positive": "inconclusive",
+    "dfb-taint-go-same-map-computed-key-negative": "inconclusive",
+    "dfb-taint-go-same-map-computed-key-positive": "inconclusive",
+    "dfb-taint-go-same-map-constant-keys-negative": "inconclusive",
+    "dfb-taint-go-same-map-constant-keys-positive": "inconclusive",
+    "dfb-taint-go-same-map-escaping-callee-negative": "inconclusive",
+    "dfb-taint-go-same-map-escaping-callee-positive": "inconclusive"
+   },
+   "kind": "kernel",
+   "language": "go",
+   "metrics": {
+    "coverage": 0.5121951219512195,
+    "decided": 42,
+    "precision": 0.9545454545454546,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 58.53818779100038,
+   "wall_s": 76.466
+  },
+  "bifrost-java-kernel": {
+   "all": {
+    "TN": 23,
+    "TP": 23,
+    "inconclusive": 38,
+    "n": 84
+   },
+   "case_ms_median": 1314.5,
+   "case_ms_sum": 118899,
+   "core": {
+    "TN": 23,
+    "TP": 23,
+    "inconclusive": 24,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 0.6571428571428571,
+    "decided": 46,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "inconclusive": 14,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-java-constant-string-selector-negative": "inconclusive",
+    "dfb-taint-java-constant-string-selector-positive": "inconclusive",
+    "dfb-taint-java-folded-local-constant-conditional-expression-negative": "inconclusive",
+    "dfb-taint-java-folded-local-constant-conditional-expression-positive": "inconclusive",
+    "dfb-taint-java-folded-local-constant-if-negative": "inconclusive",
+    "dfb-taint-java-folded-local-constant-if-positive": "inconclusive",
+    "dfb-taint-java-list-removal-index-shift-negative": "inconclusive",
+    "dfb-taint-java-list-removal-index-shift-positive": "inconclusive",
+    "dfb-taint-java-same-map-computed-key-negative": "inconclusive",
+    "dfb-taint-java-same-map-computed-key-positive": "inconclusive",
+    "dfb-taint-java-same-map-constant-keys-negative": "inconclusive",
+    "dfb-taint-java-same-map-constant-keys-positive": "inconclusive",
+    "dfb-taint-java-same-map-escaping-callee-negative": "inconclusive",
+    "dfb-taint-java-same-map-escaping-callee-positive": "inconclusive"
+   },
+   "kind": "kernel",
+   "language": "java",
+   "metrics": {
+    "coverage": 0.5476190476190477,
+    "decided": 46,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 111.66059533399994,
+   "wall_s": 120.056
+  },
+  "bifrost-java-modeling": {
+   "all": {
+    "TN": 3,
+    "TP": 4,
+    "inconclusive": 1,
+    "n": 24,
+    "unsupported": 16
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 17320,
+   "core": {
+    "TN": 3,
+    "TP": 4,
+    "inconclusive": 1,
+    "n": 24,
+    "unsupported": 16
+   },
+   "core_metrics": {
+    "coverage": 0.2916666666666667,
+    "decided": 7,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "modeling",
+   "language": "java",
+   "metrics": {
+    "coverage": 0.2916666666666667,
+    "decided": 7,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 24,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 24,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 35.54044950000025,
+   "wall_s": 18.452
+  },
+  "bifrost-java-native": {
+   "all": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 0,
+   "core": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "core_metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "native",
+   "language": "java",
+   "metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 12,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 12,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 25.008118083000227,
+   "wall_s": 1.111
+  },
+  "bifrost-javascript-kernel": {
+   "all": {
+    "TN": 24,
+    "TP": 24,
+    "inconclusive": 36,
+    "n": 84
+   },
+   "case_ms_median": 585.0,
+   "case_ms_sum": 49964,
+   "core": {
+    "TN": 24,
+    "TP": 24,
+    "inconclusive": 22,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 0.6857142857142857,
+    "decided": 48,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "inconclusive": 14,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-javascript-constant-string-selector-negative": "inconclusive",
+    "dfb-taint-javascript-constant-string-selector-positive": "inconclusive",
+    "dfb-taint-javascript-folded-local-constant-conditional-expression-negative": "inconclusive",
+    "dfb-taint-javascript-folded-local-constant-conditional-expression-positive": "inconclusive",
+    "dfb-taint-javascript-folded-local-constant-if-negative": "inconclusive",
+    "dfb-taint-javascript-folded-local-constant-if-positive": "inconclusive",
+    "dfb-taint-javascript-list-removal-index-shift-negative": "inconclusive",
+    "dfb-taint-javascript-list-removal-index-shift-positive": "inconclusive",
+    "dfb-taint-javascript-same-map-computed-key-negative": "inconclusive",
+    "dfb-taint-javascript-same-map-computed-key-positive": "inconclusive",
+    "dfb-taint-javascript-same-map-constant-keys-negative": "inconclusive",
+    "dfb-taint-javascript-same-map-constant-keys-positive": "inconclusive",
+    "dfb-taint-javascript-same-map-escaping-callee-negative": "inconclusive",
+    "dfb-taint-javascript-same-map-escaping-callee-positive": "inconclusive"
+   },
+   "kind": "kernel",
+   "language": "javascript",
+   "metrics": {
+    "coverage": 0.5714285714285714,
+    "decided": 48,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 48.780238458000895,
+   "wall_s": 51.296
+  },
+  "bifrost-javascript-modeling": {
+   "all": {
+    "TN": 2,
+    "TP": 2,
+    "inconclusive": 4,
+    "n": 24,
+    "unsupported": 16
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 5007,
+   "core": {
+    "TN": 2,
+    "TP": 2,
+    "inconclusive": 4,
+    "n": 24,
+    "unsupported": 16
+   },
+   "core_metrics": {
+    "coverage": 0.16666666666666666,
+    "decided": 4,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "modeling",
+   "language": "javascript",
+   "metrics": {
+    "coverage": 0.16666666666666666,
+    "decided": 4,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 24,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 24,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 25.24965570799941,
+   "wall_s": 6.327
+  },
+  "bifrost-javascript-native": {
+   "all": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 0,
+   "core": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "core_metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "native",
+   "language": "javascript",
+   "metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 12,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 12,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 24.96332537499984,
+   "wall_s": 1.107
+  },
+  "bifrost-kotlin-kernel": {
+   "all": {
+    "TN": 16,
+    "TP": 16,
+    "inconclusive": 52,
+    "n": 84
+   },
+   "case_ms_median": 1364.0,
+   "case_ms_sum": 122547,
+   "core": {
+    "TN": 16,
+    "TP": 16,
+    "inconclusive": 38,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 0.45714285714285713,
+    "decided": 32,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "inconclusive": 14,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-kotlin-constant-string-selector-negative": "inconclusive",
+    "dfb-taint-kotlin-constant-string-selector-positive": "inconclusive",
+    "dfb-taint-kotlin-folded-local-constant-conditional-expression-negative": "inconclusive",
+    "dfb-taint-kotlin-folded-local-constant-conditional-expression-positive": "inconclusive",
+    "dfb-taint-kotlin-folded-local-constant-if-negative": "inconclusive",
+    "dfb-taint-kotlin-folded-local-constant-if-positive": "inconclusive",
+    "dfb-taint-kotlin-list-removal-index-shift-negative": "inconclusive",
+    "dfb-taint-kotlin-list-removal-index-shift-positive": "inconclusive",
+    "dfb-taint-kotlin-same-map-computed-key-negative": "inconclusive",
+    "dfb-taint-kotlin-same-map-computed-key-positive": "inconclusive",
+    "dfb-taint-kotlin-same-map-constant-keys-negative": "inconclusive",
+    "dfb-taint-kotlin-same-map-constant-keys-positive": "inconclusive",
+    "dfb-taint-kotlin-same-map-escaping-callee-negative": "inconclusive",
+    "dfb-taint-kotlin-same-map-escaping-callee-positive": "inconclusive"
+   },
+   "kind": "kernel",
+   "language": "kotlin",
+   "metrics": {
+    "coverage": 0.38095238095238093,
+    "decided": 32,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 112.93654712499847,
+   "wall_s": 123.679
+  },
+  "bifrost-php-kernel": {
+   "all": {
+    "TN": 18,
+    "TP": 18,
+    "inconclusive": 48,
+    "n": 84
+   },
+   "case_ms_median": 584.0,
+   "case_ms_sum": 49422,
+   "core": {
+    "TN": 17,
+    "TP": 17,
+    "inconclusive": 36,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 0.4857142857142857,
+    "decided": 34,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "TN": 1,
+    "TP": 1,
+    "inconclusive": 12,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-php-constant-string-selector-negative": "inconclusive",
+    "dfb-taint-php-constant-string-selector-positive": "inconclusive",
+    "dfb-taint-php-folded-local-constant-conditional-expression-negative": "inconclusive",
+    "dfb-taint-php-folded-local-constant-conditional-expression-positive": "inconclusive",
+    "dfb-taint-php-folded-local-constant-if-negative": "inconclusive",
+    "dfb-taint-php-folded-local-constant-if-positive": "inconclusive",
+    "dfb-taint-php-list-removal-index-shift-negative": "inconclusive",
+    "dfb-taint-php-list-removal-index-shift-positive": "inconclusive",
+    "dfb-taint-php-same-map-computed-key-negative": "inconclusive",
+    "dfb-taint-php-same-map-computed-key-positive": "inconclusive",
+    "dfb-taint-php-same-map-constant-keys-negative": "not-reached",
+    "dfb-taint-php-same-map-constant-keys-positive": "reached",
+    "dfb-taint-php-same-map-escaping-callee-negative": "inconclusive",
+    "dfb-taint-php-same-map-escaping-callee-positive": "inconclusive"
+   },
+   "kind": "kernel",
+   "language": "php",
+   "metrics": {
+    "coverage": 0.42857142857142855,
+    "decided": 36,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 48.85276466700088,
+   "wall_s": 50.621
+  },
+  "bifrost-python-kernel": {
+   "all": {
+    "TN": 21,
+    "TP": 21,
+    "inconclusive": 42,
+    "n": 84
+   },
+   "case_ms_median": 622.0,
+   "case_ms_sum": 52589,
+   "core": {
+    "TN": 21,
+    "TP": 21,
+    "inconclusive": 28,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 0.6,
+    "decided": 42,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "inconclusive": 14,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-python-constant-string-selector-negative": "inconclusive",
+    "dfb-taint-python-constant-string-selector-positive": "inconclusive",
+    "dfb-taint-python-folded-local-constant-conditional-expression-negative": "inconclusive",
+    "dfb-taint-python-folded-local-constant-conditional-expression-positive": "inconclusive",
+    "dfb-taint-python-folded-local-constant-if-negative": "inconclusive",
+    "dfb-taint-python-folded-local-constant-if-positive": "inconclusive",
+    "dfb-taint-python-list-removal-index-shift-negative": "inconclusive",
+    "dfb-taint-python-list-removal-index-shift-positive": "inconclusive",
+    "dfb-taint-python-same-map-computed-key-negative": "inconclusive",
+    "dfb-taint-python-same-map-computed-key-positive": "inconclusive",
+    "dfb-taint-python-same-map-constant-keys-negative": "inconclusive",
+    "dfb-taint-python-same-map-constant-keys-positive": "inconclusive",
+    "dfb-taint-python-same-map-escaping-callee-negative": "inconclusive",
+    "dfb-taint-python-same-map-escaping-callee-positive": "inconclusive"
+   },
+   "kind": "kernel",
+   "language": "python",
+   "metrics": {
+    "coverage": 0.5,
+    "decided": 42,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 48.843906749998496,
+   "wall_s": 53.776
+  },
+  "bifrost-python-modeling": {
+   "all": {
+    "TN": 3,
+    "TP": 4,
+    "inconclusive": 1,
+    "n": 24,
+    "unsupported": 16
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 5239,
+   "core": {
+    "TN": 3,
+    "TP": 4,
+    "inconclusive": 1,
+    "n": 24,
+    "unsupported": 16
+   },
+   "core_metrics": {
+    "coverage": 0.2916666666666667,
+    "decided": 7,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "modeling",
+   "language": "python",
+   "metrics": {
+    "coverage": 0.2916666666666667,
+    "decided": 7,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 24,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 24,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 24.87349554100001,
+   "wall_s": 6.373
+  },
+  "bifrost-python-native": {
+   "all": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 0,
+   "core": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "core_metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "native",
+   "language": "python",
+   "metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 12,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 12,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 24.952394083999025,
+   "wall_s": 1.085
+  },
+  "bifrost-ruby-kernel": {
+   "all": {
+    "TN": 18,
+    "TP": 18,
+    "inconclusive": 48,
+    "n": 84
+   },
+   "case_ms_median": 582.0,
+   "case_ms_sum": 49076,
+   "core": {
+    "TN": 18,
+    "TP": 18,
+    "inconclusive": 34,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 0.5142857142857142,
+    "decided": 36,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "inconclusive": 14,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-ruby-constant-string-selector-negative": "inconclusive",
+    "dfb-taint-ruby-constant-string-selector-positive": "inconclusive",
+    "dfb-taint-ruby-folded-local-constant-conditional-expression-negative": "inconclusive",
+    "dfb-taint-ruby-folded-local-constant-conditional-expression-positive": "inconclusive",
+    "dfb-taint-ruby-folded-local-constant-if-negative": "inconclusive",
+    "dfb-taint-ruby-folded-local-constant-if-positive": "inconclusive",
+    "dfb-taint-ruby-list-removal-index-shift-negative": "inconclusive",
+    "dfb-taint-ruby-list-removal-index-shift-positive": "inconclusive",
+    "dfb-taint-ruby-same-map-computed-key-negative": "inconclusive",
+    "dfb-taint-ruby-same-map-computed-key-positive": "inconclusive",
+    "dfb-taint-ruby-same-map-constant-keys-negative": "inconclusive",
+    "dfb-taint-ruby-same-map-constant-keys-positive": "inconclusive",
+    "dfb-taint-ruby-same-map-escaping-callee-negative": "inconclusive",
+    "dfb-taint-ruby-same-map-escaping-callee-positive": "inconclusive"
+   },
+   "kind": "kernel",
+   "language": "ruby",
+   "metrics": {
+    "coverage": 0.42857142857142855,
+    "decided": 36,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 48.988942124999085,
+   "wall_s": 50.259
+  },
+  "bifrost-rust-kernel": {
+   "all": {
+    "FP": 1,
+    "TN": 22,
+    "TP": 22,
+    "inconclusive": 33,
+    "n": 78
+   },
+   "case_ms_median": 783.0,
+   "case_ms_sum": 64957,
+   "core": {
+    "TN": 22,
+    "TP": 21,
+    "inconclusive": 21,
+    "n": 64
+   },
+   "core_metrics": {
+    "coverage": 0.671875,
+    "decided": 43,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 1,
+    "TP": 1,
+    "inconclusive": 12,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-rust-constant-string-selector-negative": "inconclusive",
+    "dfb-taint-rust-constant-string-selector-positive": "inconclusive",
+    "dfb-taint-rust-folded-local-constant-conditional-expression-negative": "inconclusive",
+    "dfb-taint-rust-folded-local-constant-conditional-expression-positive": "inconclusive",
+    "dfb-taint-rust-folded-local-constant-if-negative": "reached",
+    "dfb-taint-rust-folded-local-constant-if-positive": "reached",
+    "dfb-taint-rust-list-removal-index-shift-negative": "inconclusive",
+    "dfb-taint-rust-list-removal-index-shift-positive": "inconclusive",
+    "dfb-taint-rust-same-map-computed-key-negative": "inconclusive",
+    "dfb-taint-rust-same-map-computed-key-positive": "inconclusive",
+    "dfb-taint-rust-same-map-constant-keys-negative": "inconclusive",
+    "dfb-taint-rust-same-map-constant-keys-positive": "inconclusive",
+    "dfb-taint-rust-same-map-escaping-callee-negative": "inconclusive",
+    "dfb-taint-rust-same-map-escaping-callee-positive": "inconclusive"
+   },
+   "kind": "kernel",
+   "language": "rust",
+   "metrics": {
+    "coverage": 0.5769230769230769,
+    "decided": 45,
+    "precision": 0.9565217391304348,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 64,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 64,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 48.553568334000374,
+   "wall_s": 66.136
+  },
+  "bifrost-scala-kernel": {
+   "all": {
+    "TN": 17,
+    "TP": 17,
+    "inconclusive": 50,
+    "n": 84
+   },
+   "case_ms_median": 8515.0,
+   "case_ms_sum": 729931,
+   "core": {
+    "TN": 17,
+    "TP": 17,
+    "inconclusive": 36,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 0.4857142857142857,
+    "decided": 34,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [
+    [
+     "dfb-taint-scala-alias-propagation-negative",
+     "not-reached",
+     "inconclusive"
+    ],
+    [
+     "dfb-taint-scala-alias-propagation-positive",
+     "reached",
+     "inconclusive"
+    ],
+    [
+     "dfb-taint-scala-exception-catch-negative",
+     "not-reached",
+     "inconclusive"
+    ],
+    [
+     "dfb-taint-scala-exception-catch-positive",
+     "reached",
+     "inconclusive"
+    ],
+    [
+     "dfb-taint-scala-object-separation-negative",
+     "not-reached",
+     "inconclusive"
+    ],
+    [
+     "dfb-taint-scala-object-separation-positive",
+     "reached",
+     "inconclusive"
+    ],
+    [
+     "dfb-taint-scala-same-object-field-negative",
+     "not-reached",
+     "inconclusive"
+    ],
+    [
+     "dfb-taint-scala-same-object-field-positive",
+     "reached",
+     "inconclusive"
+    ]
+   ],
+   "flips_vs_v092": {
+    "not-reached->inconclusive": 4,
+    "reached->inconclusive": 4
+   },
+   "gap": {
+    "inconclusive": 14,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-scala-constant-string-selector-negative": "inconclusive",
+    "dfb-taint-scala-constant-string-selector-positive": "inconclusive",
+    "dfb-taint-scala-folded-local-constant-conditional-expression-negative": "inconclusive",
+    "dfb-taint-scala-folded-local-constant-conditional-expression-positive": "inconclusive",
+    "dfb-taint-scala-folded-local-constant-if-negative": "inconclusive",
+    "dfb-taint-scala-folded-local-constant-if-positive": "inconclusive",
+    "dfb-taint-scala-list-removal-index-shift-negative": "inconclusive",
+    "dfb-taint-scala-list-removal-index-shift-positive": "inconclusive",
+    "dfb-taint-scala-same-map-computed-key-negative": "inconclusive",
+    "dfb-taint-scala-same-map-computed-key-positive": "inconclusive",
+    "dfb-taint-scala-same-map-constant-keys-negative": "inconclusive",
+    "dfb-taint-scala-same-map-constant-keys-positive": "inconclusive",
+    "dfb-taint-scala-same-map-escaping-callee-negative": "inconclusive",
+    "dfb-taint-scala-same-map-escaping-callee-positive": "inconclusive"
+   },
+   "kind": "kernel",
+   "language": "scala",
+   "metrics": {
+    "coverage": 0.40476190476190477,
+    "decided": 34,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 578.4727415829984,
+   "wall_s": 731.133
+  },
+  "bifrost-smoke": {
+   "all": {
+    "TN": 58,
+    "TP": 59,
+    "n": 118,
+    "unsupported": 1
+   },
+   "case_ms_median": 624.0,
+   "case_ms_sum": 104873,
+   "core": {
+    "TN": 58,
+    "TP": 59,
+    "n": 118,
+    "unsupported": 1
+   },
+   "core_metrics": {
+    "coverage": 0.9915254237288136,
+    "decided": 117,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "smoke",
+   "language": "mixed",
+   "metrics": {
+    "coverage": 0.9915254237288136,
+    "decided": 117,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 118,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 118,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 103.7753685839998,
+   "wall_s": 106.059
+  },
+  "bifrost-typescript-kernel": {
+   "all": {
+    "TN": 23,
+    "TP": 23,
+    "inconclusive": 38,
+    "n": 84
+   },
+   "case_ms_median": 589.0,
+   "case_ms_sum": 49801,
+   "core": {
+    "TN": 23,
+    "TP": 23,
+    "inconclusive": 24,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 0.6571428571428571,
+    "decided": 46,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "inconclusive": 14,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-typescript-constant-string-selector-negative": "inconclusive",
+    "dfb-taint-typescript-constant-string-selector-positive": "inconclusive",
+    "dfb-taint-typescript-folded-local-constant-conditional-expression-negative": "inconclusive",
+    "dfb-taint-typescript-folded-local-constant-conditional-expression-positive": "inconclusive",
+    "dfb-taint-typescript-folded-local-constant-if-negative": "inconclusive",
+    "dfb-taint-typescript-folded-local-constant-if-positive": "inconclusive",
+    "dfb-taint-typescript-list-removal-index-shift-negative": "inconclusive",
+    "dfb-taint-typescript-list-removal-index-shift-positive": "inconclusive",
+    "dfb-taint-typescript-same-map-computed-key-negative": "inconclusive",
+    "dfb-taint-typescript-same-map-computed-key-positive": "inconclusive",
+    "dfb-taint-typescript-same-map-constant-keys-negative": "inconclusive",
+    "dfb-taint-typescript-same-map-constant-keys-positive": "inconclusive",
+    "dfb-taint-typescript-same-map-escaping-callee-negative": "inconclusive",
+    "dfb-taint-typescript-same-map-escaping-callee-positive": "inconclusive"
+   },
+   "kind": "kernel",
+   "language": "typescript",
+   "metrics": {
+    "coverage": 0.5476190476190477,
+    "decided": 46,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "bifrost",
+   "tool_version": "bifrost 0.15.5",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 48.89823199999955,
+   "wall_s": 50.997
+  },
+  "codeql-c-kernel": {
+   "all": {
+    "FN": 4,
+    "FP": 6,
+    "TN": 23,
+    "TP": 30,
+    "inconclusive": 3,
+    "n": 66
+   },
+   "case_ms_median": 5129.5,
+   "case_ms_sum": 374902,
+   "core": {
+    "FN": 4,
+    "FP": 4,
+    "TN": 23,
+    "TP": 26,
+    "inconclusive": 1,
+    "n": 58
+   },
+   "core_metrics": {
+    "coverage": 0.9827586206896551,
+    "decided": 57,
+    "precision": 0.8666666666666667,
+    "recall": 0.8666666666666667
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 2,
+    "TP": 4,
+    "inconclusive": 2,
+    "n": 8
+   },
+   "gap_cases": {
+    "dfb-taint-c-constant-string-selector-negative": "reached",
+    "dfb-taint-c-constant-string-selector-positive": "reached",
+    "dfb-taint-c-folded-local-constant-conditional-expression-negative": "inconclusive",
+    "dfb-taint-c-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-c-folded-local-constant-if-negative": "inconclusive",
+    "dfb-taint-c-folded-local-constant-if-positive": "reached",
+    "dfb-taint-c-list-removal-index-shift-negative": "reached",
+    "dfb-taint-c-list-removal-index-shift-positive": "reached"
+   },
+   "kind": "kernel",
+   "language": "c",
+   "metrics": {
+    "coverage": 0.9545454545454546,
+    "decided": 63,
+    "precision": 0.8333333333333334,
+    "recall": 0.8823529411764706
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 58,
+   "status": "measured",
+   "tool": "codeql",
+   "tool_version": "2.27.2",
+   "v092_timing_cases": 58,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 385.87560637500064,
+   "wall_s": 376.36
+  },
+  "codeql-cpp-kernel": {
+   "all": {
+    "FN": 17,
+    "FP": 5,
+    "TN": 33,
+    "TP": 24,
+    "inconclusive": 3,
+    "n": 82
+   },
+   "case_ms_median": 5273.5,
+   "case_ms_sum": 819256,
+   "core": {
+    "FN": 13,
+    "FP": 4,
+    "TN": 29,
+    "TP": 21,
+    "inconclusive": 1,
+    "n": 68
+   },
+   "core_metrics": {
+    "coverage": 0.9852941176470589,
+    "decided": 67,
+    "precision": 0.84,
+    "recall": 0.6176470588235294
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FN": 4,
+    "FP": 1,
+    "TN": 4,
+    "TP": 3,
+    "inconclusive": 2,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-cpp-constant-string-selector-negative": "not-reached",
+    "dfb-taint-cpp-constant-string-selector-positive": "not-reached",
+    "dfb-taint-cpp-folded-local-constant-conditional-expression-negative": "inconclusive",
+    "dfb-taint-cpp-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-cpp-folded-local-constant-if-negative": "inconclusive",
+    "dfb-taint-cpp-folded-local-constant-if-positive": "reached",
+    "dfb-taint-cpp-list-removal-index-shift-negative": "reached",
+    "dfb-taint-cpp-list-removal-index-shift-positive": "reached",
+    "dfb-taint-cpp-same-map-computed-key-negative": "not-reached",
+    "dfb-taint-cpp-same-map-computed-key-positive": "not-reached",
+    "dfb-taint-cpp-same-map-constant-keys-negative": "not-reached",
+    "dfb-taint-cpp-same-map-constant-keys-positive": "not-reached",
+    "dfb-taint-cpp-same-map-escaping-callee-negative": "not-reached",
+    "dfb-taint-cpp-same-map-escaping-callee-positive": "not-reached"
+   },
+   "kind": "kernel",
+   "language": "cpp",
+   "metrics": {
+    "coverage": 0.9634146341463414,
+    "decided": 79,
+    "precision": 0.8275862068965517,
+    "recall": 0.5853658536585366
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 68,
+   "status": "measured",
+   "tool": "codeql",
+   "tool_version": "2.27.2",
+   "v092_timing_cases": 68,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 698.7736098329988,
+   "wall_s": 820.73
+  },
+  "codeql-csharp-kernel": {
+   "all": {
+    "FN": 8,
+    "FP": 13,
+    "TN": 28,
+    "TP": 34,
+    "inconclusive": 1,
+    "n": 84
+   },
+   "case_ms_median": 18627.5,
+   "case_ms_sum": 1589603,
+   "core": {
+    "FN": 8,
+    "FP": 6,
+    "TN": 28,
+    "TP": 27,
+    "inconclusive": 1,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 0.9857142857142858,
+    "decided": 69,
+    "precision": 0.8181818181818182,
+    "recall": 0.7714285714285715
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 7,
+    "TP": 7,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-csharp-constant-string-selector-negative": "reached",
+    "dfb-taint-csharp-constant-string-selector-positive": "reached",
+    "dfb-taint-csharp-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-csharp-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-csharp-folded-local-constant-if-negative": "reached",
+    "dfb-taint-csharp-folded-local-constant-if-positive": "reached",
+    "dfb-taint-csharp-list-removal-index-shift-negative": "reached",
+    "dfb-taint-csharp-list-removal-index-shift-positive": "reached",
+    "dfb-taint-csharp-same-map-computed-key-negative": "reached",
+    "dfb-taint-csharp-same-map-computed-key-positive": "reached",
+    "dfb-taint-csharp-same-map-constant-keys-negative": "reached",
+    "dfb-taint-csharp-same-map-constant-keys-positive": "reached",
+    "dfb-taint-csharp-same-map-escaping-callee-negative": "reached",
+    "dfb-taint-csharp-same-map-escaping-callee-positive": "reached"
+   },
+   "kind": "kernel",
+   "language": "csharp",
+   "metrics": {
+    "coverage": 0.9880952380952381,
+    "decided": 83,
+    "precision": 0.723404255319149,
+    "recall": 0.8095238095238095
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "codeql",
+   "tool_version": "2.27.2",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 1482.9321072089988,
+   "wall_s": 1591.209
+  },
+  "codeql-go-kernel": {
+   "all": {
+    "FN": 10,
+    "FP": 11,
+    "TN": 29,
+    "TP": 31,
+    "inconclusive": 1,
+    "n": 82
+   },
+   "case_ms_median": 5758.0,
+   "case_ms_sum": 521322,
+   "core": {
+    "FN": 10,
+    "FP": 5,
+    "TN": 29,
+    "TP": 25,
+    "inconclusive": 1,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 0.9857142857142858,
+    "decided": 69,
+    "precision": 0.8333333333333334,
+    "recall": 0.7142857142857143
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 6,
+    "TP": 6,
+    "n": 12
+   },
+   "gap_cases": {
+    "dfb-taint-go-constant-string-selector-negative": "reached",
+    "dfb-taint-go-constant-string-selector-positive": "reached",
+    "dfb-taint-go-folded-local-constant-if-negative": "reached",
+    "dfb-taint-go-folded-local-constant-if-positive": "reached",
+    "dfb-taint-go-list-removal-index-shift-negative": "reached",
+    "dfb-taint-go-list-removal-index-shift-positive": "reached",
+    "dfb-taint-go-same-map-computed-key-negative": "reached",
+    "dfb-taint-go-same-map-computed-key-positive": "reached",
+    "dfb-taint-go-same-map-constant-keys-negative": "reached",
+    "dfb-taint-go-same-map-constant-keys-positive": "reached",
+    "dfb-taint-go-same-map-escaping-callee-negative": "reached",
+    "dfb-taint-go-same-map-escaping-callee-positive": "reached"
+   },
+   "kind": "kernel",
+   "language": "go",
+   "metrics": {
+    "coverage": 0.9878048780487805,
+    "decided": 81,
+    "precision": 0.7380952380952381,
+    "recall": 0.7560975609756098
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "codeql",
+   "tool_version": "2.27.2",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 485.23572137500014,
+   "wall_s": 522.799
+  },
+  "codeql-java-kernel": {
+   "all": {
+    "FN": 6,
+    "FP": 12,
+    "TN": 28,
+    "TP": 36,
+    "inconclusive": 2,
+    "n": 84
+   },
+   "case_ms_median": 9201.5,
+   "case_ms_sum": 810665,
+   "core": {
+    "FN": 6,
+    "FP": 7,
+    "TN": 28,
+    "TP": 29,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 0.8055555555555556,
+    "recall": 0.8285714285714286
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 5,
+    "TP": 7,
+    "inconclusive": 2,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-java-constant-string-selector-negative": "reached",
+    "dfb-taint-java-constant-string-selector-positive": "reached",
+    "dfb-taint-java-folded-local-constant-conditional-expression-negative": "inconclusive",
+    "dfb-taint-java-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-java-folded-local-constant-if-negative": "inconclusive",
+    "dfb-taint-java-folded-local-constant-if-positive": "reached",
+    "dfb-taint-java-list-removal-index-shift-negative": "reached",
+    "dfb-taint-java-list-removal-index-shift-positive": "reached",
+    "dfb-taint-java-same-map-computed-key-negative": "reached",
+    "dfb-taint-java-same-map-computed-key-positive": "reached",
+    "dfb-taint-java-same-map-constant-keys-negative": "reached",
+    "dfb-taint-java-same-map-constant-keys-positive": "reached",
+    "dfb-taint-java-same-map-escaping-callee-negative": "reached",
+    "dfb-taint-java-same-map-escaping-callee-positive": "reached"
+   },
+   "kind": "kernel",
+   "language": "java",
+   "metrics": {
+    "coverage": 0.9761904761904762,
+    "decided": 82,
+    "precision": 0.75,
+    "recall": 0.8571428571428571
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "codeql",
+   "tool_version": "2.27.2",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 804.9683867919998,
+   "wall_s": 812.898
+  },
+  "codeql-java-modeling": {
+   "all": {
+    "TN": 12,
+    "TP": 12,
+    "n": 24
+   },
+   "case_ms_median": 8801.0,
+   "case_ms_sum": 225577,
+   "core": {
+    "TN": 12,
+    "TP": 12,
+    "n": 24
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 24,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "modeling",
+   "language": "java",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 24,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 24,
+   "status": "measured",
+   "tool": "codeql",
+   "tool_version": "2.27.2",
+   "v092_timing_cases": 24,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 297.1257190409997,
+   "wall_s": 227.206
+  },
+  "codeql-java-native": {
+   "all": {
+    "FP": 1,
+    "TN": 5,
+    "TP": 6,
+    "n": 12
+   },
+   "case_ms_median": 12781.5,
+   "case_ms_sum": 154496,
+   "core": {
+    "FP": 1,
+    "TN": 5,
+    "TP": 6,
+    "n": 12
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 12,
+    "precision": 0.8571428571428571,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [
+    [
+     "dfb-taint-java-native-entrypoint-negative",
+     "runner-error",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-java-native-entrypoint-positive",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-native-persistence-negative",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-native-persistence-positive",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-native-propagator-negative",
+     "runner-error",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-java-native-propagator-positive",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-native-sanitizer-negative",
+     "runner-error",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-java-native-sanitizer-positive",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-native-source-sink-negative",
+     "runner-error",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-java-native-source-sink-positive",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-native-summary-negative",
+     "runner-error",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-java-native-summary-positive",
+     "runner-error",
+     "reached"
+    ]
+   ],
+   "flips_vs_v092": {
+    "runner-error->not-reached": 5,
+    "runner-error->reached": 7
+   },
+   "gap": null,
+   "gap_cases": {},
+   "kind": "native",
+   "language": "java",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 12,
+    "precision": 0.8571428571428571,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 12,
+   "status": "measured",
+   "tool": "codeql",
+   "tool_version": "2.27.2",
+   "v092_timing_cases": 12,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 91.67072800000096,
+   "wall_s": 155.929
+  },
+  "codeql-javascript-kernel": {
+   "all": {
+    "FN": 9,
+    "FP": 11,
+    "TN": 31,
+    "TP": 33,
+    "n": 84
+   },
+   "case_ms_median": 7368.5,
+   "case_ms_sum": 676710,
+   "core": {
+    "FN": 8,
+    "FP": 5,
+    "TN": 30,
+    "TP": 27,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 0.84375,
+    "recall": 0.7714285714285715
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FN": 1,
+    "FP": 6,
+    "TN": 1,
+    "TP": 6,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-javascript-constant-string-selector-negative": "reached",
+    "dfb-taint-javascript-constant-string-selector-positive": "reached",
+    "dfb-taint-javascript-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-javascript-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-javascript-folded-local-constant-if-negative": "reached",
+    "dfb-taint-javascript-folded-local-constant-if-positive": "reached",
+    "dfb-taint-javascript-list-removal-index-shift-negative": "not-reached",
+    "dfb-taint-javascript-list-removal-index-shift-positive": "not-reached",
+    "dfb-taint-javascript-same-map-computed-key-negative": "reached",
+    "dfb-taint-javascript-same-map-computed-key-positive": "reached",
+    "dfb-taint-javascript-same-map-constant-keys-negative": "reached",
+    "dfb-taint-javascript-same-map-constant-keys-positive": "reached",
+    "dfb-taint-javascript-same-map-escaping-callee-negative": "reached",
+    "dfb-taint-javascript-same-map-escaping-callee-positive": "reached"
+   },
+   "kind": "kernel",
+   "language": "javascript",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 84,
+    "precision": 0.75,
+    "recall": 0.7857142857142857
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "codeql",
+   "tool_version": "2.27.2",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 628.3637069159995,
+   "wall_s": 678.464
+  },
+  "codeql-javascript-modeling": {
+   "all": {
+    "TN": 12,
+    "TP": 12,
+    "n": 24
+   },
+   "case_ms_median": 6972.5,
+   "case_ms_sum": 179478,
+   "core": {
+    "TN": 12,
+    "TP": 12,
+    "n": 24
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 24,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "modeling",
+   "language": "javascript",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 24,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 24,
+   "status": "measured",
+   "tool": "codeql",
+   "tool_version": "2.27.2",
+   "v092_timing_cases": 24,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 245.00404579099995,
+   "wall_s": 181.081
+  },
+  "codeql-javascript-native": {
+   "all": {
+    "FN": 1,
+    "FP": 2,
+    "TN": 4,
+    "TP": 5,
+    "n": 12
+   },
+   "case_ms_median": 10647.5,
+   "case_ms_sum": 127792,
+   "core": {
+    "FN": 1,
+    "FP": 2,
+    "TN": 4,
+    "TP": 5,
+    "n": 12
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 12,
+    "precision": 0.7142857142857143,
+    "recall": 0.8333333333333334
+   },
+   "exit": 0,
+   "flip_cases": [
+    [
+     "dfb-taint-javascript-native-entrypoint-negative",
+     "runner-error",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-javascript-native-entrypoint-positive",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-javascript-native-persistence-negative",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-javascript-native-persistence-positive",
+     "runner-error",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-javascript-native-propagator-negative",
+     "runner-error",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-javascript-native-propagator-positive",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-javascript-native-sanitizer-negative",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-javascript-native-sanitizer-positive",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-javascript-native-source-sink-negative",
+     "runner-error",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-javascript-native-source-sink-positive",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-javascript-native-summary-negative",
+     "runner-error",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-javascript-native-summary-positive",
+     "runner-error",
+     "reached"
+    ]
+   ],
+   "flips_vs_v092": {
+    "runner-error->not-reached": 5,
+    "runner-error->reached": 7
+   },
+   "gap": null,
+   "gap_cases": {},
+   "kind": "native",
+   "language": "javascript",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 12,
+    "precision": 0.7142857142857143,
+    "recall": 0.8333333333333334
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 12,
+   "status": "measured",
+   "tool": "codeql",
+   "tool_version": "2.27.2",
+   "v092_timing_cases": 12,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 68.51173154099888,
+   "wall_s": 129.16
+  },
+  "codeql-kotlin-kernel": {
+   "all": {
+    "FN": 9,
+    "FP": 11,
+    "TN": 29,
+    "TP": 33,
+    "inconclusive": 2,
+    "n": 84
+   },
+   "case_ms_median": 14484.0,
+   "case_ms_sum": 1262467,
+   "core": {
+    "FN": 9,
+    "FP": 6,
+    "TN": 29,
+    "TP": 26,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 0.8125,
+    "recall": 0.7428571428571429
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 5,
+    "TP": 7,
+    "inconclusive": 2,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-kotlin-constant-string-selector-negative": "reached",
+    "dfb-taint-kotlin-constant-string-selector-positive": "reached",
+    "dfb-taint-kotlin-folded-local-constant-conditional-expression-negative": "inconclusive",
+    "dfb-taint-kotlin-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-kotlin-folded-local-constant-if-negative": "inconclusive",
+    "dfb-taint-kotlin-folded-local-constant-if-positive": "reached",
+    "dfb-taint-kotlin-list-removal-index-shift-negative": "reached",
+    "dfb-taint-kotlin-list-removal-index-shift-positive": "reached",
+    "dfb-taint-kotlin-same-map-computed-key-negative": "reached",
+    "dfb-taint-kotlin-same-map-computed-key-positive": "reached",
+    "dfb-taint-kotlin-same-map-constant-keys-negative": "reached",
+    "dfb-taint-kotlin-same-map-constant-keys-positive": "reached",
+    "dfb-taint-kotlin-same-map-escaping-callee-negative": "reached",
+    "dfb-taint-kotlin-same-map-escaping-callee-positive": "reached"
+   },
+   "kind": "kernel",
+   "language": "kotlin",
+   "metrics": {
+    "coverage": 0.9761904761904762,
+    "decided": 82,
+    "precision": 0.75,
+    "recall": 0.7857142857142857
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "codeql",
+   "tool_version": "2.27.2",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 1178.9678173329994,
+   "wall_s": 1264.088
+  },
+  "codeql-python-kernel": {
+   "all": {
+    "FN": 9,
+    "FP": 9,
+    "TN": 32,
+    "TP": 33,
+    "inconclusive": 1,
+    "n": 84
+   },
+   "case_ms_median": 5181.0,
+   "case_ms_sum": 455866,
+   "core": {
+    "FN": 8,
+    "FP": 5,
+    "TN": 29,
+    "TP": 27,
+    "inconclusive": 1,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 0.9857142857142858,
+    "decided": 69,
+    "precision": 0.84375,
+    "recall": 0.7714285714285715
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FN": 1,
+    "FP": 4,
+    "TN": 3,
+    "TP": 6,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-python-constant-string-selector-negative": "reached",
+    "dfb-taint-python-constant-string-selector-positive": "reached",
+    "dfb-taint-python-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-python-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-python-folded-local-constant-if-negative": "reached",
+    "dfb-taint-python-folded-local-constant-if-positive": "reached",
+    "dfb-taint-python-list-removal-index-shift-negative": "reached",
+    "dfb-taint-python-list-removal-index-shift-positive": "reached",
+    "dfb-taint-python-same-map-computed-key-negative": "not-reached",
+    "dfb-taint-python-same-map-computed-key-positive": "not-reached",
+    "dfb-taint-python-same-map-constant-keys-negative": "not-reached",
+    "dfb-taint-python-same-map-constant-keys-positive": "reached",
+    "dfb-taint-python-same-map-escaping-callee-negative": "not-reached",
+    "dfb-taint-python-same-map-escaping-callee-positive": "reached"
+   },
+   "kind": "kernel",
+   "language": "python",
+   "metrics": {
+    "coverage": 0.9880952380952381,
+    "decided": 83,
+    "precision": 0.7857142857142857,
+    "recall": 0.7857142857142857
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "codeql",
+   "tool_version": "2.27.2",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 452.8519283750029,
+   "wall_s": 457.502
+  },
+  "codeql-python-modeling": {
+   "all": {
+    "TN": 12,
+    "TP": 12,
+    "n": 24
+   },
+   "case_ms_median": 4960.5,
+   "case_ms_sum": 127649,
+   "core": {
+    "TN": 12,
+    "TP": 12,
+    "n": 24
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 24,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "modeling",
+   "language": "python",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 24,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 24,
+   "status": "measured",
+   "tool": "codeql",
+   "tool_version": "2.27.2",
+   "v092_timing_cases": 24,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 172.6388139160008,
+   "wall_s": 129.081
+  },
+  "codeql-python-native": {
+   "all": null,
+   "case_ms_median": null,
+   "case_ms_sum": null,
+   "core": null,
+   "core_metrics": null,
+   "exit": 0,
+   "flip_cases": null,
+   "flips_vs_v092": null,
+   "gap": null,
+   "gap_cases": null,
+   "kind": "native",
+   "language": "python",
+   "metrics": null,
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": null,
+   "status": "pending",
+   "tool": "codeql",
+   "tool_version": "2.27.2",
+   "v092_timing_cases": 12,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 59.8174114579997,
+   "wall_s": 32.878
+  },
+  "codeql-ruby-kernel": {
+   "all": null,
+   "case_ms_median": null,
+   "case_ms_sum": null,
+   "core": null,
+   "core_metrics": null,
+   "exit": 0,
+   "flip_cases": null,
+   "flips_vs_v092": null,
+   "gap": null,
+   "gap_cases": null,
+   "kind": "kernel",
+   "language": "ruby",
+   "metrics": null,
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": null,
+   "status": "pending",
+   "tool": "codeql",
+   "tool_version": "2.27.2",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 399.9231875410005,
+   "wall_s": 471.868
+  },
+  "codeql-rust-kernel": {
+   "all": null,
+   "case_ms_median": null,
+   "case_ms_sum": null,
+   "core": null,
+   "core_metrics": null,
+   "exit": 0,
+   "flip_cases": null,
+   "flips_vs_v092": null,
+   "gap": null,
+   "gap_cases": null,
+   "kind": "kernel",
+   "language": "rust",
+   "metrics": null,
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": null,
+   "status": "pending",
+   "tool": "codeql",
+   "tool_version": "2.27.2",
+   "v092_timing_cases": 64,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 438.7478540000011,
+   "wall_s": 1887.193
+  },
+  "codeql-typescript-kernel": {
+   "all": null,
+   "case_ms_median": null,
+   "case_ms_sum": null,
+   "core": null,
+   "core_metrics": null,
+   "exit": 0,
+   "flip_cases": null,
+   "flips_vs_v092": null,
+   "gap": null,
+   "gap_cases": null,
+   "kind": "kernel",
+   "language": "typescript",
+   "metrics": null,
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": null,
+   "status": "pending",
+   "tool": "codeql",
+   "tool_version": "2.27.2",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 643.7220041249966,
+   "wall_s": 336.706
+  },
+  "flowdroid-java-kernel": {
+   "all": {
+    "FN": 5,
+    "FP": 4,
+    "TN": 31,
+    "TP": 30,
+    "n": 70
+   },
+   "case_ms_median": 1409.0,
+   "case_ms_sum": 98722,
+   "core": {
+    "FN": 5,
+    "FP": 4,
+    "TN": 31,
+    "TP": 30,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 0.8823529411764706,
+    "recall": 0.8571428571428571
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "kernel",
+   "language": "java",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 0.8823529411764706,
+    "recall": 0.8571428571428571
+   },
+   "population": "v0.9.0",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "flowdroid",
+   "tool_version": "2.15.1",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 120.92788412499976,
+   "wall_s": 100.429
+  },
+  "flowdroid-java-modeling": {
+   "all": {
+    "TN": 7,
+    "TP": 7,
+    "n": 24,
+    "unsupported": 10
+   },
+   "case_ms_median": 1244.5,
+   "case_ms_sum": 17686,
+   "core": {
+    "TN": 7,
+    "TP": 7,
+    "n": 24,
+    "unsupported": 10
+   },
+   "core_metrics": {
+    "coverage": 0.5833333333333334,
+    "decided": 14,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "modeling",
+   "language": "java",
+   "metrics": {
+    "coverage": 0.5833333333333334,
+    "decided": 14,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 24,
+   "status": "measured",
+   "tool": "flowdroid",
+   "tool_version": "2.15.1",
+   "v092_timing_cases": 24,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 36.52546383400477,
+   "wall_s": 19.006
+  },
+  "flowdroid-java-native": {
+   "all": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 0,
+   "core": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "core_metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "native",
+   "language": "java",
+   "metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 12,
+   "status": "measured",
+   "tool": "flowdroid",
+   "tool_version": "2.15.1",
+   "v092_timing_cases": 12,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 25.314171707999776,
+   "wall_s": 1.229
+  },
+  "flowdroid-kotlin-kernel": {
+   "all": {
+    "FN": 4,
+    "FP": 5,
+    "TN": 30,
+    "TP": 31,
+    "n": 70
+   },
+   "case_ms_median": 6734.5,
+   "case_ms_sum": 474005,
+   "core": {
+    "FN": 4,
+    "FP": 5,
+    "TN": 30,
+    "TP": 31,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 0.8611111111111112,
+    "recall": 0.8857142857142857
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "kernel",
+   "language": "kotlin",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 0.8611111111111112,
+    "recall": 0.8857142857142857
+   },
+   "population": "v0.9.0",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "flowdroid",
+   "tool_version": "2.15.1",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 536.2140559159961,
+   "wall_s": 475.425
+  },
+  "infer-c-kernel": {
+   "all": {
+    "FN": 9,
+    "FP": 3,
+    "TN": 29,
+    "TP": 23,
+    "n": 64
+   },
+   "case_ms_median": 269.0,
+   "case_ms_sum": 17774,
+   "core": {
+    "FN": 8,
+    "FP": 1,
+    "TN": 27,
+    "TP": 20,
+    "n": 56
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 56,
+    "precision": 0.9523809523809523,
+    "recall": 0.7142857142857143
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FN": 1,
+    "FP": 2,
+    "TN": 2,
+    "TP": 3,
+    "n": 8
+   },
+   "gap_cases": {
+    "dfb-taint-c-constant-string-selector-negative": "reached",
+    "dfb-taint-c-constant-string-selector-positive": "reached",
+    "dfb-taint-c-folded-local-constant-conditional-expression-negative": "not-reached",
+    "dfb-taint-c-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-c-folded-local-constant-if-negative": "not-reached",
+    "dfb-taint-c-folded-local-constant-if-positive": "reached",
+    "dfb-taint-c-list-removal-index-shift-negative": "reached",
+    "dfb-taint-c-list-removal-index-shift-positive": "not-reached"
+   },
+   "kind": "kernel",
+   "language": "c",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 64,
+    "precision": 0.8846153846153846,
+    "recall": 0.71875
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 56,
+   "status": "measured",
+   "tool": "infer",
+   "tool_version": "v1.3.0",
+   "v092_timing_cases": 56,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 40.46518704199843,
+   "wall_s": 19.265
+  },
+  "infer-cpp-kernel": {
+   "all": {
+    "FN": 19,
+    "FP": 1,
+    "TN": 40,
+    "TP": 22,
+    "n": 82
+   },
+   "case_ms_median": 272.5,
+   "case_ms_sum": 60569,
+   "core": {
+    "FN": 15,
+    "TN": 34,
+    "TP": 19,
+    "n": 68
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 68,
+    "precision": 1.0,
+    "recall": 0.5588235294117647
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FN": 4,
+    "FP": 1,
+    "TN": 6,
+    "TP": 3,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-cpp-constant-string-selector-negative": "reached",
+    "dfb-taint-cpp-constant-string-selector-positive": "reached",
+    "dfb-taint-cpp-folded-local-constant-conditional-expression-negative": "not-reached",
+    "dfb-taint-cpp-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-cpp-folded-local-constant-if-negative": "not-reached",
+    "dfb-taint-cpp-folded-local-constant-if-positive": "reached",
+    "dfb-taint-cpp-list-removal-index-shift-negative": "not-reached",
+    "dfb-taint-cpp-list-removal-index-shift-positive": "not-reached",
+    "dfb-taint-cpp-same-map-computed-key-negative": "not-reached",
+    "dfb-taint-cpp-same-map-computed-key-positive": "not-reached",
+    "dfb-taint-cpp-same-map-constant-keys-negative": "not-reached",
+    "dfb-taint-cpp-same-map-constant-keys-positive": "not-reached",
+    "dfb-taint-cpp-same-map-escaping-callee-negative": "not-reached",
+    "dfb-taint-cpp-same-map-escaping-callee-positive": "not-reached"
+   },
+   "kind": "kernel",
+   "language": "cpp",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 82,
+    "precision": 0.9565217391304348,
+    "recall": 0.5365853658536586
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 68,
+   "status": "measured",
+   "tool": "infer",
+   "tool_version": "v1.3.0",
+   "v092_timing_cases": 68,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 76.00980287499988,
+   "wall_s": 61.974
+  },
+  "infer-java-kernel": {
+   "all": {
+    "FN": 13,
+    "TN": 35,
+    "TP": 22,
+    "n": 70
+   },
+   "case_ms_median": 3284.0,
+   "case_ms_sum": 230664,
+   "core": {
+    "FN": 13,
+    "TN": 35,
+    "TP": 22,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 1.0,
+    "recall": 0.6285714285714286
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "kernel",
+   "language": "java",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 1.0,
+    "recall": 0.6285714285714286
+   },
+   "population": "v0.9.0",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "infer",
+   "tool_version": "v1.3.0",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 289.3697637080004,
+   "wall_s": 232.419
+  },
+  "infer-java-modeling": {
+   "all": {
+    "TN": 5,
+    "TP": 5,
+    "n": 24,
+    "unsupported": 14
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 33330,
+   "core": {
+    "TN": 5,
+    "TP": 5,
+    "n": 24,
+    "unsupported": 14
+   },
+   "core_metrics": {
+    "coverage": 0.4166666666666667,
+    "decided": 10,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "modeling",
+   "language": "java",
+   "metrics": {
+    "coverage": 0.4166666666666667,
+    "decided": 10,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 24,
+   "status": "measured",
+   "tool": "infer",
+   "tool_version": "v1.3.0",
+   "v092_timing_cases": 24,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 64.84438329200202,
+   "wall_s": 34.675
+  },
+  "infer-java-native": {
+   "all": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 0,
+   "core": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "core_metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "native",
+   "language": "java",
+   "metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 12,
+   "status": "measured",
+   "tool": "infer",
+   "tool_version": "v1.3.0",
+   "v092_timing_cases": 12,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 25.468493291002233,
+   "wall_s": 1.277
+  },
+  "joern-java-kernel": {
+   "all": {
+    "FN": 8,
+    "FP": 12,
+    "TN": 30,
+    "TP": 34,
+    "n": 84
+   },
+   "case_ms_median": 7769.5,
+   "case_ms_sum": 655522,
+   "core": {
+    "FN": 8,
+    "FP": 5,
+    "TN": 30,
+    "TP": 27,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 0.84375,
+    "recall": 0.7714285714285715
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 7,
+    "TP": 7,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-java-constant-string-selector-negative": "reached",
+    "dfb-taint-java-constant-string-selector-positive": "reached",
+    "dfb-taint-java-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-java-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-java-folded-local-constant-if-negative": "reached",
+    "dfb-taint-java-folded-local-constant-if-positive": "reached",
+    "dfb-taint-java-list-removal-index-shift-negative": "reached",
+    "dfb-taint-java-list-removal-index-shift-positive": "reached",
+    "dfb-taint-java-same-map-computed-key-negative": "reached",
+    "dfb-taint-java-same-map-computed-key-positive": "reached",
+    "dfb-taint-java-same-map-constant-keys-negative": "reached",
+    "dfb-taint-java-same-map-constant-keys-positive": "reached",
+    "dfb-taint-java-same-map-escaping-callee-negative": "reached",
+    "dfb-taint-java-same-map-escaping-callee-positive": "reached"
+   },
+   "kind": "kernel",
+   "language": "java",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 84,
+    "precision": 0.7391304347826086,
+    "recall": 0.8095238095238095
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "joern",
+   "tool_version": "4.0.660",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 612.5508388750004,
+   "wall_s": 660.568
+  },
+  "joern-java-modeling": {
+   "all": {
+    "FN": 2,
+    "TN": 8,
+    "TP": 6,
+    "n": 24,
+    "unsupported": 8
+   },
+   "case_ms_median": 7761.0,
+   "case_ms_sum": 125084,
+   "core": {
+    "FN": 2,
+    "TN": 8,
+    "TP": 6,
+    "n": 24,
+    "unsupported": 8
+   },
+   "core_metrics": {
+    "coverage": 0.6666666666666666,
+    "decided": 16,
+    "precision": 1.0,
+    "recall": 0.75
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "modeling",
+   "language": "java",
+   "metrics": {
+    "coverage": 0.6666666666666666,
+    "decided": 16,
+    "precision": 1.0,
+    "recall": 0.75
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 24,
+   "status": "measured",
+   "tool": "joern",
+   "tool_version": "4.0.660",
+   "v092_timing_cases": 24,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 155.53069304100063,
+   "wall_s": 129.121
+  },
+  "joern-java-native": {
+   "all": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 0,
+   "core": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "core_metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "native",
+   "language": "java",
+   "metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 12,
+   "status": "measured",
+   "tool": "joern",
+   "tool_version": "4.0.660",
+   "v092_timing_cases": 12,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 25.494563708001806,
+   "wall_s": 3.869
+  },
+  "joern-javascript-kernel": {
+   "all": {
+    "FN": 9,
+    "FP": 13,
+    "TN": 29,
+    "TP": 33,
+    "n": 84
+   },
+   "case_ms_median": 3679.0,
+   "case_ms_sum": 312636,
+   "core": {
+    "FN": 9,
+    "FP": 6,
+    "TN": 29,
+    "TP": 26,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 0.8125,
+    "recall": 0.7428571428571429
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 7,
+    "TP": 7,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-javascript-constant-string-selector-negative": "reached",
+    "dfb-taint-javascript-constant-string-selector-positive": "reached",
+    "dfb-taint-javascript-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-javascript-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-javascript-folded-local-constant-if-negative": "reached",
+    "dfb-taint-javascript-folded-local-constant-if-positive": "reached",
+    "dfb-taint-javascript-list-removal-index-shift-negative": "reached",
+    "dfb-taint-javascript-list-removal-index-shift-positive": "reached",
+    "dfb-taint-javascript-same-map-computed-key-negative": "reached",
+    "dfb-taint-javascript-same-map-computed-key-positive": "reached",
+    "dfb-taint-javascript-same-map-constant-keys-negative": "reached",
+    "dfb-taint-javascript-same-map-constant-keys-positive": "reached",
+    "dfb-taint-javascript-same-map-escaping-callee-negative": "reached",
+    "dfb-taint-javascript-same-map-escaping-callee-positive": "reached"
+   },
+   "kind": "kernel",
+   "language": "javascript",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 84,
+    "precision": 0.717391304347826,
+    "recall": 0.7857142857142857
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "joern",
+   "tool_version": "4.0.660",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 316.7796530420019,
+   "wall_s": 316.52
+  },
+  "joern-javascript-modeling": {
+   "all": {
+    "FN": 2,
+    "TN": 8,
+    "TP": 6,
+    "n": 24,
+    "unsupported": 8
+   },
+   "case_ms_median": 3738.5,
+   "case_ms_sum": 60336,
+   "core": {
+    "FN": 2,
+    "TN": 8,
+    "TP": 6,
+    "n": 24,
+    "unsupported": 8
+   },
+   "core_metrics": {
+    "coverage": 0.6666666666666666,
+    "decided": 16,
+    "precision": 1.0,
+    "recall": 0.75
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "modeling",
+   "language": "javascript",
+   "metrics": {
+    "coverage": 0.6666666666666666,
+    "decided": 16,
+    "precision": 1.0,
+    "recall": 0.75
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 24,
+   "status": "measured",
+   "tool": "joern",
+   "tool_version": "4.0.660",
+   "v092_timing_cases": 24,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 90.35788270799821,
+   "wall_s": 64.165
+  },
+  "joern-javascript-native": {
+   "all": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 0,
+   "core": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "core_metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "native",
+   "language": "javascript",
+   "metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 12,
+   "status": "measured",
+   "tool": "joern",
+   "tool_version": "4.0.660",
+   "v092_timing_cases": 12,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 25.079531415998645,
+   "wall_s": 3.891
+  },
+  "joern-php-kernel": {
+   "all": {
+    "FN": 9,
+    "FP": 8,
+    "TN": 34,
+    "TP": 33,
+    "n": 84
+   },
+   "case_ms_median": 3619.5,
+   "case_ms_sum": 305123,
+   "core": {
+    "FN": 8,
+    "FP": 4,
+    "TN": 31,
+    "TP": 27,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 0.8709677419354839,
+    "recall": 0.7714285714285715
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FN": 1,
+    "FP": 4,
+    "TN": 3,
+    "TP": 6,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-php-constant-string-selector-negative": "not-reached",
+    "dfb-taint-php-constant-string-selector-positive": "reached",
+    "dfb-taint-php-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-php-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-php-folded-local-constant-if-negative": "reached",
+    "dfb-taint-php-folded-local-constant-if-positive": "reached",
+    "dfb-taint-php-list-removal-index-shift-negative": "reached",
+    "dfb-taint-php-list-removal-index-shift-positive": "reached",
+    "dfb-taint-php-same-map-computed-key-negative": "not-reached",
+    "dfb-taint-php-same-map-computed-key-positive": "not-reached",
+    "dfb-taint-php-same-map-constant-keys-negative": "not-reached",
+    "dfb-taint-php-same-map-constant-keys-positive": "reached",
+    "dfb-taint-php-same-map-escaping-callee-negative": "reached",
+    "dfb-taint-php-same-map-escaping-callee-positive": "reached"
+   },
+   "kind": "kernel",
+   "language": "php",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 84,
+    "precision": 0.8048780487804879,
+    "recall": 0.7857142857142857
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "joern",
+   "tool_version": "4.0.660",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 320.84226883299993,
+   "wall_s": 309.026
+  },
+  "joern-python-kernel": {
+   "all": {
+    "FN": 10,
+    "FP": 8,
+    "TN": 34,
+    "TP": 32,
+    "n": 84
+   },
+   "case_ms_median": 3439.0,
+   "case_ms_sum": 289731,
+   "core": {
+    "FN": 9,
+    "FP": 3,
+    "TN": 32,
+    "TP": 26,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 0.896551724137931,
+    "recall": 0.7428571428571429
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FN": 1,
+    "FP": 5,
+    "TN": 2,
+    "TP": 6,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-python-constant-string-selector-negative": "reached",
+    "dfb-taint-python-constant-string-selector-positive": "reached",
+    "dfb-taint-python-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-python-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-python-folded-local-constant-if-negative": "reached",
+    "dfb-taint-python-folded-local-constant-if-positive": "reached",
+    "dfb-taint-python-list-removal-index-shift-negative": "reached",
+    "dfb-taint-python-list-removal-index-shift-positive": "reached",
+    "dfb-taint-python-same-map-computed-key-negative": "not-reached",
+    "dfb-taint-python-same-map-computed-key-positive": "not-reached",
+    "dfb-taint-python-same-map-constant-keys-negative": "not-reached",
+    "dfb-taint-python-same-map-constant-keys-positive": "reached",
+    "dfb-taint-python-same-map-escaping-callee-negative": "reached",
+    "dfb-taint-python-same-map-escaping-callee-positive": "reached"
+   },
+   "kind": "kernel",
+   "language": "python",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 84,
+    "precision": 0.8,
+    "recall": 0.7619047619047619
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "joern",
+   "tool_version": "4.0.660",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 305.38692437500004,
+   "wall_s": 293.696
+  },
+  "joern-python-modeling": {
+   "all": {
+    "FN": 2,
+    "TN": 8,
+    "TP": 6,
+    "n": 24,
+    "unsupported": 8
+   },
+   "case_ms_median": 3469.0,
+   "case_ms_sum": 55783,
+   "core": {
+    "FN": 2,
+    "TN": 8,
+    "TP": 6,
+    "n": 24,
+    "unsupported": 8
+   },
+   "core_metrics": {
+    "coverage": 0.6666666666666666,
+    "decided": 16,
+    "precision": 1.0,
+    "recall": 0.75
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "modeling",
+   "language": "python",
+   "metrics": {
+    "coverage": 0.6666666666666666,
+    "decided": 16,
+    "precision": 1.0,
+    "recall": 0.75
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 24,
+   "status": "measured",
+   "tool": "joern",
+   "tool_version": "4.0.660",
+   "v092_timing_cases": 24,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 92.94048762500006,
+   "wall_s": 59.627
+  },
+  "joern-python-native": {
+   "all": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 0,
+   "core": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "core_metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "native",
+   "language": "python",
+   "metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 12,
+   "status": "measured",
+   "tool": "joern",
+   "tool_version": "4.0.660",
+   "v092_timing_cases": 12,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 35.93044387500049,
+   "wall_s": 3.863
+  },
+  "joern-ruby-kernel": {
+   "all": {
+    "FN": 13,
+    "FP": 18,
+    "TN": 24,
+    "TP": 29,
+    "n": 84
+   },
+   "case_ms_median": 5138.5,
+   "case_ms_sum": 436487,
+   "core": {
+    "FN": 12,
+    "FP": 12,
+    "TN": 23,
+    "TP": 23,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 0.6571428571428571,
+    "recall": 0.6571428571428571
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FN": 1,
+    "FP": 6,
+    "TN": 1,
+    "TP": 6,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-ruby-constant-string-selector-negative": "reached",
+    "dfb-taint-ruby-constant-string-selector-positive": "reached",
+    "dfb-taint-ruby-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-ruby-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-ruby-folded-local-constant-if-negative": "reached",
+    "dfb-taint-ruby-folded-local-constant-if-positive": "reached",
+    "dfb-taint-ruby-list-removal-index-shift-negative": "reached",
+    "dfb-taint-ruby-list-removal-index-shift-positive": "reached",
+    "dfb-taint-ruby-same-map-computed-key-negative": "reached",
+    "dfb-taint-ruby-same-map-computed-key-positive": "reached",
+    "dfb-taint-ruby-same-map-constant-keys-negative": "reached",
+    "dfb-taint-ruby-same-map-constant-keys-positive": "reached",
+    "dfb-taint-ruby-same-map-escaping-callee-negative": "not-reached",
+    "dfb-taint-ruby-same-map-escaping-callee-positive": "not-reached"
+   },
+   "kind": "kernel",
+   "language": "ruby",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 84,
+    "precision": 0.6170212765957447,
+    "recall": 0.6904761904761905
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "joern",
+   "tool_version": "4.0.660",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 461.0322914999997,
+   "wall_s": 440.533
+  },
+  "joern-rust-kernel": {
+   "all": {
+    "FN": 12,
+    "FP": 5,
+    "TN": 30,
+    "TP": 23,
+    "inconclusive": 6,
+    "n": 76
+   },
+   "case_ms_median": 4910.0,
+   "case_ms_sum": 344420,
+   "core": {
+    "FN": 10,
+    "FP": 3,
+    "TN": 28,
+    "TP": 21,
+    "n": 62
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 62,
+    "precision": 0.875,
+    "recall": 0.6774193548387096
+   },
+   "exit": 0,
+   "flip_cases": [
+    [
+     "dfb-taint-rust-alias-propagation-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-alias-propagation-positive",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-anonymous-implementation-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-anonymous-implementation-positive",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-argument-position-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-argument-position-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-array-element-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-array-element-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-branch-join-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-branch-join-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-call-context-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-call-context-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-callback-registration-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-callback-registration-positive",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-closure-capture-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-closure-capture-positive",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-computed-property-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-computed-property-positive",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-context-pair-depth2-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-context-pair-depth2-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-deep-relay-chain-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-deep-relay-chain-positive",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-direct-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-direct-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-dispatch-table-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-dispatch-table-positive",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-element-object-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-element-object-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-expression-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-expression-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-function-field-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-function-field-positive",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-infeasible-branch-negative",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-infeasible-branch-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-local-chain-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-local-chain-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-local-overwrite-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-local-overwrite-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-loop-carried-negative",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-loop-carried-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-map-iteration-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-map-iteration-positive",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-mutual-recursive-transform-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-mutual-recursive-transform-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-nested-access-path-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-nested-access-path-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-object-separation-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-object-separation-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-recursive-callback-transform-negative",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-recursive-callback-transform-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-recursive-carry-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-recursive-carry-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-recursive-heap-unwind-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-recursive-heap-unwind-positive",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-recursive-payload-transform-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-recursive-payload-transform-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-return-relay-one-hop-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-return-relay-one-hop-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-return-relay-two-hop-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-return-relay-two-hop-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-rust-same-object-field-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-rust-same-object-field-positive",
+     "inconclusive",
+     "reached"
+    ]
+   ],
+   "flips_vs_v092": {
+    "inconclusive->not-reached": 38,
+    "inconclusive->reached": 24
+   },
+   "gap": {
+    "FN": 2,
+    "FP": 2,
+    "TN": 2,
+    "TP": 2,
+    "inconclusive": 6,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-rust-constant-string-selector-negative": "not-reached",
+    "dfb-taint-rust-constant-string-selector-positive": "not-reached",
+    "dfb-taint-rust-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-rust-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-rust-folded-local-constant-if-negative": "reached",
+    "dfb-taint-rust-folded-local-constant-if-positive": "reached",
+    "dfb-taint-rust-list-removal-index-shift-negative": "not-reached",
+    "dfb-taint-rust-list-removal-index-shift-positive": "not-reached",
+    "dfb-taint-rust-same-map-computed-key-negative": "inconclusive",
+    "dfb-taint-rust-same-map-computed-key-positive": "inconclusive",
+    "dfb-taint-rust-same-map-constant-keys-negative": "inconclusive",
+    "dfb-taint-rust-same-map-constant-keys-positive": "inconclusive",
+    "dfb-taint-rust-same-map-escaping-callee-negative": "inconclusive",
+    "dfb-taint-rust-same-map-escaping-callee-positive": "inconclusive"
+   },
+   "kind": "kernel",
+   "language": "rust",
+   "metrics": {
+    "coverage": 0.9210526315789473,
+    "decided": 70,
+    "precision": 0.8214285714285714,
+    "recall": 0.6571428571428571
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 62,
+   "status": "measured",
+   "tool": "joern",
+   "tool_version": "4.0.660",
+   "v092_timing_cases": null,
+   "v092_timing_quiet_certified": null,
+   "v092_timing_wall_s": null,
+   "wall_s": 348.74
+  },
+  "opentaint-java-kernel": {
+   "all": {
+    "FN": 4,
+    "FP": 5,
+    "TN": 30,
+    "TP": 31,
+    "n": 70
+   },
+   "case_ms_median": 3889.5,
+   "case_ms_sum": 274630,
+   "core": {
+    "FN": 4,
+    "FP": 5,
+    "TN": 30,
+    "TP": 31,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 0.8611111111111112,
+    "recall": 0.8857142857142857
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "kernel",
+   "language": "java",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 0.8611111111111112,
+    "recall": 0.8857142857142857
+   },
+   "population": "v0.9.0",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "opentaint",
+   "tool_version": "v0.4.6",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 310.18739512499997,
+   "wall_s": 276.448
+  },
+  "opentaint-java-modeling": {
+   "all": {
+    "TN": 6,
+    "TP": 6,
+    "n": 24,
+    "unsupported": 12
+   },
+   "case_ms_median": 1862.5,
+   "case_ms_sum": 46046,
+   "core": {
+    "TN": 6,
+    "TP": 6,
+    "n": 24,
+    "unsupported": 12
+   },
+   "core_metrics": {
+    "coverage": 0.5,
+    "decided": 12,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "modeling",
+   "language": "java",
+   "metrics": {
+    "coverage": 0.5,
+    "decided": 12,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 24,
+   "status": "measured",
+   "tool": "opentaint",
+   "tool_version": "v0.4.6",
+   "v092_timing_cases": 24,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 84.49688512500006,
+   "wall_s": 47.355
+  },
+  "opentaint-java-native": {
+   "all": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 0,
+   "core": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "core_metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "native",
+   "language": "java",
+   "metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 12,
+   "status": "measured",
+   "tool": "opentaint",
+   "tool_version": "v0.4.6",
+   "v092_timing_cases": 12,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 43.67584979200001,
+   "wall_s": 1.22
+  },
+  "opentaint-kotlin-kernel": {
+   "all": {
+    "FN": 4,
+    "FP": 6,
+    "TN": 29,
+    "TP": 31,
+    "n": 70
+   },
+   "case_ms_median": 5580.5,
+   "case_ms_sum": 391175,
+   "core": {
+    "FN": 4,
+    "FP": 6,
+    "TN": 29,
+    "TP": 31,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 0.8378378378378378,
+    "recall": 0.8857142857142857
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "kernel",
+   "language": "kotlin",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 0.8378378378378378,
+    "recall": 0.8857142857142857
+   },
+   "population": "v0.9.0",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "opentaint",
+   "tool_version": "v0.4.6",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 450.33890458299993,
+   "wall_s": 392.759
+  },
+  "pysa-python-kernel": {
+   "all": {
+    "FN": 15,
+    "FP": 5,
+    "TN": 37,
+    "TP": 27,
+    "n": 84
+   },
+   "case_ms_median": 2449.0,
+   "case_ms_sum": 206986,
+   "core": {
+    "FN": 13,
+    "FP": 1,
+    "TN": 34,
+    "TP": 22,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 70,
+    "precision": 0.9565217391304348,
+    "recall": 0.6285714285714286
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FN": 2,
+    "FP": 4,
+    "TN": 3,
+    "TP": 5,
+    "n": 14
+   },
+   "gap_cases": {
+    "dfb-taint-python-constant-string-selector-negative": "reached",
+    "dfb-taint-python-constant-string-selector-positive": "reached",
+    "dfb-taint-python-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-python-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-python-folded-local-constant-if-negative": "reached",
+    "dfb-taint-python-folded-local-constant-if-positive": "reached",
+    "dfb-taint-python-list-removal-index-shift-negative": "not-reached",
+    "dfb-taint-python-list-removal-index-shift-positive": "not-reached",
+    "dfb-taint-python-same-map-computed-key-negative": "reached",
+    "dfb-taint-python-same-map-computed-key-positive": "reached",
+    "dfb-taint-python-same-map-constant-keys-negative": "not-reached",
+    "dfb-taint-python-same-map-constant-keys-positive": "reached",
+    "dfb-taint-python-same-map-escaping-callee-negative": "not-reached",
+    "dfb-taint-python-same-map-escaping-callee-positive": "not-reached"
+   },
+   "kind": "kernel",
+   "language": "python",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 84,
+    "precision": 0.84375,
+    "recall": 0.6428571428571429
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "pysa",
+   "tool_version": "0.10.0",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 219.72151108300022,
+   "wall_s": 209.336
+  },
+  "pysa-python-modeling": {
+   "all": {
+    "TN": 10,
+    "TP": 10,
+    "n": 24,
+    "unsupported": 4
+   },
+   "case_ms_median": 2435.5,
+   "case_ms_sum": 48918,
+   "core": {
+    "TN": 10,
+    "TP": 10,
+    "n": 24,
+    "unsupported": 4
+   },
+   "core_metrics": {
+    "coverage": 0.8333333333333334,
+    "decided": 20,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "modeling",
+   "language": "python",
+   "metrics": {
+    "coverage": 0.8333333333333334,
+    "decided": 20,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 24,
+   "status": "measured",
+   "tool": "pysa",
+   "tool_version": "0.10.0",
+   "v092_timing_cases": 24,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 97.86224366600027,
+   "wall_s": 50.564
+  },
+  "pysa-python-native": {
+   "all": {
+    "FN": 6,
+    "TN": 6,
+    "n": 12
+   },
+   "case_ms_median": 2517.5,
+   "case_ms_sum": 30191,
+   "core": {
+    "FN": 6,
+    "TN": 6,
+    "n": 12
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 12,
+    "precision": null,
+    "recall": 0.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "native",
+   "language": "python",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 12,
+    "precision": null,
+    "recall": 0.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 12,
+   "status": "measured",
+   "tool": "pysa",
+   "tool_version": "0.10.0",
+   "v092_timing_cases": 12,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 81.16202429199984,
+   "wall_s": 31.804
+  },
+  "semgrep-c-kernel": {
+   "all": {
+    "FP": 5,
+    "TN": 5,
+    "TP": 10,
+    "n": 64,
+    "unsupported": 44
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 17021,
+   "core": {
+    "FP": 2,
+    "TN": 5,
+    "TP": 7,
+    "n": 56,
+    "unsupported": 42
+   },
+   "core_metrics": {
+    "coverage": 0.25,
+    "decided": 14,
+    "precision": 0.7777777777777778,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 3,
+    "TP": 3,
+    "n": 8,
+    "unsupported": 2
+   },
+   "gap_cases": {
+    "dfb-taint-c-constant-string-selector-negative": "reached",
+    "dfb-taint-c-constant-string-selector-positive": "reached",
+    "dfb-taint-c-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-c-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-c-folded-local-constant-if-negative": "reached",
+    "dfb-taint-c-folded-local-constant-if-positive": "reached",
+    "dfb-taint-c-list-removal-index-shift-negative": "unsupported",
+    "dfb-taint-c-list-removal-index-shift-positive": "unsupported"
+   },
+   "kind": "kernel",
+   "language": "c",
+   "metrics": {
+    "coverage": 0.3125,
+    "decided": 20,
+    "precision": 0.6666666666666666,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 56,
+   "status": "measured",
+   "tool": "semgrep",
+   "tool_version": "1.181.0",
+   "v092_timing_cases": 56,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 63.24218225000004,
+   "wall_s": 19.004
+  },
+  "semgrep-cpp-kernel": {
+   "all": {
+    "FP": 5,
+    "TN": 5,
+    "TP": 10,
+    "n": 82,
+    "unsupported": 62
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 16735,
+   "core": {
+    "FP": 2,
+    "TN": 5,
+    "TP": 7,
+    "n": 68,
+    "unsupported": 54
+   },
+   "core_metrics": {
+    "coverage": 0.20588235294117646,
+    "decided": 14,
+    "precision": 0.7777777777777778,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 3,
+    "TP": 3,
+    "n": 14,
+    "unsupported": 8
+   },
+   "gap_cases": {
+    "dfb-taint-cpp-constant-string-selector-negative": "reached",
+    "dfb-taint-cpp-constant-string-selector-positive": "reached",
+    "dfb-taint-cpp-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-cpp-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-cpp-folded-local-constant-if-negative": "reached",
+    "dfb-taint-cpp-folded-local-constant-if-positive": "reached",
+    "dfb-taint-cpp-list-removal-index-shift-negative": "unsupported",
+    "dfb-taint-cpp-list-removal-index-shift-positive": "unsupported",
+    "dfb-taint-cpp-same-map-computed-key-negative": "unsupported",
+    "dfb-taint-cpp-same-map-computed-key-positive": "unsupported",
+    "dfb-taint-cpp-same-map-constant-keys-negative": "unsupported",
+    "dfb-taint-cpp-same-map-constant-keys-positive": "unsupported",
+    "dfb-taint-cpp-same-map-escaping-callee-negative": "unsupported",
+    "dfb-taint-cpp-same-map-escaping-callee-positive": "unsupported"
+   },
+   "kind": "kernel",
+   "language": "cpp",
+   "metrics": {
+    "coverage": 0.24390243902439024,
+    "decided": 20,
+    "precision": 0.6666666666666666,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 68,
+   "status": "measured",
+   "tool": "semgrep",
+   "tool_version": "1.181.0",
+   "v092_timing_cases": 68,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 62.53467633299988,
+   "wall_s": 18.356
+  },
+  "semgrep-go-kernel": {
+   "all": {
+    "FP": 4,
+    "TN": 5,
+    "TP": 9,
+    "n": 82,
+    "unsupported": 64
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 15015,
+   "core": {
+    "FP": 2,
+    "TN": 5,
+    "TP": 7,
+    "n": 70,
+    "unsupported": 56
+   },
+   "core_metrics": {
+    "coverage": 0.2,
+    "decided": 14,
+    "precision": 0.7777777777777778,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 2,
+    "TP": 2,
+    "n": 12,
+    "unsupported": 8
+   },
+   "gap_cases": {
+    "dfb-taint-go-constant-string-selector-negative": "reached",
+    "dfb-taint-go-constant-string-selector-positive": "reached",
+    "dfb-taint-go-folded-local-constant-if-negative": "reached",
+    "dfb-taint-go-folded-local-constant-if-positive": "reached",
+    "dfb-taint-go-list-removal-index-shift-negative": "unsupported",
+    "dfb-taint-go-list-removal-index-shift-positive": "unsupported",
+    "dfb-taint-go-same-map-computed-key-negative": "unsupported",
+    "dfb-taint-go-same-map-computed-key-positive": "unsupported",
+    "dfb-taint-go-same-map-constant-keys-negative": "unsupported",
+    "dfb-taint-go-same-map-constant-keys-positive": "unsupported",
+    "dfb-taint-go-same-map-escaping-callee-negative": "unsupported",
+    "dfb-taint-go-same-map-escaping-callee-positive": "unsupported"
+   },
+   "kind": "kernel",
+   "language": "go",
+   "metrics": {
+    "coverage": 0.21951219512195122,
+    "decided": 18,
+    "precision": 0.6923076923076923,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "semgrep",
+   "tool_version": "1.181.0",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 62.54694599999948,
+   "wall_s": 16.652
+  },
+  "semgrep-java-kernel": {
+   "all": {
+    "FP": 5,
+    "TN": 5,
+    "TP": 10,
+    "n": 84,
+    "unsupported": 64
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 16747,
+   "core": {
+    "FP": 2,
+    "TN": 5,
+    "TP": 7,
+    "n": 70,
+    "unsupported": 56
+   },
+   "core_metrics": {
+    "coverage": 0.2,
+    "decided": 14,
+    "precision": 0.7777777777777778,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 3,
+    "TP": 3,
+    "n": 14,
+    "unsupported": 8
+   },
+   "gap_cases": {
+    "dfb-taint-java-constant-string-selector-negative": "reached",
+    "dfb-taint-java-constant-string-selector-positive": "reached",
+    "dfb-taint-java-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-java-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-java-folded-local-constant-if-negative": "reached",
+    "dfb-taint-java-folded-local-constant-if-positive": "reached",
+    "dfb-taint-java-list-removal-index-shift-negative": "unsupported",
+    "dfb-taint-java-list-removal-index-shift-positive": "unsupported",
+    "dfb-taint-java-same-map-computed-key-negative": "unsupported",
+    "dfb-taint-java-same-map-computed-key-positive": "unsupported",
+    "dfb-taint-java-same-map-constant-keys-negative": "unsupported",
+    "dfb-taint-java-same-map-constant-keys-positive": "unsupported",
+    "dfb-taint-java-same-map-escaping-callee-negative": "unsupported",
+    "dfb-taint-java-same-map-escaping-callee-positive": "unsupported"
+   },
+   "kind": "kernel",
+   "language": "java",
+   "metrics": {
+    "coverage": 0.23809523809523808,
+    "decided": 20,
+    "precision": 0.6666666666666666,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "semgrep",
+   "tool_version": "1.181.0",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 57.38980312500007,
+   "wall_s": 19.073
+  },
+  "semgrep-java-modeling": {
+   "all": {
+    "TN": 5,
+    "TP": 5,
+    "n": 24,
+    "unsupported": 14
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 8320,
+   "core": {
+    "TN": 5,
+    "TP": 5,
+    "n": 24,
+    "unsupported": 14
+   },
+   "core_metrics": {
+    "coverage": 0.4166666666666667,
+    "decided": 10,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "modeling",
+   "language": "java",
+   "metrics": {
+    "coverage": 0.4166666666666667,
+    "decided": 10,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 24,
+   "status": "measured",
+   "tool": "semgrep",
+   "tool_version": "1.181.0",
+   "v092_timing_cases": 24,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 62.75673424999968,
+   "wall_s": 9.938
+  },
+  "semgrep-java-native": {
+   "all": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 0,
+   "core": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "core_metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "native",
+   "language": "java",
+   "metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 12,
+   "status": "measured",
+   "tool": "semgrep",
+   "tool_version": "1.181.0",
+   "v092_timing_cases": 12,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 44.00992637499985,
+   "wall_s": 1.583
+  },
+  "semgrep-javascript-kernel": {
+   "all": {
+    "FP": 5,
+    "TN": 5,
+    "TP": 10,
+    "n": 84,
+    "unsupported": 64
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 16465,
+   "core": {
+    "FP": 2,
+    "TN": 5,
+    "TP": 7,
+    "n": 70,
+    "unsupported": 56
+   },
+   "core_metrics": {
+    "coverage": 0.2,
+    "decided": 14,
+    "precision": 0.7777777777777778,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 3,
+    "TP": 3,
+    "n": 14,
+    "unsupported": 8
+   },
+   "gap_cases": {
+    "dfb-taint-javascript-constant-string-selector-negative": "reached",
+    "dfb-taint-javascript-constant-string-selector-positive": "reached",
+    "dfb-taint-javascript-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-javascript-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-javascript-folded-local-constant-if-negative": "reached",
+    "dfb-taint-javascript-folded-local-constant-if-positive": "reached",
+    "dfb-taint-javascript-list-removal-index-shift-negative": "unsupported",
+    "dfb-taint-javascript-list-removal-index-shift-positive": "unsupported",
+    "dfb-taint-javascript-same-map-computed-key-negative": "unsupported",
+    "dfb-taint-javascript-same-map-computed-key-positive": "unsupported",
+    "dfb-taint-javascript-same-map-constant-keys-negative": "unsupported",
+    "dfb-taint-javascript-same-map-constant-keys-positive": "unsupported",
+    "dfb-taint-javascript-same-map-escaping-callee-negative": "unsupported",
+    "dfb-taint-javascript-same-map-escaping-callee-positive": "unsupported"
+   },
+   "kind": "kernel",
+   "language": "javascript",
+   "metrics": {
+    "coverage": 0.23809523809523808,
+    "decided": 20,
+    "precision": 0.6666666666666666,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "semgrep",
+   "tool_version": "1.181.0",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 63.153455499999836,
+   "wall_s": 18.086
+  },
+  "semgrep-javascript-modeling": {
+   "all": {
+    "TN": 5,
+    "TP": 5,
+    "n": 24,
+    "unsupported": 14
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 8286,
+   "core": {
+    "TN": 5,
+    "TP": 5,
+    "n": 24,
+    "unsupported": 14
+   },
+   "core_metrics": {
+    "coverage": 0.4166666666666667,
+    "decided": 10,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "modeling",
+   "language": "javascript",
+   "metrics": {
+    "coverage": 0.4166666666666667,
+    "decided": 10,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 24,
+   "status": "measured",
+   "tool": "semgrep",
+   "tool_version": "1.181.0",
+   "v092_timing_cases": 24,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 62.93226700000014,
+   "wall_s": 9.917
+  },
+  "semgrep-javascript-native": {
+   "all": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 0,
+   "core": {
+    "n": 12,
+    "unsupported": 12
+   },
+   "core_metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "native",
+   "language": "javascript",
+   "metrics": {
+    "coverage": 0.0,
+    "decided": 0,
+    "precision": null,
+    "recall": null
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 12,
+   "status": "measured",
+   "tool": "semgrep",
+   "tool_version": "1.181.0",
+   "v092_timing_cases": 12,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 43.93781662500078,
+   "wall_s": 1.581
+  },
+  "semgrep-kotlin-kernel": {
+   "all": {
+    "FN": 1,
+    "FP": 4,
+    "TN": 6,
+    "TP": 9,
+    "n": 84,
+    "unsupported": 64
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 16545,
+   "core": {
+    "FP": 2,
+    "TN": 5,
+    "TP": 7,
+    "n": 70,
+    "unsupported": 56
+   },
+   "core_metrics": {
+    "coverage": 0.2,
+    "decided": 14,
+    "precision": 0.7777777777777778,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FN": 1,
+    "FP": 2,
+    "TN": 1,
+    "TP": 2,
+    "n": 14,
+    "unsupported": 8
+   },
+   "gap_cases": {
+    "dfb-taint-kotlin-constant-string-selector-negative": "not-reached",
+    "dfb-taint-kotlin-constant-string-selector-positive": "not-reached",
+    "dfb-taint-kotlin-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-kotlin-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-kotlin-folded-local-constant-if-negative": "reached",
+    "dfb-taint-kotlin-folded-local-constant-if-positive": "reached",
+    "dfb-taint-kotlin-list-removal-index-shift-negative": "unsupported",
+    "dfb-taint-kotlin-list-removal-index-shift-positive": "unsupported",
+    "dfb-taint-kotlin-same-map-computed-key-negative": "unsupported",
+    "dfb-taint-kotlin-same-map-computed-key-positive": "unsupported",
+    "dfb-taint-kotlin-same-map-constant-keys-negative": "unsupported",
+    "dfb-taint-kotlin-same-map-constant-keys-positive": "unsupported",
+    "dfb-taint-kotlin-same-map-escaping-callee-negative": "unsupported",
+    "dfb-taint-kotlin-same-map-escaping-callee-positive": "unsupported"
+   },
+   "kind": "kernel",
+   "language": "kotlin",
+   "metrics": {
+    "coverage": 0.23809523809523808,
+    "decided": 20,
+    "precision": 0.6923076923076923,
+    "recall": 0.9
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "semgrep",
+   "tool_version": "1.181.0",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 63.12302587500017,
+   "wall_s": 18.159
+  },
+  "semgrep-php-kernel": {
+   "all": {
+    "FP": 4,
+    "TN": 6,
+    "TP": 10,
+    "n": 84,
+    "unsupported": 64
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 16619,
+   "core": {
+    "FP": 2,
+    "TN": 5,
+    "TP": 7,
+    "n": 70,
+    "unsupported": 56
+   },
+   "core_metrics": {
+    "coverage": 0.2,
+    "decided": 14,
+    "precision": 0.7777777777777778,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 2,
+    "TN": 1,
+    "TP": 3,
+    "n": 14,
+    "unsupported": 8
+   },
+   "gap_cases": {
+    "dfb-taint-php-constant-string-selector-negative": "not-reached",
+    "dfb-taint-php-constant-string-selector-positive": "reached",
+    "dfb-taint-php-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-php-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-php-folded-local-constant-if-negative": "reached",
+    "dfb-taint-php-folded-local-constant-if-positive": "reached",
+    "dfb-taint-php-list-removal-index-shift-negative": "unsupported",
+    "dfb-taint-php-list-removal-index-shift-positive": "unsupported",
+    "dfb-taint-php-same-map-computed-key-negative": "unsupported",
+    "dfb-taint-php-same-map-computed-key-positive": "unsupported",
+    "dfb-taint-php-same-map-constant-keys-negative": "unsupported",
+    "dfb-taint-php-same-map-constant-keys-positive": "unsupported",
+    "dfb-taint-php-same-map-escaping-callee-negative": "unsupported",
+    "dfb-taint-php-same-map-escaping-callee-positive": "unsupported"
+   },
+   "kind": "kernel",
+   "language": "php",
+   "metrics": {
+    "coverage": 0.23809523809523808,
+    "decided": 20,
+    "precision": 0.7142857142857143,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "semgrep",
+   "tool_version": "1.181.0",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 63.16087362500002,
+   "wall_s": 18.268
+  },
+  "semgrep-python-kernel": {
+   "all": {
+    "FP": 5,
+    "TN": 5,
+    "TP": 10,
+    "n": 84,
+    "unsupported": 64
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 16656,
+   "core": {
+    "FP": 2,
+    "TN": 5,
+    "TP": 7,
+    "n": 70,
+    "unsupported": 56
+   },
+   "core_metrics": {
+    "coverage": 0.2,
+    "decided": 14,
+    "precision": 0.7777777777777778,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 3,
+    "TP": 3,
+    "n": 14,
+    "unsupported": 8
+   },
+   "gap_cases": {
+    "dfb-taint-python-constant-string-selector-negative": "reached",
+    "dfb-taint-python-constant-string-selector-positive": "reached",
+    "dfb-taint-python-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-python-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-python-folded-local-constant-if-negative": "reached",
+    "dfb-taint-python-folded-local-constant-if-positive": "reached",
+    "dfb-taint-python-list-removal-index-shift-negative": "unsupported",
+    "dfb-taint-python-list-removal-index-shift-positive": "unsupported",
+    "dfb-taint-python-same-map-computed-key-negative": "unsupported",
+    "dfb-taint-python-same-map-computed-key-positive": "unsupported",
+    "dfb-taint-python-same-map-constant-keys-negative": "unsupported",
+    "dfb-taint-python-same-map-constant-keys-positive": "unsupported",
+    "dfb-taint-python-same-map-escaping-callee-negative": "unsupported",
+    "dfb-taint-python-same-map-escaping-callee-positive": "unsupported"
+   },
+   "kind": "kernel",
+   "language": "python",
+   "metrics": {
+    "coverage": 0.23809523809523808,
+    "decided": 20,
+    "precision": 0.6666666666666666,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "semgrep",
+   "tool_version": "1.181.0",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 63.07005704199946,
+   "wall_s": 18.296
+  },
+  "semgrep-python-modeling": {
+   "all": {
+    "TN": 5,
+    "TP": 5,
+    "n": 24,
+    "unsupported": 14
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 8310,
+   "core": {
+    "TN": 5,
+    "TP": 5,
+    "n": 24,
+    "unsupported": 14
+   },
+   "core_metrics": {
+    "coverage": 0.4166666666666667,
+    "decided": 10,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "modeling",
+   "language": "python",
+   "metrics": {
+    "coverage": 0.4166666666666667,
+    "decided": 10,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 24,
+   "status": "measured",
+   "tool": "semgrep",
+   "tool_version": "1.181.0",
+   "v092_timing_cases": 24,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 62.58290141699945,
+   "wall_s": 9.922
+  },
+  "semgrep-python-native": {
+   "all": {
+    "FP": 4,
+    "TN": 2,
+    "TP": 6,
+    "n": 12
+   },
+   "case_ms_median": 2390.0,
+   "case_ms_sum": 28810,
+   "core": {
+    "FP": 4,
+    "TN": 2,
+    "TP": 6,
+    "n": 12
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "decided": 12,
+    "precision": 0.6,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": null,
+   "gap_cases": {},
+   "kind": "native",
+   "language": "python",
+   "metrics": {
+    "coverage": 1.0,
+    "decided": 12,
+    "precision": 0.6,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 12,
+   "status": "measured",
+   "tool": "semgrep",
+   "tool_version": "1.181.0",
+   "v092_timing_cases": 12,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 73.30693570900075,
+   "wall_s": 30.453
+  },
+  "semgrep-ruby-kernel": {
+   "all": {
+    "FP": 5,
+    "TN": 5,
+    "TP": 10,
+    "n": 84,
+    "unsupported": 64
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 16942,
+   "core": {
+    "FP": 2,
+    "TN": 5,
+    "TP": 7,
+    "n": 70,
+    "unsupported": 56
+   },
+   "core_metrics": {
+    "coverage": 0.2,
+    "decided": 14,
+    "precision": 0.7777777777777778,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 3,
+    "TP": 3,
+    "n": 14,
+    "unsupported": 8
+   },
+   "gap_cases": {
+    "dfb-taint-ruby-constant-string-selector-negative": "reached",
+    "dfb-taint-ruby-constant-string-selector-positive": "reached",
+    "dfb-taint-ruby-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-ruby-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-ruby-folded-local-constant-if-negative": "reached",
+    "dfb-taint-ruby-folded-local-constant-if-positive": "reached",
+    "dfb-taint-ruby-list-removal-index-shift-negative": "unsupported",
+    "dfb-taint-ruby-list-removal-index-shift-positive": "unsupported",
+    "dfb-taint-ruby-same-map-computed-key-negative": "unsupported",
+    "dfb-taint-ruby-same-map-computed-key-positive": "unsupported",
+    "dfb-taint-ruby-same-map-constant-keys-negative": "unsupported",
+    "dfb-taint-ruby-same-map-constant-keys-positive": "unsupported",
+    "dfb-taint-ruby-same-map-escaping-callee-negative": "unsupported",
+    "dfb-taint-ruby-same-map-escaping-callee-positive": "unsupported"
+   },
+   "kind": "kernel",
+   "language": "ruby",
+   "metrics": {
+    "coverage": 0.23809523809523808,
+    "decided": 20,
+    "precision": 0.6666666666666666,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "semgrep",
+   "tool_version": "1.181.0",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": false,
+   "v092_timing_wall_s": 62.66288033300043,
+   "wall_s": 18.612
+  },
+  "semgrep-rust-kernel": {
+   "all": {
+    "FN": 1,
+    "FP": 4,
+    "TN": 6,
+    "TP": 9,
+    "n": 76,
+    "unsupported": 56
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 16780,
+   "core": {
+    "FP": 2,
+    "TN": 5,
+    "TP": 7,
+    "n": 62,
+    "unsupported": 48
+   },
+   "core_metrics": {
+    "coverage": 0.22580645161290322,
+    "decided": 14,
+    "precision": 0.7777777777777778,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FN": 1,
+    "FP": 2,
+    "TN": 1,
+    "TP": 2,
+    "n": 14,
+    "unsupported": 8
+   },
+   "gap_cases": {
+    "dfb-taint-rust-constant-string-selector-negative": "not-reached",
+    "dfb-taint-rust-constant-string-selector-positive": "not-reached",
+    "dfb-taint-rust-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-rust-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-rust-folded-local-constant-if-negative": "reached",
+    "dfb-taint-rust-folded-local-constant-if-positive": "reached",
+    "dfb-taint-rust-list-removal-index-shift-negative": "unsupported",
+    "dfb-taint-rust-list-removal-index-shift-positive": "unsupported",
+    "dfb-taint-rust-same-map-computed-key-negative": "unsupported",
+    "dfb-taint-rust-same-map-computed-key-positive": "unsupported",
+    "dfb-taint-rust-same-map-constant-keys-negative": "unsupported",
+    "dfb-taint-rust-same-map-constant-keys-positive": "unsupported",
+    "dfb-taint-rust-same-map-escaping-callee-negative": "unsupported",
+    "dfb-taint-rust-same-map-escaping-callee-positive": "unsupported"
+   },
+   "kind": "kernel",
+   "language": "rust",
+   "metrics": {
+    "coverage": 0.2631578947368421,
+    "decided": 20,
+    "precision": 0.6923076923076923,
+    "recall": 0.9
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 62,
+   "status": "measured",
+   "tool": "semgrep",
+   "tool_version": "1.181.0",
+   "v092_timing_cases": 62,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 62.41798587500125,
+   "wall_s": 18.398
+  },
+  "semgrep-typescript-kernel": {
+   "all": {
+    "FP": 5,
+    "TN": 5,
+    "TP": 10,
+    "n": 84,
+    "unsupported": 64
+   },
+   "case_ms_median": 0.0,
+   "case_ms_sum": 16737,
+   "core": {
+    "FP": 2,
+    "TN": 5,
+    "TP": 7,
+    "n": 70,
+    "unsupported": 56
+   },
+   "core_metrics": {
+    "coverage": 0.2,
+    "decided": 14,
+    "precision": 0.7777777777777778,
+    "recall": 1.0
+   },
+   "exit": 0,
+   "flip_cases": [],
+   "flips_vs_v092": {},
+   "gap": {
+    "FP": 3,
+    "TP": 3,
+    "n": 14,
+    "unsupported": 8
+   },
+   "gap_cases": {
+    "dfb-taint-typescript-constant-string-selector-negative": "reached",
+    "dfb-taint-typescript-constant-string-selector-positive": "reached",
+    "dfb-taint-typescript-folded-local-constant-conditional-expression-negative": "reached",
+    "dfb-taint-typescript-folded-local-constant-conditional-expression-positive": "reached",
+    "dfb-taint-typescript-folded-local-constant-if-negative": "reached",
+    "dfb-taint-typescript-folded-local-constant-if-positive": "reached",
+    "dfb-taint-typescript-list-removal-index-shift-negative": "unsupported",
+    "dfb-taint-typescript-list-removal-index-shift-positive": "unsupported",
+    "dfb-taint-typescript-same-map-computed-key-negative": "unsupported",
+    "dfb-taint-typescript-same-map-computed-key-positive": "unsupported",
+    "dfb-taint-typescript-same-map-constant-keys-negative": "unsupported",
+    "dfb-taint-typescript-same-map-constant-keys-positive": "unsupported",
+    "dfb-taint-typescript-same-map-escaping-callee-negative": "unsupported",
+    "dfb-taint-typescript-same-map-escaping-callee-positive": "unsupported"
+   },
+   "kind": "kernel",
+   "language": "typescript",
+   "metrics": {
+    "coverage": 0.23809523809523808,
+    "decided": 20,
+    "precision": 0.6666666666666666,
+    "recall": 1.0
+   },
+   "population": "moving-main",
+   "quiet_gate": true,
+   "shared_with_v092": 70,
+   "status": "measured",
+   "tool": "semgrep",
+   "tool_version": "1.181.0",
+   "v092_timing_cases": 70,
+   "v092_timing_quiet_certified": true,
+   "v092_timing_wall_s": 63.12318037499972,
+   "wall_s": 18.382
+  }
+ },
+ "kernel_rollup": {
+  "bifrost": {
+   "core": {
+    "TN": 259,
+    "TP": 259,
+    "inconclusive": 372,
+    "n": 890
+   },
+   "core_metrics": {
+    "coverage": 0.5820224719101124,
+    "precision": 1.0,
+    "recall": 1.0
+   },
+   "gap": {
+    "FP": 2,
+    "TN": 1,
+    "TP": 3,
+    "inconclusive": 168,
+    "n": 174
+   },
+   "gap_metrics": {
+    "coverage": 0.034482758620689655,
+    "precision": 0.6,
+    "recall": 1.0
+   },
+   "groups": 13
+  },
+  "codeql": {
+   "core": {
+    "FN": 66,
+    "FP": 42,
+    "TN": 225,
+    "TP": 208,
+    "inconclusive": 5,
+    "n": 546
+   },
+   "core_metrics": {
+    "coverage": 0.9908424908424909,
+    "precision": 0.832,
+    "recall": 0.7591240875912408
+   },
+   "gap": {
+    "FN": 6,
+    "FP": 36,
+    "TN": 8,
+    "TP": 46,
+    "inconclusive": 8,
+    "n": 104
+   },
+   "gap_metrics": {
+    "coverage": 0.9230769230769231,
+    "precision": 0.5609756097560976,
+    "recall": 0.8846153846153846
+   },
+   "groups": 8
+  },
+  "flowdroid": {
+   "core": {
+    "FN": 9,
+    "FP": 9,
+    "TN": 61,
+    "TP": 61,
+    "n": 140
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "precision": 0.8714285714285714,
+    "recall": 0.8714285714285714
+   },
+   "gap": {},
+   "gap_metrics": {
+    "coverage": null,
+    "precision": null,
+    "recall": null
+   },
+   "groups": 2
+  },
+  "infer": {
+   "core": {
+    "FN": 36,
+    "FP": 1,
+    "TN": 96,
+    "TP": 61,
+    "n": 194
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "precision": 0.9838709677419355,
+    "recall": 0.6288659793814433
+   },
+   "gap": {
+    "FN": 5,
+    "FP": 3,
+    "TN": 8,
+    "TP": 6,
+    "n": 22
+   },
+   "gap_metrics": {
+    "coverage": 1.0,
+    "precision": 0.6666666666666666,
+    "recall": 0.5454545454545454
+   },
+   "groups": 3
+  },
+  "joern": {
+   "core": {
+    "FN": 56,
+    "FP": 33,
+    "TN": 173,
+    "TP": 150,
+    "n": 412
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "precision": 0.819672131147541,
+    "recall": 0.7281553398058253
+   },
+   "gap": {
+    "FN": 5,
+    "FP": 31,
+    "TN": 8,
+    "TP": 34,
+    "inconclusive": 6,
+    "n": 84
+   },
+   "gap_metrics": {
+    "coverage": 0.9285714285714286,
+    "precision": 0.5230769230769231,
+    "recall": 0.8717948717948718
+   },
+   "groups": 6
+  },
+  "opentaint": {
+   "core": {
+    "FN": 8,
+    "FP": 11,
+    "TN": 59,
+    "TP": 62,
+    "n": 140
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "precision": 0.8493150684931506,
+    "recall": 0.8857142857142857
+   },
+   "gap": {},
+   "gap_metrics": {
+    "coverage": null,
+    "precision": null,
+    "recall": null
+   },
+   "groups": 2
+  },
+  "pysa": {
+   "core": {
+    "FN": 13,
+    "FP": 1,
+    "TN": 34,
+    "TP": 22,
+    "n": 70
+   },
+   "core_metrics": {
+    "coverage": 1.0,
+    "precision": 0.9565217391304348,
+    "recall": 0.6285714285714286
+   },
+   "gap": {
+    "FN": 2,
+    "FP": 4,
+    "TN": 3,
+    "TP": 5,
+    "n": 14
+   },
+   "gap_metrics": {
+    "coverage": 1.0,
+    "precision": 0.5555555555555556,
+    "recall": 0.7142857142857143
+   },
+   "groups": 1
+  },
+  "semgrep": {
+   "core": {
+    "FP": 22,
+    "TN": 55,
+    "TP": 77,
+    "n": 746,
+    "unsupported": 592
+   },
+   "core_metrics": {
+    "coverage": 0.2064343163538874,
+    "precision": 0.7777777777777778,
+    "recall": 1.0
+   },
+   "gap": {
+    "FN": 2,
+    "FP": 29,
+    "TN": 3,
+    "TP": 30,
+    "n": 146,
+    "unsupported": 82
+   },
+   "gap_metrics": {
+    "coverage": 0.4383561643835616,
+    "precision": 0.5084745762711864,
+    "recall": 0.9375
+   },
+   "groups": 11
+  }
+ },
+ "profile": "v0.10.0 (prospective)",
+ "schema": "dfb-v0100-prospective-experiment-summary/v1",
+ "scoring": "positive case expects reached, negative expects not-reached; inconclusive, unsupported and runner-error are never verdicts"
+}
