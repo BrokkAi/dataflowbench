@@ -1466,3 +1466,35 @@ pub(crate) fn a_native_coverage_miss_is_not_reached_rather_than_inconclusive() {
         "inconclusive"
     );
 }
+
+/// A CodeQL native run never resolves its shipped suite from the host's
+/// `~/.codeql` (#316): without the pinned pack download it refuses to start,
+/// before any binary is touched, and with one it stages a cache of its own
+/// that mirrors the download's `<scope>/<pack>/<version>/` layout.
+#[test]
+pub(crate) fn codeql_native_runs_resolve_packs_from_their_own_staged_cache() {
+    let error = crate::native::run_native(
+        ModelingTool::Codeql,
+        std::path::Path::new("/nonexistent/codeql"),
+        ModelingLanguage::Java,
+        None,
+    )
+    .unwrap_err()
+    .to_string();
+    assert!(error.contains("--codeql-packs"), "{error}");
+
+    let packs = crate::tests::support::unique_test_dir("dataflowbench-codeql-packs-test");
+    let pack = packs.join("codeql/java-queries/1.0.0");
+    std::fs::create_dir_all(&pack).unwrap();
+    std::fs::write(pack.join("qlpack.yml"), "name: codeql/java-queries\n").unwrap();
+    let staged =
+        crate::adapters::codeql::stage_codeql_native_pack_cache(&packs, ModelingLanguage::Java)
+            .unwrap();
+    assert_eq!(
+        std::fs::read_to_string(staged.join("packages/codeql/java-queries/1.0.0/qlpack.yml"))
+            .unwrap(),
+        "name: codeql/java-queries\n"
+    );
+    std::fs::remove_dir_all(&packs).ok();
+    std::fs::remove_dir_all(&staged).ok();
+}

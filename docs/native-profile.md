@@ -1302,7 +1302,8 @@ on the same terms as [the modeling matrix's](adapters.md#modeling-matrix-rollout
 - `run-bifrost-native`, `run-codeql-native`, `run-joern-native`, and
   `run-semgrep-native`, each taking `--language java|javascript|python`;
 - fail-fast gates: no population, missing pinned activation configuration, a
-  `--codeql-packs` path that does not exist;
+  `--codeql-packs` path that does not exist (and, since #316, a CodeQL run
+  without one, or whose pinned suite does not resolve from it);
 - the no-benchmark-models gate, over invocation shapes pinned by tests.
 
 No fixture, no vendored ruleset, and no run lands with this document.

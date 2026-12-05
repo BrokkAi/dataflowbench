@@ -987,7 +987,9 @@ so a new adapter's line composes without editing the others. Each takes
 analyzer, when the language has no tool-native population, when a pinned
 activation artifact is missing — this profile's analogue of the modeling
 matrix's *missing model*, and a hard error for the same reason — or when a named
-`--codeql-packs` path does not exist.
+`--codeql-packs` path does not exist. `run-codeql-native` also requires
+`--codeql-packs` and stops before the first case when the pinned suite does
+not resolve from it (#316).
 
 **The no-benchmark-models gate is the profile's load-bearing check.** A native
 run must supply no benchmark-authored model of any kind, so the runner reads the
@@ -1040,9 +1042,17 @@ cleanup are the shared ones. Only two things are native, and both are arguments
 to that driver rather than a second copy of it: the pinned activation arguments,
 passed verbatim in the order `native_activation` pins and
 `native_configuration_hash` hashes so the invocation and the retained provenance
-cannot drift apart, and the reconciler. The `--codeql-packs` search path is
-validated but deliberately never forwarded, because a pack search path of ours
-is a model of ours.
+cannot drift apart, and the reconciler. The `--codeql-packs` directory is
+never forwarded as a search path, because a pack search path of ours is a model
+of ours. It seeds the run's own pack cache instead (#316): the pinned pack
+download, the query packs and their locked dependencies exactly as
+`codeql pack download` wrote them, is copied into a fresh `--common-caches`
+directory, and `database analyze` resolves the shipped suite from there rather
+than from the host's `~/.codeql/packages`. Before the first case,
+`codeql resolve queries` must resolve the suite from that cache, so a pack
+missing from the download stops the run instead of producing one runner error
+per case, as v0.9.2's 36 native runner errors did. The cache location is not
+an analysis input and is not part of the hashed activation arguments.
 
 Semgrep's arm is wired too, by the Python row, because
 [Amendment A8](native-profile.md#a8--2026-08-27-semgrep-ces-six-python-cells-are-promoted-to-scored-and-the-partition-gains-a-language-dimension)
