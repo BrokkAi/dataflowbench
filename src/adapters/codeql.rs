@@ -2597,8 +2597,11 @@ pub(crate) fn stage_codeql_native_pack_cache(
 }
 
 /// Copy the pinned pack download into a staged cache's `packages/`.
+/// Symbolic links are followed and their targets copied, so a pack, suite
+/// or dependency reached through a link is staged as content; a link cycle
+/// is an error, never a silently partial cache.
 fn copy_pack_download(packs: &Path, packages: &Path) -> Result<()> {
-    for entry in WalkDir::new(packs) {
+    for entry in WalkDir::new(packs).follow_links(true) {
         let entry = entry.with_context(|| format!("walk {}", packs.display()))?;
         let relative = entry.path().strip_prefix(packs).with_context(|| {
             format!(

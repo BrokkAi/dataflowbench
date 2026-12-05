@@ -1487,6 +1487,9 @@ pub(crate) fn codeql_native_runs_resolve_packs_from_their_own_staged_cache() {
     let pack = packs.join("codeql/java-queries/1.0.0");
     std::fs::create_dir_all(&pack).unwrap();
     std::fs::write(pack.join("qlpack.yml"), "name: codeql/java-queries\n").unwrap();
+    let elsewhere = crate::tests::support::unique_test_dir("dataflowbench-codeql-pack-link-test");
+    std::fs::write(elsewhere.join("suite.qls"), "- queries: .\n").unwrap();
+    std::os::unix::fs::symlink(elsewhere.join("suite.qls"), pack.join("linked.qls")).unwrap();
     let staged =
         crate::adapters::codeql::stage_codeql_native_pack_cache(&packs, ModelingLanguage::Java)
             .unwrap();
@@ -1495,6 +1498,12 @@ pub(crate) fn codeql_native_runs_resolve_packs_from_their_own_staged_cache() {
             .unwrap(),
         "name: codeql/java-queries\n"
     );
+    assert_eq!(
+        std::fs::read_to_string(staged.join("packages/codeql/java-queries/1.0.0/linked.qls"))
+            .unwrap(),
+        "- queries: .\n"
+    );
     std::fs::remove_dir_all(&packs).ok();
+    std::fs::remove_dir_all(&elsewhere).ok();
     std::fs::remove_dir_all(&staged).ok();
 }
