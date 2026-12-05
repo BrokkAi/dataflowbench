@@ -1303,10 +1303,25 @@ on the same terms as [the modeling matrix's](adapters.md#modeling-matrix-rollout
   `run-semgrep-native`, each taking `--language java|javascript|python`;
 - fail-fast gates: no population, missing pinned activation configuration, a
   `--codeql-packs` path that does not exist (and, since #316, a CodeQL run
-  without one, or whose pinned suite does not resolve from it);
+  without one, or whose pinned suite does not resolve from it; see
+  [CodeQL's pack cache](#codeqls-pack-cache));
 - the no-benchmark-models gate, over invocation shapes pinned by tests.
 
 No fixture, no vendored ruleset, and no run lands with this document.
+
+### CodeQL's pack cache
+
+*Added for #316.* `run-codeql-native` never forwards `--codeql-packs` as a
+search path, because a pack search path of ours is a model of ours. The
+directory seeds the run's own pack cache instead. The pinned pack download,
+the query packs and their locked dependencies exactly as `codeql pack download`
+wrote them, is copied into a fresh `--common-caches` directory, and
+`database analyze` resolves the shipped suite from there rather than from the
+host's `~/.codeql/packages`. Before the first case, `codeql resolve queries`
+must resolve the suite from that cache, so a pack missing from the download
+stops the run instead of producing one runner error per case, as v0.9.2's 36
+native runner errors did. The cache location is not an analysis input and is
+not part of the hashed activation arguments.
 
 ## Rollout
 
