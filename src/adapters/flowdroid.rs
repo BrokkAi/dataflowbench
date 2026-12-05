@@ -445,7 +445,19 @@ impl JvmMethod {
 /// given are witnessed from the bytecode the APK actually carries.
 pub(crate) struct JvmClass {
     pub(crate) binary_name: String,
+    pub(crate) field_names: Vec<String>,
     pub(crate) methods: Vec<JvmMethod>,
+}
+
+impl JvmClass {
+    /// A Kotlin `object` compiles to a class holding its singleton in a
+    /// static `INSTANCE` field; a file facade (`<Stem>Kt`, the home of
+    /// top-level functions) has none. Kotlin source names an object member
+    /// through the object, but a top-level function only by its package,
+    /// since facade classes are invisible to Kotlin.
+    pub(crate) fn is_kotlin_object(&self) -> bool {
+        self.field_names.iter().any(|name| name == "INSTANCE")
+    }
 }
 
 /// Parse the constant pool, class name, and method table of one class file.
@@ -538,9 +550,17 @@ pub(crate) fn parse_class_file(bytes: &[u8]) -> Result<JvmClass> {
         Ok(())
     };
     let fields = cursor.u16()?;
+    let mut field_names = Vec::with_capacity(fields as usize);
     for _ in 0..fields {
-        cursor.take(6)?; // access flags, name, descriptor
+        cursor.u16()?; // access flags
+        let name_index = cursor.u16()?;
+        cursor.u16()?; // descriptor
         skip_attributes(&mut cursor)?;
+        field_names.push(
+            utf8.get(&name_index)
+                .context("field name is not a Utf8 constant")?
+                .clone(),
+        );
     }
     let method_count = cursor.u16()?;
     let mut methods = Vec::with_capacity(method_count as usize);
@@ -563,6 +583,7 @@ pub(crate) fn parse_class_file(bytes: &[u8]) -> Result<JvmClass> {
     }
     Ok(JvmClass {
         binary_name,
+        field_names,
         methods,
     })
 }
@@ -675,41 +696,98 @@ pub(crate) fn flowdroid_endpoint_signatures(
 }
 
 /// The wrapper's call into the fixture's entry method, witnessed from the
-/// compiled classes. Every core fixture in both languages declares exactly
-/// one method named `run`, with either no parameters or one boolean (the
-/// branch-join pair); the boolean argument is derived from the activity
-/// bundle so it stays statically unknown and the harness decides no fixture
-/// branch. Anything else is unresolvable entry evidence: `inconclusive` with
-/// the reason retained, never a synthesized outcome.
-pub(crate) fn flowdroid_entry_call(classes: &[JvmClass]) -> std::result::Result<String, String> {
-    let mut candidates = Vec::new();
-    for class in classes {
-        for method in &class.methods {
-            if method.name == "run" && !method.is_synthetic() {
-                candidates.push((class.binary_name.clone(), method.descriptor.clone()));
-            }
-        }
+/// compiled classes.
+///
+/// The entry is the one non-synthetic, non-private method named `run`; when
+/// there is none the wrapper can call, it is the one such method named
+/// `main`, the program entry every fixture declares. Every core fixture
+/// declares a `run`; the precision-gap fixtures (#318) also use
+/// `run(String[])`, a private `run` behind a public `main`, and a bare
+/// `main`. Reachability is the same either way, since `main` only calls the
+/// fixture's own code.
+///
+/// Three parameter shapes are accepted: none, one boolean (the branch-join
+/// pair) and one `String[]`. Their arguments are derived from the activity
+/// bundle so they stay statically unknown and the harness decides no
+/// fixture branch. Anything else is unresolvable entry evidence:
+/// `inconclusive` with the reason retained, never a synthesized outcome.
+///
+/// `kotlin` selects the wrapper's language. A Kotlin top-level function
+/// (a static method on a file facade, not an object) is called by its
+/// package-qualified name, because Kotlin cannot name the facade class.
+pub(crate) fn flowdroid_entry_call(
+    classes: &[JvmClass],
+    package: &str,
+    kotlin: bool,
+) -> std::result::Result<String, String> {
+    const ACC_PRIVATE: u16 = 0x0002;
+    const ACC_STATIC: u16 = 0x0008;
+    let callable = |name: &str| -> Vec<(&JvmClass, &JvmMethod)> {
+        classes
+            .iter()
+            .flat_map(|class| class.methods.iter().map(move |method| (class, method)))
+            .filter(|(_, method)| {
+                method.name == name
+                    && !method.is_synthetic()
+                    && method.access_flags & ACC_PRIVATE == 0
+            })
+            .collect()
+    };
+    let mut candidates = callable("run");
+    let mut entry_name = "run";
+    if candidates.is_empty() {
+        candidates = callable("main");
+        entry_name = "main";
     }
-    let (class, descriptor) = match candidates.len() {
+    let (class, method) = match candidates.len() {
         1 => candidates.remove(0),
+        0 => {
+            return Err(
+                "expected exactly one callable entry method named \"run\" or \"main\" in the compiled fixtures, found 0"
+                    .to_string(),
+            );
+        }
         count => {
             return Err(format!(
-                "expected exactly one entry method named \"run\" in the compiled fixtures, found {count}"
+                "expected exactly one callable entry method named {entry_name:?} in the compiled fixtures, found {count}"
             ));
         }
     };
     let simple_name = class
+        .binary_name
         .rsplit('.')
         .next()
         .filter(|name| !name.contains('$'))
-        .ok_or_else(|| format!("entry class {class:?} is not a top-level class"))?;
-    match descriptor.as_str() {
-        "()V" => Ok(format!("{simple_name}.run()")),
-        "(Z)V" => Ok(format!("{simple_name}.run(savedInstanceState == null)")),
-        other => Err(format!(
-            "entry method {class}.run has unsupported descriptor {other:?}"
-        )),
-    }
+        .ok_or_else(|| {
+            format!(
+                "entry class {:?} is not a top-level class",
+                class.binary_name
+            )
+        })?;
+    let argument = match method.descriptor.as_str() {
+        "()V" => "",
+        "(Z)V" => "savedInstanceState == null",
+        "([Ljava/lang/String;)V" if kotlin => {
+            "savedInstanceState?.keySet()?.toTypedArray() ?: arrayOf<String>()"
+        }
+        "([Ljava/lang/String;)V" => {
+            "savedInstanceState == null ? new String[0] : savedInstanceState.keySet().toArray(new String[0])"
+        }
+        other => {
+            return Err(format!(
+                "entry method {}.{} has unsupported descriptor {other:?}",
+                class.binary_name, method.name
+            ));
+        }
+    };
+    let top_level_function =
+        kotlin && method.access_flags & ACC_STATIC != 0 && !class.is_kotlin_object();
+    let receiver = if top_level_function {
+        package
+    } else {
+        simple_name
+    };
+    Ok(format!("{receiver}.{}({argument})", method.name))
 }
 
 /// CRC-32 (the zip polynomial), computed directly; the APK's two or three
@@ -1144,7 +1222,11 @@ pub(crate) fn run_flowdroid_case(
         // compiled classes: what the APK will actually carry, not what
         // source-text parsing guesses.
         let parsed_classes = parse_class_directory(&classes)?;
-        let entry_call = match flowdroid_entry_call(&parsed_classes) {
+        let entry_call = match flowdroid_entry_call(
+            &parsed_classes,
+            kernel.fixture_package(),
+            matches!(kernel, FlowdroidKernel::Kotlin { .. }),
+        ) {
             Ok(call) => call,
             Err(reason) => {
                 let diagnostic = format!("cannot derive the harness entry call: {reason}");
@@ -1770,7 +1852,7 @@ pub(crate) fn overhead_run_flowdroid(
     // compiled classes, the way the cold runner witnesses them: what the APK
     // will actually carry, not what source-text parsing guesses.
     let parsed_classes = parse_class_directory(&classes)?;
-    let entry_call = flowdroid_entry_call(&parsed_classes)
+    let entry_call = flowdroid_entry_call(&parsed_classes, package, wrapper_extension == "kt")
         .map_err(|reason| anyhow::anyhow!("cannot derive the harness entry call: {reason}"))?;
     let source_signatures = flowdroid_endpoint_signatures(&parsed_classes, "dfb_source")
         .map_err(|reason| anyhow::anyhow!("cannot witness the source signature: {reason}"))?;
