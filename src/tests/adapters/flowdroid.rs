@@ -6,7 +6,7 @@ use crate::adapters::KernelPopulation;
 use crate::adapters::flowdroid::{
     FLOWDROID_ANDROID_PLATFORM_SHA256, FLOWDROID_CONFIG_DIR, FLOWDROID_ENTRY_CALL_PLACEHOLDER,
     FLOWDROID_JAR_SHA256, FLOWDROID_PACKAGE_PLACEHOLDER, FLOWDROID_SINKS_PLACEHOLDER,
-    FLOWDROID_SOURCES_PLACEHOLDER, FlowdroidKernel, flowdroid_completion_leaks,
+    FLOWDROID_SOURCES_PLACEHOLDER, FlowdroidKernel, JvmClass, flowdroid_completion_leaks,
     flowdroid_endpoint_signatures, flowdroid_entry_call, flowdroid_sink_definitions,
     flowdroid_template_paths, flowdroid_termination_state, parse_class_file,
     select_flowdroid_cases, witness_flowdroid_identity, write_stored_zip, xml_unescape, zip_crc32,
@@ -99,6 +99,16 @@ pub(crate) fn flowdroid_identity_is_witnessed_against_the_pin() {
 /// A minimal class file for the parser tests: one class, the given
 /// methods, an empty attribute set everywhere.
 pub(crate) fn flowdroid_test_class(binary_name: &str, methods: &[(&str, &str, u16)]) -> Vec<u8> {
+    flowdroid_test_class_with_fields(binary_name, &[], methods)
+}
+
+/// As `flowdroid_test_class`, with static fields of the given names (a
+/// Kotlin object's `INSTANCE`, for one).
+pub(crate) fn flowdroid_test_class_with_fields(
+    binary_name: &str,
+    fields: &[&str],
+    methods: &[(&str, &str, u16)],
+) -> Vec<u8> {
     let internal = binary_name.replace('.', "/");
     let mut pool: Vec<Vec<u8>> = Vec::new();
     let mut utf8 = |value: &str| -> u16 {
@@ -109,6 +119,10 @@ pub(crate) fn flowdroid_test_class(binary_name: &str, methods: &[(&str, &str, u1
         pool.len() as u16
     };
     let name_index = utf8(&internal);
+    let field_indices: Vec<(u16, u16)> = fields
+        .iter()
+        .map(|name| (utf8(name), utf8("Ljava/lang/Object;")))
+        .collect();
     let mut method_indices = Vec::new();
     for (name, descriptor, flags) in methods {
         method_indices.push((utf8(name), utf8(descriptor), *flags));
@@ -130,7 +144,13 @@ pub(crate) fn flowdroid_test_class(binary_name: &str, methods: &[(&str, &str, u1
     bytes.extend_from_slice(&class_index.to_be_bytes());
     bytes.extend_from_slice(&0u16.to_be_bytes()); // super
     bytes.extend_from_slice(&0u16.to_be_bytes()); // interfaces
-    bytes.extend_from_slice(&0u16.to_be_bytes()); // fields
+    bytes.extend_from_slice(&(field_indices.len() as u16).to_be_bytes());
+    for (name_index, descriptor_index) in field_indices {
+        bytes.extend_from_slice(&0x0019u16.to_be_bytes()); // public static final
+        bytes.extend_from_slice(&name_index.to_be_bytes());
+        bytes.extend_from_slice(&descriptor_index.to_be_bytes());
+        bytes.extend_from_slice(&0u16.to_be_bytes()); // attributes
+    }
     bytes.extend_from_slice(&(method_indices.len() as u16).to_be_bytes());
     for (name_index, descriptor_index, flags) in method_indices {
         bytes.extend_from_slice(&flags.to_be_bytes());
@@ -191,58 +211,113 @@ pub(crate) fn flowdroid_signatures_are_witnessed_from_bytecode() {
     );
 }
 
-/// The harness entry call is witnessed from the compiled classes and
-/// supports exactly the two shapes the core fixtures declare; the
-/// boolean shape's argument is derived from the activity bundle so it
-/// stays statically unknown. Anything else is unresolvable, never a
-/// synthesized outcome.
+/// The harness entry call is witnessed from the compiled classes: the one
+/// callable `run`, else the one callable `main`, with no parameters, one
+/// boolean or one `String[]`. Arguments are derived from the activity
+/// bundle so they stay statically unknown. A Kotlin top-level function is
+/// called by package, an object member through the object. Anything else
+/// is unresolvable, never a synthesized outcome.
 #[test]
-pub(crate) fn flowdroid_entry_call_supports_the_two_fixture_shapes() {
-    let plain = parse_class_file(&flowdroid_test_class(
+pub(crate) fn flowdroid_entry_call_resolves_the_fixture_entry_shapes() {
+    let class = |name: &str, methods: &[(&str, &str, u16)]| {
+        parse_class_file(&flowdroid_test_class(name, methods)).unwrap()
+    };
+    let java = |classes: &[JvmClass]| flowdroid_entry_call(classes, "dataflowbench.taint", false);
+    let kotlin = |classes: &[JvmClass]| flowdroid_entry_call(classes, "dataflowbench", true);
+
+    let plain = class(
         "dataflowbench.taint.DirectPositive",
         &[("run", "()V", 0x0008)],
-    ))
-    .unwrap();
-    assert_eq!(
-        flowdroid_entry_call(&[plain]).unwrap(),
-        "DirectPositive.run()"
     );
-    let boolean = parse_class_file(&flowdroid_test_class(
+    assert_eq!(java(&[plain]).unwrap(), "DirectPositive.run()");
+    let boolean = class(
         "dataflowbench.taint.BranchJoinPositive",
         &[("run", "(Z)V", 0x0008)],
+    );
+    assert_eq!(
+        java(&[boolean]).unwrap(),
+        "BranchJoinPositive.run(savedInstanceState == null)"
+    );
+
+    // #318: `run(String[])`, a private `run` behind `main`, and a bare `main`.
+    let args = class(
+        "dataflowbench.taint.SameMapComputedKeyNegative",
+        &[
+            ("run", "([Ljava/lang/String;)V", 0x0008),
+            ("main", "([Ljava/lang/String;)V", 0x0009),
+        ],
+    );
+    assert_eq!(
+        java(&[args]).unwrap(),
+        "SameMapComputedKeyNegative.run(savedInstanceState == null ? new String[0] : savedInstanceState.keySet().toArray(new String[0]))"
+    );
+    let private_run = class(
+        "dataflowbench.taint.ConstantStringSelectorNegative",
+        &[
+            ("run", "()V", 0x000A),
+            ("main", "([Ljava/lang/String;)V", 0x0009),
+        ],
+    );
+    assert_eq!(
+        java(&[private_run]).unwrap(),
+        "ConstantStringSelectorNegative.main(savedInstanceState == null ? new String[0] : savedInstanceState.keySet().toArray(new String[0]))"
+    );
+    let main_only = class(
+        "dataflowbench.taint.ListRemovalIndexShiftNegative",
+        &[("main", "([Ljava/lang/String;)V", 0x0009)],
+    );
+    assert!(
+        java(&[main_only])
+            .unwrap()
+            .starts_with("ListRemovalIndexShiftNegative.main(")
+    );
+
+    let object_run = parse_class_file(&flowdroid_test_class_with_fields(
+        "dataflowbench.SameMapComputedKeyNegative",
+        &["INSTANCE"],
+        &[
+            ("run", "([Ljava/lang/String;)V", 0x0011),
+            ("main", "([Ljava/lang/String;)V", 0x0019),
+        ],
     ))
     .unwrap();
     assert_eq!(
-        flowdroid_entry_call(&[boolean]).unwrap(),
-        "BranchJoinPositive.run(savedInstanceState == null)"
+        kotlin(&[object_run]).unwrap(),
+        "SameMapComputedKeyNegative.run(savedInstanceState?.keySet()?.toTypedArray() ?: arrayOf<String>())"
     );
-    let none = parse_class_file(&flowdroid_test_class(
-        "dataflowbench.taint.Helper",
-        &[("helper", "()V", 0x0008)],
+    let object_static_main = parse_class_file(&flowdroid_test_class_with_fields(
+        "dataflowbench.ListRemovalIndexShiftNegative",
+        &["INSTANCE"],
+        &[("main", "([Ljava/lang/String;)V", 0x0019)],
     ))
     .unwrap();
     assert!(
-        flowdroid_entry_call(&[none])
-            .unwrap_err()
-            .contains("found 0")
+        kotlin(&[object_static_main])
+            .unwrap()
+            .starts_with("ListRemovalIndexShiftNegative.main(")
     );
-    let extra = parse_class_file(&flowdroid_test_class(
+    // A top-level `fun main()` compiles to a facade with a synthetic
+    // `main(String[])` bridge; the bridge is invisible.
+    let facade = class(
+        "dataflowbench.FoldedLocalConstantIfNegativeKt",
+        &[
+            ("runCase", "()V", 0x001A),
+            ("main", "()V", 0x0019),
+            ("main", "([Ljava/lang/String;)V", 0x1009),
+        ],
+    );
+    assert_eq!(kotlin(&[facade]).unwrap(), "dataflowbench.main()");
+
+    let none = class("dataflowbench.taint.Helper", &[("helper", "()V", 0x0008)]);
+    assert!(java(&[none]).unwrap_err().contains("found 0"));
+    let extra = class(
         "dataflowbench.taint.Extra",
         &[("run", "()V", 0x0008), ("run", "(I)V", 0x0008)],
-    ))
-    .unwrap();
-    assert!(
-        flowdroid_entry_call(&[extra])
-            .unwrap_err()
-            .contains("found 2")
     );
-    let unsupported = parse_class_file(&flowdroid_test_class(
-        "dataflowbench.taint.Odd",
-        &[("run", "(I)V", 0x0008)],
-    ))
-    .unwrap();
+    assert!(java(&[extra]).unwrap_err().contains("found 2"));
+    let unsupported = class("dataflowbench.taint.Odd", &[("run", "(I)V", 0x0008)]);
     assert!(
-        flowdroid_entry_call(&[unsupported])
+        java(&[unsupported])
             .unwrap_err()
             .contains("unsupported descriptor")
     );

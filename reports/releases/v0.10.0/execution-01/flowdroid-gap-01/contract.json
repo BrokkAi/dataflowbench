@@ -1,0 +1,65 @@
+{
+ "schema": "v0100-execution-contract/v1",
+ "profile": "v0.10.0",
+ "harness_commit": "f447d1226d5c1167cf3fe6ce6ee8aedea7e1cd7b",
+ "harness_tree_clean": true,
+ "harness_binary_sha256": "b233c46aa7c08e3f8665f4bbf909f0b8763238c9c7acd3249466a682eeb5c66c",
+ "tools": {
+  "bifrost": "a313a589abe5094f5692c23003e25b1e76803d81b6d91c4ca46ffadb82c2254a",
+  "codeql": "63a1703830e5c322eac4df1f911cbb6e2bf43bebadb94193a40f71a01a4a2b98",
+  "joern": "0df7e8db4282ef2c6fc37998917aca694176e23192de5f0c631511d993e99736"
+ },
+ "quiet_gate": {
+  "min_idle_percent": 90.0,
+  "window_s": 120,
+  "sample_every_s": 20,
+  "max_wait_s": 3600
+ },
+ "execution": "serial; one group at a time; deadline per group, process group killed on expiry",
+ "skipped": [
+  "codeql-swift-common108",
+  "joern-swift-common108"
+ ],
+ "groups": [
+  {
+   "id": "flowdroid-java-kernel",
+   "tool": "flowdroid",
+   "deadline_s": 600,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-flowdroid-java-kernel",
+    "--flowdroid-jar",
+    "/Users/dave/.cache/dataflowbench-tools/flowdroid/soot-infoflow-cmd-2.15.1-jar-with-dependencies.jar",
+    "--android-platform",
+    "/Users/dave/.cache/dataflowbench-tools/flowdroid/android-34.jar",
+    "--d8-jar",
+    "/Users/dave/.cache/dataflowbench-tools/flowdroid/r8-8.5.35.jar",
+    "--java",
+    "/usr/bin/java",
+    "--javac",
+    "/usr/bin/javac"
+   ]
+  },
+  {
+   "id": "flowdroid-kotlin-kernel",
+   "tool": "flowdroid",
+   "deadline_s": 1272,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-flowdroid-kotlin-kernel",
+    "--flowdroid-jar",
+    "/Users/dave/.cache/dataflowbench-tools/flowdroid/soot-infoflow-cmd-2.15.1-jar-with-dependencies.jar",
+    "--android-platform",
+    "/Users/dave/.cache/dataflowbench-tools/flowdroid/android-34.jar",
+    "--d8-jar",
+    "/Users/dave/.cache/dataflowbench-tools/flowdroid/r8-8.5.35.jar",
+    "--java",
+    "/usr/bin/java",
+    "--kotlinc",
+    "/opt/homebrew/Cellar/kotlin/2.4.10/bin/kotlinc",
+    "--kotlin-stdlib",
+    "/opt/homebrew/Cellar/kotlin/2.4.10/libexec/lib/kotlin-stdlib.jar"
+   ]
+  }
+ ]
+}
