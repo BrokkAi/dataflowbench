@@ -321,6 +321,7 @@ def compile_and_run(language: str, fixture_name: str, source: str, directory: Pa
         java = executable(TOOLCHAINS["java"][1])
         assert javac and java
         classes = directory / "classes"
+        classes.mkdir(exist_ok=True)
         invoke([javac, "-Xlint:all", "-Werror", "-d", str(classes), str(fixture)], directory)
         main = java_main_class(fixture, f"ConstantStringSelector{fixture.stem.rsplit('_', 1)[1].title()}")
         return invoke([java, "-cp", str(classes), main], directory)
