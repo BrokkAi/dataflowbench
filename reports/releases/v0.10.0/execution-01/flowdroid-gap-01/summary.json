@@ -1,0 +1,300 @@
+{
+ "contract": "reports/releases/v0.10.0/execution-01/flowdroid-gap-01/contract.json",
+ "gap_contract_both_kernels": {
+  "coverage": 1.0,
+  "execution_01": {
+   "coverage": 0.14285714285714285,
+   "macro_fpr": 0.0,
+   "macro_tpr": 1.0,
+   "raw": {
+    "TN": 2,
+    "TP": 2,
+    "inconclusive": 22,
+    "runner-error": 2
+   }
+  },
+  "macro_fpr": 0.6041666666666666,
+  "macro_tpr": 0.96875,
+  "raw": {
+   "FN": 1,
+   "FP": 8,
+   "TN": 6,
+   "TP": 13
+  }
+ },
+ "groups": {
+  "flowdroid-java-kernel": {
+   "changed_vs_execution_01": [
+    [
+     "dfb-taint-java-constant-string-selector-negative",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-constant-string-selector-positive",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-list-removal-index-shift-negative",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-list-removal-index-shift-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-same-map-computed-key-negative",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-same-map-computed-key-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-same-map-constant-keys-negative",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-same-map-constant-keys-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-same-map-escaping-callee-negative",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-same-map-escaping-callee-positive",
+     "inconclusive",
+     "reached"
+    ]
+   ],
+   "core_rows_changed": 0,
+   "duration_s": 119.429,
+   "exit": 0,
+   "gap_fpr_by_template": {
+    "dfb-template-constant-string-selector": 1.0,
+    "dfb-template-folded-local-constant-conditional-expression": 0.0,
+    "dfb-template-folded-local-constant-if": 0.0,
+    "dfb-template-issue-303-same-map-computed-key": 1.0,
+    "dfb-template-issue-303-same-map-constant-keys": 1.0,
+    "dfb-template-issue-303-same-map-escaping-callee": 1.0,
+    "dfb-template-list-removal-index-shift": 1.0
+   },
+   "gap_raw": {
+    "FP": 5,
+    "TN": 2,
+    "TP": 7
+   },
+   "gap_tpr_by_template": {
+    "dfb-template-constant-string-selector": 1.0,
+    "dfb-template-folded-local-constant-conditional-expression": 1.0,
+    "dfb-template-folded-local-constant-if": 1.0,
+    "dfb-template-issue-303-same-map-computed-key": 1.0,
+    "dfb-template-issue-303-same-map-constant-keys": 1.0,
+    "dfb-template-issue-303-same-map-escaping-callee": 1.0,
+    "dfb-template-list-removal-index-shift": 1.0
+   },
+   "quiet_gate": {
+    "loadavg": [
+     1.40869140625,
+     1.66015625,
+     2.2041015625
+    ],
+    "passed": true,
+    "samples": [
+     [
+      2939.2,
+      87.52
+     ],
+     [
+      2962.7,
+      98.43
+     ],
+     [
+      2986.2,
+      98.1
+     ],
+     [
+      3009.7,
+      97.27
+     ],
+     [
+      3033.2,
+      98.23
+     ],
+     [
+      3056.7,
+      98.39
+     ],
+     [
+      3080.1,
+      98.2
+     ],
+     [
+      3103.6,
+      98.33
+     ]
+    ],
+    "waited_s": 3103.6,
+    "window_s": 120
+   },
+   "report_sha256": "48006dbdb2c0f91903b2c2811dc0e72f332e94e4f8eb45208509e9c2187055a4"
+  },
+  "flowdroid-kotlin-kernel": {
+   "changed_vs_execution_01": [
+    [
+     "dfb-taint-kotlin-constant-string-selector-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-kotlin-constant-string-selector-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-kotlin-folded-local-constant-conditional-expression-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-kotlin-folded-local-constant-conditional-expression-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-kotlin-folded-local-constant-if-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-kotlin-folded-local-constant-if-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-kotlin-list-removal-index-shift-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-kotlin-list-removal-index-shift-positive",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-kotlin-same-map-computed-key-negative",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-kotlin-same-map-computed-key-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-kotlin-same-map-constant-keys-negative",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-kotlin-same-map-constant-keys-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-kotlin-same-map-escaping-callee-negative",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-kotlin-same-map-escaping-callee-positive",
+     "inconclusive",
+     "reached"
+    ]
+   ],
+   "core_rows_changed": 0,
+   "duration_s": 565.155,
+   "exit": 0,
+   "gap_fpr_by_template": {
+    "dfb-template-constant-string-selector": 0.0,
+    "dfb-template-folded-local-constant-conditional-expression": 0.0,
+    "dfb-template-folded-local-constant-if": 0.0,
+    "dfb-template-issue-303-same-map-computed-key": 1.0,
+    "dfb-template-issue-303-same-map-constant-keys": 1.0,
+    "dfb-template-issue-303-same-map-escaping-callee": 1.0,
+    "dfb-template-list-removal-index-shift": 0.0
+   },
+   "gap_raw": {
+    "FN": 1,
+    "FP": 3,
+    "TN": 4,
+    "TP": 6
+   },
+   "gap_tpr_by_template": {
+    "dfb-template-constant-string-selector": 1.0,
+    "dfb-template-folded-local-constant-conditional-expression": 1.0,
+    "dfb-template-folded-local-constant-if": 1.0,
+    "dfb-template-issue-303-same-map-computed-key": 1.0,
+    "dfb-template-issue-303-same-map-constant-keys": 1.0,
+    "dfb-template-issue-303-same-map-escaping-callee": 1.0,
+    "dfb-template-list-removal-index-shift": 0.0
+   },
+   "quiet_gate": {
+    "loadavg": [
+     1.46484375,
+     2.10791015625,
+     2.31982421875
+    ],
+    "passed": true,
+    "samples": [
+     [
+      3.5,
+      60.0
+     ],
+     [
+      27.0,
+      98.45
+     ],
+     [
+      50.4,
+      97.5
+     ],
+     [
+      73.9,
+      98.48
+     ],
+     [
+      97.4,
+      98.26
+     ],
+     [
+      120.9,
+      97.55
+     ],
+     [
+      144.3,
+      97.43
+     ],
+     [
+      167.8,
+      96.74
+     ]
+    ],
+    "waited_s": 167.8,
+    "window_s": 120
+   },
+   "report_sha256": "7034a419997379beafe704c16b0462f2b53175594a18cc786ff3570e2798ec17"
+  }
+ },
+ "issue": 318,
+ "schema": "dfb-v0100-execution-01-flowdroid-gap-01/v1"
+}
