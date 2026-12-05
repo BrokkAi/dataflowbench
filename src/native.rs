@@ -2374,18 +2374,26 @@ pub(crate) fn run_native(
     // turning into one runner error per case (#316).
     let codeql_common_caches = if tool == ModelingTool::Codeql {
         let packs = codeql_packs.context("checked above")?;
-        let common_caches = stage_codeql_native_pack_cache(packs, language)?;
         let activation = native_activation(tool, language, "")?;
         let suite = activation
             .arguments
             .last()
             .context("the CodeQL native activation names no suite")?;
-        check_codeql_native_suite_resolves(binary, &common_caches, suite)?;
+        let common_caches = stage_codeql_native_pack_cache(packs, language)?;
+        if let Err(error) = check_codeql_native_suite_resolves(binary, &common_caches, suite) {
+            fs::remove_dir_all(&common_caches).ok();
+            return Err(error);
+        }
         Some(common_caches)
     } else {
         None
     };
-    run_native_with_identity(tool, binary, language, identity, codeql_common_caches)
+    let staged = codeql_common_caches.clone();
+    let result = run_native_with_identity(tool, binary, language, identity, codeql_common_caches);
+    if let Some(staged) = staged {
+        fs::remove_dir_all(&staged).ok();
+    }
+    result
 }
 
 /// The witnessed-identity half of a tool-native run, shared between the

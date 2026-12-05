@@ -2569,17 +2569,25 @@ pub(crate) fn run_codeql_native_case(
 /// directory whose `packages/` is a copy of the pinned pack download (the
 /// layout `codeql pack download --dir` writes, `<scope>/<pack>/<version>/`).
 /// A copy rather than a link, so nothing the CLI caches beside a pack can
-/// change the pinned directory.
+/// change the pinned directory. The caller removes it when the run ends.
 pub(crate) fn stage_codeql_native_pack_cache(
     packs: &Path,
     language: ModelingLanguage,
 ) -> Result<PathBuf> {
+    // One directory per staging, never shared: a second run, another
+    // worktree's run, or a test staging the same language must not delete or
+    // replace a cache a run is reading.
+    let nonce = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .context("the system clock is before 1970")?
+        .as_nanos();
     let root = std::env::temp_dir().join(format!(
-        "dataflowbench-native-codeql-{}-common-caches",
-        language.key()
+        "dataflowbench-native-codeql-{}-common-caches-{}-{nonce}",
+        language.key(),
+        std::process::id()
     ));
     if root.exists() {
-        fs::remove_dir_all(&root).with_context(|| format!("clear {}", root.display()))?;
+        bail!("staged CodeQL pack cache {} already exists", root.display());
     }
     let packages = root.join("packages");
     for entry in WalkDir::new(packs) {
