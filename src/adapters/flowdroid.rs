@@ -1698,7 +1698,13 @@ pub(crate) fn run_flowdroid_native(
         );
     }
     let identity = witness_flowdroid_identity(flowdroid_jar, android_platform)?;
-    run_native_with_identity(ModelingTool::Flowdroid, flowdroid_jar, language, identity)
+    run_native_with_identity(
+        ModelingTool::Flowdroid,
+        flowdroid_jar,
+        language,
+        identity,
+        None,
+    )
 }
 
 /// FlowDroid: one analyzer invocation over a materialized APK.
