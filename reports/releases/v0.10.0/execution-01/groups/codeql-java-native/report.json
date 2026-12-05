@@ -1,0 +1,208 @@
+{
+  "adapter_version": "0.1.0",
+  "cold_or_warm": "cold",
+  "configuration_hash": "330939ae253921cbe40e9eefa2b43dbc45a65c091d0f2d09fc2a17cf2856d006",
+  "ended_at_unix_seconds": 1796454597,
+  "fixture_revision": "sha256:9c755c7e6ed840d4a0743d56aadcdedeb3481edb009d30bbbef70a4962cdeaba",
+  "results": [
+    {
+      "case_id": "dfb-taint-java-native-entrypoint-negative",
+      "diagnostics": [],
+      "duration_ms": 13172,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-java-native/dfb-taint-java-native-entrypoint-negative.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-entrypoint-exec"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-entrypoint-argv"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-java-native-entrypoint-positive",
+      "diagnostics": [
+        "This command line depends on a [user-provided value](1)."
+      ],
+      "duration_ms": 13009,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-java-native/dfb-taint-java-native-entrypoint-positive.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-entrypoint-exec"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-entrypoint-argv"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-java-native-persistence-negative",
+      "diagnostics": [
+        "This command line depends on a [user-provided value](1)."
+      ],
+      "duration_ms": 13060,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-java-native/dfb-taint-java-native-persistence-negative.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-persistence-exec"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-persistence-env"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-java-native-persistence-positive",
+      "diagnostics": [
+        "This command line depends on a [user-provided value](1)."
+      ],
+      "duration_ms": 12706,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-java-native/dfb-taint-java-native-persistence-positive.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-persistence-exec"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-persistence-env"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-java-native-propagator-negative",
+      "diagnostics": [],
+      "duration_ms": 12600,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-java-native/dfb-taint-java-native-propagator-negative.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-propagator-exec"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-propagator-env"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-java-native-propagator-positive",
+      "diagnostics": [
+        "This command line depends on a [user-provided value](1)."
+      ],
+      "duration_ms": 12794,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-java-native/dfb-taint-java-native-propagator-positive.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-propagator-exec"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-propagator-env"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-java-native-sanitizer-negative",
+      "diagnostics": [],
+      "duration_ms": 12677,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-java-native/dfb-taint-java-native-sanitizer-negative.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-sanitizer-exec"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-sanitizer-env"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-java-native-sanitizer-positive",
+      "diagnostics": [
+        "This command line depends on a [user-provided value](1)."
+      ],
+      "duration_ms": 12695,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-java-native/dfb-taint-java-native-sanitizer-positive.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-sanitizer-exec"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-sanitizer-env"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-java-native-source-sink-negative",
+      "diagnostics": [],
+      "duration_ms": 12602,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-java-native/dfb-taint-java-native-source-sink-negative.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-source-sink-exec"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-source-sink-env"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-java-native-source-sink-positive",
+      "diagnostics": [
+        "This command line depends on a [user-provided value](1)."
+      ],
+      "duration_ms": 12674,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-java-native/dfb-taint-java-native-source-sink-positive.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-source-sink-exec"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-source-sink-env"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-java-native-summary-negative",
+      "diagnostics": [],
+      "duration_ms": 12622,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-java-native/dfb-taint-java-native-summary-negative.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-summary-exec"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-summary-env"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-java-native-summary-positive",
+      "diagnostics": [
+        "This command line depends on a [user-provided value](1)."
+      ],
+      "duration_ms": 12826,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-java-native/dfb-taint-java-native-summary-positive.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-summary-exec"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-summary-env"
+      ],
+      "witness_checkpoints": []
+    }
+  ],
+  "schema_version": 1,
+  "started_at_unix_seconds": 1796454444,
+  "tool": "codeql",
+  "tool_build_identity": "codeql-cli:94ad80683a0316b5828a349df81edfda8805d15a — 2.27.6 shipped suite codeql/java-queries@1.11.12:codeql-suites/java-security-extended.qls",
+  "tool_version": "2.27.6"
+}
