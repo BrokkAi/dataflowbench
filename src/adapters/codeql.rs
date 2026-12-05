@@ -100,6 +100,9 @@ pub(crate) const CODEQL_RUBY_ENDPOINT_PROBE: &str =
 pub(crate) const CODEQL_RUBY_RAW_DIR: &str = "reports/raw/codeql-ruby-kernel";
 pub(crate) const CODEQL_RUBY_REPORT: &str = "reports/codeql-ruby-kernel.json";
 pub(crate) const CODEQL_V092_PROFILE: &str = "adapters/codeql/v0.9.2/profile.json";
+/// The v0.10.0 CLI profile. It reuses the v0.9.2 query root and packs and
+/// binds CLI 2.27.6 plus the packs' complete locked dependency closure.
+pub(crate) const CODEQL_V0100_PROFILE: &str = "adapters/codeql/v0.10.0/profile.json";
 
 /// Resolve a historical benchmark query/config path to its prospective
 /// versioned copy. Case declarations remain frozen at their original paths;
@@ -117,12 +120,28 @@ pub(crate) fn codeql_v092_path(path: &Path) -> PathBuf {
     PathBuf::from(format!("adapters/codeql/v0.9.2/{rest}"))
 }
 
+/// The configuration closure a current (v0.10.0, CLI 2.27.6) CodeQL run hashes:
+/// the versioned v0.9.2 query copies plus the current CLI profile.
 pub(crate) fn codeql_v092_configuration_paths(paths: &BTreeSet<PathBuf>) -> BTreeSet<PathBuf> {
+    codeql_versioned_configuration_paths(paths, CODEQL_V0100_PROFILE)
+}
+
+/// The closure retained CLI 2.27.2 (v0.9.2) reports were stamped with.
+pub(crate) fn codeql_v092_historical_configuration_paths(
+    paths: &BTreeSet<PathBuf>,
+) -> BTreeSet<PathBuf> {
+    codeql_versioned_configuration_paths(paths, CODEQL_V092_PROFILE)
+}
+
+fn codeql_versioned_configuration_paths(
+    paths: &BTreeSet<PathBuf>,
+    profile: &str,
+) -> BTreeSet<PathBuf> {
     let mut paths = paths
         .iter()
         .map(|path| codeql_v092_path(path))
         .collect::<BTreeSet<_>>();
-    paths.insert(PathBuf::from(CODEQL_V092_PROFILE));
+    paths.insert(PathBuf::from(profile));
     paths
 }
 

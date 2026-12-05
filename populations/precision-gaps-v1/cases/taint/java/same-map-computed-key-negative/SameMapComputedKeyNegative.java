@@ -1,3 +1,4 @@
+package dataflowbench.taint;
 import java.util.HashMap;
 import java.util.Map;
 public final class SameMapComputedKeyNegative {

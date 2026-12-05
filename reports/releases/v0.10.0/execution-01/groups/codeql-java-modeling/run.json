@@ -1,0 +1,73 @@
+{
+ "group": "codeql-java-modeling",
+ "tool": "codeql",
+ "argv": [
+  "target/release/dataflowbench",
+  "run-codeql-modeling",
+  "--language",
+  "java",
+  "--codeql",
+  "execution-state/v0100/tools/codeql276/codeql/codeql",
+  "--codeql-packs",
+  "execution-state/v0100/tools/codeql-packs"
+ ],
+ "env": {
+  "HOME": "/Users/dave",
+  "JAVA_HOME": "/Users/dave/.sdkman/candidates/java/21.0.8-tem",
+  "LANG": "en_US.UTF-8",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "TMPDIR": "/private/tmp",
+  "PATH": "<host PATH, see contract>"
+ },
+ "deadline_s": 2038,
+ "exit": 0,
+ "timed_out": false,
+ "duration_s": 207.963,
+ "started_unix": 1796454087.368373,
+ "quiet_gate": {
+  "passed": true,
+  "waited_s": 143.3,
+  "window_s": 120,
+  "samples": [
+   [
+    3.3,
+    95.16
+   ],
+   [
+    26.6,
+    96.97
+   ],
+   [
+    50.0,
+    96.49
+   ],
+   [
+    73.3,
+    97.9
+   ],
+   [
+    96.7,
+    95.45
+   ],
+   [
+    120.0,
+    96.52
+   ],
+   [
+    143.3,
+    97.12
+   ]
+  ],
+  "loadavg": [
+   1.81884765625,
+   3.07861328125,
+   3.421875
+  ]
+ },
+ "scala_staged": null,
+ "loadavg_after": [
+  4.65380859375,
+  3.783203125,
+  3.63134765625
+ ]
+}

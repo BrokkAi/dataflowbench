@@ -315,7 +315,7 @@ pub(crate) fn codeql_modeling_configuration_matches_v092_validator_without_chang
         assert_eq!(plan.configuration_paths, expected_v092_paths, "{stem}");
         assert!(
             plan.configuration_paths
-                .contains(Path::new("adapters/codeql/v0.9.2/profile.json")),
+                .contains(Path::new(crate::adapters::codeql::CODEQL_V0100_PROFILE)),
             "{stem} must bind the prospective profile"
         );
 

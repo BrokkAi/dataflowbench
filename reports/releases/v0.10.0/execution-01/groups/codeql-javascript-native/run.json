@@ -1,0 +1,77 @@
+{
+ "group": "codeql-javascript-native",
+ "tool": "codeql",
+ "argv": [
+  "target/release/dataflowbench",
+  "run-codeql-native",
+  "--language",
+  "javascript",
+  "--codeql",
+  "execution-state/v0100/tools/codeql276/codeql/codeql",
+  "--codeql-packs",
+  "execution-state/v0100/tools/codeql-packs"
+ ],
+ "env": {
+  "HOME": "execution-state/v0100/groups/codeql-javascript-native/home",
+  "JAVA_HOME": "/Users/dave/.sdkman/candidates/java/21.0.8-tem",
+  "LANG": "en_US.UTF-8",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "TMPDIR": "/private/tmp",
+  "PATH": "<host PATH, see contract>"
+ },
+ "deadline_s": 600,
+ "exit": 0,
+ "timed_out": false,
+ "duration_s": 130.475,
+ "started_unix": 1796455935.789299,
+ "quiet_gate": {
+  "passed": true,
+  "waited_s": 259.9,
+  "window_s": 120,
+  "samples": [
+   [
+    96.6,
+    75.59
+   ],
+   [
+    120.0,
+    97.19
+   ],
+   [
+    143.3,
+    96.84
+   ],
+   [
+    166.6,
+    97.22
+   ],
+   [
+    190.0,
+    96.23
+   ],
+   [
+    213.3,
+    97.25
+   ],
+   [
+    236.6,
+    96.96
+   ],
+   [
+    259.9,
+    97.34
+   ]
+  ],
+  "loadavg": [
+   1.57958984375,
+   2.3876953125,
+   2.96630859375
+  ]
+ },
+ "scala_staged": null,
+ "loadavg_after": [
+  3.3037109375,
+  2.87744140625,
+  3.08154296875
+ ]
+}

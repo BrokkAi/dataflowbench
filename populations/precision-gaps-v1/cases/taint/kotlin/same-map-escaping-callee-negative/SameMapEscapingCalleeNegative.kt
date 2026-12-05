@@ -1,3 +1,4 @@
+package dataflowbench
 object SameMapEscapingCalleeNegative {
     fun dfb_source(): String { // DFB-SOURCE: issue303-source
         return "DFB_SOURCE_303"

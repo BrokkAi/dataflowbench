@@ -76,6 +76,7 @@ pub(crate) fn validate_cases() -> Result<()> {
         validate_case_contract(path, &value)?;
         validate_markers(path, &value)?;
         validate_fixture_files(path, &value)?;
+        validate_jvm_fixture_package(path, &value)?;
         if value["language"] == "swift" {
             validate_swift_anchors(path, &value)?;
         }
@@ -446,6 +447,49 @@ pub(crate) fn validate_fixture_files(path: &Path, value: &Value) -> Result<()> {
         let fixture = fixture.as_str().expect("schema validated");
         if !parent.join(fixture).is_file() {
             bail!("{}: fixture {fixture:?} does not exist", path.display());
+        }
+    }
+    Ok(())
+}
+
+/// The package every JVM core taint fixture declares. The OpenTaint, Infer and
+/// FlowDroid kernels materialize each fixture on its package path, and
+/// FlowDroid's committed manifest names its harness inside exactly this
+/// package, so a fixture without it aborts those runs part-way (issue #315).
+/// Validation rejects it up front instead.
+pub(crate) fn jvm_core_fixture_package(case: &Value) -> Option<&'static str> {
+    if case["track"] != "taint" || case["score_tier"] != "core" {
+        return None;
+    }
+    match case["language"].as_str() {
+        Some("java") => Some("dataflowbench.taint"),
+        Some("kotlin") => Some("dataflowbench"),
+        _ => None,
+    }
+}
+
+pub(crate) fn validate_jvm_fixture_package(path: &Path, value: &Value) -> Result<()> {
+    let Some(expected) = jvm_core_fixture_package(value) else {
+        return Ok(());
+    };
+    let parent = path.parent().expect("case path has parent");
+    for fixture in value["fixture_files"].as_array().expect("schema validated") {
+        let fixture = fixture.as_str().expect("schema validated");
+        if !(fixture.ends_with(".java") || fixture.ends_with(".kt")) {
+            continue;
+        }
+        let body = fs::read_to_string(parent.join(fixture))
+            .with_context(|| format!("{}: read fixture {fixture:?}", path.display()))?;
+        let declared = body.lines().map(str::trim).find_map(|line| {
+            line.strip_prefix("package ")
+                .map(|rest| rest.trim_end_matches(';').trim().to_string())
+        });
+        if declared.as_deref() != Some(expected) {
+            bail!(
+                "{}: JVM core fixture {fixture:?} must declare `package {expected}`; found {}",
+                path.display(),
+                declared.map_or_else(|| "no package".to_string(), |p| format!("`package {p}`"))
+            );
         }
     }
     Ok(())

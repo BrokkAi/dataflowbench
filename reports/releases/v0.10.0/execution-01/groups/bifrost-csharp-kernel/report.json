@@ -1,0 +1,1615 @@
+{
+  "adapter_version": "0.1.0",
+  "cold_or_warm": "cold",
+  "configuration_hash": "f08e35507c55aad155ac8f5e8fe587c4b48ebe507efa4e73ca671ef2bea20098",
+  "ended_at_unix_seconds": 1796419346,
+  "fixture_revision": "sha256:9c755c7e6ed840d4a0743d56aadcdedeb3481edb009d30bbbef70a4962cdeaba",
+  "results": [
+    {
+      "case_id": "dfb-taint-csharp-alias-propagation-negative",
+      "diagnostics": [],
+      "duration_ms": 888,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-alias-propagation-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: alias-propagation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: alias-propagation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-alias-propagation-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 576,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-alias-propagation-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: alias-propagation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: alias-propagation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-anonymous-implementation-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[AnonymousImplementationNegative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for AnonymousImplementationNegative.cs:AnonymousImplementationNegative.cs.DataFlowBench.AnonymousImplementationNegative.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for AnonymousImplementationNegative.cs:AnonymousImplementationNegative.cs.DataFlowBench.AnonymousImplementationNegative.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `dropHandler` at AnonymousImplementationNegative.cs bytes 613..638 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for AnonymousImplementationNegative.cs:AnonymousImplementationNegative.cs.DataFlowBench.AnonymousImplementationNegative.Run.dropHandler is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for AnonymousImplementationNegative.cs:AnonymousImplementationNegative.cs.DataFlowBench.AnonymousImplementationNegative.Run.leakHandler is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for AnonymousImplementationNegative.cs:AnonymousImplementationNegative.cs.DataFlowBench.AnonymousImplementationNegative.Run is unknown"
+      ],
+      "duration_ms": 577,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-anonymous-implementation-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: anonymous-implementation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: anonymous-implementation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-anonymous-implementation-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[AnonymousImplementationPositive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for AnonymousImplementationPositive.cs:AnonymousImplementationPositive.cs.DataFlowBench.AnonymousImplementationPositive.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for AnonymousImplementationPositive.cs:AnonymousImplementationPositive.cs.DataFlowBench.AnonymousImplementationPositive.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `leakHandler` at AnonymousImplementationPositive.cs bytes 613..638 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for AnonymousImplementationPositive.cs:AnonymousImplementationPositive.cs.DataFlowBench.AnonymousImplementationPositive.Run.dropHandler is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for AnonymousImplementationPositive.cs:AnonymousImplementationPositive.cs.DataFlowBench.AnonymousImplementationPositive.Run.leakHandler is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for AnonymousImplementationPositive.cs:AnonymousImplementationPositive.cs.DataFlowBench.AnonymousImplementationPositive.Run is unknown"
+      ],
+      "duration_ms": 581,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-anonymous-implementation-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: anonymous-implementation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: anonymous-implementation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-argument-position-negative",
+      "diagnostics": [],
+      "duration_ms": 564,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-argument-position-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: argument-position-negative-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: argument-position-negative-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-argument-position-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 583,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-argument-position-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: argument-position-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: argument-position-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-array-element-negative",
+      "diagnostics": [],
+      "duration_ms": 578,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-array-element-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: array-element-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: array-element-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-array-element-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 584,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-array-element-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: array-element-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: array-element-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-branch-join-negative",
+      "diagnostics": [],
+      "duration_ms": 572,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-branch-join-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: branch-join-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: branch-join-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-branch-join-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 575,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-branch-join-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: branch-join-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: branch-join-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-call-context-negative",
+      "diagnostics": [],
+      "duration_ms": 578,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-call-context-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: call-context-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: call-context-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-call-context-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 578,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-call-context-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: call-context-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: call-context-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-callback-registration-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[CallbackRegistrationNegative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: call binding for CallbackRegistrationNegative.cs:CallbackRegistrationNegative.cs.DataFlowBench.CallbackRegistrationNegative.Fire is unsupported (resource_management); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for CallbackRegistrationNegative.cs:CallbackRegistrationNegative.cs.DataFlowBench.CallbackRegistrationNegative.Register is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for CallbackRegistrationNegative.cs:CallbackRegistrationNegative.cs.DataFlowBench.CallbackRegistrationNegative.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for CallbackRegistrationNegative.cs:CallbackRegistrationNegative.cs.DataFlowBench.CallbackRegistrationNegative.Fire is unsupported (resource_management); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `hook` at CallbackRegistrationNegative.cs bytes 677..688 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition; definition lookup diagnostics: [\\\\\\\"no_indexed_definition\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for CallbackRegistrationNegative.cs:CallbackRegistrationNegative.cs.DataFlowBench.CallbackRegistrationNegative.Register is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Add` at CallbackRegistrationNegative.cs bytes 506..530 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external registry.Hooks::Add proof=Proven completeness=Partial(\\\"external callee body is outside the indexed workspace; transfers require an applicable summary\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for CallbackRegistrationNegative.cs:CallbackRegistrationNegative.cs.DataFlowBench.CallbackRegistrationNegative.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Fire` at CallbackRegistrationNegative.cs bytes 919..947 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"CallbackRegistrationNegative.cs:25:5 DataFlowBench::CallbackRegistrationNegative::Fire\"] binding_coverage=Some([Answered { status: Unsupported { capability: ResourceManagement } }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for CallbackRegistrationNegative.cs:CallbackRegistrationNegative.cs.DataFlowBench.CallbackRegistrationNegative.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Register` at CallbackRegistrationNegative.cs bytes 787..909 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"CallbackRegistrationNegative.cs:20:5 DataFlowBench::CallbackRegistrationNegative::Register\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for CallbackRegistrationNegative.cs:CallbackRegistrationNegative.cs.DataFlowBench.CallbackRegistrationNegative.Run is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for CallbackRegistrationNegative.cs:CallbackRegistrationNegative.cs.DataFlowBench.CallbackRegistrationNegative.Fire is unsupported (resource_management)",
+        "taint discovery is incomplete: procedure semantics for CallbackRegistrationNegative.cs:CallbackRegistrationNegative.cs.DataFlowBench.CallbackRegistrationNegative.Run is unknown"
+      ],
+      "duration_ms": 592,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-callback-registration-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: callback-registration-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: callback-registration-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-callback-registration-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[CallbackRegistrationPositive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: call binding for CallbackRegistrationPositive.cs:CallbackRegistrationPositive.cs.DataFlowBench.CallbackRegistrationPositive.Fire is unsupported (resource_management); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for CallbackRegistrationPositive.cs:CallbackRegistrationPositive.cs.DataFlowBench.CallbackRegistrationPositive.Register is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for CallbackRegistrationPositive.cs:CallbackRegistrationPositive.cs.DataFlowBench.CallbackRegistrationPositive.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for CallbackRegistrationPositive.cs:CallbackRegistrationPositive.cs.DataFlowBench.CallbackRegistrationPositive.Fire is unsupported (resource_management); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `hook` at CallbackRegistrationPositive.cs bytes 677..688 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition; definition lookup diagnostics: [\\\\\\\"no_indexed_definition\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for CallbackRegistrationPositive.cs:CallbackRegistrationPositive.cs.DataFlowBench.CallbackRegistrationPositive.Register is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Add` at CallbackRegistrationPositive.cs bytes 506..530 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external registry.Hooks::Add proof=Proven completeness=Partial(\\\"external callee body is outside the indexed workspace; transfers require an applicable summary\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for CallbackRegistrationPositive.cs:CallbackRegistrationPositive.cs.DataFlowBench.CallbackRegistrationPositive.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Fire` at CallbackRegistrationPositive.cs bytes 917..945 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"CallbackRegistrationPositive.cs:25:5 DataFlowBench::CallbackRegistrationPositive::Fire\"] binding_coverage=Some([Answered { status: Unsupported { capability: ResourceManagement } }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for CallbackRegistrationPositive.cs:CallbackRegistrationPositive.cs.DataFlowBench.CallbackRegistrationPositive.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Register` at CallbackRegistrationPositive.cs bytes 787..907 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"CallbackRegistrationPositive.cs:20:5 DataFlowBench::CallbackRegistrationPositive::Register\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for CallbackRegistrationPositive.cs:CallbackRegistrationPositive.cs.DataFlowBench.CallbackRegistrationPositive.Run is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for CallbackRegistrationPositive.cs:CallbackRegistrationPositive.cs.DataFlowBench.CallbackRegistrationPositive.Fire is unsupported (resource_management)",
+        "taint discovery is incomplete: procedure semantics for CallbackRegistrationPositive.cs:CallbackRegistrationPositive.cs.DataFlowBench.CallbackRegistrationPositive.Run is unknown"
+      ],
+      "duration_ms": 587,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-callback-registration-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: callback-registration-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: callback-registration-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-closure-capture-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[ClosureCaptureNegative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for ClosureCaptureNegative.cs:ClosureCaptureNegative.cs.DataFlowBench.ClosureCaptureNegative.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for ClosureCaptureNegative.cs:ClosureCaptureNegative.cs.DataFlowBench.ClosureCaptureNegative.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `handler` at ClosureCaptureNegative.cs bytes 571..580 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for ClosureCaptureNegative.cs:ClosureCaptureNegative.cs.DataFlowBench.ClosureCaptureNegative.MakeHandler is incomplete coverage"
+      ],
+      "duration_ms": 584,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-closure-capture-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: closure-capture-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: closure-capture-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-closure-capture-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[ClosureCapturePositive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for ClosureCapturePositive.cs:ClosureCapturePositive.cs.DataFlowBench.ClosureCapturePositive.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for ClosureCapturePositive.cs:ClosureCapturePositive.cs.DataFlowBench.ClosureCapturePositive.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `handler` at ClosureCapturePositive.cs bytes 537..546 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for ClosureCapturePositive.cs:ClosureCapturePositive.cs.DataFlowBench.ClosureCapturePositive.MakeHandler is incomplete coverage"
+      ],
+      "duration_ms": 576,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-closure-capture-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: closure-capture-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: closure-capture-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-computed-property-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[ComputedPropertyNegative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for ComputedPropertyNegative.cs:ComputedPropertyNegative.cs.DataFlowBench.ComputedPropertyNegative.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at ComputedPropertyNegative.cs bytes 553..600 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for ComputedPropertyNegative.cs:ComputedPropertyNegative.cs.DataFlowBench.ComputedPropertyNegative.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at ComputedPropertyNegative.cs bytes 620..665 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for ComputedPropertyNegative.cs:ComputedPropertyNegative.cs.DataFlowBench.ComputedPropertyNegative.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at ComputedPropertyNegative.cs bytes 775..810 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for ComputedPropertyNegative.cs:ComputedPropertyNegative.cs.DataFlowBench.ComputedPropertyNegative.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `GetField` at ComputedPropertyNegative.cs bytes 566..599 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition; definition lookup diagnostics: [\\\\\\\"unsupported_csharp_receiver\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ComputedPropertyNegative.cs:ComputedPropertyNegative.cs.DataFlowBench.ComputedPropertyNegative.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `GetField` at ComputedPropertyNegative.cs bytes 632..664 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition; definition lookup diagnostics: [\\\\\\\"unsupported_csharp_receiver\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ComputedPropertyNegative.cs:ComputedPropertyNegative.cs.DataFlowBench.ComputedPropertyNegative.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `GetValue` at ComputedPropertyNegative.cs bytes 783..809 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ComputedPropertyNegative.cs:ComputedPropertyNegative.cs.DataFlowBench.ComputedPropertyNegative.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `SetValue` at ComputedPropertyNegative.cs bytes 675..716 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 590,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-computed-property-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: computed-property-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: computed-property-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-computed-property-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[ComputedPropertyPositive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for ComputedPropertyPositive.cs:ComputedPropertyPositive.cs.DataFlowBench.ComputedPropertyPositive.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at ComputedPropertyPositive.cs bytes 514..551 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for ComputedPropertyPositive.cs:ComputedPropertyPositive.cs.DataFlowBench.ComputedPropertyPositive.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at ComputedPropertyPositive.cs bytes 656..687 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for ComputedPropertyPositive.cs:ComputedPropertyPositive.cs.DataFlowBench.ComputedPropertyPositive.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `GetField` at ComputedPropertyPositive.cs bytes 522..550 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition; definition lookup diagnostics: [\\\\\\\"unsupported_csharp_receiver\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ComputedPropertyPositive.cs:ComputedPropertyPositive.cs.DataFlowBench.ComputedPropertyPositive.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `GetValue` at ComputedPropertyPositive.cs bytes 664..686 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ComputedPropertyPositive.cs:ComputedPropertyPositive.cs.DataFlowBench.ComputedPropertyPositive.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `SetValue` at ComputedPropertyPositive.cs bytes 561..597 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 589,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-computed-property-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: computed-property-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: computed-property-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-context-pair-depth2-negative",
+      "diagnostics": [],
+      "duration_ms": 582,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-context-pair-depth2-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: context-pair-depth2-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: context-pair-depth2-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-context-pair-depth2-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 587,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-context-pair-depth2-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: context-pair-depth2-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: context-pair-depth2-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-deep-relay-chain-negative",
+      "diagnostics": [],
+      "duration_ms": 576,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-deep-relay-chain-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: deep-relay-chain-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: deep-relay-chain-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-deep-relay-chain-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 586,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-deep-relay-chain-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: deep-relay-chain-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: deep-relay-chain-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-direct-negative",
+      "diagnostics": [],
+      "duration_ms": 588,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-direct-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: direct-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: direct-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-direct-positive",
+      "diagnostics": [
+        "Controlled input reaches the direct benchmark sink"
+      ],
+      "duration_ms": 576,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-direct-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: direct-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: direct-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-dispatch-table-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[DispatchTableNegative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: access-path resolution for DispatchTableNegative.cs:DispatchTableNegative.cs.DataFlowBench.DispatchTableNegative.Run is unknown",
+        "taint discovery is incomplete: call binding for DispatchTableNegative.cs:DispatchTableNegative.cs.DataFlowBench.DispatchTableNegative.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for DispatchTableNegative.cs:DispatchTableNegative.cs.DataFlowBench.DispatchTableNegative.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at DispatchTableNegative.cs bytes 673..694 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for DispatchTableNegative.cs:DispatchTableNegative.cs.DataFlowBench.DispatchTableNegative.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `selected` at DispatchTableNegative.cs bytes 704..726 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for DispatchTableNegative.cs:DispatchTableNegative.cs.DataFlowBench.DispatchTableNegative.Run.table[\"drop\"] is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for DispatchTableNegative.cs:DispatchTableNegative.cs.DataFlowBench.DispatchTableNegative.Run.table[\"leak\"] is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for DispatchTableNegative.cs:DispatchTableNegative.cs.DataFlowBench.DispatchTableNegative.Run is unknown",
+        "taint discovery is incomplete: procedure value-flow snapshot for DispatchTableNegative.cs:DispatchTableNegative.cs.DataFlowBench.DispatchTableNegative.Run is unknown"
+      ],
+      "duration_ms": 590,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-dispatch-table-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: dispatch-table-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: dispatch-table-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-dispatch-table-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[DispatchTablePositive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: access-path resolution for DispatchTablePositive.cs:DispatchTablePositive.cs.DataFlowBench.DispatchTablePositive.Run is unknown",
+        "taint discovery is incomplete: call binding for DispatchTablePositive.cs:DispatchTablePositive.cs.DataFlowBench.DispatchTablePositive.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for DispatchTablePositive.cs:DispatchTablePositive.cs.DataFlowBench.DispatchTablePositive.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at DispatchTablePositive.cs bytes 673..694 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for DispatchTablePositive.cs:DispatchTablePositive.cs.DataFlowBench.DispatchTablePositive.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `selected` at DispatchTablePositive.cs bytes 704..726 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for DispatchTablePositive.cs:DispatchTablePositive.cs.DataFlowBench.DispatchTablePositive.Run.table[\"drop\"] is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for DispatchTablePositive.cs:DispatchTablePositive.cs.DataFlowBench.DispatchTablePositive.Run.table[\"leak\"] is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for DispatchTablePositive.cs:DispatchTablePositive.cs.DataFlowBench.DispatchTablePositive.Run is unknown",
+        "taint discovery is incomplete: procedure value-flow snapshot for DispatchTablePositive.cs:DispatchTablePositive.cs.DataFlowBench.DispatchTablePositive.Run is unknown"
+      ],
+      "duration_ms": 581,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-dispatch-table-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: dispatch-table-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: dispatch-table-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-element-object-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[ElementObjectNegative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: access-path resolution for ElementObjectNegative.cs:ElementObjectNegative.cs.DataFlowBench.ElementObjectNegative.Run is unsupported (index_memory)"
+      ],
+      "duration_ms": 582,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-element-object-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: element-object-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: element-object-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-element-object-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[ElementObjectPositive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: access-path resolution for ElementObjectPositive.cs:ElementObjectPositive.cs.DataFlowBench.ElementObjectPositive.Run is unsupported (index_memory)"
+      ],
+      "duration_ms": 585,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-element-object-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: element-object-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: element-object-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-exception-catch-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[ExceptionCatchNegative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: procedure semantics for ExceptionCatchNegative.cs:ExceptionCatchNegative.cs.DataFlowBench.ExceptionCatchNegative.Run is unknown"
+      ],
+      "duration_ms": 587,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-exception-catch-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: exception-catch-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: exception-catch-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-exception-catch-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[ExceptionCatchPositive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: procedure semantics for ExceptionCatchPositive.cs:ExceptionCatchPositive.cs.DataFlowBench.ExceptionCatchPositive.Run is unknown"
+      ],
+      "duration_ms": 584,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-exception-catch-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: exception-catch-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: exception-catch-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-expression-negative",
+      "diagnostics": [],
+      "duration_ms": 573,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-expression-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: expression-negative-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: expression-negative-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-expression-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 580,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-expression-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: expression-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: expression-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-function-field-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[FunctionFieldNegative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for FunctionFieldNegative.cs:FunctionFieldNegative.cs.DataFlowBench.FunctionFieldNegative.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for FunctionFieldNegative.cs:FunctionFieldNegative.cs.DataFlowBench.FunctionFieldNegative.Invoke is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Fn` at FunctionFieldNegative.cs bytes 413..429 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unmaterialized FunctionFieldNegative.cs:9:31 Fn proof=Proven completeness=Partial(\\\"equivalent callable declarations have no published workspace body\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for FunctionFieldNegative.cs:FunctionFieldNegative.cs.DataFlowBench.FunctionFieldNegative.Run.holder.Fn is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for FunctionFieldNegative.cs:FunctionFieldNegative.cs.DataFlowBench.FunctionFieldNegative.Run.otherHolder.Fn is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for FunctionFieldNegative.cs:FunctionFieldNegative.cs.DataFlowBench.FunctionFieldNegative.Run is unknown"
+      ],
+      "duration_ms": 594,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-function-field-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: function-field-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: function-field-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-function-field-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[FunctionFieldPositive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for FunctionFieldPositive.cs:FunctionFieldPositive.cs.DataFlowBench.FunctionFieldPositive.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for FunctionFieldPositive.cs:FunctionFieldPositive.cs.DataFlowBench.FunctionFieldPositive.Invoke is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Fn` at FunctionFieldPositive.cs bytes 413..429 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unmaterialized FunctionFieldPositive.cs:9:31 Fn proof=Proven completeness=Partial(\\\"equivalent callable declarations have no published workspace body\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for FunctionFieldPositive.cs:FunctionFieldPositive.cs.DataFlowBench.FunctionFieldPositive.Run.holder.Fn is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for FunctionFieldPositive.cs:FunctionFieldPositive.cs.DataFlowBench.FunctionFieldPositive.Run.otherHolder.Fn is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for FunctionFieldPositive.cs:FunctionFieldPositive.cs.DataFlowBench.FunctionFieldPositive.Run is unknown"
+      ],
+      "duration_ms": 591,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-function-field-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: function-field-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: function-field-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-infeasible-branch-negative",
+      "diagnostics": [],
+      "duration_ms": 580,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-infeasible-branch-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: infeasible-branch-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: infeasible-branch-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-infeasible-branch-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 580,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-infeasible-branch-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: infeasible-branch-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: infeasible-branch-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-interprocedural-exception-persistence-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[InterproceduralExceptionNegative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for InterproceduralExceptionNegative.cs:InterproceduralExceptionNegative.cs.DataFlowBench.InterproceduralExceptionNegative.Recover is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for InterproceduralExceptionNegative.cs:InterproceduralExceptionNegative.cs.DataFlowBench.InterproceduralExceptionNegative.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Recover` at InterproceduralExceptionNegative.cs bytes 1023..1049 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"InterproceduralExceptionNegative.cs:30:5 DataFlowBench::InterproceduralExceptionNegative::Recover\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for InterproceduralExceptionNegative.cs:InterproceduralExceptionNegative.cs.DataFlowBench.InterproceduralExceptionNegative.Recover is unknown"
+      ],
+      "duration_ms": 599,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-interprocedural-exception-persistence-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: interprocedural-exception-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: interprocedural-exception-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-interprocedural-exception-persistence-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[InterproceduralExceptionPositive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for InterproceduralExceptionPositive.cs:InterproceduralExceptionPositive.cs.DataFlowBench.InterproceduralExceptionPositive.Recover is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for InterproceduralExceptionPositive.cs:InterproceduralExceptionPositive.cs.DataFlowBench.InterproceduralExceptionPositive.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Recover` at InterproceduralExceptionPositive.cs bytes 953..979 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"InterproceduralExceptionPositive.cs:29:5 DataFlowBench::InterproceduralExceptionPositive::Recover\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for InterproceduralExceptionPositive.cs:InterproceduralExceptionPositive.cs.DataFlowBench.InterproceduralExceptionPositive.Recover is unknown"
+      ],
+      "duration_ms": 585,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-interprocedural-exception-persistence-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: interprocedural-exception-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: interprocedural-exception-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-local-chain-negative",
+      "diagnostics": [],
+      "duration_ms": 576,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-local-chain-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: local-chain-negative-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: local-chain-negative-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-local-chain-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 583,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-local-chain-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: local-chain-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: local-chain-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-local-overwrite-negative",
+      "diagnostics": [],
+      "duration_ms": 575,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-local-overwrite-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: local-overwrite-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: local-overwrite-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-local-overwrite-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 585,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-local-overwrite-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: local-overwrite-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: local-overwrite-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-loop-carried-negative",
+      "diagnostics": [],
+      "duration_ms": 592,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-loop-carried-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: loop-carried-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: loop-carried-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-loop-carried-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 586,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-loop-carried-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: loop-carried-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: loop-carried-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-map-iteration-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[MapIterationNegative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: access-path resolution for MapIterationNegative.cs:MapIterationNegative.cs.DataFlowBench.MapIterationNegative.Run is unsupported (resource_management)",
+        "taint discovery is incomplete: call resolution for MapIterationNegative.cs:MapIterationNegative.cs.DataFlowBench.MapIterationNegative.Run is unsupported (resource_management); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at MapIterationNegative.cs bytes 470..496 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for MapIterationNegative.cs:MapIterationNegative.cs.DataFlowBench.MapIterationNegative.Run is unsupported (resource_management); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at MapIterationNegative.cs bytes 506..539 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: procedure semantics for MapIterationNegative.cs:MapIterationNegative.cs.DataFlowBench.MapIterationNegative.Run is unsupported (resource_management)"
+      ],
+      "duration_ms": 592,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-map-iteration-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: map-iteration-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: map-iteration-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-map-iteration-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[MapIterationPositive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: access-path resolution for MapIterationPositive.cs:MapIterationPositive.cs.DataFlowBench.MapIterationPositive.Run is unsupported (resource_management)",
+        "taint discovery is incomplete: call resolution for MapIterationPositive.cs:MapIterationPositive.cs.DataFlowBench.MapIterationPositive.Run is unsupported (resource_management); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at MapIterationPositive.cs bytes 470..496 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for MapIterationPositive.cs:MapIterationPositive.cs.DataFlowBench.MapIterationPositive.Run is unsupported (resource_management); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at MapIterationPositive.cs bytes 506..539 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: procedure semantics for MapIterationPositive.cs:MapIterationPositive.cs.DataFlowBench.MapIterationPositive.Run is unsupported (resource_management)"
+      ],
+      "duration_ms": 595,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-map-iteration-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: map-iteration-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: map-iteration-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-mutual-recursive-transform-negative",
+      "diagnostics": [],
+      "duration_ms": 599,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-mutual-recursive-transform-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: mutual-recursive-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: mutual-recursive-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-mutual-recursive-transform-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 594,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-mutual-recursive-transform-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: mutual-recursive-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: mutual-recursive-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-nested-access-path-negative",
+      "diagnostics": [],
+      "duration_ms": 583,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-nested-access-path-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: nested-access-path-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: nested-access-path-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-nested-access-path-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 592,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-nested-access-path-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: nested-access-path-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: nested-access-path-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-object-separation-negative",
+      "diagnostics": [],
+      "duration_ms": 587,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-object-separation-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: object-separation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: object-separation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-object-separation-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 591,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-object-separation-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: object-separation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: object-separation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-recursive-callback-transform-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[RecursiveCallbackTransformNegative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for RecursiveCallbackTransformNegative.cs:RecursiveCallbackTransformNegative.cs.DataFlowBench.RecursiveCallbackTransformNegative.Walk is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `step` at RecursiveCallbackTransformNegative.cs bytes 590..612 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 593,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-recursive-callback-transform-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-callback-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-callback-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-recursive-callback-transform-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[RecursiveCallbackTransformPositive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: call resolution for RecursiveCallbackTransformPositive.cs:RecursiveCallbackTransformPositive.cs.DataFlowBench.RecursiveCallbackTransformPositive.Walk is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `step` at RecursiveCallbackTransformPositive.cs bytes 514..536 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 599,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-recursive-callback-transform-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-callback-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-callback-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-recursive-carry-negative",
+      "diagnostics": [],
+      "duration_ms": 592,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-recursive-carry-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-carry-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-carry-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-recursive-carry-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 594,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-recursive-carry-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-carry-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-carry-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-recursive-exception-persistence-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[RecursiveExceptionPersistenceNegative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: procedure semantics for RecursiveExceptionPersistenceNegative.cs:RecursiveExceptionPersistenceNegative.cs.DataFlowBench.RecursiveExceptionPersistenceNegative.Run is unknown"
+      ],
+      "duration_ms": 589,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-recursive-exception-persistence-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-exception-persistence-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-exception-persistence-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-recursive-exception-persistence-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[RecursiveExceptionPersistencePositive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: procedure semantics for RecursiveExceptionPersistencePositive.cs:RecursiveExceptionPersistencePositive.cs.DataFlowBench.RecursiveExceptionPersistencePositive.Run is unknown"
+      ],
+      "duration_ms": 591,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-recursive-exception-persistence-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-exception-persistence-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-exception-persistence-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-recursive-heap-unwind-negative",
+      "diagnostics": [],
+      "duration_ms": 602,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-recursive-heap-unwind-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-heap-unwind-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-heap-unwind-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-recursive-heap-unwind-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 593,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-recursive-heap-unwind-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-heap-unwind-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-heap-unwind-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-recursive-payload-transform-negative",
+      "diagnostics": [],
+      "duration_ms": 589,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-recursive-payload-transform-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-payload-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-payload-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-recursive-payload-transform-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 595,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-recursive-payload-transform-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-payload-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-payload-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-reflective-invocation-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[ReflectiveInvocationNegative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: access-path resolution for ReflectiveInvocationNegative.cs:ReflectiveInvocationNegative.cs.DataFlowBench.ReflectiveInvocationNegative.Run is unsupported (index_memory)",
+        "taint discovery is incomplete: call resolution for ReflectiveInvocationNegative.cs:ReflectiveInvocationNegative.cs.DataFlowBench.ReflectiveInvocationNegative.Run is unsupported (index_memory); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at ReflectiveInvocationNegative.cs bytes 677..719 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for ReflectiveInvocationNegative.cs:ReflectiveInvocationNegative.cs.DataFlowBench.ReflectiveInvocationNegative.Run is unsupported (index_memory); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `GetMethod` at ReflectiveInvocationNegative.cs bytes 686..718 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition; definition lookup diagnostics: [\\\\\\\"unsupported_csharp_receiver\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ReflectiveInvocationNegative.cs:ReflectiveInvocationNegative.cs.DataFlowBench.ReflectiveInvocationNegative.Run is unsupported (index_memory); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Invoke` at ReflectiveInvocationNegative.cs bytes 729..783 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for ReflectiveInvocationNegative.cs:ReflectiveInvocationNegative.cs.DataFlowBench.ReflectiveInvocationNegative.Handlers.Drop is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for ReflectiveInvocationNegative.cs:ReflectiveInvocationNegative.cs.DataFlowBench.ReflectiveInvocationNegative.Handlers.Leak is incomplete coverage"
+      ],
+      "duration_ms": 592,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-reflective-invocation-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: reflective-invocation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: reflective-invocation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-reflective-invocation-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[ReflectiveInvocationPositive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: access-path resolution for ReflectiveInvocationPositive.cs:ReflectiveInvocationPositive.cs.DataFlowBench.ReflectiveInvocationPositive.Run is unsupported (index_memory)",
+        "taint discovery is incomplete: call resolution for ReflectiveInvocationPositive.cs:ReflectiveInvocationPositive.cs.DataFlowBench.ReflectiveInvocationPositive.Run is unsupported (index_memory); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at ReflectiveInvocationPositive.cs bytes 677..719 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for ReflectiveInvocationPositive.cs:ReflectiveInvocationPositive.cs.DataFlowBench.ReflectiveInvocationPositive.Run is unsupported (index_memory); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `GetMethod` at ReflectiveInvocationPositive.cs bytes 686..718 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition; definition lookup diagnostics: [\\\\\\\"unsupported_csharp_receiver\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ReflectiveInvocationPositive.cs:ReflectiveInvocationPositive.cs.DataFlowBench.ReflectiveInvocationPositive.Run is unsupported (index_memory); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Invoke` at ReflectiveInvocationPositive.cs bytes 729..783 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for ReflectiveInvocationPositive.cs:ReflectiveInvocationPositive.cs.DataFlowBench.ReflectiveInvocationPositive.Handlers.Drop is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for ReflectiveInvocationPositive.cs:ReflectiveInvocationPositive.cs.DataFlowBench.ReflectiveInvocationPositive.Handlers.Leak is incomplete coverage"
+      ],
+      "duration_ms": 597,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-reflective-invocation-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: reflective-invocation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: reflective-invocation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-return-relay-one-hop-negative",
+      "diagnostics": [],
+      "duration_ms": 587,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-return-relay-one-hop-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: return-one-hop-negative-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: return-one-hop-negative-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-return-relay-one-hop-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 590,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-return-relay-one-hop-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: return-one-hop-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: return-one-hop-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-return-relay-two-hop-negative",
+      "diagnostics": [],
+      "duration_ms": 588,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-return-relay-two-hop-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: return-two-hop-negative-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: return-two-hop-negative-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-return-relay-two-hop-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 596,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-return-relay-two-hop-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: return-two-hop-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: return-two-hop-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-same-object-field-negative",
+      "diagnostics": [],
+      "duration_ms": 585,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-same-object-field-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: same-object-field-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: same-object-field-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-same-object-field-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 592,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-same-object-field-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: same-object-field-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: same-object-field-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-constant-string-selector-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[constant_string_selector_negative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: access-path resolution for constant_string_selector_negative.cs:constant_string_selector_negative.cs.ConstantStringSelectorNegative.Main is unsupported (normal_control_flow)",
+        "taint discovery is incomplete: call resolution for constant_string_selector_negative.cs:constant_string_selector_negative.cs.ConstantStringSelectorNegative.Main is unsupported (normal_control_flow); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at constant_string_selector_negative.cs bytes 358..377 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for constant_string_selector_negative.cs:constant_string_selector_negative.cs.ConstantStringSelectorNegative.Main is unsupported (normal_control_flow); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at constant_string_selector_negative.cs bytes 394..559 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for constant_string_selector_negative.cs:constant_string_selector_negative.cs.ConstantStringSelectorNegative.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `WriteLine` at constant_string_selector_negative.cs bytes 279..303 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for constant_string_selector_negative.cs:constant_string_selector_negative.cs.ConstantStringSelectorNegative.Main is unsupported (normal_control_flow)"
+      ],
+      "duration_ms": 596,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-constant-string-selector-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: constant-selector-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: constant-selector-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-constant-string-selector-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[constant_string_selector_positive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: access-path resolution for constant_string_selector_positive.cs:constant_string_selector_positive.cs.ConstantStringSelectorPositive.Main is unknown",
+        "taint discovery is incomplete: call resolution for constant_string_selector_positive.cs:constant_string_selector_positive.cs.ConstantStringSelectorPositive.Main is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at constant_string_selector_positive.cs bytes 358..377 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for constant_string_selector_positive.cs:constant_string_selector_positive.cs.ConstantStringSelectorPositive.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `WriteLine` at constant_string_selector_positive.cs bytes 279..303 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 598,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-constant-string-selector-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: constant-selector-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: constant-selector-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-folded-local-constant-conditional-expression-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[folded_local_constant_conditional_expression_negative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for folded_local_constant_conditional_expression_negative.cs:folded_local_constant_conditional_expression_negative.cs.FoldedLocalConstantConditionalExpressionNegative.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at folded_local_constant_conditional_expression_negative.cs bytes 426..512 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for folded_local_constant_conditional_expression_negative.cs:folded_local_constant_conditional_expression_negative.cs.FoldedLocalConstantConditionalExpressionNegative.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `WriteLine` at folded_local_constant_conditional_expression_negative.cs bytes 264..288 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for folded_local_constant_conditional_expression_negative.cs:folded_local_constant_conditional_expression_negative.cs.FoldedLocalConstantConditionalExpressionNegative.Run is unknown"
+      ],
+      "duration_ms": 594,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-folded-local-constant-conditional-expression-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: folded-local-constant-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: folded-local-constant-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-folded-local-constant-conditional-expression-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[folded_local_constant_conditional_expression_positive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for folded_local_constant_conditional_expression_positive.cs:folded_local_constant_conditional_expression_positive.cs.FoldedLocalConstantConditionalExpressionPositive.Run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at folded_local_constant_conditional_expression_positive.cs bytes 427..564 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for folded_local_constant_conditional_expression_positive.cs:folded_local_constant_conditional_expression_positive.cs.FoldedLocalConstantConditionalExpressionPositive.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `WriteLine` at folded_local_constant_conditional_expression_positive.cs bytes 264..288 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for folded_local_constant_conditional_expression_positive.cs:folded_local_constant_conditional_expression_positive.cs.FoldedLocalConstantConditionalExpressionPositive.Run is unknown"
+      ],
+      "duration_ms": 602,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-folded-local-constant-conditional-expression-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: folded-local-constant-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: folded-local-constant-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-folded-local-constant-if-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[folded_local_constant_if_negative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: call resolution for folded_local_constant_if_negative.cs:folded_local_constant_if_negative.cs.FoldedLocalConstantIfNegative.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `WriteLine` at folded_local_constant_if_negative.cs bytes 245..269 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 598,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-folded-local-constant-if-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: folded-local-constant-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: folded-local-constant-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-folded-local-constant-if-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[folded_local_constant_if_positive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: call resolution for folded_local_constant_if_positive.cs:folded_local_constant_if_positive.cs.FoldedLocalConstantIfPositive.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `WriteLine` at folded_local_constant_if_positive.cs bytes 245..269 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 600,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-folded-local-constant-if-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: folded-local-constant-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: folded-local-constant-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-list-removal-index-shift-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[ListRemovalIndexShiftNegative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: access-path resolution for ListRemovalIndexShiftNegative.cs:ListRemovalIndexShiftNegative.cs.DataFlowBench.ListRemovalIndexShiftNegative.Main is unknown",
+        "taint discovery is incomplete: call resolution for ListRemovalIndexShiftNegative.cs:ListRemovalIndexShiftNegative.cs.DataFlowBench.ListRemovalIndexShiftNegative.Main is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Add` at ListRemovalIndexShiftNegative.cs bytes 504..517 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ListRemovalIndexShiftNegative.cs:ListRemovalIndexShiftNegative.cs.DataFlowBench.ListRemovalIndexShiftNegative.Main is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Add` at ListRemovalIndexShiftNegative.cs bytes 527..551 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ListRemovalIndexShiftNegative.cs:ListRemovalIndexShiftNegative.cs.DataFlowBench.ListRemovalIndexShiftNegative.Main is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Add` at ListRemovalIndexShiftNegative.cs bytes 561..574 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ListRemovalIndexShiftNegative.cs:ListRemovalIndexShiftNegative.cs.DataFlowBench.ListRemovalIndexShiftNegative.Main is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `RemoveAt` at ListRemovalIndexShiftNegative.cs bytes 584..602 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ListRemovalIndexShiftNegative.cs:ListRemovalIndexShiftNegative.cs.DataFlowBench.ListRemovalIndexShiftNegative.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `WriteLine` at ListRemovalIndexShiftNegative.cs bytes 376..400 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ListRemovalIndexShiftNegative.cs:ListRemovalIndexShiftNegative.cs.DataFlowBench.ListRemovalIndexShiftNegative.dfb_source is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `GetEnvironmentVariable` at ListRemovalIndexShiftNegative.cs bytes 225..272 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ListRemovalIndexShiftNegative.cs:ListRemovalIndexShiftNegative.cs.DataFlowBench.ListRemovalIndexShiftNegative.dfb_source is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Parse` at ListRemovalIndexShiftNegative.cs bytes 215..274 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 610,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-list-removal-index-shift-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: list-removal-index-shift-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: list-removal-index-shift-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-list-removal-index-shift-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[ListRemovalIndexShiftPositive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: access-path resolution for ListRemovalIndexShiftPositive.cs:ListRemovalIndexShiftPositive.cs.DataFlowBench.ListRemovalIndexShiftPositive.Main is unknown",
+        "taint discovery is incomplete: call resolution for ListRemovalIndexShiftPositive.cs:ListRemovalIndexShiftPositive.cs.DataFlowBench.ListRemovalIndexShiftPositive.Main is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Add` at ListRemovalIndexShiftPositive.cs bytes 504..517 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ListRemovalIndexShiftPositive.cs:ListRemovalIndexShiftPositive.cs.DataFlowBench.ListRemovalIndexShiftPositive.Main is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Add` at ListRemovalIndexShiftPositive.cs bytes 527..551 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ListRemovalIndexShiftPositive.cs:ListRemovalIndexShiftPositive.cs.DataFlowBench.ListRemovalIndexShiftPositive.Main is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Add` at ListRemovalIndexShiftPositive.cs bytes 561..574 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ListRemovalIndexShiftPositive.cs:ListRemovalIndexShiftPositive.cs.DataFlowBench.ListRemovalIndexShiftPositive.Main is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `RemoveAt` at ListRemovalIndexShiftPositive.cs bytes 584..602 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ListRemovalIndexShiftPositive.cs:ListRemovalIndexShiftPositive.cs.DataFlowBench.ListRemovalIndexShiftPositive.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `WriteLine` at ListRemovalIndexShiftPositive.cs bytes 376..400 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ListRemovalIndexShiftPositive.cs:ListRemovalIndexShiftPositive.cs.DataFlowBench.ListRemovalIndexShiftPositive.dfb_source is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `GetEnvironmentVariable` at ListRemovalIndexShiftPositive.cs bytes 225..272 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for ListRemovalIndexShiftPositive.cs:ListRemovalIndexShiftPositive.cs.DataFlowBench.ListRemovalIndexShiftPositive.dfb_source is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `Parse` at ListRemovalIndexShiftPositive.cs bytes 215..274 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 605,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-list-removal-index-shift-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: list-removal-index-shift-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: list-removal-index-shift-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-same-map-computed-key-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[SameMapComputedKeyNegative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: access-path resolution for SameMapComputedKeyNegative.cs:SameMapComputedKeyNegative.cs.SameMapComputedKeyNegative.run is unsupported (assignments)",
+        "taint discovery is incomplete: call resolution for SameMapComputedKeyNegative.cs:SameMapComputedKeyNegative.cs.SameMapComputedKeyNegative.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `WriteLine` at SameMapComputedKeyNegative.cs bytes 241..265 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for SameMapComputedKeyNegative.cs:SameMapComputedKeyNegative.cs.SameMapComputedKeyNegative.run is unsupported (assignments); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at SameMapComputedKeyNegative.cs bytes 348..394 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for SameMapComputedKeyNegative.cs:SameMapComputedKeyNegative.cs.SameMapComputedKeyNegative.run is unsupported (assignments); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at SameMapComputedKeyNegative.cs bytes 525..551 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: procedure semantics for SameMapComputedKeyNegative.cs:SameMapComputedKeyNegative.cs.SameMapComputedKeyNegative.run is unsupported (assignments)",
+        "taint discovery is incomplete: procedure value-flow snapshot for SameMapComputedKeyNegative.cs:SameMapComputedKeyNegative.cs.SameMapComputedKeyNegative.run is unsupported (assignments)"
+      ],
+      "duration_ms": 598,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-same-map-computed-key-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-same-map-computed-key-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[SameMapComputedKeyPositive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: access-path resolution for SameMapComputedKeyPositive.cs:SameMapComputedKeyPositive.cs.SameMapComputedKeyPositive.run is unsupported (assignments)",
+        "taint discovery is incomplete: call resolution for SameMapComputedKeyPositive.cs:SameMapComputedKeyPositive.cs.SameMapComputedKeyPositive.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `WriteLine` at SameMapComputedKeyPositive.cs bytes 241..265 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for SameMapComputedKeyPositive.cs:SameMapComputedKeyPositive.cs.SameMapComputedKeyPositive.run is unsupported (assignments); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at SameMapComputedKeyPositive.cs bytes 348..391 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: call resolution for SameMapComputedKeyPositive.cs:SameMapComputedKeyPositive.cs.SameMapComputedKeyPositive.run is unsupported (assignments); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at SameMapComputedKeyPositive.cs bytes 480..506 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: procedure semantics for SameMapComputedKeyPositive.cs:SameMapComputedKeyPositive.cs.SameMapComputedKeyPositive.run is unsupported (assignments)",
+        "taint discovery is incomplete: procedure value-flow snapshot for SameMapComputedKeyPositive.cs:SameMapComputedKeyPositive.cs.SameMapComputedKeyPositive.run is unsupported (assignments)"
+      ],
+      "duration_ms": 601,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-same-map-computed-key-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-same-map-constant-keys-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[SameMapConstantKeysNegative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: access-path resolution for SameMapConstantKeysNegative.cs:SameMapConstantKeysNegative.cs.SameMapConstantKeysNegative.run is unsupported (assignments)",
+        "taint discovery is incomplete: call resolution for SameMapConstantKeysNegative.cs:SameMapConstantKeysNegative.cs.SameMapConstantKeysNegative.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `WriteLine` at SameMapConstantKeysNegative.cs bytes 242..266 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for SameMapConstantKeysNegative.cs:SameMapConstantKeysNegative.cs.SameMapConstantKeysNegative.run is unsupported (assignments); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at SameMapConstantKeysNegative.cs bytes 444..476 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: procedure semantics for SameMapConstantKeysNegative.cs:SameMapConstantKeysNegative.cs.SameMapConstantKeysNegative.run is unsupported (assignments)"
+      ],
+      "duration_ms": 595,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-same-map-constant-keys-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-same-map-constant-keys-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[SameMapConstantKeysPositive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: access-path resolution for SameMapConstantKeysPositive.cs:SameMapConstantKeysPositive.cs.SameMapConstantKeysPositive.run is unsupported (assignments)",
+        "taint discovery is incomplete: call resolution for SameMapConstantKeysPositive.cs:SameMapConstantKeysPositive.cs.SameMapConstantKeysPositive.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `WriteLine` at SameMapConstantKeysPositive.cs bytes 242..266 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for SameMapConstantKeysPositive.cs:SameMapConstantKeysPositive.cs.SameMapConstantKeysPositive.run is unsupported (assignments); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at SameMapConstantKeysPositive.cs bytes 444..476 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: procedure semantics for SameMapConstantKeysPositive.cs:SameMapConstantKeysPositive.cs.SameMapConstantKeysPositive.run is unsupported (assignments)"
+      ],
+      "duration_ms": 600,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-same-map-constant-keys-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-same-map-escaping-callee-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[SameMapEscapingCalleeNegative.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: access-path resolution for SameMapEscapingCalleeNegative.cs:SameMapEscapingCalleeNegative.cs.SameMapEscapingCalleeNegative.run is unsupported (assignments)",
+        "taint discovery is incomplete: access-path resolution for SameMapEscapingCalleeNegative.cs:SameMapEscapingCalleeNegative.cs.SameMapEscapingCalleeNegative.write_source is unknown",
+        "taint discovery is incomplete: call binding coverage for SameMapEscapingCalleeNegative.cs:SameMapEscapingCalleeNegative.cs.SameMapEscapingCalleeNegative.write_source is incomplete coverage; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for SameMapEscapingCalleeNegative.cs:SameMapEscapingCalleeNegative.cs.SameMapEscapingCalleeNegative.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `WriteLine` at SameMapEscapingCalleeNegative.cs bytes 244..268 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for SameMapEscapingCalleeNegative.cs:SameMapEscapingCalleeNegative.cs.SameMapEscapingCalleeNegative.write_source is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at SameMapEscapingCalleeNegative.cs bytes 373..405 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: procedure semantics for SameMapEscapingCalleeNegative.cs:SameMapEscapingCalleeNegative.cs.SameMapEscapingCalleeNegative.run is unsupported (assignments)"
+      ],
+      "duration_ms": 599,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-same-map-escaping-callee-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-csharp-same-map-escaping-callee-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[SameMapEscapingCalleePositive.cs], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: access-path resolution for SameMapEscapingCalleePositive.cs:SameMapEscapingCalleePositive.cs.SameMapEscapingCalleePositive.run is unsupported (assignments)",
+        "taint discovery is incomplete: access-path resolution for SameMapEscapingCalleePositive.cs:SameMapEscapingCalleePositive.cs.SameMapEscapingCalleePositive.write_source is unknown",
+        "taint discovery is incomplete: call binding coverage for SameMapEscapingCalleePositive.cs:SameMapEscapingCalleePositive.cs.SameMapEscapingCalleePositive.write_source is incomplete coverage; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for SameMapEscapingCalleePositive.cs:SameMapEscapingCalleePositive.cs.SameMapEscapingCalleePositive.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `WriteLine` at SameMapEscapingCalleePositive.cs bytes 244..268 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external proof=Proven completeness=Partial(\\\"external declaration body is outside the indexed workspace\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: invocation may select a virtual member or delegate target; static/final dispatch and complete override coverage require type-hierarchy refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for SameMapEscapingCalleePositive.cs:SameMapEscapingCalleePositive.cs.SameMapEscapingCalleePositive.write_source is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at SameMapEscapingCalleePositive.cs bytes 373..405 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is invalid_location\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: C# implicit conversion call target is unknown",
+        "taint discovery is incomplete: procedure semantics for SameMapEscapingCalleePositive.cs:SameMapEscapingCalleePositive.cs.SameMapEscapingCalleePositive.run is unsupported (assignments)"
+      ],
+      "duration_ms": 600,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-csharp-kernel/dfb-taint-csharp-same-map-escaping-callee-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    }
+  ],
+  "schema_version": 1,
+  "started_at_unix_seconds": 1796419296,
+  "tool": "bifrost",
+  "tool_build_identity": "5fddba999212cb83f5e44a7df5675bb13de4e83b",
+  "tool_version": "bifrost 0.15.5"
+}

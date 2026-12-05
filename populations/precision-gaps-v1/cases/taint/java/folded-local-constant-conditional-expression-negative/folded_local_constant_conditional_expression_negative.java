@@ -1,3 +1,4 @@
+package dataflowbench.taint;
 class FoldedLocalConstantConditionalExpressionNegative {
     static int dfb_source() { // DFB-SOURCE: folded-local-constant-source
         return 1;

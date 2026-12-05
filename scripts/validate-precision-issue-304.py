@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -43,6 +44,12 @@ SAFE_VALUES = {language: ("9" if language in INTEGER_LANGUAGES else "more-safe")
 class ValidationError(RuntimeError):
     pass
 
+
+
+def java_main_class(source: Path, simple_name: str) -> str:
+    """Qualify a fixture's entry class with its declared package (JVM fixtures declare one, #315)."""
+    match = re.search(r"^package\s+([\w.]+)\s*;", source.read_text(encoding="utf-8"), re.MULTILINE)
+    return f"{match.group(1)}.{simple_name}" if match else simple_name
 
 def run(command: list[str], *, cwd: Path, env: dict[str, str], timeout: int = 180) -> subprocess.CompletedProcess[str]:
     try:
@@ -252,8 +259,7 @@ def build_runner(language: str, fixture: Path, work: Path, env: dict[str, str]) 
         classes = work / "classes"
         classes.mkdir()
         run([javac, "-Xlint:all", "-Werror", "-d", str(classes), str(fixture)], cwd=work, env=env)
-        class_name = stem
-        return [java, "-cp", str(classes), class_name]
+        return [java, "-cp", str(classes), java_main_class(fixture, stem)]
     if language == "javascript":
         return [require_tool(language, "node"), str(fixture)]
     if language == "typescript":

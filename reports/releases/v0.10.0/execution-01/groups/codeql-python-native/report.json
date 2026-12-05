@@ -1,0 +1,210 @@
+{
+  "adapter_version": "0.1.0",
+  "cold_or_warm": "cold",
+  "configuration_hash": "a75387d8cf998e8819903845f57c8b4fc1f825c30e10c14c5e76f8e9d8605d60",
+  "ended_at_unix_seconds": 1796458681,
+  "fixture_revision": "sha256:9c755c7e6ed840d4a0743d56aadcdedeb3481edb009d30bbbef70a4962cdeaba",
+  "results": [
+    {
+      "case_id": "dfb-taint-python-native-entrypoint-negative",
+      "diagnostics": [],
+      "duration_ms": 6034,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-python-native/dfb-taint-python-native-entrypoint-negative.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-entrypoint-command"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-entrypoint-argument"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-native-entrypoint-positive",
+      "diagnostics": [
+        "This command line depends on a [user-provided value](1)."
+      ],
+      "duration_ms": 5939,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-python-native/dfb-taint-python-native-entrypoint-positive.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-entrypoint-command"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-entrypoint-argument"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-native-persistence-negative",
+      "diagnostics": [
+        "This command line depends on a [user-provided value](1)."
+      ],
+      "duration_ms": 5973,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-python-native/dfb-taint-python-native-persistence-negative.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-persistence-command"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-persistence-environment"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-native-persistence-positive",
+      "diagnostics": [
+        "This command line depends on a [user-provided value](1).\nThis command line depends on a [user-provided value](2)."
+      ],
+      "duration_ms": 5989,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-python-native/dfb-taint-python-native-persistence-positive.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-persistence-command"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-persistence-environment"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-native-propagator-negative",
+      "diagnostics": [],
+      "duration_ms": 6009,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-python-native/dfb-taint-python-native-propagator-negative.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-propagator-command"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-propagator-environment"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-native-propagator-positive",
+      "diagnostics": [
+        "This command line depends on a [user-provided value](1)."
+      ],
+      "duration_ms": 5975,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-python-native/dfb-taint-python-native-propagator-positive.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-propagator-command"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-propagator-environment"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-native-sanitizer-negative",
+      "diagnostics": [
+        "This command line depends on a [user-provided value](1)."
+      ],
+      "duration_ms": 6031,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-python-native/dfb-taint-python-native-sanitizer-negative.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-sanitizer-command"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-sanitizer-environment"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-native-sanitizer-positive",
+      "diagnostics": [
+        "This command line depends on a [user-provided value](1)."
+      ],
+      "duration_ms": 6011,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-python-native/dfb-taint-python-native-sanitizer-positive.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-sanitizer-command"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-sanitizer-environment"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-native-source-sink-negative",
+      "diagnostics": [],
+      "duration_ms": 5929,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-python-native/dfb-taint-python-native-source-sink-negative.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-source-sink-command"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-source-sink-environment"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-native-source-sink-positive",
+      "diagnostics": [
+        "This command line depends on a [user-provided value](1)."
+      ],
+      "duration_ms": 5945,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-python-native/dfb-taint-python-native-source-sink-positive.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-source-sink-command"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-source-sink-environment"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-native-summary-negative",
+      "diagnostics": [],
+      "duration_ms": 5941,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-python-native/dfb-taint-python-native-summary-negative.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-summary-command"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-summary-environment"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-native-summary-positive",
+      "diagnostics": [
+        "This command line depends on a [user-provided value](1)."
+      ],
+      "duration_ms": 6043,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/codeql-python-native/dfb-taint-python-native-summary-positive.sarif.json",
+      "sink_anchors": [
+        "DFB-SINK: native-summary-command"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: native-summary-environment"
+      ],
+      "witness_checkpoints": []
+    }
+  ],
+  "schema_version": 1,
+  "started_at_unix_seconds": 1796458609,
+  "tool": "codeql",
+  "tool_build_identity": "codeql-cli:94ad80683a0316b5828a349df81edfda8805d15a — 2.27.6 shipped suite codeql/python-queries@1.8.12:codeql-suites/python-security-extended.qls",
+  "tool_version": "2.27.6"
+}

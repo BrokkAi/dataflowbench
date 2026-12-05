@@ -13,7 +13,7 @@ use std::{ffi::OsStr, process::Command};
 const PROFILE: &str = include_str!("../../../adapters/pins/v0.10.0-bifrost-v0155.json");
 
 #[test]
-pub(crate) fn v0100_pin_profile_matches_runtime_guards_and_unchanged_pins() {
+pub(crate) fn v0100_pin_profile_matches_runtime_guards_and_pins() {
     let profile: Value = serde_json::from_str(PROFILE).unwrap();
     assert_eq!(profile["schema"], "dataflowbench-adapter-pin-profile/v1");
     assert_eq!(profile["profile"], pins::PROFILE);
@@ -42,6 +42,10 @@ pub(crate) fn v0100_pin_profile_matches_runtime_guards_and_unchanged_pins() {
         "reports/releases/v0.10.0/acquisition/bifrost-v0155-01/acquisition-receipt.json"
     );
     assert_eq!(profile["tools"]["codeql"]["version"], pins::CODEQL_VERSION);
+    assert_eq!(
+        profile["tools"]["codeql"]["profile"],
+        crate::adapters::codeql::CODEQL_V0100_PROFILE
+    );
     assert_eq!(profile["tools"]["joern"]["version"], pins::JOERN_VERSION);
     assert_eq!(
         profile["tools"]["semgrep_ce"]["version"],
@@ -78,15 +82,15 @@ pub(crate) fn v0100_pin_profile_matches_runtime_guards_and_unchanged_pins() {
     );
     assert_eq!(profile["swift_common_108"]["scored_activation"], false);
     assert_eq!(ModelingTool::Bifrost.pinned_identity(), "Bifrost v0.15.5");
-    assert_eq!(ModelingTool::Codeql.pinned_identity(), "CodeQL CLI 2.27.2");
-    assert_eq!(ModelingTool::Joern.pinned_identity(), "Joern 4.0.660");
+    assert_eq!(ModelingTool::Codeql.pinned_identity(), "CodeQL CLI 2.27.6");
+    assert_eq!(ModelingTool::Joern.pinned_identity(), "Joern 4.0.699");
     assert_eq!(
         ModelingTool::Semgrep.pinned_identity(),
-        "Semgrep CE 1.181.0"
+        "Semgrep CE 1.188.0"
     );
     assert_eq!(
         ModelingTool::Pysa.pinned_identity(),
-        "Pysa (pyre-check 0.10.0 + Pyrefly 1.4.0)"
+        "Pysa (pyre-check 0.10.0 + Pyrefly 1.5.2)"
     );
 }
 

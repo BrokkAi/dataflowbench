@@ -1,3 +1,4 @@
+package dataflowbench
 private fun dfb_source(): String = "source-one" // DFB-SOURCE: constant-selector-input
 
 private fun dfb_sink(value: String) { // DFB-SINK: constant-selector-sink

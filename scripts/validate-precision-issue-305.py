@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -66,6 +67,12 @@ TOOLCHAINS = {
 }
 TIMEOUT_SECONDS = 90
 
+
+
+def java_main_class(source: Path, simple_name: str) -> str:
+    """Qualify a fixture's entry class with its declared package (JVM fixtures declare one, #315)."""
+    match = re.search(r"^package\s+([\w.]+)\s*;", source.read_text(encoding="utf-8"), re.MULTILINE)
+    return f"{match.group(1)}.{simple_name}" if match else simple_name
 
 def require(condition: bool, message: str) -> None:
     if not condition:
@@ -313,8 +320,11 @@ def compile_and_run(language: str, fixture_name: str, source: str, directory: Pa
         javac = executable(TOOLCHAINS["java"][0])
         java = executable(TOOLCHAINS["java"][1])
         assert javac and java
-        invoke([javac, "-Xlint:all", "-Werror", str(fixture)], directory)
-        return invoke([java, f"ConstantStringSelector{fixture.stem.rsplit('_', 1)[1].title()}"], directory)
+        classes = directory / "classes"
+        classes.mkdir(exist_ok=True)
+        invoke([javac, "-Xlint:all", "-Werror", "-d", str(classes), str(fixture)], directory)
+        main = java_main_class(fixture, f"ConstantStringSelector{fixture.stem.rsplit('_', 1)[1].title()}")
+        return invoke([java, "-cp", str(classes), main], directory)
     if language == "javascript":
         node = executable(TOOLCHAINS["javascript"][0])
         assert node

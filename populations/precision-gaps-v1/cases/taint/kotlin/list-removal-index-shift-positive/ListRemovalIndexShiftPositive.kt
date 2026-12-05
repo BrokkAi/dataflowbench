@@ -1,3 +1,4 @@
+package dataflowbench
 object ListRemovalIndexShiftPositive {
     fun dfb_source(): Int { // DFB-SOURCE: list-removal-index-shift-input
         return System.getenv("DFB_INPUT").toInt()

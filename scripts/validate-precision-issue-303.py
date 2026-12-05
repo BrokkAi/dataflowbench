@@ -49,6 +49,12 @@ class ValidationError(RuntimeError):
     pass
 
 
+
+def java_main_class(source: Path, simple_name: str) -> str:
+    """Qualify a fixture's entry class with its declared package (JVM fixtures declare one, #315)."""
+    match = re.search(r"^package\s+([\w.]+)\s*;", source.read_text(encoding="utf-8"), re.MULTILINE)
+    return f"{match.group(1)}.{simple_name}" if match else simple_name
+
 def run(command: list[str], *, cwd: Path, env: dict[str, str], timeout: int = 120) -> subprocess.CompletedProcess[str]:
     try:
         result = subprocess.run(
@@ -344,7 +350,7 @@ def make_runner(lang: str, case: dict, fixture_name: str, source_text: str, temp
         classes = temp / "classes"
         classes.mkdir(exist_ok=True)
         run(["javac", "-d", str(classes), str(source)], cwd=temp, env=env)
-        command = ["java", "-cp", str(classes), class_name]
+        command = ["java", "-cp", str(classes), java_main_class(source, class_name)]
     elif lang == "javascript":
         command = ["node", str(source)]
     elif lang == "typescript":
