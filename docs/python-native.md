@@ -295,7 +295,8 @@ tool-native Python denominator, which is different from having a zero.
 ## Reproducing
 
 ```bash
-cargo run -- run-codeql-native  --language python --codeql /opt/homebrew/bin/codeql
+cargo run -- run-codeql-native  --language python --codeql /opt/homebrew/bin/codeql \
+  --codeql-packs /path/to/pinned/codeql-packs   # required since #316
 cargo run -- run-semgrep-native --language python --semgrep /opt/homebrew/bin/semgrep
 cargo run -- run-bifrost-native --language python --bifrost bifrost
 cargo run -- run-joern-native   --language python --joern joern

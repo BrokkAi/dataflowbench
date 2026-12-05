@@ -40,6 +40,7 @@ use std::{
     collections::BTreeSet, fs, path::Path, path::PathBuf, process::Command, time::Duration,
     time::Instant,
 };
+use walkdir::WalkDir;
 
 /// Every CodeQL kernel run evaluates the kernel query **and** its companion
 /// endpoint-observation probe in one `database analyze` invocation, so the
@@ -2524,18 +2525,28 @@ pub(crate) fn native_codeql_language(
 /// retained provenance cannot drift apart — and *how a finding is reconciled*,
 /// which is `native_sarif_outcome`.
 ///
-/// The `--codeql-packs` search path is deliberately **not** forwarded. The
-/// activation contract in docs/native-profile.md says "no adapter query, no
-/// data extension, no `--additional-packs` model of ours", and the runner's
-/// gate on that path exists so a stale value fails fast, not so it is used.
+/// The `--codeql-packs` directory is deliberately **not** forwarded as a
+/// search path. The activation contract in docs/native-profile.md says "no
+/// adapter query, no data extension, no `--additional-packs` model of ours".
 /// The shipped suite resolves from the pinned query pack through the CLI's own
-/// pack resolution and needs no search path of ours.
+/// pack resolution. What that resolution reads is the run's own pack cache,
+/// `--common-caches`, staged from the pinned pack download by
+/// `stage_codeql_native_pack_cache`: the same upstream packs at the locked
+/// versions, never the host's `~/.codeql` (#316). The option is a location,
+/// not an analysis input, so it sits outside the hashed activation
+/// arguments.
 pub(crate) fn run_codeql_native_case(
     binary: &Path,
     case_path: &Path,
     case: &Value,
     plan: &NativeRunPlan,
 ) -> Result<(&'static str, Vec<String>, PathBuf)> {
+    let common_caches = plan
+        .codeql_common_caches
+        .as_deref()
+        .context("a CodeQL native run has no staged pack cache")?;
+    let mut analysis = vec![format!("--common-caches={}", common_caches.display())];
+    analysis.extend(plan.activation.arguments.iter().cloned());
     let sarif = codeql_sarif_for_case(
         binary,
         None,
@@ -2543,7 +2554,7 @@ pub(crate) fn run_codeql_native_case(
         case,
         &plan.raw_dir,
         native_codeql_language(plan.language)?,
-        &plan.activation.arguments,
+        &analysis,
     )?;
     Ok(match sarif {
         CodeqlSarif::Failed(outcome) => outcome,
@@ -2552,6 +2563,91 @@ pub(crate) fn run_codeql_native_case(
             (outcome, diagnostics, raw_path)
         }
     })
+}
+
+/// Stage a CodeQL native run's own pack cache: a fresh `--common-caches`
+/// directory whose `packages/` is a copy of the pinned pack download (the
+/// layout `codeql pack download --dir` writes, `<scope>/<pack>/<version>/`).
+/// A copy rather than a link, so nothing the CLI caches beside a pack can
+/// change the pinned directory. The caller removes it when the run ends.
+pub(crate) fn stage_codeql_native_pack_cache(
+    packs: &Path,
+    language: ModelingLanguage,
+) -> Result<PathBuf> {
+    // One directory per staging, never shared: a second run, another
+    // worktree's run, or a test staging the same language must not delete or
+    // replace a cache a run is reading.
+    let nonce = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .context("the system clock is before 1970")?
+        .as_nanos();
+    let root = std::env::temp_dir().join(format!(
+        "dataflowbench-native-codeql-{}-common-caches-{}-{nonce}",
+        language.key(),
+        std::process::id()
+    ));
+    if root.exists() {
+        bail!("staged CodeQL pack cache {} already exists", root.display());
+    }
+    if let Err(error) = copy_pack_download(packs, &root.join("packages")) {
+        fs::remove_dir_all(&root).ok();
+        return Err(error);
+    }
+    Ok(root)
+}
+
+/// Copy the pinned pack download into a staged cache's `packages/`.
+/// Symbolic links are followed and their targets copied, so a pack, suite
+/// or dependency reached through a link is staged as content; a link cycle
+/// is an error, never a silently partial cache.
+fn copy_pack_download(packs: &Path, packages: &Path) -> Result<()> {
+    for entry in WalkDir::new(packs).follow_links(true) {
+        let entry = entry.with_context(|| format!("walk {}", packs.display()))?;
+        let relative = entry.path().strip_prefix(packs).with_context(|| {
+            format!(
+                "{} is not under {}",
+                entry.path().display(),
+                packs.display()
+            )
+        })?;
+        let target = packages.join(relative);
+        if entry.file_type().is_dir() {
+            fs::create_dir_all(&target)?;
+        } else if entry.file_type().is_file() {
+            fs::copy(entry.path(), &target).with_context(|| {
+                format!("copy {} to {}", entry.path().display(), target.display())
+            })?;
+        }
+    }
+    Ok(())
+}
+
+/// Resolve the pinned shipped suite against the staged pack cache before any
+/// case runs. A pack or locked dependency missing from the pinned download
+/// is an acquisition defect, so it stops the run with CodeQL's own message
+/// instead of surfacing as one runner error per case (#316).
+pub(crate) fn check_codeql_native_suite_resolves(
+    binary: &Path,
+    common_caches: &Path,
+    suite: &str,
+) -> Result<()> {
+    let output = Command::new(binary)
+        .arg("resolve")
+        .arg("queries")
+        .arg(format!("--common-caches={}", common_caches.display()))
+        .arg(suite)
+        .output()
+        .with_context(|| format!("run CodeQL resolve queries with {}", binary.display()))?;
+    if !output.status.success() {
+        bail!(
+            "the pinned CodeQL suite {suite} does not resolve from the pack cache staged from \
+             --codeql-packs ({}); the pack download is missing the query pack or a locked \
+             dependency:\n{}",
+            common_caches.display(),
+            String::from_utf8_lossy(&output.stderr)
+        );
+    }
+    Ok(())
 }
 
 /// CodeQL: both declared subprocesses — `database create`, then

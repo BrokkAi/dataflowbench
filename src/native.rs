@@ -7,7 +7,7 @@ use crate::adapters::ToolIdentity;
 use crate::adapters::bifrost::{BIFROST_NATIVE_DEFAULT_PACKS_FLAG, parse_bifrost_version_banner};
 use crate::adapters::codeql::{
     CODEQL_NATIVE_QUERY_PACKS, CODEQL_NATIVE_SUITE_KIND, CODEQL_NATIVE_THREAT_MODEL,
-    run_codeql_native_case,
+    check_codeql_native_suite_resolves, run_codeql_native_case, stage_codeql_native_pack_cache,
 };
 use crate::adapters::flowdroid::FLOWDROID_NATIVE_CATALOG_ARGUMENT;
 use crate::adapters::joern::JOERN_MODELING_SCRIPT;
@@ -1989,6 +1989,10 @@ pub(crate) struct NativeRunPlan {
     pub(crate) activation: NativeActivation,
     pub(crate) report: PathBuf,
     pub(crate) raw_dir: PathBuf,
+    /// CodeQL only: the run's own pack cache, staged from the pinned pack
+    /// download and passed as `--common-caches`, so the shipped suite and its
+    /// locked dependencies never resolve from the host's `~/.codeql` (#316).
+    pub(crate) codeql_common_caches: Option<PathBuf>,
 }
 
 /// Select and validate one language's tool-native population.
@@ -2049,6 +2053,7 @@ pub(crate) fn plan_native_run(
         activation,
         report: native_report_path(tool, language),
         raw_dir: native_raw_dir(tool, language),
+        codeql_common_caches: None,
     })
 }
 
@@ -2340,6 +2345,13 @@ pub(crate) fn run_native(
     {
         bail!("CodeQL pack search path {} does not exist", packs.display());
     }
+    if tool == ModelingTool::Codeql && codeql_packs.is_none() {
+        bail!(
+            "run-codeql-native needs --codeql-packs: the pinned pack download (the query \
+             packs and their locked dependencies) seeds the run's own pack cache, so the \
+             shipped suite never resolves from the host's ~/.codeql"
+        );
+    }
     // Witnessed before the plan is assembled, because the plan's activation
     // identity names the tool.
     //
@@ -2356,7 +2368,32 @@ pub(crate) fn run_native(
     // binary underneath it moved. Reading `--version` is not analyzing a
     // fixture, so the outcome-honesty contract is untouched by asking.
     let identity = witness_tool_identity(tool, binary)?;
-    run_native_with_identity(tool, binary, language, identity)
+    // CodeQL's shipped suite resolves through the CLI's own pack cache. The
+    // run gets a cache of its own, staged from the pinned pack download, and
+    // a suite that cannot be resolved from it stops the run here instead of
+    // turning into one runner error per case (#316).
+    let codeql_common_caches = if tool == ModelingTool::Codeql {
+        let packs = codeql_packs.context("checked above")?;
+        let activation = native_activation(tool, language, "")?;
+        let suite = activation
+            .arguments
+            .last()
+            .context("the CodeQL native activation names no suite")?;
+        let common_caches = stage_codeql_native_pack_cache(packs, language)?;
+        if let Err(error) = check_codeql_native_suite_resolves(binary, &common_caches, suite) {
+            fs::remove_dir_all(&common_caches).ok();
+            return Err(error);
+        }
+        Some(common_caches)
+    } else {
+        None
+    };
+    let staged = codeql_common_caches.clone();
+    let result = run_native_with_identity(tool, binary, language, identity, codeql_common_caches);
+    if let Some(staged) = staged {
+        fs::remove_dir_all(&staged).ok();
+    }
+    result
 }
 
 /// The witnessed-identity half of a tool-native run, shared between the
@@ -2368,11 +2405,13 @@ pub(crate) fn run_native_with_identity(
     binary: &Path,
     language: ModelingLanguage,
     witnessed: ToolIdentity,
+    codeql_common_caches: Option<PathBuf>,
 ) -> Result<()> {
     // The witnessed banner is retained whole in the run-environment stamp; the
     // plan, the report, and every rationale it stamps name the version line
     // alone.
-    let plan = plan_native_run(tool, language, witnessed_version_line(&witnessed.version))?;
+    let mut plan = plan_native_run(tool, language, witnessed_version_line(&witnessed.version))?;
+    plan.codeql_common_caches = codeql_common_caches;
     let scored_templates = native_supported_templates(plan.tool, plan.language);
 
     fs::create_dir_all(&plan.raw_dir)?;
