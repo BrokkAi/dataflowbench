@@ -109,14 +109,14 @@ OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
 OUT_JSON.write_text(json.dumps(summary, indent=1, sort_keys=True) + '\n')
 
 L = ['### Kernel roll-up by analyzer (contract scoring)\n',
-     '| Analyzer | Groups | Core macro TPR | Core macro FPR | Core coverage | Core raw TP/FP/FN/TN · inc/unsup/err | Gap macro TPR | Gap macro FPR | Gap coverage | Gap raw TP/FP/FN/TN · inc/unsup |',
+     '| Analyzer | Groups | Core macro TPR | Core macro FPR | Core coverage | Core raw TP/FP/FN/TN · inc/unsup/err | Gap macro TPR | Gap macro FPR | Gap coverage | Gap raw TP/FP/FN/TN · inc/unsup/err |',
      '| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | --- |']
 for t in sorted(rollup, key=lambda t: (t != 'bifrost', t)):
     r = rollup[t]; c, g = r['core'], r['gap']; cr, gr = c['raw'], g['raw']
     L.append(f"| {t} | {r['groups']} | {fmt(c['macro_tpr'])} | {fmt(c['macro_fpr'])} | {fmt(c['coverage'],2)} | "
              f"{cr.get('TP',0)}/{cr.get('FP',0)}/{cr.get('FN',0)}/{cr.get('TN',0)} · {cr.get('inconclusive',0)}/{cr.get('unsupported',0)}/{cr.get('runner-error',0)} | "
              f"{fmt(g['macro_tpr'])} | {fmt(g['macro_fpr'])} | {fmt(g['coverage'],2)} | "
-             f"{gr.get('TP',0)}/{gr.get('FP',0)}/{gr.get('FN',0)}/{gr.get('TN',0)} · {gr.get('inconclusive',0)}/{gr.get('unsupported',0)} |")
+             f"{gr.get('TP',0)}/{gr.get('FP',0)}/{gr.get('FN',0)}/{gr.get('TN',0)} · {gr.get('inconclusive',0)}/{gr.get('unsupported',0)}/{gr.get('runner-error',0)} |")
 L += ['\n### Every group\n',
       '| Group | Version | n | TP | FP | FN | TN | Inc | Unsup | Err | Core macro TPR | Core macro FPR | Changed vs v0.9.2 (shared) | Changed vs #317 | Wall s | #317 wall s | Gate |',
       '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | ---: | ---: | --- |']

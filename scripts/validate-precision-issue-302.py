@@ -92,6 +92,12 @@ class ValidationError(Exception):
     pass
 
 
+
+def java_main_class(source: Path, simple_name: str) -> str:
+    """Qualify a fixture's entry class with its declared package (JVM fixtures declare one, #315)."""
+    match = re.search(r"^package\s+([\w.]+)\s*;", source.read_text(encoding="utf-8"), re.MULTILINE)
+    return f"{match.group(1)}.{simple_name}" if match else simple_name
+
 def case_slug(form: str) -> str:
     return f"folded-local-constant-{form}"
 
@@ -300,7 +306,7 @@ def execute_fixture(lang: str, form: str, polarity: str, source: Path, temp: Pat
         command = ["go", "run", str(source)]
     elif lang == "java":
         run_checked(["javac", "-d", str(temp), str(source)], cwd=temp, env=env)
-        command = ["java", "-cp", str(temp), class_name(form, polarity)]
+        command = ["java", "-cp", str(temp), java_main_class(source, class_name(form, polarity))]
     elif lang == "javascript":
         command = ["node", str(source)]
     elif lang == "typescript":
