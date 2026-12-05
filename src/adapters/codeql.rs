@@ -2589,7 +2589,15 @@ pub(crate) fn stage_codeql_native_pack_cache(
     if root.exists() {
         bail!("staged CodeQL pack cache {} already exists", root.display());
     }
-    let packages = root.join("packages");
+    if let Err(error) = copy_pack_download(packs, &root.join("packages")) {
+        fs::remove_dir_all(&root).ok();
+        return Err(error);
+    }
+    Ok(root)
+}
+
+/// Copy the pinned pack download into a staged cache's `packages/`.
+fn copy_pack_download(packs: &Path, packages: &Path) -> Result<()> {
     for entry in WalkDir::new(packs) {
         let entry = entry.with_context(|| format!("walk {}", packs.display()))?;
         let relative = entry.path().strip_prefix(packs).with_context(|| {
@@ -2608,7 +2616,7 @@ pub(crate) fn stage_codeql_native_pack_cache(
             })?;
         }
     }
-    Ok(root)
+    Ok(())
 }
 
 /// Resolve the pinned shipped suite against the staged pack cache before any
