@@ -1,0 +1,144 @@
+{
+  "activation_queries": {
+    "model_activation": {
+      "off": {
+        "path": "adapters/codeql/v0.9.2/swift/queries/standard/kernel-flow.ql",
+        "sha256": "6fa67fdc18913c4035dc267a8e277478dc5e6240529b2ea87b2a60b71e57bf98"
+      },
+      "on": {
+        "path": "adapters/codeql/v0.9.2/swift/queries/standard/modeling-flow.ql",
+        "sha256": "9b7564e7490bb97f4268f27bf2e53fa484aa2490945a1da73bc4411e577426e9"
+      }
+    },
+    "sanitizer_activation": {
+      "off": {
+        "path": "adapters/codeql/v0.9.2/swift/queries/standard/modeling-flow-sanitizer-off.ql",
+        "sha256": "3d6654da799aaf4b4d58629a931f2d57be8e3f78261ab9389ff6220828759b90"
+      },
+      "on": {
+        "path": "adapters/codeql/v0.9.2/swift/queries/standard/modeling-flow.ql",
+        "sha256": "9b7564e7490bb97f4268f27bf2e53fa484aa2490945a1da73bc4411e577426e9"
+      }
+    }
+  },
+  "case_arm_budget_seconds": 75,
+  "entry_extractor": {
+    "control_ids": [
+      "direct-positive",
+      "direct-negative",
+      "local-overwrite-positive",
+      "local-overwrite-negative",
+      "array-element-positive",
+      "array-element-negative",
+      "callback-registration-positive",
+      "callback-registration-negative",
+      "wrapped",
+      "wrapped-negative"
+    ],
+    "controls": {
+      "array-element-negative": "adapters/codeql/swift-entry-extractor-v1/controls/array-element-negative/main.swift",
+      "array-element-positive": "adapters/codeql/swift-entry-extractor-v1/controls/array-element-positive/main.swift",
+      "callback-registration-negative": "adapters/codeql/swift-entry-extractor-v1/controls/callback-registration-negative/main.swift",
+      "callback-registration-positive": "adapters/codeql/swift-entry-extractor-v1/controls/callback-registration-positive/main.swift",
+      "direct-negative": "adapters/codeql/swift-entry-extractor-v1/controls/direct-negative/main.swift",
+      "direct-positive": "adapters/codeql/swift-entry-extractor-v1/controls/direct-positive/main.swift",
+      "local-overwrite-negative": "adapters/codeql/swift-entry-extractor-v1/controls/local-overwrite-negative/main.swift",
+      "local-overwrite-positive": "adapters/codeql/swift-entry-extractor-v1/controls/local-overwrite-positive/main.swift",
+      "wrapped": "adapters/codeql/swift-entry-extractor-v1/controls/wrapped/main.swift",
+      "wrapped-negative": "adapters/codeql/swift-entry-extractor-v1/controls/wrapped-negative/main.swift"
+    },
+    "queries": {
+      "diagnostics": {
+        "path": "adapters/codeql/swift-entry-extractor-v1/queries/diagnostics.ql",
+        "sha256": "6aaf82e0b3ab2494c90164f60ba9948f0af15a19052481bcc7a468147a2a9eac"
+      },
+      "entry": {
+        "path": "adapters/codeql/swift-entry-extractor-v1/queries/entry.ql",
+        "sha256": "6b5183c0e14f0588b54e3d6aa065b8a5945e907dfb4d2f0c2d1694baa672ea1c"
+      },
+      "kernel-flow": {
+        "path": "adapters/codeql/swift-entry-extractor-v1/queries/kernel-flow.ql",
+        "sha256": "6fa67fdc18913c4035dc267a8e277478dc5e6240529b2ea87b2a60b71e57bf98"
+      }
+    }
+  },
+  "execution_plan_projection_sha256": "d10064003fbcef45520a14b300079c2f7b8fa988e360c6767cd2efb760f3a040",
+  "extraction_budget_seconds": 150,
+  "fixture_revision": "sha256:7c8619b2d4a93467fd0a502ed03668bfc8f3b9878a7bd5e9271c7aca31f75f62",
+  "group_id": "codeql-swift-common108",
+  "identity": {
+    "adapter_version": "swift-normal-v0100",
+    "tool": "codeql",
+    "tool_build_identity": "codeql:94ad80683a0316b5828a349df81edfda8805d15a;swift-extractor:4a0f77d2cf0398451c3036a94ba80b1a3cebed8a5597fbcc2ebf94b9ae7e2080;schema:a976c843fdba75eb23400266f7b95bba21712fa199b2b7725a48a4ace5793c89;packs:fb47dc786441189213937dae9638efe8b0878e04e0be56c3d349ce03d6ceb4bc",
+    "tool_version": "2.27.6"
+  },
+  "identity_components": [
+    {
+      "name": "codeql-cli",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/codeql276/codeql/codeql",
+      "sha256": "63a1703830e5c322eac4df1f911cbb6e2bf43bebadb94193a40f71a01a4a2b98"
+    },
+    {
+      "kind": "runtime-tree-manifest",
+      "name": "codeql-swift-extractor",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/runtime-manifests/codeql/codeql-swift-extractor.json",
+      "sha256": "3921faf4540e3dfacb486dbf014cfea12a4377ad88c8aade3044690f86986b87"
+    },
+    {
+      "name": "codeql-swift-schema",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-swift/execution-state/v0100/swift/candidate-extractor/swift/swift.dbscheme",
+      "sha256": "a976c843fdba75eb23400266f7b95bba21712fa199b2b7725a48a4ace5793c89"
+    },
+    {
+      "kind": "runtime-tree-manifest",
+      "name": "codeql-swift-packs",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/runtime-manifests/codeql/codeql-swift-packs.json",
+      "sha256": "c41fc34ec4fea1d65b287fb9d0865a3fc194e9197fa03a0ed4c0057b81c510df"
+    },
+    {
+      "kind": "runtime-tree-manifest",
+      "name": "swift-toolchain",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/runtime-manifests/codeql/swift-toolchain.json",
+      "sha256": "409421f8475206536404edf669895757221704714bd9fd4345d4797e16c1b1db"
+    },
+    {
+      "kind": "runtime-tree-manifest",
+      "name": "swift-sdk",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/runtime-manifests/codeql/swift-sdk.json",
+      "sha256": "fcdc6d09cbdc80f2e0d8a012e1f2b5f79290b5388a04cb8eb25b76f2ac8c0d34"
+    }
+  ],
+  "model_activation": {
+    "case_ids": [
+      "dfb-taint-swift-model-declared-source-positive",
+      "dfb-taint-swift-model-declared-source-negative"
+    ]
+  },
+  "population_sha256": "d05be4f2d9effe7b14a2ce5544238364f171e1fb763db2f79ff486526ca7c890",
+  "sanitizer_activation": {
+    "case_ids": [
+      "dfb-taint-swift-model-sanitizer-kill-positive",
+      "dfb-taint-swift-model-sanitizer-kill-negative",
+      "dfb-taint-swift-model-sanitizer-selectivity-positive",
+      "dfb-taint-swift-model-sanitizer-selectivity-negative"
+    ]
+  },
+  "sanitizer_counterfactual": {
+    "counterfactual_query": {
+      "path": "adapters/codeql/v0.9.2/swift/queries/standard/modeling-flow-sanitizer-off.ql",
+      "sha256": "3d6654da799aaf4b4d58629a931f2d57be8e3f78261ab9389ff6220828759b90"
+    },
+    "diff": {
+      "path": "adapters/codeql/v0.9.2/swift/controls/modeling-flow-sanitizer-off.patch",
+      "sha256": "05e1dbd451784d6e5e35376d453cb12d9b6966bd1f9d83a81d153b16bf6a0f34"
+    },
+    "production_query": {
+      "path": "adapters/codeql/v0.9.2/swift/queries/standard/modeling-flow.ql",
+      "sha256": "9b7564e7490bb97f4268f27bf2e53fa484aa2490945a1da73bc4411e577426e9"
+    }
+  },
+  "schema": "analyzer-qualification-control-plan/v0100",
+  "scratch_allowance_bytes": 4294967296,
+  "status": "pending-fresh-capture",
+  "total_budget_seconds": 5400
+}
