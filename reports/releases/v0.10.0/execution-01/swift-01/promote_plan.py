@@ -2,7 +2,8 @@
 """Promote a qualification-pending v0.10.0 Swift plan once its fresh receipt replays.
 
 Keeps the pending plan's exact bytes under `pre-promotion/`, then sets only
-`fresh_qualification`, `status` and `execution_eligible`. Those fields are
+`fresh_qualification`, `status`, `execution_eligible` and, for Joern,
+`diagnostic_execution_eligible`. Those fields are
 outside the qualification projection, so the receipt still binds the plan.
 The engine's own validator must accept the promoted plan, or the promotion is
 rolled back.
@@ -51,6 +52,10 @@ def main() -> int:
     plan["fresh_qualification"] = {"path": receipt, "sha256": hashlib.sha256(receipt_file.read_bytes()).hexdigest()}
     plan["status"] = "execution-eligible"
     plan["execution_eligible"] = True
+    if engine == "joern":
+        # As in v0.9.2: the diagnostic admission authorizes bounded execution while
+        # strict model qualification stays false.
+        plan["diagnostic_execution_eligible"] = True
     plan_file.write_text(json.dumps(plan, indent=2, sort_keys=True) + "\n")
     try:
         validate(engine, plan_path)
