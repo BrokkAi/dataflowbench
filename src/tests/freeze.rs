@@ -414,6 +414,77 @@ pub(crate) fn create_freeze_manifest_covers_named_common1108_and_rejects_omissio
     );
 }
 
+/// Precision-gap cases live under `populations/precision-gaps-v1`, outside
+/// `cases/`. Freeze assembly must index the same roots as canonical case
+/// discovery, or a report over a gap case fails as an unknown case.
+#[test]
+pub(crate) fn create_freeze_manifest_binds_precision_gap_case() {
+    const CASE_DIR: &str =
+        "populations/precision-gaps-v1/cases/taint/c/constant-string-selector-negative";
+    const CASE_ID: &str = "dfb-taint-c-constant-string-selector-negative";
+    let root = unique_test_dir("freeze-precision-gap");
+    fs::create_dir_all(root.join("cases")).unwrap();
+    copy_directory(Path::new(CASE_DIR), &root.join(CASE_DIR)).unwrap();
+    let case_relative = format!("{CASE_DIR}/case.json");
+    let case: Value =
+        serde_json::from_slice(&fs::read(root.join(&case_relative)).unwrap()).unwrap();
+    assert_eq!(case["id"], CASE_ID);
+    let fixture_revision = fixture_revision_for_manifest_cases(
+        &root,
+        &[(case_relative.clone(), root.join(&case_relative))],
+    )
+    .unwrap();
+
+    let raw_path = "reports/raw/gap.json";
+    fs::create_dir_all(root.join("reports/raw")).unwrap();
+    fs::write(root.join(raw_path), b"{}\n").unwrap();
+    fs::write(
+        root.join("reports/gap.json"),
+        serde_json::to_vec_pretty(&json!({
+            "schema_version": 1,
+            "tool": "synthetic-freeze-test",
+            "tool_version": "1.0.0",
+            "tool_build_identity": "synthetic-test-build",
+            "adapter_version": "1.0.0",
+            "configuration_hash": "0".repeat(64),
+            "fixture_revision": fixture_revision,
+            "started_at_unix_seconds": 1,
+            "ended_at_unix_seconds": 2,
+            "cold_or_warm": "cold",
+            "results": [{
+                "case_id": CASE_ID,
+                "outcome": "inconclusive",
+                "source_anchors": [],
+                "sink_anchors": [],
+                "witness_checkpoints": [],
+                "diagnostics": [],
+                "duration_ms": 0,
+                "peak_memory_mb": null,
+                "raw_output": raw_path,
+            }],
+        }))
+        .unwrap(),
+    )
+    .unwrap();
+
+    let manifest = build_freeze_manifest(
+        &root,
+        &[PathBuf::from("reports/gap.json")],
+        "development",
+        "development",
+        &"a".repeat(40),
+    );
+    fs::remove_dir_all(&root).unwrap();
+    let manifest = manifest.unwrap();
+    let cases = manifest["cases"].as_array().unwrap();
+    assert_eq!(cases.len(), 1);
+    assert_eq!(cases[0]["id"], CASE_ID);
+    assert_eq!(cases[0]["path"], case_relative.as_str());
+    assert_eq!(cases[0]["score_tier"], "core");
+    assert_eq!(cases[0]["fixture_digests"].as_array().unwrap().len(), 1);
+    assert_eq!(manifest["reports"][0]["case_ids"], json!([CASE_ID]));
+}
+
 fn copy_directory(source: &Path, destination: &Path) -> std::io::Result<()> {
     fs::create_dir_all(destination)?;
     for entry in fs::read_dir(source)? {

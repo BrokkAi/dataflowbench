@@ -896,10 +896,10 @@ pub(crate) fn build_freeze_manifest(
     }
 
     // Index every case in the repository by ID, with repository-relative paths.
-    // Keep this root set aligned with canonical discovery in `cases.rs`; the
-    // opaque Swift v3 cases live outside `cases/` but are part of named unions.
+    // The roots are the ones canonical discovery walks, including populations
+    // stored outside `cases/` (opaque Swift v3, precision gaps).
     let mut case_index = BTreeMap::new();
-    for relative_root in ["cases", "populations/swift-opaque-v3"] {
+    for relative_root in crate::cases::CASE_ROOTS {
         let case_root = root.join(relative_root);
         // Small freeze fixtures need not include every optional repository
         // population directory. If present, traversal errors still fail closed.
