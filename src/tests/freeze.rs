@@ -11,6 +11,7 @@ use crate::results::generate_results_at;
 use crate::runtime::{write_case_phase_timings, write_run_environment};
 use crate::tests::support::FreezeFixture;
 use crate::tests::support::unique_test_dir;
+use anyhow::Context;
 use serde_json::{Value, json};
 use std::{
     collections::BTreeMap, collections::BTreeSet, fs, path::Path, path::PathBuf, process::Command,
@@ -418,26 +419,51 @@ pub(crate) fn create_freeze_manifest_covers_named_common1108_and_rejects_omissio
 /// `cases/`. Freeze assembly must index the same roots as canonical case
 /// discovery, or a report over a gap case fails as an unknown case.
 #[test]
-pub(crate) fn create_freeze_manifest_binds_precision_gap_case() {
+pub(crate) fn create_freeze_manifest_binds_precision_gap_case() -> anyhow::Result<()> {
     const CASE_DIR: &str =
         "populations/precision-gaps-v1/cases/taint/c/constant-string-selector-negative";
     const CASE_ID: &str = "dfb-taint-c-constant-string-selector-negative";
-    let root = unique_test_dir("freeze-precision-gap");
-    fs::create_dir_all(root.join("cases")).unwrap();
-    copy_directory(Path::new(CASE_DIR), &root.join(CASE_DIR)).unwrap();
     let case_relative = format!("{CASE_DIR}/case.json");
-    let case: Value =
-        serde_json::from_slice(&fs::read(root.join(&case_relative)).unwrap()).unwrap();
-    assert_eq!(case["id"], CASE_ID);
+    let root = unique_test_dir("freeze-precision-gap");
+    let manifest = freeze_single_precision_gap_case(&root, CASE_DIR, CASE_ID, &case_relative);
+    fs::remove_dir_all(&root)?;
+    let manifest = manifest?;
+
+    let cases = manifest["cases"]
+        .as_array()
+        .context("manifest cases must be an array")?;
+    assert_eq!(cases.len(), 1);
+    assert_eq!(cases[0]["id"], CASE_ID);
+    assert_eq!(cases[0]["path"], case_relative.as_str());
+    assert_eq!(cases[0]["score_tier"], "core");
+    assert_eq!(
+        cases[0]["fixture_digests"].as_array().map(Vec::len),
+        Some(1)
+    );
+    assert_eq!(manifest["reports"][0]["case_ids"], json!([CASE_ID]));
+    Ok(())
+}
+
+/// Copy one precision-gap case into `root`, write a synthetic normalized
+/// report over it, and assemble a development freeze manifest from that report.
+fn freeze_single_precision_gap_case(
+    root: &Path,
+    case_dir: &str,
+    case_id: &str,
+    case_relative: &str,
+) -> anyhow::Result<Value> {
+    fs::create_dir_all(root.join("cases"))?;
+    copy_directory(Path::new(case_dir), &root.join(case_dir))?;
+    let case: Value = serde_json::from_slice(&fs::read(root.join(case_relative))?)?;
+    assert_eq!(case["id"], case_id);
     let fixture_revision = fixture_revision_for_manifest_cases(
-        &root,
-        &[(case_relative.clone(), root.join(&case_relative))],
-    )
-    .unwrap();
+        root,
+        &[(case_relative.to_string(), root.join(case_relative))],
+    )?;
 
     let raw_path = "reports/raw/gap.json";
-    fs::create_dir_all(root.join("reports/raw")).unwrap();
-    fs::write(root.join(raw_path), b"{}\n").unwrap();
+    fs::create_dir_all(root.join("reports/raw"))?;
+    fs::write(root.join(raw_path), b"{}\n")?;
     fs::write(
         root.join("reports/gap.json"),
         serde_json::to_vec_pretty(&json!({
@@ -452,7 +478,7 @@ pub(crate) fn create_freeze_manifest_binds_precision_gap_case() {
             "ended_at_unix_seconds": 2,
             "cold_or_warm": "cold",
             "results": [{
-                "case_id": CASE_ID,
+                "case_id": case_id,
                 "outcome": "inconclusive",
                 "source_anchors": [],
                 "sink_anchors": [],
@@ -462,27 +488,16 @@ pub(crate) fn create_freeze_manifest_binds_precision_gap_case() {
                 "peak_memory_mb": null,
                 "raw_output": raw_path,
             }],
-        }))
-        .unwrap(),
-    )
-    .unwrap();
+        }))?,
+    )?;
 
-    let manifest = build_freeze_manifest(
-        &root,
+    build_freeze_manifest(
+        root,
         &[PathBuf::from("reports/gap.json")],
         "development",
         "development",
         &"a".repeat(40),
-    );
-    fs::remove_dir_all(&root).unwrap();
-    let manifest = manifest.unwrap();
-    let cases = manifest["cases"].as_array().unwrap();
-    assert_eq!(cases.len(), 1);
-    assert_eq!(cases[0]["id"], CASE_ID);
-    assert_eq!(cases[0]["path"], case_relative.as_str());
-    assert_eq!(cases[0]["score_tier"], "core");
-    assert_eq!(cases[0]["fixture_digests"].as_array().unwrap().len(), 1);
-    assert_eq!(manifest["reports"][0]["case_ids"], json!([CASE_ID]));
+    )
 }
 
 fn copy_directory(source: &Path, destination: &Path) -> std::io::Result<()> {
