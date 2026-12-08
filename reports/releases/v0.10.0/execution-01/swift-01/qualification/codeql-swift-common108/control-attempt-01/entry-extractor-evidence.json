@@ -1,0 +1,348 @@
+{
+  "assessment": {
+    "case_count": 10,
+    "execution_eligible": true,
+    "known_limit_deltas": {
+      "array-element-negative": {
+        "expected": "not-reached",
+        "observed": "reached"
+      },
+      "callback-registration-positive": {
+        "expected": "reached",
+        "observed": "not-reached"
+      }
+    },
+    "observations": {
+      "array-element-negative": "reached",
+      "array-element-positive": "reached",
+      "callback-registration-negative": "not-reached",
+      "callback-registration-positive": "not-reached",
+      "direct-negative": "not-reached",
+      "direct-positive": "reached",
+      "local-overwrite-negative": "not-reached",
+      "local-overwrite-positive": "reached",
+      "wrapped": "reached",
+      "wrapped-negative": "not-reached"
+    },
+    "scored_activation": false,
+    "status": "measurement-with-known-limits",
+    "strict_qualified": false
+  },
+  "controls": [
+    {
+      "control_id": "direct-positive",
+      "observed": {
+        "diagnostic": "reached",
+        "entry_owner": {
+          "file": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-positive/source/main.swift",
+          "module": "DataFlowBenchTaintSwift"
+        },
+        "reason": null,
+        "scored": false,
+        "sink_anchor": {
+          "column": 5,
+          "file": "main.swift",
+          "line": 7
+        },
+        "source_anchor": {
+          "column": 17,
+          "file": "main.swift",
+          "line": 6
+        },
+        "status": "DIAGNOSTIC"
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-positive/raw.json",
+        "sha256": "8f9073e07ea0096cf4ecf43d29cde848ed145880370a8e33ea181ff666564173"
+      }
+    },
+    {
+      "control_id": "direct-negative",
+      "observed": {
+        "diagnostic": "not-reached",
+        "entry_owner": {
+          "file": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-negative/source/main.swift",
+          "module": "DataFlowBenchTaintSwift"
+        },
+        "reason": null,
+        "scored": false,
+        "sink_anchor": {
+          "column": 5,
+          "file": "main.swift",
+          "line": 9
+        },
+        "source_anchor": {
+          "column": 18,
+          "file": "main.swift",
+          "line": 6
+        },
+        "status": "DIAGNOSTIC"
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-negative/raw.json",
+        "sha256": "1afdce72ebc373b31e3e64542c22c6776b5acef46a8be01aa205f30146e2da19"
+      }
+    },
+    {
+      "control_id": "local-overwrite-positive",
+      "observed": {
+        "diagnostic": "reached",
+        "entry_owner": {
+          "file": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/local-overwrite-positive/source/main.swift",
+          "module": "DataFlowBenchTaintSwift"
+        },
+        "reason": null,
+        "scored": false,
+        "sink_anchor": {
+          "column": 1,
+          "file": "main.swift",
+          "line": 6
+        },
+        "source_anchor": {
+          "column": 13,
+          "file": "main.swift",
+          "line": 4
+        },
+        "status": "DIAGNOSTIC"
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/local-overwrite-positive/raw.json",
+        "sha256": "83d5a69c6fcb5125f5792b4e6ca1912bcebf9e300555576fcd806bd2cde00467"
+      }
+    },
+    {
+      "control_id": "local-overwrite-negative",
+      "observed": {
+        "diagnostic": "not-reached",
+        "entry_owner": {
+          "file": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/local-overwrite-negative/source/main.swift",
+          "module": "DataFlowBenchTaintSwift"
+        },
+        "reason": null,
+        "scored": false,
+        "sink_anchor": {
+          "column": 1,
+          "file": "main.swift",
+          "line": 6
+        },
+        "source_anchor": {
+          "column": 13,
+          "file": "main.swift",
+          "line": 4
+        },
+        "status": "DIAGNOSTIC"
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/local-overwrite-negative/raw.json",
+        "sha256": "f7044a887a7945a3facc70df104aaa692a7d78f262fdc70bcf7b7a46110b8bb0"
+      }
+    },
+    {
+      "control_id": "array-element-positive",
+      "observed": {
+        "diagnostic": "reached",
+        "entry_owner": {
+          "file": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/array-element-positive/source/main.swift",
+          "module": "DataFlowBenchTaintSwift"
+        },
+        "reason": null,
+        "scored": false,
+        "sink_anchor": {
+          "column": 1,
+          "file": "main.swift",
+          "line": 7
+        },
+        "source_anchor": {
+          "column": 13,
+          "file": "main.swift",
+          "line": 5
+        },
+        "status": "DIAGNOSTIC"
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/array-element-positive/raw.json",
+        "sha256": "c73d92c531aa7f326dcdf07339b5a209b7117adf0e3575196a4ae6dc6e4ba123"
+      }
+    },
+    {
+      "control_id": "array-element-negative",
+      "observed": {
+        "diagnostic": "reached",
+        "entry_owner": {
+          "file": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/array-element-negative/source/main.swift",
+          "module": "DataFlowBenchTaintSwift"
+        },
+        "reason": null,
+        "scored": false,
+        "sink_anchor": {
+          "column": 1,
+          "file": "main.swift",
+          "line": 7
+        },
+        "source_anchor": {
+          "column": 13,
+          "file": "main.swift",
+          "line": 5
+        },
+        "status": "DIAGNOSTIC"
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/array-element-negative/raw.json",
+        "sha256": "64f99df02c14acb42e65a1c2ac0a144e7efc772e0f7d4a020d28d70e8e96cba0"
+      }
+    },
+    {
+      "control_id": "callback-registration-positive",
+      "observed": {
+        "diagnostic": "not-reached",
+        "entry_owner": {
+          "file": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/callback-registration-positive/source/main.swift",
+          "module": "DataFlowBenchTaintSwift"
+        },
+        "reason": null,
+        "scored": false,
+        "sink_anchor": {
+          "column": 5,
+          "file": "main.swift",
+          "line": 13
+        },
+        "source_anchor": {
+          "column": 13,
+          "file": "main.swift",
+          "line": 15
+        },
+        "status": "DIAGNOSTIC"
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/callback-registration-positive/raw.json",
+        "sha256": "77563d65e06d86b4e857393f3439ddcd57d31c46173219d8ba3209dee5bb8ccd"
+      }
+    },
+    {
+      "control_id": "callback-registration-negative",
+      "observed": {
+        "diagnostic": "not-reached",
+        "entry_owner": {
+          "file": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/callback-registration-negative/source/main.swift",
+          "module": "DataFlowBenchTaintSwift"
+        },
+        "reason": null,
+        "scored": false,
+        "sink_anchor": {
+          "column": 5,
+          "file": "main.swift",
+          "line": 13
+        },
+        "source_anchor": {
+          "column": 13,
+          "file": "main.swift",
+          "line": 15
+        },
+        "status": "DIAGNOSTIC"
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/callback-registration-negative/raw.json",
+        "sha256": "aa5f7eee193ae8091f881e8ad8e322f12bdb3483defad314d282485ccb54fd7a"
+      }
+    },
+    {
+      "control_id": "wrapped",
+      "observed": {
+        "diagnostic": "reached",
+        "entry_owner": {
+          "file": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/wrapped/source/main.swift",
+          "module": "DataFlowBenchTaintSwift"
+        },
+        "reason": null,
+        "scored": false,
+        "sink_anchor": {
+          "column": 5,
+          "file": "main.swift",
+          "line": 5
+        },
+        "source_anchor": {
+          "column": 17,
+          "file": "main.swift",
+          "line": 4
+        },
+        "status": "DIAGNOSTIC"
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/wrapped/raw.json",
+        "sha256": "aa5a8f2ac52942537da47ace2567930730f05bc5d8bbe94e6db76cea43c90482"
+      }
+    },
+    {
+      "control_id": "wrapped-negative",
+      "observed": {
+        "diagnostic": "not-reached",
+        "entry_owner": {
+          "file": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/wrapped-negative/source/main.swift",
+          "module": "DataFlowBenchTaintSwift"
+        },
+        "reason": null,
+        "scored": false,
+        "sink_anchor": {
+          "column": 2,
+          "file": "main.swift",
+          "line": 6
+        },
+        "source_anchor": {
+          "column": 14,
+          "file": "main.swift",
+          "line": 4
+        },
+        "status": "DIAGNOSTIC"
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/wrapped-negative/raw.json",
+        "sha256": "b4a9ca0a66ed1e06b01b4f6b8dad8463b96b30398231c5122e13ad270d02f9a4"
+      }
+    }
+  ],
+  "execution_plan_projection_sha256": "d10064003fbcef45520a14b300079c2f7b8fa988e360c6767cd2efb760f3a040",
+  "group_id": "codeql-swift-common108",
+  "identity": {
+    "adapter_version": "swift-normal-v0100",
+    "tool": "codeql",
+    "tool_build_identity": "codeql:94ad80683a0316b5828a349df81edfda8805d15a;swift-extractor:4a0f77d2cf0398451c3036a94ba80b1a3cebed8a5597fbcc2ebf94b9ae7e2080;schema:a976c843fdba75eb23400266f7b95bba21712fa199b2b7725a48a4ace5793c89;packs:fb47dc786441189213937dae9638efe8b0878e04e0be56c3d349ce03d6ceb4bc",
+    "tool_version": "2.27.6"
+  },
+  "identity_components": [
+    {
+      "name": "codeql-cli",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/codeql276/codeql/codeql",
+      "sha256": "63a1703830e5c322eac4df1f911cbb6e2bf43bebadb94193a40f71a01a4a2b98"
+    },
+    {
+      "kind": "runtime-tree-manifest",
+      "name": "codeql-swift-extractor",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/runtime-manifests/codeql/codeql-swift-extractor.json",
+      "sha256": "3921faf4540e3dfacb486dbf014cfea12a4377ad88c8aade3044690f86986b87"
+    },
+    {
+      "name": "codeql-swift-schema",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-swift/execution-state/v0100/swift/candidate-extractor/swift/swift.dbscheme",
+      "sha256": "a976c843fdba75eb23400266f7b95bba21712fa199b2b7725a48a4ace5793c89"
+    },
+    {
+      "kind": "runtime-tree-manifest",
+      "name": "codeql-swift-packs",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/runtime-manifests/codeql/codeql-swift-packs.json",
+      "sha256": "c41fc34ec4fea1d65b287fb9d0865a3fc194e9197fa03a0ed4c0057b81c510df"
+    },
+    {
+      "kind": "runtime-tree-manifest",
+      "name": "swift-toolchain",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/runtime-manifests/codeql/swift-toolchain.json",
+      "sha256": "409421f8475206536404edf669895757221704714bd9fd4345d4797e16c1b1db"
+    },
+    {
+      "kind": "runtime-tree-manifest",
+      "name": "swift-sdk",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/runtime-manifests/codeql/swift-sdk.json",
+      "sha256": "fcdc6d09cbdc80f2e0d8a012e1f2b5f79290b5388a04cb8eb25b76f2ac8c0d34"
+    }
+  ],
+  "schema": "codeql-entry-extractor-evidence/v0100"
+}

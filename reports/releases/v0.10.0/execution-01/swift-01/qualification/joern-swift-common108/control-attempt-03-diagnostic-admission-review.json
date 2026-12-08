@@ -1,0 +1,905 @@
+{
+  "schema": "joern-diagnostic-admission-review/v0100",
+  "decision_id": "joern-swift-common108-endpoint-identity-gap-v0100-carry-forward-2026-12-08",
+  "decision_date": "2026-12-08",
+  "carried_forward": {
+    "decision_id": "joern-swift-common108-endpoint-identity-gap-2026-10-20",
+    "decision_date": "2026-10-20",
+    "profile": "v0.9.2",
+    "admission_control_plan": {
+      "path": "reports/releases/v0.9.2/qualification/joern-swift-common108/control-plan-04.json",
+      "sha256": "c35307ad152fc385ecf5abb86ee7d5821fc661b6e875fa9f6a03cd3f4ee6f66a"
+    },
+    "capability_lane_control_plan": {
+      "path": "reports/timing/v0.9.2/preparation-20261122-joern-swift-01/capability-qualification/control-plan-04.json",
+      "sha256": "58bd2876c55cdc35c1b3eb32d808339365587444d736b4dbbfa4f39276182535"
+    },
+    "capability_lane_review": {
+      "path": "reports/timing/v0.9.2/preparation-20261122-joern-swift-01/capability-qualification/control-attempt-03-diagnostic-admission-review.json",
+      "sha256": "66db72f07d3c54fec102bf2fb967674cbee8db1c1aae1570924915e334570fe0"
+    },
+    "prior_control_run": {
+      "path": "reports/releases/v0.9.2/qualification/joern-swift-common108/control-attempt-02/run.json",
+      "sha256": "87ae84a554f99323c31f72312dba0d58680599349c6b1fe5fb1b2e0572f48b3c"
+    },
+    "prior_registration_archive": {
+      "path": "reports/releases/v0.9.2/qualification/joern-swift-common108/control-attempt-02-registration-archive-01/archive.json",
+      "sha256": "75af9d3f0f66bb25d5a9599e3bb253996e1a0d1fa638090e5a9cc06dfb942288"
+    },
+    "prior_identity": {
+      "adapter_version": "joern-normal-v092",
+      "tool": "joern",
+      "tool_build_identity": "joern-cli:4.0.660;engine:309ff2c75b0d7314cd9003a13ae298325827a680580efad9be55d6c168363e00;frontend:d8e0746dd2aa6d3919f2f44e329014d4fcff7fab641bcdef5696a33ea6690f07",
+      "tool_version": "4.0.660"
+    },
+    "prior_identity_matches_plan": false
+  },
+  "execution_plan_projection_sha256": "d262d810ab93ee75097d56cfd0d8dd8972f3b0f386200a098ba919856f86037e",
+  "status": "measurement-with-known-limits",
+  "diagnostic_execution_eligible": true,
+  "full_model_qualification": false,
+  "strict_model_qualification": false,
+  "scored_activation": false,
+  "strict_assessment": {
+    "status": "incomplete",
+    "failures": [
+      {
+        "control": "dfb-taint-swift-model-opaque-propagator-positive",
+        "arm": "off",
+        "required": "not-reached",
+        "observed": "inconclusive"
+      },
+      {
+        "control": "dfb-taint-swift-model-opaque-propagator-positive",
+        "arm": "on",
+        "required": "reached",
+        "observed": "inconclusive"
+      },
+      {
+        "control": "dfb-taint-swift-model-opaque-propagator-negative",
+        "arm": "off",
+        "required": "reached",
+        "observed": "inconclusive"
+      },
+      {
+        "control": "dfb-taint-swift-model-opaque-propagator-negative",
+        "arm": "on",
+        "required": "not-reached",
+        "observed": "inconclusive"
+      },
+      {
+        "control": "dfb-taint-swift-model-propagator-position-positive",
+        "arm": "off",
+        "required": "not-reached",
+        "observed": "inconclusive"
+      },
+      {
+        "control": "dfb-taint-swift-model-propagator-position-positive",
+        "arm": "on",
+        "required": "reached",
+        "observed": "inconclusive"
+      },
+      {
+        "control": "dfb-taint-swift-model-propagator-position-negative",
+        "arm": "off",
+        "required": "not-reached",
+        "observed": "inconclusive"
+      },
+      {
+        "control": "dfb-taint-swift-model-propagator-position-negative",
+        "arm": "on",
+        "required": "not-reached",
+        "observed": "inconclusive"
+      }
+    ],
+    "scored_activation": false,
+    "partition_registered": false,
+    "absence_completeness": "unproven"
+  },
+  "direct_case_arm_count": 4,
+  "opaque_case_arm_count": 8,
+  "endpoint_identity_proofs": [
+    {
+      "case_id": "dfb-taint-swift-model-opaque-propagator-negative",
+      "arm": "off",
+      "raw_outcome": "inconclusive",
+      "typed_state": "inconclusive",
+      "diagnostics": [
+        "Incomplete:EndpointIdentity:source native endpoint missing at exact anchor"
+      ],
+      "cpg_size_bytes": 61220,
+      "endpoint_edges": [
+        {
+          "role": "source",
+          "anchor": {
+            "file": "main.swift",
+            "line": 26
+          },
+          "local_declaration_id": "107374182407",
+          "local_declaration_full_name": "main.swift:<global>.dfb_source:()->Swift.String",
+          "call_node_id": "30064771103",
+          "call_method_full_name": "DataFlowBenchTaintSwift.dfb_source:()->Swift.String",
+          "callee_id": "107374182420",
+          "callee_external": true,
+          "callee_full_name": "DataFlowBenchTaintSwift.dfb_source:()->Swift.String"
+        },
+        {
+          "role": "sink",
+          "anchor": {
+            "file": "main.swift",
+            "line": 27
+          },
+          "local_declaration_id": "107374182408",
+          "local_declaration_full_name": "main.swift:<global>.dfb_sink:(_:Swift.String)->ANY",
+          "call_node_id": "30064771104",
+          "call_method_full_name": "DataFlowBenchTaintSwift.dfb_sink:(Swift.String)->()",
+          "callee_id": "107374182421",
+          "callee_external": true,
+          "callee_full_name": "DataFlowBenchTaintSwift.dfb_sink:(Swift.String)->()"
+        }
+      ],
+      "wrapper_declarations": [
+        {
+          "method_id": "107374182403",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.carry:(Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "method_id": "107374182404",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.block:(Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1
+          ],
+          "selected_call_node_id": "30064771105",
+          "sink_argument_index": 1,
+          "sink_argument_node_id": "30064771105"
+        },
+        {
+          "method_id": "107374182405",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.select:(Swift.String,Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "source_observations": 0,
+      "sink_observations": 0,
+      "flows": 0,
+      "analysis_completeness": {
+        "status": "unproven",
+        "exhaustion_observable": false,
+        "max_call_depth": 4,
+        "max_args_to_allow": 1000,
+        "max_output_args_expansion": 1000
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-opaque-propagator-negative/off/raw.json",
+        "sha256": "de93241c5a0885bcbad76dff8d465ce3b9d050ed31829d39e1a947f33fba2171"
+      },
+      "graph": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-opaque-propagator-negative/off/graph.json",
+        "sha256": "4e1e05aca8492c9712877ddc821d27b4bda8b7ae1e9b4b664b24c91782a90389"
+      },
+      "cpg": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-opaque-propagator-negative/off/cpg.bin",
+        "sha256": "693bfab17afe79a75bee969ef52aa080a60838a18aef2e112b1b1e24debe1ddc"
+      }
+    },
+    {
+      "case_id": "dfb-taint-swift-model-opaque-propagator-negative",
+      "arm": "on",
+      "raw_outcome": "inconclusive",
+      "typed_state": "inconclusive",
+      "diagnostics": [
+        "Incomplete:EndpointIdentity:source native endpoint missing at exact anchor"
+      ],
+      "cpg_size_bytes": 61223,
+      "endpoint_edges": [
+        {
+          "role": "source",
+          "anchor": {
+            "file": "main.swift",
+            "line": 26
+          },
+          "local_declaration_id": "107374182407",
+          "local_declaration_full_name": "main.swift:<global>.dfb_source:()->Swift.String",
+          "call_node_id": "30064771103",
+          "call_method_full_name": "DataFlowBenchTaintSwift.dfb_source:()->Swift.String",
+          "callee_id": "107374182420",
+          "callee_external": true,
+          "callee_full_name": "DataFlowBenchTaintSwift.dfb_source:()->Swift.String"
+        },
+        {
+          "role": "sink",
+          "anchor": {
+            "file": "main.swift",
+            "line": 27
+          },
+          "local_declaration_id": "107374182408",
+          "local_declaration_full_name": "main.swift:<global>.dfb_sink:(_:Swift.String)->ANY",
+          "call_node_id": "30064771104",
+          "call_method_full_name": "DataFlowBenchTaintSwift.dfb_sink:(Swift.String)->()",
+          "callee_id": "107374182421",
+          "callee_external": true,
+          "callee_full_name": "DataFlowBenchTaintSwift.dfb_sink:(Swift.String)->()"
+        }
+      ],
+      "wrapper_declarations": [
+        {
+          "method_id": "107374182403",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.carry:(Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "method_id": "107374182404",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.block:(Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1
+          ],
+          "selected_call_node_id": "30064771105",
+          "sink_argument_index": 1,
+          "sink_argument_node_id": "30064771105"
+        },
+        {
+          "method_id": "107374182405",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.select:(Swift.String,Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "source_observations": 0,
+      "sink_observations": 0,
+      "flows": 0,
+      "analysis_completeness": {
+        "status": "unproven",
+        "exhaustion_observable": false,
+        "max_call_depth": 4,
+        "max_args_to_allow": 1000,
+        "max_output_args_expansion": 1000
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-opaque-propagator-negative/on/raw.json",
+        "sha256": "c4caf081835c0dfc5ca7dce01f41a366fafb2341b015d9308a60b17bc8223309"
+      },
+      "graph": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-opaque-propagator-negative/on/graph.json",
+        "sha256": "7f9672ee0fc75f86adf75c5f7f99f7d0ef1c04fff0da444ffee1df1dd604e570"
+      },
+      "cpg": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-opaque-propagator-negative/on/cpg.bin",
+        "sha256": "7c72a2a6492879863d5579de15eef6b593be868d5e3e67abbf5225536b2684e7"
+      }
+    },
+    {
+      "case_id": "dfb-taint-swift-model-opaque-propagator-positive",
+      "arm": "off",
+      "raw_outcome": "inconclusive",
+      "typed_state": "inconclusive",
+      "diagnostics": [
+        "Incomplete:EndpointIdentity:source native endpoint missing at exact anchor"
+      ],
+      "cpg_size_bytes": 61224,
+      "endpoint_edges": [
+        {
+          "role": "source",
+          "anchor": {
+            "file": "main.swift",
+            "line": 26
+          },
+          "local_declaration_id": "107374182407",
+          "local_declaration_full_name": "main.swift:<global>.dfb_source:()->Swift.String",
+          "call_node_id": "30064771103",
+          "call_method_full_name": "DataFlowBenchTaintSwift.dfb_source:()->Swift.String",
+          "callee_id": "107374182420",
+          "callee_external": true,
+          "callee_full_name": "DataFlowBenchTaintSwift.dfb_source:()->Swift.String"
+        },
+        {
+          "role": "sink",
+          "anchor": {
+            "file": "main.swift",
+            "line": 27
+          },
+          "local_declaration_id": "107374182408",
+          "local_declaration_full_name": "main.swift:<global>.dfb_sink:(_:Swift.String)->ANY",
+          "call_node_id": "30064771104",
+          "call_method_full_name": "DataFlowBenchTaintSwift.dfb_sink:(Swift.String)->()",
+          "callee_id": "107374182421",
+          "callee_external": true,
+          "callee_full_name": "DataFlowBenchTaintSwift.dfb_sink:(Swift.String)->()"
+        }
+      ],
+      "wrapper_declarations": [
+        {
+          "method_id": "107374182403",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.carry:(Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1
+          ],
+          "selected_call_node_id": "30064771105",
+          "sink_argument_index": 1,
+          "sink_argument_node_id": "30064771105"
+        },
+        {
+          "method_id": "107374182404",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.block:(Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "method_id": "107374182405",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.select:(Swift.String,Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "source_observations": 0,
+      "sink_observations": 0,
+      "flows": 0,
+      "analysis_completeness": {
+        "status": "unproven",
+        "exhaustion_observable": false,
+        "max_call_depth": 4,
+        "max_args_to_allow": 1000,
+        "max_output_args_expansion": 1000
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-opaque-propagator-positive/off/raw.json",
+        "sha256": "3f0f301d8fe42e70739c1e62445f5d8ebba09e5e44a7900552f95e2850ad13ad"
+      },
+      "graph": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-opaque-propagator-positive/off/graph.json",
+        "sha256": "f8a33ef73f05d39acac91728d84fc8af874bf516e1e9bd0dc50de394c6f75058"
+      },
+      "cpg": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-opaque-propagator-positive/off/cpg.bin",
+        "sha256": "6c360ad23d5f6aebac6a980014b6aea15c1657693c557774b0559586d0b78495"
+      }
+    },
+    {
+      "case_id": "dfb-taint-swift-model-opaque-propagator-positive",
+      "arm": "on",
+      "raw_outcome": "inconclusive",
+      "typed_state": "inconclusive",
+      "diagnostics": [
+        "Incomplete:EndpointIdentity:source native endpoint missing at exact anchor"
+      ],
+      "cpg_size_bytes": 61224,
+      "endpoint_edges": [
+        {
+          "role": "source",
+          "anchor": {
+            "file": "main.swift",
+            "line": 26
+          },
+          "local_declaration_id": "107374182407",
+          "local_declaration_full_name": "main.swift:<global>.dfb_source:()->Swift.String",
+          "call_node_id": "30064771103",
+          "call_method_full_name": "DataFlowBenchTaintSwift.dfb_source:()->Swift.String",
+          "callee_id": "107374182420",
+          "callee_external": true,
+          "callee_full_name": "DataFlowBenchTaintSwift.dfb_source:()->Swift.String"
+        },
+        {
+          "role": "sink",
+          "anchor": {
+            "file": "main.swift",
+            "line": 27
+          },
+          "local_declaration_id": "107374182408",
+          "local_declaration_full_name": "main.swift:<global>.dfb_sink:(_:Swift.String)->ANY",
+          "call_node_id": "30064771104",
+          "call_method_full_name": "DataFlowBenchTaintSwift.dfb_sink:(Swift.String)->()",
+          "callee_id": "107374182421",
+          "callee_external": true,
+          "callee_full_name": "DataFlowBenchTaintSwift.dfb_sink:(Swift.String)->()"
+        }
+      ],
+      "wrapper_declarations": [
+        {
+          "method_id": "107374182403",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.carry:(Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1
+          ],
+          "selected_call_node_id": "30064771105",
+          "sink_argument_index": 1,
+          "sink_argument_node_id": "30064771105"
+        },
+        {
+          "method_id": "107374182404",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.block:(Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "method_id": "107374182405",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.select:(Swift.String,Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "source_observations": 0,
+      "sink_observations": 0,
+      "flows": 0,
+      "analysis_completeness": {
+        "status": "unproven",
+        "exhaustion_observable": false,
+        "max_call_depth": 4,
+        "max_args_to_allow": 1000,
+        "max_output_args_expansion": 1000
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-opaque-propagator-positive/on/raw.json",
+        "sha256": "1fab783f4de5656b9eee62cd7dd357cb464acccafb03e0e597623615d99c977c"
+      },
+      "graph": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-opaque-propagator-positive/on/graph.json",
+        "sha256": "bb50e5577f95d96e5dab5f1294c75802025baa40f93f38a937d23dc58c5be2ba"
+      },
+      "cpg": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-opaque-propagator-positive/on/cpg.bin",
+        "sha256": "aaeea46d41c016ba3c0269a7ab447badb4499ff5a4da96e449d9df3319433013"
+      }
+    },
+    {
+      "case_id": "dfb-taint-swift-model-propagator-position-negative",
+      "arm": "off",
+      "raw_outcome": "inconclusive",
+      "typed_state": "inconclusive",
+      "diagnostics": [
+        "Incomplete:EndpointIdentity:source native endpoint missing at exact anchor"
+      ],
+      "cpg_size_bytes": 61289,
+      "endpoint_edges": [
+        {
+          "role": "source",
+          "anchor": {
+            "file": "main.swift",
+            "line": 26
+          },
+          "local_declaration_id": "107374182407",
+          "local_declaration_full_name": "main.swift:<global>.dfb_source:()->Swift.String",
+          "call_node_id": "30064771103",
+          "call_method_full_name": "DataFlowBenchTaintSwift.dfb_source:()->Swift.String",
+          "callee_id": "107374182420",
+          "callee_external": true,
+          "callee_full_name": "DataFlowBenchTaintSwift.dfb_source:()->Swift.String"
+        },
+        {
+          "role": "sink",
+          "anchor": {
+            "file": "main.swift",
+            "line": 27
+          },
+          "local_declaration_id": "107374182408",
+          "local_declaration_full_name": "main.swift:<global>.dfb_sink:(_:Swift.String)->ANY",
+          "call_node_id": "30064771104",
+          "call_method_full_name": "DataFlowBenchTaintSwift.dfb_sink:(Swift.String)->()",
+          "callee_id": "107374182421",
+          "callee_external": true,
+          "callee_full_name": "DataFlowBenchTaintSwift.dfb_sink:(Swift.String)->()"
+        }
+      ],
+      "wrapper_declarations": [
+        {
+          "method_id": "107374182403",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.carry:(Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "method_id": "107374182404",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.block:(Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "method_id": "107374182405",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.select:(Swift.String,Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1,
+            2
+          ],
+          "selected_call_node_id": "30064771105",
+          "sink_argument_index": 1,
+          "sink_argument_node_id": "30064771105"
+        }
+      ],
+      "source_observations": 0,
+      "sink_observations": 0,
+      "flows": 0,
+      "analysis_completeness": {
+        "status": "unproven",
+        "exhaustion_observable": false,
+        "max_call_depth": 4,
+        "max_args_to_allow": 1000,
+        "max_output_args_expansion": 1000
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-propagator-position-negative/off/raw.json",
+        "sha256": "6e3d3d4c21cbeb4420505e18441c73f621a7b7651d66faeecdd71ddc255ec08e"
+      },
+      "graph": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-propagator-position-negative/off/graph.json",
+        "sha256": "55c793d2a91b925d03ab3c187300893551b9343023c095cb6125d82a6b594abf"
+      },
+      "cpg": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-propagator-position-negative/off/cpg.bin",
+        "sha256": "ec62d5b3c331c372ccc71dbe80821f930ac55e8064c38ceaf994abd6ed61ef79"
+      }
+    },
+    {
+      "case_id": "dfb-taint-swift-model-propagator-position-negative",
+      "arm": "on",
+      "raw_outcome": "inconclusive",
+      "typed_state": "inconclusive",
+      "diagnostics": [
+        "Incomplete:EndpointIdentity:source native endpoint missing at exact anchor"
+      ],
+      "cpg_size_bytes": 61292,
+      "endpoint_edges": [
+        {
+          "role": "source",
+          "anchor": {
+            "file": "main.swift",
+            "line": 26
+          },
+          "local_declaration_id": "107374182407",
+          "local_declaration_full_name": "main.swift:<global>.dfb_source:()->Swift.String",
+          "call_node_id": "30064771103",
+          "call_method_full_name": "DataFlowBenchTaintSwift.dfb_source:()->Swift.String",
+          "callee_id": "107374182420",
+          "callee_external": true,
+          "callee_full_name": "DataFlowBenchTaintSwift.dfb_source:()->Swift.String"
+        },
+        {
+          "role": "sink",
+          "anchor": {
+            "file": "main.swift",
+            "line": 27
+          },
+          "local_declaration_id": "107374182408",
+          "local_declaration_full_name": "main.swift:<global>.dfb_sink:(_:Swift.String)->ANY",
+          "call_node_id": "30064771104",
+          "call_method_full_name": "DataFlowBenchTaintSwift.dfb_sink:(Swift.String)->()",
+          "callee_id": "107374182421",
+          "callee_external": true,
+          "callee_full_name": "DataFlowBenchTaintSwift.dfb_sink:(Swift.String)->()"
+        }
+      ],
+      "wrapper_declarations": [
+        {
+          "method_id": "107374182403",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.carry:(Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "method_id": "107374182404",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.block:(Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "method_id": "107374182405",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.select:(Swift.String,Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1,
+            2
+          ],
+          "selected_call_node_id": "30064771105",
+          "sink_argument_index": 1,
+          "sink_argument_node_id": "30064771105"
+        }
+      ],
+      "source_observations": 0,
+      "sink_observations": 0,
+      "flows": 0,
+      "analysis_completeness": {
+        "status": "unproven",
+        "exhaustion_observable": false,
+        "max_call_depth": 4,
+        "max_args_to_allow": 1000,
+        "max_output_args_expansion": 1000
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-propagator-position-negative/on/raw.json",
+        "sha256": "525b2410bf627f448a9355ded1f9bac6cb9e2ffac8aa0dccb7c2b5d901b27f62"
+      },
+      "graph": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-propagator-position-negative/on/graph.json",
+        "sha256": "e777032f85d61d0b5bc3ed65647c09523c5a075009c6af709fc48798d91d1055"
+      },
+      "cpg": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-propagator-position-negative/on/cpg.bin",
+        "sha256": "f68c914287d28b5696ffedc89f16603fb76388197460de0686432b724959343c"
+      }
+    },
+    {
+      "case_id": "dfb-taint-swift-model-propagator-position-positive",
+      "arm": "off",
+      "raw_outcome": "inconclusive",
+      "typed_state": "inconclusive",
+      "diagnostics": [
+        "Incomplete:EndpointIdentity:source native endpoint missing at exact anchor"
+      ],
+      "cpg_size_bytes": 61289,
+      "endpoint_edges": [
+        {
+          "role": "source",
+          "anchor": {
+            "file": "main.swift",
+            "line": 26
+          },
+          "local_declaration_id": "107374182407",
+          "local_declaration_full_name": "main.swift:<global>.dfb_source:()->Swift.String",
+          "call_node_id": "30064771103",
+          "call_method_full_name": "DataFlowBenchTaintSwift.dfb_source:()->Swift.String",
+          "callee_id": "107374182420",
+          "callee_external": true,
+          "callee_full_name": "DataFlowBenchTaintSwift.dfb_source:()->Swift.String"
+        },
+        {
+          "role": "sink",
+          "anchor": {
+            "file": "main.swift",
+            "line": 27
+          },
+          "local_declaration_id": "107374182408",
+          "local_declaration_full_name": "main.swift:<global>.dfb_sink:(_:Swift.String)->ANY",
+          "call_node_id": "30064771104",
+          "call_method_full_name": "DataFlowBenchTaintSwift.dfb_sink:(Swift.String)->()",
+          "callee_id": "107374182421",
+          "callee_external": true,
+          "callee_full_name": "DataFlowBenchTaintSwift.dfb_sink:(Swift.String)->()"
+        }
+      ],
+      "wrapper_declarations": [
+        {
+          "method_id": "107374182403",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.carry:(Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "method_id": "107374182404",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.block:(Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "method_id": "107374182405",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.select:(Swift.String,Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1,
+            2
+          ],
+          "selected_call_node_id": "30064771105",
+          "sink_argument_index": 1,
+          "sink_argument_node_id": "30064771105"
+        }
+      ],
+      "source_observations": 0,
+      "sink_observations": 0,
+      "flows": 0,
+      "analysis_completeness": {
+        "status": "unproven",
+        "exhaustion_observable": false,
+        "max_call_depth": 4,
+        "max_args_to_allow": 1000,
+        "max_output_args_expansion": 1000
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-propagator-position-positive/off/raw.json",
+        "sha256": "c67a6b2333cadffb7354c404a3714ab5380032f9856a706fec0f7fd425e410d6"
+      },
+      "graph": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-propagator-position-positive/off/graph.json",
+        "sha256": "f326f4f97e6f51597c910489442e9ca1f4b344bda6c3193bcd54fb671fcaa32e"
+      },
+      "cpg": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-propagator-position-positive/off/cpg.bin",
+        "sha256": "34a6f3c2b392ad6c42445dbf506ca1fc7dede575f762858297793e469a2b15b5"
+      }
+    },
+    {
+      "case_id": "dfb-taint-swift-model-propagator-position-positive",
+      "arm": "on",
+      "raw_outcome": "inconclusive",
+      "typed_state": "inconclusive",
+      "diagnostics": [
+        "Incomplete:EndpointIdentity:source native endpoint missing at exact anchor"
+      ],
+      "cpg_size_bytes": 61292,
+      "endpoint_edges": [
+        {
+          "role": "source",
+          "anchor": {
+            "file": "main.swift",
+            "line": 26
+          },
+          "local_declaration_id": "107374182407",
+          "local_declaration_full_name": "main.swift:<global>.dfb_source:()->Swift.String",
+          "call_node_id": "30064771103",
+          "call_method_full_name": "DataFlowBenchTaintSwift.dfb_source:()->Swift.String",
+          "callee_id": "107374182420",
+          "callee_external": true,
+          "callee_full_name": "DataFlowBenchTaintSwift.dfb_source:()->Swift.String"
+        },
+        {
+          "role": "sink",
+          "anchor": {
+            "file": "main.swift",
+            "line": 27
+          },
+          "local_declaration_id": "107374182408",
+          "local_declaration_full_name": "main.swift:<global>.dfb_sink:(_:Swift.String)->ANY",
+          "call_node_id": "30064771104",
+          "call_method_full_name": "DataFlowBenchTaintSwift.dfb_sink:(Swift.String)->()",
+          "callee_id": "107374182421",
+          "callee_external": true,
+          "callee_full_name": "DataFlowBenchTaintSwift.dfb_sink:(Swift.String)->()"
+        }
+      ],
+      "wrapper_declarations": [
+        {
+          "method_id": "107374182403",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.carry:(Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "method_id": "107374182404",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.block:(Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1
+          ]
+        },
+        {
+          "method_id": "107374182405",
+          "full_name": "DataFlowBenchTaintSwift.Opaque.select:(Swift.String,Swift.String)->Swift.String",
+          "owner_id": "167503724544",
+          "owner_full_name": "DataFlowBenchTaintSwift.Opaque",
+          "parameter_indices": [
+            0,
+            1,
+            2
+          ],
+          "selected_call_node_id": "30064771105",
+          "sink_argument_index": 1,
+          "sink_argument_node_id": "30064771105"
+        }
+      ],
+      "source_observations": 0,
+      "sink_observations": 0,
+      "flows": 0,
+      "analysis_completeness": {
+        "status": "unproven",
+        "exhaustion_observable": false,
+        "max_call_depth": 4,
+        "max_args_to_allow": 1000,
+        "max_output_args_expansion": 1000
+      },
+      "raw": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-propagator-position-positive/on/raw.json",
+        "sha256": "112f50c2000e9d7f927c5364303b9039effbfcb1db9e8c0a503ead0e320aea37"
+      },
+      "graph": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-propagator-position-positive/on/graph.json",
+        "sha256": "c6f97d54b227759478a4971fb55be6c06c485888229981e6c02ec581d5f5e865"
+      },
+      "cpg": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/dfb-taint-swift-model-propagator-position-positive/on/cpg.bin",
+        "sha256": "9b921ea3959fa0d44587900c153c93a149fdaf4f8a33bb15c70cbe7eaa6919fe"
+      }
+    }
+  ],
+  "limits": [
+    "Joern 4.0.699 exposes local native endpoint declarations but binds their anchored calls to EXTERNAL method IDs, as Joern 4.0.660 did under the carried v0.9.2 decision.",
+    "The eight opaque model arms remain Incomplete:EndpointIdentity and are not model-qualified.",
+    "No source/sink aliases, approximate edges, scored activation, or denominator changes are admitted.",
+    "Analysis absence remains unproven under the registered bounded analysis settings."
+  ],
+  "control_run": {
+    "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-03/run.json",
+    "sha256": "7ea26f53459095f7440ffaf36fd9134890c241207a45151ab791181312f1efc5"
+  },
+  "reviewer": {
+    "path": "scripts/joern_diagnostic_admission_v0100_capability.py",
+    "sha256": "b716e114ce69ceb2d4381fa7cc0d3b5aa0a99d1f67389c1d3661cc021f2a03bf"
+  },
+  "control_plan": {
+    "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-plan-02.json",
+    "sha256": "f09b8551ae96866ff74a223e24a69f3dce7aa54c0eb38da6bab9588d79a2bf1f"
+  }
+}
