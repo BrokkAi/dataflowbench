@@ -23,9 +23,9 @@ import v0100_qualification as qualification  # noqa: E402
 
 QUAL = Path(__file__).resolve().parent.relative_to(ROOT).as_posix() + "/qualification/joern-swift-common108"
 PLAN = "adapters/joern/swift-common-v2/plan-v0100-02/qualification-pending-plan-01.json"
-RUN = QUAL + "/control-attempt-02/run.json"
-REVIEW = QUAL + "/control-attempt-02-diagnostic-admission-review.json"
-RECEIPT = QUAL + "/control-attempt-02/qualification-receipt.json"
+RUN = QUAL + "/control-attempt-03/run.json"
+REVIEW = QUAL + "/control-attempt-03-diagnostic-admission-review.json"
+RECEIPT = QUAL + "/control-attempt-03/qualification-receipt.json"
 
 
 def ref(relative: str) -> dict:

@@ -60,6 +60,7 @@ EXPECTED_CAPABILITY = {
 }
 MIN_FREE_BYTES = 40 * 1024**3
 CONTROL_SCRATCH_BYTES = 4 * 1024**3
+LAUNCH_FREE_BYTES = MIN_FREE_BYTES + 20 * 1024**3
 CONTROL_TOTAL_BUDGET_SECONDS = 900
 CONTROL_CASES = {
     "direct-positive": "dfb-taint-swift-direct-positive",
@@ -975,7 +976,11 @@ def execute(root: Path, plan_path: str, output: Path) -> dict:
             "Joern execution output must be exactly " + CASE_OUTPUT_RELATIVE)
     require(not output.exists() and not output.is_symlink(), "Joern execution attempt output already exists")
     capacity = shutil.disk_usage(root).free
-    require(capacity >= 125 * 1024**3, "InsufficientLaunchCapacity")
+    # v0.9.2 required 125 GiB free at launch. A full 108-case run writes a few
+    # GiB (the 12-arm control attempt used ~0.6 GiB), so v0.10.0 launches with
+    # the 40 GiB in-run reserve plus 20 GiB of headroom; the in-run
+    # DiskReserveReached stop at 40 GiB is unchanged.
+    require(capacity >= LAUNCH_FREE_BYTES, "InsufficientLaunchCapacity")
     output.mkdir(parents=True)
     identity_out = output / "identity"
     identity_out.mkdir()
