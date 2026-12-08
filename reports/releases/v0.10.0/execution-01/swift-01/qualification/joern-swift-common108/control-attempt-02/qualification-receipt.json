@@ -1,0 +1,128 @@
+{
+  "control_run": {
+    "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-02/run.json",
+    "sha256": "1b0bf74716168b539f4004d56d7a5831bce70dcf20c6e67ca83f3012e6da8f39"
+  },
+  "diagnostic_admission_review": {
+    "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-02-diagnostic-admission-review.json",
+    "sha256": "490886b388bbb65a2d17bcdd2214b373384b435babb327aa66e88c50d53212ad"
+  },
+  "diagnostic_execution_eligible": true,
+  "dimensions": {
+    "common108_controls": {
+      "case_arm_count": 12,
+      "case_count": 6,
+      "control_run": {
+        "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-02/run.json",
+        "sha256": "1b0bf74716168b539f4004d56d7a5831bce70dcf20c6e67ca83f3012e6da8f39"
+      },
+      "full_model_qualification": false,
+      "phase_invocation_count": 36,
+      "status": "measurement-with-known-limits",
+      "strict_assessment": {
+        "absence_completeness": "unproven",
+        "failures": [
+          {
+            "arm": "off",
+            "control": "dfb-taint-swift-model-opaque-propagator-positive",
+            "observed": "inconclusive",
+            "required": "not-reached"
+          },
+          {
+            "arm": "on",
+            "control": "dfb-taint-swift-model-opaque-propagator-positive",
+            "observed": "inconclusive",
+            "required": "reached"
+          },
+          {
+            "arm": "off",
+            "control": "dfb-taint-swift-model-opaque-propagator-negative",
+            "observed": "inconclusive",
+            "required": "reached"
+          },
+          {
+            "arm": "on",
+            "control": "dfb-taint-swift-model-opaque-propagator-negative",
+            "observed": "inconclusive",
+            "required": "not-reached"
+          },
+          {
+            "arm": "off",
+            "control": "dfb-taint-swift-model-propagator-position-positive",
+            "observed": "inconclusive",
+            "required": "not-reached"
+          },
+          {
+            "arm": "on",
+            "control": "dfb-taint-swift-model-propagator-position-positive",
+            "observed": "inconclusive",
+            "required": "reached"
+          },
+          {
+            "arm": "off",
+            "control": "dfb-taint-swift-model-propagator-position-negative",
+            "observed": "inconclusive",
+            "required": "not-reached"
+          },
+          {
+            "arm": "on",
+            "control": "dfb-taint-swift-model-propagator-position-negative",
+            "observed": "inconclusive",
+            "required": "not-reached"
+          }
+        ],
+        "partition_registered": false,
+        "scored_activation": false,
+        "status": "incomplete"
+      }
+    },
+    "joern_diagnostic_admission": {
+      "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-02-diagnostic-admission-review.json",
+      "sha256": "490886b388bbb65a2d17bcdd2214b373384b435babb327aa66e88c50d53212ad"
+    }
+  },
+  "execution_eligible": true,
+  "execution_plan_projection_sha256": "7012609e64981aa56b78ce1f56e4295fc090ddbf8bc4b7b02416caa0fdc77b7d",
+  "fixture_revision": "sha256:7c8619b2d4a93467fd0a502ed03668bfc8f3b9878a7bd5e9271c7aca31f75f62",
+  "full_model_qualification": false,
+  "group_id": "joern-swift-common108",
+  "groups": [
+    "joern-swift-common108"
+  ],
+  "identity": {
+    "adapter_version": "joern-normal-v0100",
+    "tool": "joern",
+    "tool_build_identity": "joern-cli:4.0.699;engine:1204437f8f115e919c4776108e4df0db97e359683b15325adc62cbbc30fd5254;frontend:f8cf5be6fdbff08cd1f34f05057bedd33f012ac7d2484a8b3f4f0d688cc56bde",
+    "tool_version": "4.0.699"
+  },
+  "identity_components": [
+    {
+      "kind": "runtime-tree-manifest",
+      "name": "joern-root",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/runtime-manifests/joern/joern-root.json",
+      "sha256": "489f1105b46baece7551158cf5833537e566761eee4e30ff738e3a59da1a604a"
+    },
+    {
+      "kind": "runtime-tree-manifest",
+      "name": "java-home",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/runtime-manifests/joern/java-home.json",
+      "sha256": "049900f288ae5cbaf85655ef85db54f11e91368d85c20214f61998fa31e11057"
+    },
+    {
+      "kind": "runtime-tree-manifest",
+      "name": "swift-toolchain",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/runtime-manifests/joern/swift-toolchain.json",
+      "sha256": "409421f8475206536404edf669895757221704714bd9fd4345d4797e16c1b1db"
+    },
+    {
+      "kind": "runtime-tree-manifest",
+      "name": "swift-sdk",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/xast-import-216d61/reports/releases/v0.10.0/execution-01/swift-01/runtime-manifests/joern/swift-sdk.json",
+      "sha256": "fcdc6d09cbdc80f2e0d8a012e1f2b5f79290b5388a04cb8eb25b76f2ac8c0d34"
+    }
+  ],
+  "population_sha256": "d05be4f2d9effe7b14a2ce5544238364f171e1fb763db2f79ff486526ca7c890",
+  "schema": "analyzer-qualification-receipt/v0100",
+  "scored_activation": false,
+  "status": "measurement-with-known-limits"
+}

@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Bind the v0.10.0 Joern Swift common-108 plan and its pre-capture control plan.
+"""Bind the v0.10.0 Joern Swift common-108 capability-lane plan and its control plan.
 
-The v0.9.2 plan is the template: the population, the 108-case roster and
-dispositions, the six control fixtures and their off/on arms, the budgets, the
-query root under `adapters/joern/swift-common-v2`, the Swift 6.3.3 toolchain
-and the macOS 26.5 SDK are unchanged. Only the runtime moves, to Joern 4.0.699
-(the v0.10.0 pin), so the engine and Swift frontend JAR digests, the identity
-and every runtime inventory are rebound here. The v0.9.2 diagnostic admission
-is carried forward by `scripts/joern_diagnostic_admission_v0100.py`; fresh
-controls must re-prove it. Nothing here runs an analyzer. The written plan is
+The template is v0.9.2's capability lane, the lane that actually executed:
+`plan-v092-03/qualification-pending-plan-04.json` and its control-plan-04.
+The population, the 108-case rows (the frozen plan-v092-01 projection), the 96
+immutable v0.9.0 capability records, the A35 failure policy, the six control
+fixtures and their off/on arms, the budgets, the query root under
+`adapters/joern/swift-common-v2`, the Swift 6.3.3 toolchain, Java 21.0.8 and
+the macOS 26.5 SDK are unchanged. Only the runtime moves, to Joern 4.0.699,
+so the engine and Swift frontend JAR digests, the identity, every runtime
+inventory and the twelve declared-decline records (which bind the current
+identity) are rebuilt here. The v0.9.2 diagnostic admission is carried
+forward by `scripts/joern_diagnostic_admission_v0100_capability.py`; fresh
+controls must re-prove it. Nothing here runs an analyzer. The plan is
 `qualification-pending` until fresh controls replay.
 """
 
@@ -25,26 +29,42 @@ import time
 ROOT = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-import joern_diagnostic_admission_v0100 as admission  # noqa: E402
-import joern_normal_runner_v0100 as runner  # noqa: E402
+import joern_diagnostic_admission_v0100_capability as admission  # noqa: E402
+import joern_normal_runner_v0100_capability as runner  # noqa: E402
 import swift_normal_runner_v1 as v1  # noqa: E402
-import v0100_qualification as qualification  # noqa: E402
+import v0100_capability_qualification as qualification  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 REL = HERE.relative_to(ROOT).as_posix()
-# v0.9.2 templates: read only, never written.
-TEMPLATE_PLAN = "adapters/joern/swift-common-v2/plan-v092-01/execution-plan.json"
-TEMPLATE_CONTROL = "reports/releases/v0.9.2/qualification/joern-swift-common108/control-plan-02.json"
-TEMPLATE_MANIFESTS = "reports/releases/v0.9.2/acquisition/runtime-manifests/"
-PLAN = runner.EXECUTION_PLAN_PATH
-CONTROL = REL + "/qualification/joern-swift-common108/control-plan-01.json"
+# v0.9.2 capability-lane templates: read only, never written.
+TEMPLATE_PLAN = "adapters/joern/swift-common-v2/plan-v092-03/qualification-pending-plan-04.json"
+TEMPLATE_CONTROL = "reports/timing/v0.9.2/preparation-20261122-joern-swift-01/capability-qualification/control-plan-04.json"
+PLAN = runner.PENDING_EXECUTION_PLAN_PATH
+# control-plan-01 was the superseded plain-lane control plan; never reuse its path.
+CONTROL = REL + "/qualification/joern-swift-common108/control-plan-02.json"
 MANIFESTS = REL + "/runtime-manifests/joern"
+DEFAULT_JAVA_HOME = "/Users/dave/.sdkman/candidates/java/21.0.8-tem"
+DEFAULT_SDK = "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk"
 SCRIPT_RENAMES = {
-    "scripts/joern_normal_runner_v092.py": "scripts/joern_normal_runner_v0100.py",
-    "scripts/run-joern-common-v092.py": "scripts/run-joern-common-v0100.py",
-    "scripts/joern_normal_reports_v092.py": "scripts/joern_normal_reports_v0100.py",
-    "scripts/joern_diagnostic_admission_v092.py": "scripts/joern_diagnostic_admission_v0100.py",
+    "scripts/joern_normal_runner_v092_capability.py": "scripts/joern_normal_runner_v0100_capability.py",
+    "scripts/run-joern-common-v092-capability.py": "scripts/run-joern-common-v0100-capability.py",
+    "scripts/v092_capability_qualification.py": "scripts/v0100_capability_qualification.py",
+    "scripts/joern_diagnostic_admission_v092_capability.py": "scripts/joern_diagnostic_admission_v0100_capability.py",
+    "scripts/joern_normal_reports_v092_capability.py": "scripts/joern_normal_reports_v0100_capability.py",
     "scripts/v092_qualification.py": "scripts/v0100_qualification.py",
+}
+# Template references that do not carry into v0.10.0: the plain v0.9.2 lane
+# helpers (never run here) and v0.9.2's runtime manifests and relocation
+# receipts (replaced by fresh 4.0.699 inventories).
+DROPPED_PREFIXES = (
+    "reports/releases/v0.9.2/acquisition/runtime-manifests/",
+    "reports/timing/v0.9.2/",
+)
+DROPPED_PATHS = {
+    "scripts/joern_normal_runner_v092.py",
+    "scripts/run-joern-common-v092.py",
+    "scripts/joern_normal_reports_v092.py",
+    "scripts/joern_diagnostic_admission_v092.py",
 }
 # Inventory roles: (runtime key, identity component name). Each tree gets a
 # legacy file_inventory for verify_runtime and a schema_version 1 manifest for
@@ -128,27 +148,33 @@ def require_layout(joern_root: Path) -> dict[str, Path]:
     return paths
 
 
+def canonical_dir(path: Path, name: str) -> Path:
+    if not path.is_dir() or path.resolve() != path:
+        raise SystemExit(name + " is missing or not a canonical absolute directory: " + str(path))
+    return path
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--joern-root", type=Path, required=True, help="the joern-cli directory")
     parser.add_argument("--compiler", type=Path, required=True, help="the Swift 6.3.3 swiftc launcher")
+    parser.add_argument("--java-home", type=Path, default=Path(DEFAULT_JAVA_HOME))
+    parser.add_argument("--sdk", type=Path, default=Path(DEFAULT_SDK))
     args = parser.parse_args()
 
     plan = json.loads((ROOT / TEMPLATE_PLAN).read_text())
     control = json.loads((ROOT / TEMPLATE_CONTROL).read_text())
     joern_root = args.joern_root.resolve(strict=True)
     layout = require_layout(joern_root)
-    template_runtime = plan["runtime"]
-    runtime = dict(template_runtime)
-    # Java 21.0.8 and the macOS 26.5 SDK are unchanged from v0.9.2.
-    for key in ("java_home", "sdk", "sdk_root"):
-        if not Path(runtime[key]).is_dir() or Path(runtime[key]).resolve() != Path(runtime[key]):
-            raise SystemExit("unchanged runtime root is missing or not canonical: " + key)
+    java_home = canonical_dir(args.java_home, "JAVA_HOME")
+    sdk = canonical_dir(args.sdk, "SDK")
     # Same spelling rule as joern_normal_runner_v1.compiler_launcher: resolve the
     # parent, keep the swiftc name (SwiftAstGen parses the driver spelling).
     compiler = args.compiler.absolute().parent.resolve(strict=True) / args.compiler.name
     if not compiler.is_file() or not os.access(compiler, os.X_OK):
         raise SystemExit("Swift compiler launcher is missing or not executable: " + str(compiler))
+    runtime = dict(plan["runtime"])
+    template_keys = set(runtime)
     runtime.pop("inventories")
     runtime.update({
         "joern_root": str(joern_root),
@@ -161,7 +187,12 @@ def main() -> int:
         "frontend_sha256": sha(layout["frontend_jar"]),
         "compiler": str(compiler),
         "compiler_root": str(compiler.parent.parent),
+        "java_home": str(java_home),
+        "sdk": str(sdk),
+        "sdk_root": str(sdk),
     })
+    if set(runtime) | {"inventories"} != template_keys:
+        raise SystemExit("runtime keys differ from the v0.9.2 capability template")
 
     staging = Staging()
     inventories, outer_refs = {}, {}
@@ -179,10 +210,9 @@ def main() -> int:
     ]
 
     references, seen = [], set()
-    staged_manifests = list(inventories.values()) + list(outer_refs.values())
     for row in plan["configurations"]["joern-current108"]:
-        if row["path"].startswith(TEMPLATE_MANIFESTS):
-            continue  # replaced by the fresh 4.0.699 inventories below
+        if row["path"] in DROPPED_PATHS or row["path"].startswith(DROPPED_PREFIXES):
+            continue
         path = SCRIPT_RENAMES.get(row["path"], row["path"])
         if path not in seen:
             seen.add(path)
@@ -191,11 +221,11 @@ def main() -> int:
         if path not in seen:
             seen.add(path)
             references.append({"path": path, "sha256": sha(ROOT / path)})
-    references.extend(staged_manifests)
+    references.extend(list(inventories.values()) + list(outer_refs.values()))
     plan["configurations"]["joern-current108"] = sorted(references, key=lambda row: row["path"])
 
-    plan.pop("fresh_qualification", None)
-    plan.pop("qualification_control_plan", None)
+    for key in ("fresh_qualification", "qualification_control_plan", "unsupported_decisions"):
+        plan.pop(key, None)
     plan.update({
         "schema": runner.PLAN_SCHEMA,
         "profile": runner.PROFILE,
@@ -205,6 +235,12 @@ def main() -> int:
         "full_model_qualification": False,
         "registered_at_unix_seconds": int(time.time()),
     })
+    # The twelve declared declines bind the current identity, so they are
+    # rebuilt from the runner's own expectation, never copied.
+    plan["unsupported_decisions"] = {
+        case_id: staging.add(runner.UNSUPPORTED_PROVENANCE_PREFIX + case_id + ".json", record)
+        for case_id, record in runner.expected_unsupported_dispositions(ROOT, plan).items()
+    }
     projection = qualification.plan_projection_sha256(plan)
     carried = admission.carried_decision(ROOT, runner.bound_file, runner.read)
     control.update({
@@ -227,7 +263,8 @@ def main() -> int:
         "plan": plan_ref,
         "control_plan": control_ref,
         "identity": plan["identity"],
-        "manifests": sorted(staged_manifests, key=lambda row: row["path"]),
+        "unsupported_decisions": len(plan["unsupported_decisions"]),
+        "configuration_references": len(plan["configurations"]["joern-current108"]),
     }, indent=2))
     return 0
 

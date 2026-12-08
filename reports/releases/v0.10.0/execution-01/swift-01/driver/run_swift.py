@@ -36,8 +36,8 @@ BASE_ENV = {
 GROUPS = {
     'joern-swift-common108': dict(
         tool='joern', deadline=1368,
-        argv=['python3', 'scripts/run-joern-common-v0100.py', 'execute',
-              '--plan', 'adapters/joern/swift-common-v2/plan-v0100-01/execution-plan.json',
+        argv=['python3', 'scripts/run-joern-common-v0100-capability.py', 'execute',
+              '--plan', 'adapters/joern/swift-common-v2/plan-v0100-02/execution-plan-qualified.json',
               '--output', 'reports/raw/joern-common-v2/current108-v0100-01'],
         output='reports/raw/joern-common-v2/current108-v0100-01'),
     'codeql-swift-common108': dict(
