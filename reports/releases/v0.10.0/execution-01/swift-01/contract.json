@@ -1,0 +1,82 @@
+{
+ "schema": "v0100-execution-contract/v1",
+ "profile": "v0.10.0",
+ "addendum": "swift-01",
+ "harness_commit": "fbfadcc93d5f0523ac840b0da39c3e487373530d",
+ "harness_tree_clean": true,
+ "tools": {
+  "codeql": "63a1703830e5c322eac4df1f911cbb6e2bf43bebadb94193a40f71a01a4a2b98",
+  "joern": "0df7e8db4282ef2c6fc37998917aca694176e23192de5f0c631511d993e99736"
+ },
+ "plans": {
+  "joern-swift-common108": {
+   "path": "adapters/joern/swift-common-v2/plan-v0100-02/execution-plan-qualified.json",
+   "sha256": "a2afae1bd11875326291895313fb0b434b4b225ed608565bfecf6932beb8038f",
+   "status": "execution-eligible",
+   "identity": {
+    "adapter_version": "joern-normal-v0100",
+    "tool": "joern",
+    "tool_build_identity": "joern-cli:4.0.699;engine:1204437f8f115e919c4776108e4df0db97e359683b15325adc62cbbc30fd5254;frontend:f8cf5be6fdbff08cd1f34f05057bedd33f012ac7d2484a8b3f4f0d688cc56bde",
+    "tool_version": "4.0.699"
+   },
+   "fresh_qualification": {
+    "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-02/qualification-receipt.json",
+    "sha256": "2d92b78cd6588921e5f1b84bb3e0d087b2f39f8325131ba73ccf5c2ea903b10c"
+   }
+  },
+  "codeql-swift-common108": {
+   "path": "adapters/codeql/swift-common-v2/plan-v0100-01/execution-plan.json",
+   "sha256": "5e090fe0436e36093b845f30750ece2ff31b8866e84b36e18d07ce56f6adf3ea",
+   "status": "execution-eligible",
+   "identity": {
+    "adapter_version": "swift-normal-v0100",
+    "tool": "codeql",
+    "tool_build_identity": "codeql:94ad80683a0316b5828a349df81edfda8805d15a;swift-extractor:4a0f77d2cf0398451c3036a94ba80b1a3cebed8a5597fbcc2ebf94b9ae7e2080;schema:a976c843fdba75eb23400266f7b95bba21712fa199b2b7725a48a4ace5793c89;packs:fb47dc786441189213937dae9638efe8b0878e04e0be56c3d349ce03d6ceb4bc",
+    "tool_version": "2.27.6"
+   },
+   "fresh_qualification": {
+    "path": "reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/control-replay-01a/qualification-receipt.json",
+    "sha256": "6a34f003f4f1f0bfc23a6aa4709b7e4af94d51969fd7d0c74892346a87438f80"
+   }
+  }
+ },
+ "quiet_gate": {
+  "min_idle_percent": 90.0,
+  "window_s": 120,
+  "sample_every_s": 20,
+  "max_wait_s": 3600
+ },
+ "execution": "serial; one group at a time; deadline per group, process group killed on expiry",
+ "groups": [
+  {
+   "id": "joern-swift-common108",
+   "tool": "joern",
+   "deadline_s": 1368,
+   "argv": [
+    "python3",
+    "scripts/run-joern-common-v0100-capability.py",
+    "execute",
+    "--plan",
+    "adapters/joern/swift-common-v2/plan-v0100-02/execution-plan-qualified.json",
+    "--output",
+    "reports/raw/joern-common-v2/current108-v0100-01"
+   ]
+  },
+  {
+   "id": "codeql-swift-common108",
+   "tool": "codeql",
+   "deadline_s": 13840,
+   "argv": [
+    "python3",
+    "scripts/run-swift-common-v0100.py",
+    "execute",
+    "--plan",
+    "adapters/codeql/swift-common-v2/plan-v0100-01/execution-plan.json",
+    "--output",
+    "reports/raw/swift-common-v2/current108-v0100-01",
+    "--query-receipt",
+    "reports/releases/v0.10.0/execution-01/swift-01/qualification/codeql-swift-common108/query-check-01/receipt.json"
+   ]
+  }
+ ]
+}
