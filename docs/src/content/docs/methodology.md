@@ -41,6 +41,14 @@ engines that decline honestly appear as coverage instead of either.
   category and be made load-bearing. A category a tool cannot express is
   `unsupported`, recorded before the tool runs, so the scored partition differs
   per tool by construction and is never pooled across tools.
+- `precision-gap` holds the harder control-flow and container-separation
+  siblings added in v0.10.0 (`populations/precision-gaps-v1`). Their case files
+  declare `core`, and those bytes are bound by the case-set digest every
+  v0.10.0 report declares, so the freeze derives this tier from population
+  membership and records it as the case's `scoring_tier`. The cases are
+  selected and run exactly as core cases, but they score in their own section
+  and never enter a core denominator, so each language's core stays the case
+  set earlier snapshots published.
 - `language-extension` and `real-project` tiers have their own scorecards and
   never change core denominators.
 

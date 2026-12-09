@@ -116,12 +116,7 @@ pub(crate) fn validate_freeze_at(root: &Path, manifest_path: &Path, check_git: b
                 .expect("case schema validated")
                 .to_string(),
         );
-        actual_tiers.insert(
-            case["score_tier"]
-                .as_str()
-                .expect("case schema validated")
-                .to_string(),
-        );
+        actual_tiers.insert(validate_scoring_tier(id, relative_path, selected, &case)?.to_string());
         actual_profiles.insert(
             case["model_profile"]
                 .as_str()
@@ -973,6 +968,27 @@ pub(crate) fn create_freeze(
     Ok(())
 }
 
+/// Check a selected case's `scoring_tier` against the tier its population
+/// membership derives, and return the tier it is scored under. The field is
+/// present exactly when that tier differs from the case's declared
+/// `score_tier`, so freezes without such cases keep their bytes and meaning.
+fn validate_scoring_tier<'a>(
+    id: &str,
+    relative_path: &str,
+    selected: &Value,
+    case: &'a Value,
+) -> Result<&'a str> {
+    let declared = case["score_tier"].as_str().expect("case schema validated");
+    let derived = crate::precision::scoring_tier(relative_path, declared);
+    match selected.get("scoring_tier") {
+        None if derived == declared => Ok(derived),
+        Some(stated) if derived != declared && stated == derived => Ok(derived),
+        stated => bail!(
+            "selected case {id} states scoring tier {stated:?}, but its path {relative_path:?} scores as {derived:?} (declared {declared:?}); scoring_tier is present exactly when it differs from score_tier"
+        ),
+    }
+}
+
 /// Assemble a freeze/v1 manifest from committed normalized reports. Every
 /// digest is computed from current bytes; validation of the result against
 /// the full contract is the caller's responsibility.
@@ -1158,9 +1174,11 @@ pub(crate) fn build_freeze_manifest(
             }));
         }
         tracks.insert(required_string(case, "track", case_id)?.to_string());
-        tiers.insert(required_string(case, "score_tier", case_id)?.to_string());
+        let declared_tier = required_string(case, "score_tier", case_id)?;
+        let scoring_tier = crate::precision::scoring_tier(relative, declared_tier);
+        tiers.insert(scoring_tier.to_string());
         profiles.insert(required_string(case, "model_profile", case_id)?.to_string());
-        case_values.push(json!({
+        let mut case_value = json!({
             "id": case_id,
             "path": relative,
             "sha256": digest_file(relative)?,
@@ -1170,7 +1188,11 @@ pub(crate) fn build_freeze_manifest(
             "model_profile": case["model_profile"],
             "template_id": case["template_id"],
             "polarity": case["polarity"],
-        }));
+        });
+        if scoring_tier != declared_tier {
+            case_value["scoring_tier"] = json!(scoring_tier);
+        }
+        case_values.push(case_value);
         selected_paths.push((relative.clone(), root.join(relative)));
     }
     let fixture_revision = fixture_revision_for_manifest_cases(root, &selected_paths)?;

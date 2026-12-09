@@ -23,9 +23,10 @@ pub(crate) const RESULT_OUTCOME_ORDER: [&str; 5] = [
 /// dropped from every generated scorecard, so `modeling` is registered here
 /// with the schema enums, ahead of the first modeling case, rather than left
 /// to be discovered by an empty section later.
-pub(crate) const SCORE_TIER_ORDER: [&str; 5] = [
+pub(crate) const SCORE_TIER_ORDER: [&str; 6] = [
     "calibration",
     "core",
+    crate::precision::SCORE_TIER,
     "language-extension",
     "modeling",
     "real-project",
@@ -122,7 +123,13 @@ pub(crate) fn build_result_artifacts(
                 semantic_dimensions,
                 template_id: required_string(selected, "template_id", id)?.to_string(),
                 polarity: required_string(selected, "polarity", id)?.to_string(),
-                score_tier: required_string(selected, "score_tier", id)?.to_string(),
+                // A validated freeze states `scoring_tier` exactly where a
+                // case scores outside its declared tier (precision gaps).
+                score_tier: match selected.get("scoring_tier") {
+                    Some(_) => required_string(selected, "scoring_tier", id)?,
+                    None => required_string(selected, "score_tier", id)?,
+                }
+                .to_string(),
             },
         );
         frozen_cases.push((Path::new(relative_path).to_path_buf(), case));
