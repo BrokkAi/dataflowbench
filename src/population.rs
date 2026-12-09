@@ -23,6 +23,39 @@ const V0_9: &str = include_str!("../populations/v0.9.0.json");
 const V0_9_SHA256: &str = "d05be4f2d9effe7b14a2ce5544238364f171e1fb763db2f79ff486526ca7c890";
 static ACTIVE: OnceLock<Population> = OnceLock::new();
 
+/// Every pinned population manifest, with its name and manifest digest.
+const PINNED: [(&str, &str, &str); 5] = [
+    ("v0.7.0", BASELINE, BASELINE_SHA256),
+    ("swift-synthetic-v1", SWIFT, SWIFT_SHA256),
+    ("swift-synthetic-v2", SWIFT_V2, SWIFT_V2_SHA256),
+    ("swift-synthetic-v3", SWIFT_V3, SWIFT_V3_SHA256),
+    ("v0.9.0", V0_9, V0_9_SHA256),
+];
+
+/// The pinned population whose manifest declares `revision`, loaded and
+/// byte-verified against `root`: its name and repository-relative case paths.
+/// A report run with `--population <name>` declares that population's
+/// revision, which a freeze resolves through this lookup.
+pub(crate) fn pinned_case_paths_for_revision(
+    root: &Path,
+    revision: &str,
+) -> Result<Option<(&'static str, Vec<String>)>> {
+    for (name, bytes, digest) in PINNED {
+        let manifest: Value = serde_json::from_str(bytes)?;
+        if manifest["fixture_revision"].as_str() != Some(revision) {
+            continue;
+        }
+        let population = Population::load_manifest(root, name, bytes, digest)?;
+        let paths = population
+            .paths()
+            .iter()
+            .map(|path| path.to_string_lossy().replace('\\', "/"))
+            .collect();
+        return Ok(Some((name, paths)));
+    }
+    Ok(None)
+}
+
 pub(crate) struct Population {
     name: &'static str,
     cases: BTreeMap<String, (PathBuf, Value)>,

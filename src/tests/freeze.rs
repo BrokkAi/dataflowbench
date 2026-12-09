@@ -67,7 +67,8 @@ pub(crate) fn freeze_fixture_revision_is_order_independent() {
 }
 
 /// Every normalized report at the freeze's evidence revision must declare
-/// the fixture revision it was published under. Reading the frozen revision
+/// the fixture revision it was published under, or that of a run set the
+/// freeze binds for it. Reading the frozen revision
 /// keeps this invariant meaningful while the working tree prepares the next
 /// release's reports; `create_freeze` still refuses reports that predate its
 /// selected case population.
@@ -77,6 +78,13 @@ pub(crate) fn checked_reports_match_the_frozen_fixture_revision() {
         serde_json::from_str(&fs::read_to_string("reports/freeze.json").unwrap()).unwrap();
     let frozen_revision = freeze["benchmark"]["fixture_revision"].as_str().unwrap();
     let evidence_revision = freeze["benchmark"]["revision"].as_str().unwrap();
+    let run_set_revisions = freeze
+        .get("report_fixture_sets")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .map(|set| set["fixture_revision"].as_str().unwrap())
+        .collect::<BTreeSet<_>>();
     assert!(
         frozen_revision
             .strip_prefix("sha256:")
@@ -96,10 +104,10 @@ pub(crate) fn checked_reports_match_the_frozen_fixture_revision() {
         )
         .unwrap();
         let report: Value = serde_json::from_str(&report_bytes).unwrap();
-        assert_eq!(
-            report["fixture_revision"].as_str(),
-            Some(frozen_revision),
-            "{path} does not declare the frozen fixture revision"
+        let declared = report["fixture_revision"].as_str().unwrap();
+        assert!(
+            declared == frozen_revision || run_set_revisions.contains(declared),
+            "{path} declares neither the frozen fixture revision nor a bound run set's"
         );
     }
 }
@@ -441,6 +449,207 @@ pub(crate) fn create_freeze_manifest_binds_precision_gap_case() -> anyhow::Resul
         Some(1)
     );
     assert_eq!(manifest["reports"][0]["case_ids"], json!([CASE_ID]));
+    Ok(())
+}
+
+/// A report run over the canonical tree declares the revision of every
+/// canonical case, not of the cases a freeze later selects from it. The
+/// freeze binds that wider run set by path and re-derives its revision from
+/// current bytes, so a change to an unselected member still fails validation.
+#[test]
+pub(crate) fn freeze_binds_a_report_run_over_a_wider_canonical_set() {
+    let fixture = FreezeFixture::new("reached", json!({"state": "complete"}));
+    let mut other: Value =
+        serde_json::from_slice(&fs::read(fixture.root.join("cases/taint/test/case.json")).unwrap())
+            .unwrap();
+    other["id"] = json!("dfb-taint-other");
+    fs::create_dir_all(fixture.root.join("cases/taint/other")).unwrap();
+    fs::write(
+        fixture.root.join("cases/taint/other/case.json"),
+        serde_json::to_vec_pretty(&other).unwrap(),
+    )
+    .unwrap();
+    fs::write(
+        fixture.root.join("cases/taint/other/flow.c"),
+        "/* DFB-SOURCE: input DFB-SINK: sink */\n",
+    )
+    .unwrap();
+    let canonical_paths = ["cases/taint/other/case.json", "cases/taint/test/case.json"];
+    let canonical_revision = fixture_revision_for_manifest_cases(
+        &fixture.root,
+        &canonical_paths.map(|path| (path.to_string(), fixture.root.join(path))),
+    )
+    .unwrap();
+    let mut report: Value = serde_json::from_slice(&fs::read(&fixture.report).unwrap()).unwrap();
+    let selected_revision = report["fixture_revision"].clone();
+    report["fixture_revision"] = json!(canonical_revision);
+    fs::write(&fixture.report, serde_json::to_vec_pretty(&report).unwrap()).unwrap();
+
+    let manifest = build_freeze_manifest(
+        &fixture.root,
+        &[PathBuf::from("reports/test.json")],
+        "development",
+        "development",
+        &"a".repeat(40),
+    )
+    .unwrap();
+    assert_eq!(manifest["benchmark"]["fixture_revision"], selected_revision);
+    assert_eq!(
+        manifest["report_fixture_sets"],
+        json!([{
+            "fixture_revision": canonical_revision,
+            "source": "canonical",
+            "case_paths": canonical_paths,
+        }])
+    );
+    fixture.write_manifest(&manifest);
+    validate_freeze_at(&fixture.root, &fixture.manifest, false).unwrap();
+
+    let mut unbound = manifest.clone();
+    unbound
+        .as_object_mut()
+        .unwrap()
+        .remove("report_fixture_sets");
+    fixture.write_manifest(&unbound);
+    let error = validate_freeze_at(&fixture.root, &fixture.manifest, false)
+        .unwrap_err()
+        .to_string();
+    assert!(error.contains("mixed fixture revision"), "{error}");
+
+    fixture.write_manifest(&manifest);
+    fs::write(fixture.root.join("cases/taint/other/flow.c"), "altered\n").unwrap();
+    let error = format!(
+        "{:#}",
+        validate_freeze_at(&fixture.root, &fixture.manifest, false).unwrap_err()
+    );
+    assert!(
+        error.contains("does not match its case and fixture bytes"),
+        "{error}"
+    );
+}
+
+/// Reports run with `--population v0.9.0` (as v0.10.0's Swift lanes were)
+/// declare that pinned population's revision. A freeze that mixes them with
+/// canonical-tree reports binds the population as the report's run set, and
+/// refuses a report whose cases fall outside it.
+#[test]
+pub(crate) fn freeze_binds_a_report_run_over_a_pinned_population() -> anyhow::Result<()> {
+    let root = unique_test_dir("freeze-population-run-set");
+    let outcome = freeze_population_run_set(&root);
+    fs::remove_dir_all(&root)?;
+    outcome
+}
+
+fn freeze_population_run_set(root: &Path) -> anyhow::Result<()> {
+    for directory in [
+        "cases",
+        "populations/swift-opaque-v3",
+        "populations/precision-gaps-v1",
+    ] {
+        copy_directory(Path::new(directory), &root.join(directory))?;
+    }
+    fs::create_dir_all(root.join("schemas"))?;
+    for schema in [
+        "case.schema.json",
+        "result.schema.json",
+        "freeze.schema.json",
+    ] {
+        fs::copy(
+            Path::new("schemas").join(schema),
+            root.join("schemas").join(schema),
+        )?;
+    }
+    let population: Value = serde_json::from_slice(&fs::read("populations/v0.9.0.json")?)?;
+    let population_revision = population["fixture_revision"]
+        .as_str()
+        .context("population revision")?;
+    let swift_ids = ["positive", "negative"]
+        .map(|polarity| format!("dfb-taint-swift-alias-propagation-{polarity}"));
+    write_synthetic_report(root, "swift", population_revision, &swift_ids)?;
+
+    let manifest = build_freeze_manifest(
+        root,
+        &[PathBuf::from("reports/swift.json")],
+        "development",
+        "development",
+        &"a".repeat(40),
+    )?;
+    let sets = manifest["report_fixture_sets"]
+        .as_array()
+        .context("report fixture sets")?;
+    assert_eq!(sets.len(), 1);
+    assert_eq!(sets[0]["source"], "population:v0.9.0");
+    assert_eq!(sets[0]["fixture_revision"], population_revision);
+    assert_eq!(sets[0]["case_paths"].as_array().map(Vec::len), Some(1108));
+    assert_ne!(
+        manifest["benchmark"]["fixture_revision"],
+        population_revision
+    );
+    let manifest_path = root.join("reports/freeze.json");
+    fs::write(&manifest_path, serde_json::to_vec_pretty(&manifest)?)?;
+    validate_freeze_at(root, &manifest_path, false)?;
+
+    let gap_id = "dfb-taint-swift-constant-string-selector-negative";
+    write_synthetic_report(root, "gap", population_revision, &[gap_id.to_string()])?;
+    let error = build_freeze_manifest(
+        root,
+        &[PathBuf::from("reports/gap.json")],
+        "development",
+        "development",
+        &"a".repeat(40),
+    )
+    .unwrap_err()
+    .to_string();
+    assert!(
+        error.contains("population:v0.9.0") && error.contains(gap_id),
+        "{error}"
+    );
+    Ok(())
+}
+
+/// Write `reports/<name>.json`, an inconclusive synthetic report over
+/// `case_ids` that declares `fixture_revision`.
+fn write_synthetic_report(
+    root: &Path,
+    name: &str,
+    fixture_revision: &str,
+    case_ids: &[String],
+) -> anyhow::Result<()> {
+    let raw_path = format!("reports/raw/{name}.json");
+    fs::create_dir_all(root.join("reports/raw"))?;
+    fs::write(root.join(&raw_path), b"{}\n")?;
+    let results = case_ids
+        .iter()
+        .map(|case_id| {
+            json!({
+                "case_id": case_id,
+                "outcome": "inconclusive",
+                "source_anchors": [],
+                "sink_anchors": [],
+                "witness_checkpoints": [],
+                "diagnostics": [],
+                "duration_ms": 0,
+                "peak_memory_mb": null,
+                "raw_output": raw_path,
+            })
+        })
+        .collect::<Vec<_>>();
+    fs::write(
+        root.join(format!("reports/{name}.json")),
+        serde_json::to_vec_pretty(&json!({
+            "schema_version": 1,
+            "tool": "synthetic-freeze-test",
+            "tool_version": "1.0.0",
+            "tool_build_identity": "synthetic-test-build",
+            "adapter_version": "1.0.0",
+            "configuration_hash": "0".repeat(64),
+            "fixture_revision": fixture_revision,
+            "started_at_unix_seconds": 1,
+            "ended_at_unix_seconds": 2,
+            "cold_or_warm": "cold",
+            "results": results,
+        }))?,
+    )?;
     Ok(())
 }
 
