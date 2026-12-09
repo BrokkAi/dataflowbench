@@ -51,7 +51,8 @@ pub(crate) fn kotlin_codeql_population_is_the_expanded_balanced_core() {
     assert!(selected.iter().all(|(path, case)| {
         case["language"] == "kotlin"
             && (path.starts_with("cases/taint/kotlin")
-                || path.starts_with("populations/precision-gaps-v1/cases/taint/kotlin"))
+                || path.starts_with("populations/precision-gaps-v1/cases/taint/kotlin")
+                || path.starts_with("populations/closure-capture-entry-v1/cases/taint/kotlin"))
     }));
 }
 

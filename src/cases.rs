@@ -39,13 +39,26 @@ pub(crate) fn case_paths() -> Vec<PathBuf> {
 /// Repository-relative directories that hold case files. Canonical case
 /// discovery and freeze assembly both walk exactly these roots, so a new case
 /// population is added here once rather than kept in step by hand.
-pub(crate) const CASE_ROOTS: [&str; 3] = [
+pub(crate) const CASE_ROOTS: [&str; 4] = [
     "cases",
     "populations/swift-opaque-v3",
     crate::precision::POPULATION_ROOT,
+    crate::supersession::POPULATION_ROOT,
 ];
 
+/// The current corpus: every case under [`CASE_ROOTS`] except those a
+/// registered replacement supersedes. Named populations select superseded
+/// historical cases by path, and those files stay on disk for them.
 pub(crate) fn all_case_paths() -> Vec<PathBuf> {
+    retained_case_paths()
+        .into_iter()
+        .filter(|path| !crate::supersession::is_superseded(path))
+        .collect()
+}
+
+/// Every case file under [`CASE_ROOTS`], superseded historical cases
+/// included, for reading retained reports that still name them.
+pub(crate) fn retained_case_paths() -> Vec<PathBuf> {
     let mut paths: Vec<_> = CASE_ROOTS
         .into_iter()
         .flat_map(WalkDir::new)
@@ -89,6 +102,7 @@ pub(crate) fn validate_cases() -> Result<()> {
     }
     validate_swift_metadata(&cases)?;
     crate::precision::validate(Path::new("."))?;
+    crate::supersession::validate(Path::new("."))?;
     crate::population::validate_swift_population(Path::new("."))?;
     crate::population::validate_swift_v3_population(Path::new("."))?;
     validate_balanced_core_pairs(&cases)?;
@@ -623,19 +637,6 @@ pub(crate) fn validate_swift_anchors(path: &Path, value: &Value) -> Result<()> {
 /// Every case file in the repository, parsed once and shared across the
 /// per-report configuration derivations that select from it.
 pub(crate) type LoadedCases = Vec<(PathBuf, Value)>;
-
-pub(crate) fn cached_case_scan(case_scan: &mut Option<LoadedCases>) -> Result<&LoadedCases> {
-    if case_scan.is_none() {
-        let mut cases = Vec::new();
-        for path in case_paths() {
-            let case: Value = serde_json::from_str(&fs::read_to_string(&path)?)
-                .with_context(|| format!("parse case {}", path.display()))?;
-            cases.push((path, case));
-        }
-        *case_scan = Some(cases);
-    }
-    Ok(case_scan.as_ref().expect("filled above"))
-}
 
 pub(crate) fn java_core_case(case: &Value) -> bool {
     case["language"] == "java" && case["track"] == "taint" && case["score_tier"] == "core"

@@ -83,3 +83,19 @@ This selection is prospective and does not publish new results or activate a
 score. Use the [v0.9.0 release contract](v0.9.0-release-contract.md) and its exact
 partition plan before execution. All freeze-bound reports require fresh evidence
 under the common revision; historical revision strings must not be relabeled.
+
+## Superseded closure-capture pairs (A41)
+
+`populations/closure-capture-entry-v1/` holds the corrected
+`dfb-template-chal-closure-capture` pairs for twelve languages, and
+`populations/closure-capture-entry-v1.json` registers each one against the
+pair it supersedes, binding both sides' case and fixture bytes. Default
+discovery includes the replacements and leaves out the superseded pairs, which
+stay in `cases/` unchanged so `--population v0.7.0` and `--population v0.9.0`
+still select their exact bytes. Freeze assembly still indexes superseded cases
+by their unchanged IDs, so retained historical reports can be frozen, but it
+refuses one freeze holding a superseded case beside its replacement.
+`--population v0.10.0-pre-a41` selects the 1,296-case canonical set that
+v0.10.0 execution-01 ran before A41, so its retained reports still resolve.
+See
+[A41](closure-capture-entry-amendment.md).

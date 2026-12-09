@@ -1,0 +1,632 @@
+{
+  "schema_version": 1,
+  "status": "prospective",
+  "amendment": "A41",
+  "template_id": "dfb-template-chal-closure-capture",
+  "replacements": [
+    {
+      "language": "cpp",
+      "polarity": "negative",
+      "superseded": {
+        "id": "dfb-taint-cpp-closure-capture-negative",
+        "path": "cases/taint/cpp/closure-capture-negative/case.json",
+        "sha256": "c7947de4269e88b112afd5389eedd62f7f3d46d0e01f895455d9fe176d14f58f",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/cpp/closure-capture-negative/closure_capture_negative.cpp",
+            "sha256": "52b21d7ad931a0a377e0f64f5dca2ac438c867e3620d5b3f7bdcafcbb2ec8f6b"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-cpp-closure-capture-entry-negative",
+        "path": "populations/closure-capture-entry-v1/cases/taint/cpp/closure-capture-entry-negative/case.json",
+        "sha256": "3ada9057cc4beb4ddaa6c60a085e80c98c72e95b34be0974f606618909d53cd8",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/cpp/closure-capture-entry-negative/closure_capture_negative.cpp",
+            "sha256": "d1434582bc46bb6a70f5f6f360109c58b93d614eb6cd34ddd2238f39b0370e54"
+          }
+        ]
+      }
+    },
+    {
+      "language": "cpp",
+      "polarity": "positive",
+      "superseded": {
+        "id": "dfb-taint-cpp-closure-capture-positive",
+        "path": "cases/taint/cpp/closure-capture-positive/case.json",
+        "sha256": "ab4b9e4d1df47a863d283110ae4fb2498c9fe2d28959b06577814e35d075a934",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/cpp/closure-capture-positive/closure_capture_positive.cpp",
+            "sha256": "927820ba572defcef742bb12ee1d999b8ce5487e99a1eef18480428cc9239f45"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-cpp-closure-capture-entry-positive",
+        "path": "populations/closure-capture-entry-v1/cases/taint/cpp/closure-capture-entry-positive/case.json",
+        "sha256": "ef235f44474c0e0db9544e848758fe222b2c91a498277a7282f5b570e3303412",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/cpp/closure-capture-entry-positive/closure_capture_positive.cpp",
+            "sha256": "3b573d6862395e6b4c9c2eab2cc5f5e2ac290c0491d22151f113101194bf9b61"
+          }
+        ]
+      }
+    },
+    {
+      "language": "csharp",
+      "polarity": "negative",
+      "superseded": {
+        "id": "dfb-taint-csharp-closure-capture-negative",
+        "path": "cases/taint/csharp/closure-capture-negative/case.json",
+        "sha256": "5285ed563145d40b33eebacdeb1590bc5ca86fd64a5885a38cea63ff2a69b4c5",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/csharp/closure-capture-negative/ClosureCaptureNegative.cs",
+            "sha256": "4f1dea187f8971d1aef5b04d6d7984f807708ab74b4812548d64ec0850e56750"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-csharp-closure-capture-entry-negative",
+        "path": "populations/closure-capture-entry-v1/cases/taint/csharp/closure-capture-entry-negative/case.json",
+        "sha256": "b134d08bfb9f26506fe21030630067941ae48b0a9d374136272d35599db4dbd9",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/csharp/closure-capture-entry-negative/ClosureCaptureNegative.cs",
+            "sha256": "d41ade40384da7398c506dace250dcb8051bdd5e699598e665c319c5e6645038"
+          }
+        ]
+      }
+    },
+    {
+      "language": "csharp",
+      "polarity": "positive",
+      "superseded": {
+        "id": "dfb-taint-csharp-closure-capture-positive",
+        "path": "cases/taint/csharp/closure-capture-positive/case.json",
+        "sha256": "c073310c75426a165ea2eb3fbbc2a3c9033ac2bc3178321c74c4b8a3f95be67e",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/csharp/closure-capture-positive/ClosureCapturePositive.cs",
+            "sha256": "aa07401b298c75a4faa091afa87ee8028a4771eb6b2343199d6751c15c21c71d"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-csharp-closure-capture-entry-positive",
+        "path": "populations/closure-capture-entry-v1/cases/taint/csharp/closure-capture-entry-positive/case.json",
+        "sha256": "f849f0813a652c3084f2270351a3410cd0ea57c33b17beae93e6f355203a053a",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/csharp/closure-capture-entry-positive/ClosureCapturePositive.cs",
+            "sha256": "d197aa55b77639dd9220e27a5a6c7aa23caf5f6c68ec0eaf2924d536b441aef4"
+          }
+        ]
+      }
+    },
+    {
+      "language": "go",
+      "polarity": "negative",
+      "superseded": {
+        "id": "dfb-taint-go-closure-capture-negative",
+        "path": "cases/taint/go/closure-capture-negative/case.json",
+        "sha256": "0493dadf69261e3aebfc815feafb14bbd289d456f515545f164a0249a519c47e",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/go/closure-capture-negative/closure_capture_negative.go",
+            "sha256": "6a1fc03376491e011cd7521bd80768de3af3a4836af40fa7f239d34851429f07"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-go-closure-capture-entry-negative",
+        "path": "populations/closure-capture-entry-v1/cases/taint/go/closure-capture-entry-negative/case.json",
+        "sha256": "40806a26b27b5efae15a670fdca93a6758af7b79efbf874bf2165e7542078354",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/go/closure-capture-entry-negative/closure_capture_negative.go",
+            "sha256": "1e21e54135d6a91fbefb15a090b8c32e585ed8db033ca5f77cc05ce915961843"
+          }
+        ]
+      }
+    },
+    {
+      "language": "go",
+      "polarity": "positive",
+      "superseded": {
+        "id": "dfb-taint-go-closure-capture-positive",
+        "path": "cases/taint/go/closure-capture-positive/case.json",
+        "sha256": "c937a0c8d59360d32e5cc9f2b58f51761c75c4ef519412fc92584bba4a809b15",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/go/closure-capture-positive/closure_capture_positive.go",
+            "sha256": "63752f25ee19fd5fe6adf6a1b7947b565c7243f1423976c6907295a567ac7477"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-go-closure-capture-entry-positive",
+        "path": "populations/closure-capture-entry-v1/cases/taint/go/closure-capture-entry-positive/case.json",
+        "sha256": "7f27b6d11a629785aea49cebdd95ce5a6a389df287f2d1e2c5b0aa8a706aaeae",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/go/closure-capture-entry-positive/closure_capture_positive.go",
+            "sha256": "3a1fdb70ccf537396e8c746eff74232ffa7ebb19db7172b79f562e731fa3f35b"
+          }
+        ]
+      }
+    },
+    {
+      "language": "java",
+      "polarity": "negative",
+      "superseded": {
+        "id": "dfb-taint-java-closure-capture-negative",
+        "path": "cases/taint/java/closure-capture-negative/case.json",
+        "sha256": "cb9eabccc1ef6a4d6ec5b7057e7bf7b8ceaac9db8b035293b98c260d7678995b",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/java/closure-capture-negative/ClosureCaptureNegative.java",
+            "sha256": "3c9f80de006813cb491682e0b15ca6130ae8ee8f0466f1eb9d1e43542538e696"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-java-closure-capture-entry-negative",
+        "path": "populations/closure-capture-entry-v1/cases/taint/java/closure-capture-entry-negative/case.json",
+        "sha256": "c134017f2f7a67436223158755c2bfb1fd751d60b1a67cd19884e32ab5fa9afa",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/java/closure-capture-entry-negative/ClosureCaptureNegative.java",
+            "sha256": "2eaf4761116e464af83a3e4a431aee4c3e1cf0e5b41adde44ddac1e4e05c6069"
+          }
+        ]
+      }
+    },
+    {
+      "language": "java",
+      "polarity": "positive",
+      "superseded": {
+        "id": "dfb-taint-java-closure-capture-positive",
+        "path": "cases/taint/java/closure-capture-positive/case.json",
+        "sha256": "a9296c73a8223ef66daee297cddba75574717a45e84b18b6af5f00e315b39837",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/java/closure-capture-positive/ClosureCapturePositive.java",
+            "sha256": "fcaaa5ffca93416c5735bd74eb033a2e96cb6f6deb2ecfe1023d5859d47d4553"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-java-closure-capture-entry-positive",
+        "path": "populations/closure-capture-entry-v1/cases/taint/java/closure-capture-entry-positive/case.json",
+        "sha256": "26cac05699b7304d1169e60b82f01c47b82861fdae823dbc88f671cd4832ea65",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/java/closure-capture-entry-positive/ClosureCapturePositive.java",
+            "sha256": "9576bccefcf2f23ea3e3b68a872dc09c10622aa1de1c6c439f90fed0cacd2b20"
+          }
+        ]
+      }
+    },
+    {
+      "language": "javascript",
+      "polarity": "negative",
+      "superseded": {
+        "id": "dfb-taint-javascript-closure-capture-negative",
+        "path": "cases/taint/javascript/closure-capture-negative/case.json",
+        "sha256": "ef8a79648867224109ba841728ff0a4540a071b38568b9df1029f0aca309d2af",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/javascript/closure-capture-negative/ClosureCaptureNegative.js",
+            "sha256": "b4f8b9c459a6e5dd868cc670c008d9ebfd549bad28de77e4f5f5c7d2cb84b977"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-javascript-closure-capture-entry-negative",
+        "path": "populations/closure-capture-entry-v1/cases/taint/javascript/closure-capture-entry-negative/case.json",
+        "sha256": "5bc4f606a609db7811c6be95e06f9faedf3a56c73e338e88e8fbefbf04e4e012",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/javascript/closure-capture-entry-negative/ClosureCaptureNegative.js",
+            "sha256": "451c1989ff1c75f3edf3ea5701067db97192745a0fc0f3fe76212ea427f4bdd2"
+          }
+        ]
+      }
+    },
+    {
+      "language": "javascript",
+      "polarity": "positive",
+      "superseded": {
+        "id": "dfb-taint-javascript-closure-capture-positive",
+        "path": "cases/taint/javascript/closure-capture-positive/case.json",
+        "sha256": "54e3014ae4a7677e0edfcd59abdd24479a7d42eecc8e2f71443ea70a3fa19a7a",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/javascript/closure-capture-positive/ClosureCapturePositive.js",
+            "sha256": "63d3482d3b5db5aaf14b4b98ac4c0ac147a62ce6ac73b9a92960300ac195bb55"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-javascript-closure-capture-entry-positive",
+        "path": "populations/closure-capture-entry-v1/cases/taint/javascript/closure-capture-entry-positive/case.json",
+        "sha256": "c3d7083d9bc8548ea3c9e03aa776ccb4c522d91308df961e7b8ef8518dda7c53",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/javascript/closure-capture-entry-positive/ClosureCapturePositive.js",
+            "sha256": "d61c39992e1208b90b1f96ae87227818ba43a81055f7286be93ced8e866276ea"
+          }
+        ]
+      }
+    },
+    {
+      "language": "kotlin",
+      "polarity": "negative",
+      "superseded": {
+        "id": "dfb-taint-kotlin-closure-capture-negative",
+        "path": "cases/taint/kotlin/closure-capture-negative/case.json",
+        "sha256": "783c02c3c734facc51264d6f0488d19f4b218281304739af9d1cdf53626c266e",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/kotlin/closure-capture-negative/ClosureCaptureNegative.kt",
+            "sha256": "4dca3629d6def809eab63a2243a9ec439ca2e83150894d9f3cc0c9f3a8d50175"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-kotlin-closure-capture-entry-negative",
+        "path": "populations/closure-capture-entry-v1/cases/taint/kotlin/closure-capture-entry-negative/case.json",
+        "sha256": "2e64b093e596a7b67a7935e76b83b45b6fc43a35089b9cf178afee9d7b57807a",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/kotlin/closure-capture-entry-negative/ClosureCaptureNegative.kt",
+            "sha256": "4295c44c2b3b11f129fb4b9a76a78be325115c335cb52597f841689356a359db"
+          }
+        ]
+      }
+    },
+    {
+      "language": "kotlin",
+      "polarity": "positive",
+      "superseded": {
+        "id": "dfb-taint-kotlin-closure-capture-positive",
+        "path": "cases/taint/kotlin/closure-capture-positive/case.json",
+        "sha256": "fd7e7a54c0afab58cffc5ecb225ce5b70b3f767408f8cd06151cbfbc8686b73e",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/kotlin/closure-capture-positive/ClosureCapturePositive.kt",
+            "sha256": "abcc1e005f3ab5e838c05ec3ecce93e575d74206de97dd497c52f710cf672daf"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-kotlin-closure-capture-entry-positive",
+        "path": "populations/closure-capture-entry-v1/cases/taint/kotlin/closure-capture-entry-positive/case.json",
+        "sha256": "4980701c6a837d0685b2978ba7bab41fadfd1325e3632173422093ff5b24d02d",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/kotlin/closure-capture-entry-positive/ClosureCapturePositive.kt",
+            "sha256": "d1714868007149ba4a0e8c8489f49f44daa7d65f2771335a2d887000a7694801"
+          }
+        ]
+      }
+    },
+    {
+      "language": "php",
+      "polarity": "negative",
+      "superseded": {
+        "id": "dfb-taint-php-closure-capture-negative",
+        "path": "cases/taint/php/closure-capture-negative/case.json",
+        "sha256": "58ce4b83dddc5c53972d215515fcee0f75867bf794a382a40eed6c26051c7147",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/php/closure-capture-negative/closure_capture_negative.php",
+            "sha256": "2637aa9b2772c6415e29ab13429948521b6d41ec7909f90d882725ae4e90b376"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-php-closure-capture-entry-negative",
+        "path": "populations/closure-capture-entry-v1/cases/taint/php/closure-capture-entry-negative/case.json",
+        "sha256": "4f89c604159fba44f7559fa3a84439fe0f9e78f5cc022794b8f8b7214ac5ad19",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/php/closure-capture-entry-negative/closure_capture_negative.php",
+            "sha256": "db79da94492529e509f8d67b4ecf964f99ad3168d7ca62a95a5324c38930e060"
+          }
+        ]
+      }
+    },
+    {
+      "language": "php",
+      "polarity": "positive",
+      "superseded": {
+        "id": "dfb-taint-php-closure-capture-positive",
+        "path": "cases/taint/php/closure-capture-positive/case.json",
+        "sha256": "722313e5e74aa41828aeece424d159545296f950487805aa9117e211531957a9",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/php/closure-capture-positive/closure_capture_positive.php",
+            "sha256": "0be575d194595f9cbe84d5c182e835438a319e2507056e0faedaf4152e9298ef"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-php-closure-capture-entry-positive",
+        "path": "populations/closure-capture-entry-v1/cases/taint/php/closure-capture-entry-positive/case.json",
+        "sha256": "e435e7e4d588952158d1f4c3f62888b52180b73f5885919a449ca7a1061cc5e1",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/php/closure-capture-entry-positive/closure_capture_positive.php",
+            "sha256": "9e4d59b43a7e7c82d57e4d4b33ea6819c6fb93ebd822e5d06b05cf3afaf12e71"
+          }
+        ]
+      }
+    },
+    {
+      "language": "python",
+      "polarity": "negative",
+      "superseded": {
+        "id": "dfb-taint-python-closure-capture-negative",
+        "path": "cases/taint/python/closure-capture-negative/case.json",
+        "sha256": "bd8d63399a73ee4d069dcdc981297c55ecc78a43bb66183ec81a0fb58afb3caa",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/python/closure-capture-negative/closure_capture.py",
+            "sha256": "fc6091a4fa01fcf3e133a6bfc940cce36e44b80822be4cf31c728c9610e8b910"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-python-closure-capture-entry-negative",
+        "path": "populations/closure-capture-entry-v1/cases/taint/python/closure-capture-entry-negative/case.json",
+        "sha256": "3669213aa6d5ac157a371b75acc019506a18efc7402d89632d1cd5f0e53750b5",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/python/closure-capture-entry-negative/closure_capture.py",
+            "sha256": "15bd10283b2805e24cbe6cb130a33277e5db35f566f684589c968742db0ef065"
+          }
+        ]
+      }
+    },
+    {
+      "language": "python",
+      "polarity": "positive",
+      "superseded": {
+        "id": "dfb-taint-python-closure-capture-positive",
+        "path": "cases/taint/python/closure-capture-positive/case.json",
+        "sha256": "5f7f52542bee9bf918c7599e00a3106f6ebd7d9c2cbe6651b8e852c341c52449",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/python/closure-capture-positive/closure_capture.py",
+            "sha256": "4bc531d1f753e014b14994e6164d6646aa31fd4486967f8d45cf734032b6fb2e"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-python-closure-capture-entry-positive",
+        "path": "populations/closure-capture-entry-v1/cases/taint/python/closure-capture-entry-positive/case.json",
+        "sha256": "47b41940d25b532c41d59f18cbbf2561435dfb71875d0a9e48f95112488fa73f",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/python/closure-capture-entry-positive/closure_capture.py",
+            "sha256": "58860518d62ff085b72966d4113db16f876e06fcd692611a6cd3bb14822bfa7c"
+          }
+        ]
+      }
+    },
+    {
+      "language": "ruby",
+      "polarity": "negative",
+      "superseded": {
+        "id": "dfb-taint-ruby-closure-capture-negative",
+        "path": "cases/taint/ruby/closure-capture-negative/case.json",
+        "sha256": "44f37ff48ae1fd593e515a80b79d25cd92e59a65e14d2ffe9a095da4bdf9d465",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/ruby/closure-capture-negative/closure_capture.rb",
+            "sha256": "9e467ad4fb6a42d432dbfce877dd5700422a59aab47508477f2f8206ac67a0f0"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-ruby-closure-capture-entry-negative",
+        "path": "populations/closure-capture-entry-v1/cases/taint/ruby/closure-capture-entry-negative/case.json",
+        "sha256": "86bd702ebec37d27f9b409dfe27d806064cbf1a3082d792b049464dbdadeef6c",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/ruby/closure-capture-entry-negative/closure_capture.rb",
+            "sha256": "0ba2b010e6c6b157163c08f2fc3306e6f2f6f61323bcd3e919aa5d1ce9a0dd49"
+          }
+        ]
+      }
+    },
+    {
+      "language": "ruby",
+      "polarity": "positive",
+      "superseded": {
+        "id": "dfb-taint-ruby-closure-capture-positive",
+        "path": "cases/taint/ruby/closure-capture-positive/case.json",
+        "sha256": "d15bf929a2cb9a4b9dae908f3078d6fbdf5c29f22573b443d38dadc4393e3456",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/ruby/closure-capture-positive/closure_capture.rb",
+            "sha256": "aeae3ee0c137ee2d23c9e77ba07132423f69e1d31b1ddf44a057eb1ee9eacd03"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-ruby-closure-capture-entry-positive",
+        "path": "populations/closure-capture-entry-v1/cases/taint/ruby/closure-capture-entry-positive/case.json",
+        "sha256": "bb6cc64608cfc5a3d4b51d65be35cfa3724b9cabe054d608ee25807d36de521e",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/ruby/closure-capture-entry-positive/closure_capture.rb",
+            "sha256": "660165adf3dc963f7ded0b6de67ada45de293d07f9c96136d253ed5e5d72126d"
+          }
+        ]
+      }
+    },
+    {
+      "language": "rust",
+      "polarity": "negative",
+      "superseded": {
+        "id": "dfb-taint-rust-closure-capture-negative",
+        "path": "cases/taint/rust/closure-capture-negative/case.json",
+        "sha256": "a06490b68e17640e2b441167a9728610d59dbac5b7ea8bfb0ed1b51d6f09c24a",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/rust/closure-capture-negative/closure_capture_negative.rs",
+            "sha256": "239909a2081a4d2b2e74ff466aec43528f03f806e6b6a3a862e4cd30e717a892"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-rust-closure-capture-entry-negative",
+        "path": "populations/closure-capture-entry-v1/cases/taint/rust/closure-capture-entry-negative/case.json",
+        "sha256": "2ef739a2d7798dfe2b1e46820c203b84842c40878e9b9cd33cd13b8a017417eb",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/rust/closure-capture-entry-negative/closure_capture_negative.rs",
+            "sha256": "6d8c183191947772d4b81417c49dc8a6769e9555ddf8c92320325071846c99d7"
+          }
+        ]
+      }
+    },
+    {
+      "language": "rust",
+      "polarity": "positive",
+      "superseded": {
+        "id": "dfb-taint-rust-closure-capture-positive",
+        "path": "cases/taint/rust/closure-capture-positive/case.json",
+        "sha256": "f0e3cf576e414b01d2288556240d7a266580c790d1a780c1eb11974f9389a8eb",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/rust/closure-capture-positive/closure_capture_positive.rs",
+            "sha256": "65e3bc6d50f36a515554286a77a2a60879dc404f76e014b27e6e960ddec0cbc5"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-rust-closure-capture-entry-positive",
+        "path": "populations/closure-capture-entry-v1/cases/taint/rust/closure-capture-entry-positive/case.json",
+        "sha256": "7451fc654a34ae2680326fdec9b6c496ec269dd9728adc58270954803c73ce2a",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/rust/closure-capture-entry-positive/closure_capture_positive.rs",
+            "sha256": "f22e26d17795a4f5c3af20324998dd3911969717216755920f706f07bfb45cff"
+          }
+        ]
+      }
+    },
+    {
+      "language": "scala",
+      "polarity": "negative",
+      "superseded": {
+        "id": "dfb-taint-scala-closure-capture-negative",
+        "path": "cases/taint/scala/closure-capture-negative/case.json",
+        "sha256": "d1b53b0aec40db5b141f6820791364d817fc8c12ee27fe6319e3de31b17249ff",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/scala/closure-capture-negative/ClosureCaptureNegative.scala",
+            "sha256": "33c58018932fd86ddf333bbfc246443451e7fd7e838b095fdfc87d48d77b8bbf"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-scala-closure-capture-entry-negative",
+        "path": "populations/closure-capture-entry-v1/cases/taint/scala/closure-capture-entry-negative/case.json",
+        "sha256": "b3747a97859c0877b074cd7c5949879089828f1e2b4dea32ab1cb510d7957017",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/scala/closure-capture-entry-negative/ClosureCaptureNegative.scala",
+            "sha256": "e6a17c642ca11072802c7b5e6b831c432b6cb8d75f97a9aef364322b55c2c120"
+          }
+        ]
+      }
+    },
+    {
+      "language": "scala",
+      "polarity": "positive",
+      "superseded": {
+        "id": "dfb-taint-scala-closure-capture-positive",
+        "path": "cases/taint/scala/closure-capture-positive/case.json",
+        "sha256": "41b337a794f4e9f09577c1ce64151ff8e67ed52053410578cba298fab2e7c754",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/scala/closure-capture-positive/ClosureCapturePositive.scala",
+            "sha256": "2600061336cdf03f28e22af47a0d0198591bba680aa1de4087479cfe6a3edc00"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-scala-closure-capture-entry-positive",
+        "path": "populations/closure-capture-entry-v1/cases/taint/scala/closure-capture-entry-positive/case.json",
+        "sha256": "a332f40a73bd04219a37b82e51fb124a4db253f25d29c36317ee7ff415887b3f",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/scala/closure-capture-entry-positive/ClosureCapturePositive.scala",
+            "sha256": "2278a684e2089921b10deef32a4958889e1199182ed5c53d231a5729d04aa53c"
+          }
+        ]
+      }
+    },
+    {
+      "language": "typescript",
+      "polarity": "negative",
+      "superseded": {
+        "id": "dfb-taint-typescript-closure-capture-negative",
+        "path": "cases/taint/typescript/closure-capture-negative/case.json",
+        "sha256": "73963367e47139ee781d0fe63f572fc43d01c482677e9446b3ea408ff6a0e411",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/typescript/closure-capture-negative/ClosureCaptureNegative.ts",
+            "sha256": "8cc2942f32fba975c0387e460ffcebf9b0da04ae538923c340406adaa4e3fdb7"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-typescript-closure-capture-entry-negative",
+        "path": "populations/closure-capture-entry-v1/cases/taint/typescript/closure-capture-entry-negative/case.json",
+        "sha256": "b0bf922138ea5a44ebe761979bd5d8fa2de5142515c322f086fc9d5c55b2fbab",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/typescript/closure-capture-entry-negative/ClosureCaptureNegative.ts",
+            "sha256": "1db2cd55cc7c5fda854be81e1bc691750ee6559f4a78a83319fa2571cdf09411"
+          }
+        ]
+      }
+    },
+    {
+      "language": "typescript",
+      "polarity": "positive",
+      "superseded": {
+        "id": "dfb-taint-typescript-closure-capture-positive",
+        "path": "cases/taint/typescript/closure-capture-positive/case.json",
+        "sha256": "fd410928159988e6c1b42fb5ae06dfdf841599c27ad808b98036fbe786439b43",
+        "fixture_digests": [
+          {
+            "path": "cases/taint/typescript/closure-capture-positive/ClosureCapturePositive.ts",
+            "sha256": "abe7202a520035741b5a9a052716786caf90ffcff4d2c475f96711fe52bc12e7"
+          }
+        ]
+      },
+      "replacement": {
+        "id": "dfb-taint-typescript-closure-capture-entry-positive",
+        "path": "populations/closure-capture-entry-v1/cases/taint/typescript/closure-capture-entry-positive/case.json",
+        "sha256": "563abe01231b04e1c3e901acaca2a86ba3e0619b31bc5379a40994d3cfd638e5",
+        "fixture_digests": [
+          {
+            "path": "populations/closure-capture-entry-v1/cases/taint/typescript/closure-capture-entry-positive/ClosureCapturePositive.ts",
+            "sha256": "9329a847b0fd52dcb9908217f2e151578d0c2f73f9543d9a08f6a1bea8a3d9e1"
+          }
+        ]
+      }
+    }
+  ]
+}

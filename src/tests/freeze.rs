@@ -715,6 +715,81 @@ fn freeze_population_run_set(root: &Path) -> anyhow::Result<()> {
     Ok(())
 }
 
+/// A rerun on the corrected A41 pairs declares the revision of current
+/// discovery, which leaves out the superseded pairs. A freeze resolves it as
+/// the canonical set, and refuses to hold a superseded case beside its
+/// replacement.
+#[test]
+pub(crate) fn freeze_binds_a_rerun_over_the_superseding_corpus() -> anyhow::Result<()> {
+    let root = unique_test_dir("freeze-supersession-run-set");
+    let outcome = freeze_supersession_run_set(&root);
+    fs::remove_dir_all(&root)?;
+    outcome
+}
+
+fn freeze_supersession_run_set(root: &Path) -> anyhow::Result<()> {
+    for directory in crate::cases::CASE_ROOTS {
+        copy_directory(Path::new(directory), &root.join(directory))?;
+    }
+    fs::create_dir_all(root.join("schemas"))?;
+    for schema in [
+        "case.schema.json",
+        "result.schema.json",
+        "freeze.schema.json",
+    ] {
+        fs::copy(
+            Path::new("schemas").join(schema),
+            root.join("schemas").join(schema),
+        )?;
+    }
+    let canonical_revision = crate::cases::fixture_revision()?;
+    let replacement_ids = ["positive", "negative"]
+        .map(|polarity| format!("dfb-taint-go-closure-capture-entry-{polarity}"));
+    write_synthetic_report(root, "go", &canonical_revision, &replacement_ids)?;
+    let manifest = build_freeze_manifest(
+        root,
+        &[PathBuf::from("reports/go.json")],
+        "development",
+        "development",
+        &"a".repeat(40),
+    )?;
+    let sets = manifest["report_fixture_sets"]
+        .as_array()
+        .context("report fixture sets")?;
+    assert_eq!(sets.len(), 1);
+    assert_eq!(sets[0]["source"], "canonical");
+    assert_eq!(sets[0]["fixture_revision"], canonical_revision.as_str());
+    assert_eq!(
+        sets[0]["case_paths"].as_array().map(Vec::len),
+        Some(crate::cases::all_case_paths().len())
+    );
+
+    let population: Value = serde_json::from_slice(&fs::read("populations/v0.9.0.json")?)?;
+    let population_revision = population["fixture_revision"]
+        .as_str()
+        .context("population revision")?;
+    let superseded_ids =
+        ["positive", "negative"].map(|polarity| format!("dfb-taint-go-closure-capture-{polarity}"));
+    write_synthetic_report(root, "go-v090", population_revision, &superseded_ids)?;
+    let error = build_freeze_manifest(
+        root,
+        &[
+            PathBuf::from("reports/go.json"),
+            PathBuf::from("reports/go-v090.json"),
+        ],
+        "development",
+        "development",
+        &"a".repeat(40),
+    )
+    .unwrap_err()
+    .to_string();
+    assert!(
+        error.contains("superseded cases and their replacements"),
+        "{error}"
+    );
+    Ok(())
+}
+
 /// Write `reports/<name>.json`, an inconclusive synthetic report over
 /// `case_ids` that declares `fixture_revision`.
 fn write_synthetic_report(

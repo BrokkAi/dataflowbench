@@ -1150,6 +1150,8 @@ pub(crate) fn build_freeze_manifest(
         population.validate_case_ids(&selected_case_ids)?;
     }
 
+    crate::supersession::reject_mixed_pairs(&selected_case_ids)?;
+
     let mut case_values = Vec::new();
     let mut selected_paths = Vec::new();
     let mut tracks = BTreeSet::new();
@@ -1277,9 +1279,13 @@ fn resolve_report_fixture_sets(
                     for (relative, case) in case_index.values() {
                         validate_value(&case_schema, case, &root.join(relative))?;
                     }
+                    // The canonical set is current discovery, which leaves
+                    // out superseded cases; the index keeps them only so
+                    // reports on pinned historical populations resolve.
                     let paths = case_index
                         .values()
                         .map(|(relative, _)| relative.clone())
+                        .filter(|relative| !crate::supersession::is_superseded(Path::new(relative)))
                         .collect::<BTreeSet<_>>();
                     let revision_paths = paths
                         .iter()
