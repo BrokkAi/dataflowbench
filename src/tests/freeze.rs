@@ -514,9 +514,9 @@ pub(crate) fn precision_gap_case_validates_and_scores_in_its_own_tier() -> anyho
 /// a stated `scoring_tier` there is rejected rather than silently relabelling
 /// the case.
 #[test]
-pub(crate) fn freeze_rejects_scoring_tier_on_a_case_outside_precision_gaps() {
+pub(crate) fn freeze_rejects_scoring_tier_on_a_case_outside_precision_gaps() -> anyhow::Result<()> {
     let fixture = FreezeFixture::new("reached", json!({"state": "complete"}));
-    validate_freeze_at(&fixture.root, &fixture.manifest, false).unwrap();
+    validate_freeze_at(&fixture.root, &fixture.manifest, false)?;
     let mut manifest = fixture.read_manifest();
     manifest["cases"][0]["scoring_tier"] = json!("precision-gap");
     manifest["claim"]["score_tiers"] = json!(["precision-gap"]);
@@ -528,6 +528,7 @@ pub(crate) fn freeze_rejects_scoring_tier_on_a_case_outside_precision_gaps() {
         error.contains("dfb-taint-test states scoring tier"),
         "{error}"
     );
+    Ok(())
 }
 
 /// Copy one precision-gap case into `root`, write a synthetic normalized
