@@ -1249,6 +1249,12 @@ fn resolve_report_fixture_sets(
             let canonical = match &mut canonical {
                 Some(canonical) => canonical,
                 None => {
+                    // Hashing reads every case's fixture_files, so the
+                    // unselected cases must be valid cases first.
+                    let case_schema = compile_schema(&root.join("schemas/case.schema.json"))?;
+                    for (relative, case) in case_index.values() {
+                        validate_value(&case_schema, case, &root.join(relative))?;
+                    }
                     let paths = case_index
                         .values()
                         .map(|(relative, _)| relative.clone())

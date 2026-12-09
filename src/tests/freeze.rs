@@ -523,7 +523,8 @@ pub(crate) fn freeze_binds_a_report_run_over_a_wider_canonical_set() -> anyhow::
         "{error:#}"
     );
 
-    // A run-set member that is no longer a valid case is reported, not hashed.
+    // A run-set member that is no longer a valid case is reported, not hashed,
+    // both when validating and when building.
     other
         .as_object_mut()
         .map(|case| case.remove("fixture_files"));
@@ -533,6 +534,16 @@ pub(crate) fn freeze_binds_a_report_run_over_a_wider_canonical_set() -> anyhow::
     )?;
     let Err(error) = validate_freeze_at(&fixture.root, &fixture.manifest, false) else {
         anyhow::bail!("a malformed run-set member validated");
+    };
+    assert!(format!("{error:#}").contains("fixture_files"), "{error:#}");
+    let Err(error) = build_freeze_manifest(
+        &fixture.root,
+        &[PathBuf::from("reports/test.json")],
+        "development",
+        "development",
+        &"a".repeat(40),
+    ) else {
+        anyhow::bail!("a freeze was built over a malformed canonical case");
     };
     assert!(format!("{error:#}").contains("fixture_files"), "{error:#}");
     Ok(())
