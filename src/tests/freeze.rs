@@ -83,7 +83,7 @@ pub(crate) fn checked_reports_match_the_frozen_fixture_revision() {
         .and_then(Value::as_array)
         .into_iter()
         .flatten()
-        .map(|set| set["fixture_revision"].as_str().unwrap())
+        .filter_map(|set| set["fixture_revision"].as_str())
         .collect::<BTreeSet<_>>();
     assert!(
         frozen_revision
@@ -104,7 +104,7 @@ pub(crate) fn checked_reports_match_the_frozen_fixture_revision() {
         )
         .unwrap();
         let report: Value = serde_json::from_str(&report_bytes).unwrap();
-        let declared = report["fixture_revision"].as_str().unwrap();
+        let declared = report["fixture_revision"].as_str().unwrap_or_default();
         assert!(
             declared == frozen_revision || run_set_revisions.contains(declared),
             "{path} declares neither the frozen fixture revision nor a bound run set's"
@@ -457,33 +457,29 @@ pub(crate) fn create_freeze_manifest_binds_precision_gap_case() -> anyhow::Resul
 /// freeze binds that wider run set by path and re-derives its revision from
 /// current bytes, so a change to an unselected member still fails validation.
 #[test]
-pub(crate) fn freeze_binds_a_report_run_over_a_wider_canonical_set() {
+pub(crate) fn freeze_binds_a_report_run_over_a_wider_canonical_set() -> anyhow::Result<()> {
     let fixture = FreezeFixture::new("reached", json!({"state": "complete"}));
     let mut other: Value =
-        serde_json::from_slice(&fs::read(fixture.root.join("cases/taint/test/case.json")).unwrap())
-            .unwrap();
+        serde_json::from_slice(&fs::read(fixture.root.join("cases/taint/test/case.json"))?)?;
     other["id"] = json!("dfb-taint-other");
-    fs::create_dir_all(fixture.root.join("cases/taint/other")).unwrap();
+    fs::create_dir_all(fixture.root.join("cases/taint/other"))?;
     fs::write(
         fixture.root.join("cases/taint/other/case.json"),
-        serde_json::to_vec_pretty(&other).unwrap(),
-    )
-    .unwrap();
+        serde_json::to_vec_pretty(&other)?,
+    )?;
     fs::write(
         fixture.root.join("cases/taint/other/flow.c"),
         "/* DFB-SOURCE: input DFB-SINK: sink */\n",
-    )
-    .unwrap();
+    )?;
     let canonical_paths = ["cases/taint/other/case.json", "cases/taint/test/case.json"];
     let canonical_revision = fixture_revision_for_manifest_cases(
         &fixture.root,
         &canonical_paths.map(|path| (path.to_string(), fixture.root.join(path))),
-    )
-    .unwrap();
-    let mut report: Value = serde_json::from_slice(&fs::read(&fixture.report).unwrap()).unwrap();
+    )?;
+    let mut report: Value = serde_json::from_slice(&fs::read(&fixture.report)?)?;
     let selected_revision = report["fixture_revision"].clone();
     report["fixture_revision"] = json!(canonical_revision);
-    fs::write(&fixture.report, serde_json::to_vec_pretty(&report).unwrap()).unwrap();
+    fs::write(&fixture.report, serde_json::to_vec_pretty(&report)?)?;
 
     let manifest = build_freeze_manifest(
         &fixture.root,
@@ -491,8 +487,7 @@ pub(crate) fn freeze_binds_a_report_run_over_a_wider_canonical_set() {
         "development",
         "development",
         &"a".repeat(40),
-    )
-    .unwrap();
+    )?;
     assert_eq!(manifest["benchmark"]["fixture_revision"], selected_revision);
     assert_eq!(
         manifest["report_fixture_sets"],
@@ -503,29 +498,31 @@ pub(crate) fn freeze_binds_a_report_run_over_a_wider_canonical_set() {
         }])
     );
     fixture.write_manifest(&manifest);
-    validate_freeze_at(&fixture.root, &fixture.manifest, false).unwrap();
+    validate_freeze_at(&fixture.root, &fixture.manifest, false)?;
 
     let mut unbound = manifest.clone();
-    unbound
-        .as_object_mut()
-        .unwrap()
-        .remove("report_fixture_sets");
+    if let Some(object) = unbound.as_object_mut() {
+        object.remove("report_fixture_sets");
+    }
     fixture.write_manifest(&unbound);
-    let error = validate_freeze_at(&fixture.root, &fixture.manifest, false)
-        .unwrap_err()
-        .to_string();
-    assert!(error.contains("mixed fixture revision"), "{error}");
-
-    fixture.write_manifest(&manifest);
-    fs::write(fixture.root.join("cases/taint/other/flow.c"), "altered\n").unwrap();
-    let error = format!(
-        "{:#}",
-        validate_freeze_at(&fixture.root, &fixture.manifest, false).unwrap_err()
-    );
+    let Err(error) = validate_freeze_at(&fixture.root, &fixture.manifest, false) else {
+        anyhow::bail!("a report fixture revision without its bound set validated");
+    };
     assert!(
-        error.contains("does not match its case and fixture bytes"),
+        error.to_string().contains("mixed fixture revision"),
         "{error}"
     );
+
+    fixture.write_manifest(&manifest);
+    fs::write(fixture.root.join("cases/taint/other/flow.c"), "altered\n")?;
+    let Err(error) = validate_freeze_at(&fixture.root, &fixture.manifest, false) else {
+        anyhow::bail!("an altered run-set member validated");
+    };
+    assert!(
+        format!("{error:#}").contains("does not match its case and fixture bytes"),
+        "{error:#}"
+    );
+    Ok(())
 }
 
 /// Reports run with `--population v0.9.0` (as v0.10.0's Swift lanes were)
