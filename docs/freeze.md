@@ -40,8 +40,17 @@ The manifest binds:
   retained raw-evidence digest per result; and
 - the claim scope, explicit exclusions, scoring tiers, and model profiles.
 
+A report's `fixture_revision` hashes the case set its run was given, which can
+be wider than the cases the freeze selects. A run over the canonical tree
+declares the revision of every canonical case, and a run under
+`--population <name>` declares that pinned population's. `create-freeze`
+resolves any such revision to its run set. It requires the set to hold every
+case the report covers, and records it under `report_fixture_sets`.
+Validation recomputes each set's revision from current bytes. Any other
+revision means the report predates the current cases or fixtures.
+
 Validation rejects missing files, altered bytes, stale case or fixture
-metadata, mixed benchmark fixture revisions, duplicate or incomplete result
+metadata, unbound fixture revisions, duplicate or incomplete result
 sets, report/adapter identity drift, dirty checkouts, and raw evidence that
 declares `inconclusive`, `unsupported`, or `runner-error` while the normalized
 report claims a clean `not-reached`. Those outcomes remain distinct and are
@@ -61,8 +70,9 @@ Freeze-prep is the window between deciding to cut a release and running
 `create-freeze`. It is complete only when every step below is done, in this
 order, because later steps consume what earlier ones fix.
 
-1. **Fixture revision.** Confirm the fixture set for the release; every
-   report the freeze will bind must declare this one revision.
+1. **Fixture revision.** Confirm the fixture set for the release. Every
+   report the freeze will bind must have been run over the current bytes of
+   that set: the canonical tree, or a pinned population that holds its cases.
 2. **Pin currency.** For every adapter, compare the pin declared in
    `adapters/<tool>/README.md` (and witnessed by that adapter's committed
    reports) against the then-latest stable upstream release, per the

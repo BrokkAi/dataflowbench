@@ -132,6 +132,8 @@ pub(crate) fn validate_freeze_at(root: &Path, manifest_path: &Path, check_git: b
     if benchmark["fixture_revision"].as_str() != Some(computed_fixture_revision.as_str()) {
         bail!("freeze fixture revision does not match selected case and fixture bytes");
     }
+    let report_fixture_sets =
+        validate_report_fixture_sets(root, &manifest, &computed_fixture_revision, &case_schema)?;
     require_set_matches(&claim["tracks"], &actual_tracks, "claim tracks")?;
     require_set_matches(&claim["score_tiers"], &actual_tiers, "claim score tiers")?;
     require_set_matches(
@@ -173,6 +175,7 @@ pub(crate) fn validate_freeze_at(root: &Path, manifest_path: &Path, check_git: b
     validate_adapter_identities(claim_scope, &adapters)?;
 
     let mut report_paths = BTreeSet::new();
+    let mut used_fixture_sets = BTreeSet::new();
     let mut report_context = FreezeReportValidation {
         root,
         adapters: &adapters,
@@ -182,6 +185,8 @@ pub(crate) fn validate_freeze_at(root: &Path, manifest_path: &Path, check_git: b
         fixture_revision: benchmark["fixture_revision"]
             .as_str()
             .expect("freeze schema validated"),
+        report_fixture_sets: &report_fixture_sets,
+        used_fixture_sets: &mut used_fixture_sets,
         report_paths: &mut report_paths,
     };
     for frozen_report in manifest["reports"]
@@ -192,6 +197,12 @@ pub(crate) fn validate_freeze_at(root: &Path, manifest_path: &Path, check_git: b
     }
     if report_paths.is_empty() {
         bail!("freeze must bind at least one normalized report");
+    }
+    if let Some(unused) = report_fixture_sets
+        .keys()
+        .find(|revision| !used_fixture_sets.contains(*revision))
+    {
+        bail!("report fixture set {unused} is declared by no frozen report");
     }
     Ok(())
 }
@@ -599,7 +610,67 @@ pub(crate) struct FreezeReportValidation<'a> {
     pub(crate) result_schema: &'a JSONSchema,
     pub(crate) result_schema_version: u64,
     pub(crate) fixture_revision: &'a str,
+    /// Fixture revisions a report may declare besides `fixture_revision`,
+    /// each with the resolved case paths its run set covers.
+    pub(crate) report_fixture_sets: &'a BTreeMap<String, BTreeSet<PathBuf>>,
+    pub(crate) used_fixture_sets: &'a mut BTreeSet<String>,
     pub(crate) report_paths: &'a mut BTreeSet<String>,
+}
+
+/// Verify the manifest's optional `report_fixture_sets`. Each set names the
+/// cases a report was run against when that run set is wider than the
+/// freeze's selection (the canonical case set, or a pinned population). The
+/// set's revision is recomputed from the listed cases' current bytes, so the
+/// set binds the same bytes as the selected cases it shares with them.
+fn validate_report_fixture_sets(
+    root: &Path,
+    manifest: &Value,
+    selected_revision: &str,
+    case_schema: &JSONSchema,
+) -> Result<BTreeMap<String, BTreeSet<PathBuf>>> {
+    let mut sets = BTreeMap::new();
+    for set in manifest
+        .get("report_fixture_sets")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+    {
+        let revision = required_string(set, "fixture_revision", "report fixture set")?;
+        if revision == selected_revision {
+            bail!("report fixture set {revision} repeats the benchmark fixture revision");
+        }
+        let mut paths = BTreeSet::new();
+        let mut revision_paths = Vec::new();
+        for path in set["case_paths"]
+            .as_array()
+            .expect("freeze schema validated")
+        {
+            let relative = path.as_str().expect("freeze schema validated");
+            let resolved = repository_path(root, relative)?;
+            // Hashing reads fixture_files, so an unselected member must be a
+            // valid case first; an edited one is stale evidence, not a panic.
+            let case: Value = serde_json::from_slice(
+                &fs::read(&resolved).with_context(|| format!("read run-set case {relative}"))?,
+            )
+            .with_context(|| format!("parse run-set case {relative}"))?;
+            validate_value(case_schema, &case, &resolved)?;
+            if !paths.insert(resolved.clone()) {
+                bail!("report fixture set {revision} lists {relative:?} more than once");
+            }
+            revision_paths.push((relative.to_string(), resolved));
+        }
+        let computed = fixture_revision_for_manifest_cases(root, &revision_paths)
+            .with_context(|| format!("recompute report fixture set {revision}"))?;
+        if computed != revision {
+            bail!(
+                "report fixture set {revision} does not match its case and fixture bytes (computed {computed})"
+            );
+        }
+        if sets.insert(revision.to_string(), paths).is_some() {
+            bail!("report fixture set {revision} is declared more than once");
+        }
+    }
+    Ok(sets)
 }
 
 pub(crate) fn validate_frozen_report(
@@ -631,9 +702,25 @@ pub(crate) fn validate_frozen_report(
     if report["schema_version"] != context.result_schema_version {
         bail!("normalized report {relative_path} has a mixed result schema version");
     }
-    if report["fixture_revision"].as_str() != Some(context.fixture_revision) {
-        bail!("normalized report {relative_path} has a mixed fixture revision");
-    }
+    let declared_revision = report["fixture_revision"]
+        .as_str()
+        .expect("result schema validated");
+    // A report either declares the selected cases' revision, or the revision
+    // of a wider run set the manifest binds and that holds all its cases.
+    let run_set = if declared_revision == context.fixture_revision {
+        None
+    } else {
+        let set = context
+            .report_fixture_sets
+            .get(declared_revision)
+            .with_context(|| {
+                format!("normalized report {relative_path} has a mixed fixture revision")
+            })?;
+        context
+            .used_fixture_sets
+            .insert(declared_revision.to_string());
+        Some(set)
+    };
     for (report_field, adapter_field) in [
         ("tool", "tool"),
         ("tool_version", "tool_version"),
@@ -669,6 +756,11 @@ pub(crate) fn validate_frozen_report(
         let case_path = context.cases.get(case_id).with_context(|| {
             format!("frozen report {relative_path} references unselected case {case_id}")
         })?;
+        if run_set.is_some_and(|run_set| !run_set.contains(case_path)) {
+            bail!(
+                "normalized report {relative_path} declares fixture revision {declared_revision}, whose run set does not hold case {case_id}"
+            );
+        }
         let case: Value = serde_json::from_slice(&fs::read(case_path)?)?;
         if case["track"] != frozen["track"] || case["model_profile"] != frozen["model_profile"] {
             bail!("frozen report {relative_path} pools tracks or model profiles");
@@ -953,7 +1045,7 @@ pub(crate) fn build_freeze_manifest(
     let mut selected_case_ids = BTreeSet::new();
     let mut frozen_reports = Vec::new();
     let mut adapter_values = Vec::new();
-    let mut declared_fixture_revisions = BTreeSet::new();
+    let mut declared_fixture_revisions = Vec::new();
     for report_path in reports {
         if report_path.is_absolute() {
             bail!(
@@ -967,8 +1059,8 @@ pub(crate) fn build_freeze_manifest(
         let report: Value = serde_json::from_slice(&bytes)
             .with_context(|| format!("parse normalized report {relative}"))?;
         let report_sha256 = format!("{:x}", Sha256::digest(&bytes));
-        declared_fixture_revisions
-            .insert(required_string(&report, "fixture_revision", &relative)?.to_string());
+        let declared_fixture_revision =
+            required_string(&report, "fixture_revision", &relative)?.to_string();
 
         let adapter_id = Path::new(&relative)
             .file_stem()
@@ -1009,6 +1101,11 @@ pub(crate) fn build_freeze_manifest(
         if case_ids.is_empty() {
             bail!("normalized report {relative} contains no results");
         }
+        declared_fixture_revisions.push((
+            relative.clone(),
+            declared_fixture_revision,
+            case_ids.clone(),
+        ));
         let (track, profile) = match (tracks.len(), profiles.len()) {
             (1, 1) => (
                 tracks.first().expect("one track").clone(),
@@ -1099,11 +1196,12 @@ pub(crate) fn build_freeze_manifest(
         selected_paths.push((relative.clone(), root.join(relative)));
     }
     let fixture_revision = fixture_revision_for_manifest_cases(root, &selected_paths)?;
-    if declared_fixture_revisions != BTreeSet::from([fixture_revision.clone()]) {
-        bail!(
-            "normalized reports declare fixture revisions {declared_fixture_revisions:?}, but the selected cases hash to {fixture_revision}; re-run the adapters against the current fixtures"
-        );
-    }
+    let report_fixture_sets = resolve_report_fixture_sets(
+        root,
+        &case_index,
+        &fixture_revision,
+        &declared_fixture_revisions,
+    )?;
 
     let dimensions = frozen_reports
         .iter()
@@ -1143,5 +1241,86 @@ pub(crate) fn build_freeze_manifest(
             "sha256": digest_file(relative)?,
         });
     }
+    if !report_fixture_sets.is_empty() {
+        manifest["report_fixture_sets"] = Value::Array(report_fixture_sets);
+    }
     Ok(manifest)
+}
+
+/// A report's `fixture_revision` names the case set it was run against, which
+/// can be wider than the cases the freeze selects: a run over the canonical
+/// tree declares the revision of every canonical case, and a run with
+/// `--population <name>` declares that pinned population's revision. Resolve
+/// each revision that differs from the selected cases' to one of those run
+/// sets, require it to hold every case the report covers, and return the sets
+/// for the manifest. Any other revision means the report predates the
+/// current case or fixture bytes.
+fn resolve_report_fixture_sets(
+    root: &Path,
+    case_index: &BTreeMap<String, (String, Value)>,
+    selected_revision: &str,
+    reports: &[(String, String, BTreeSet<String>)],
+) -> Result<Vec<Value>> {
+    let mut canonical: Option<(String, BTreeSet<String>)> = None;
+    let mut sets: BTreeMap<String, (String, BTreeSet<String>)> = BTreeMap::new();
+    for (report, declared, case_ids) in reports {
+        if declared == selected_revision {
+            continue;
+        }
+        if !sets.contains_key(declared) {
+            let canonical = match &mut canonical {
+                Some(canonical) => canonical,
+                None => {
+                    // Hashing reads every case's fixture_files, so the
+                    // unselected cases must be valid cases first.
+                    let case_schema = compile_schema(&root.join("schemas/case.schema.json"))?;
+                    for (relative, case) in case_index.values() {
+                        validate_value(&case_schema, case, &root.join(relative))?;
+                    }
+                    let paths = case_index
+                        .values()
+                        .map(|(relative, _)| relative.clone())
+                        .collect::<BTreeSet<_>>();
+                    let revision_paths = paths
+                        .iter()
+                        .map(|relative| (relative.clone(), root.join(relative)))
+                        .collect::<Vec<_>>();
+                    let revision = fixture_revision_for_manifest_cases(root, &revision_paths)?;
+                    canonical.insert((revision, paths))
+                }
+            };
+            let resolved = if canonical.0 == *declared {
+                Some(("canonical".to_string(), canonical.1.clone()))
+            } else {
+                crate::population::pinned_case_paths_for_revision(root, declared)?.map(
+                    |(name, paths)| (format!("population:{name}"), paths.into_iter().collect()),
+                )
+            };
+            let Some(resolved) = resolved else {
+                bail!(
+                    "normalized report {report} declares fixture revision {declared}, but the selected cases hash to {selected_revision} and neither the canonical case set nor a pinned population hashes to {declared}; re-run the adapters against the current fixtures"
+                );
+            };
+            sets.insert(declared.clone(), resolved);
+        }
+        let (source, paths) = &sets[declared];
+        for case_id in case_ids {
+            let (relative, _) = &case_index[case_id];
+            if !paths.contains(relative) {
+                bail!(
+                    "normalized report {report} declares the {source} fixture revision {declared}, which does not hold case {case_id} ({relative})"
+                );
+            }
+        }
+    }
+    Ok(sets
+        .into_iter()
+        .map(|(revision, (source, paths))| {
+            json!({
+                "fixture_revision": revision,
+                "source": source,
+                "case_paths": paths.into_iter().collect::<Vec<_>>(),
+            })
+        })
+        .collect())
 }

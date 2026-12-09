@@ -37,6 +37,12 @@
       "description": "Each normalized report with its digest, selected case IDs, outcomes, and one retained raw-evidence digest per result.",
       "items": { "$ref": "#/$defs/report" }
     },
+    "report_fixture_sets": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Run sets wider than the selected cases that some frozen reports were produced against: the canonical case set, or a pinned population run with --population. A report may declare one of these revisions instead of benchmark.fixture_revision when the set holds every case it covers. Each set's revision is recomputed from its listed cases' current bytes, and each must be declared by at least one frozen report.",
+      "items": { "$ref": "#/$defs/report_fixture_set" }
+    },
     "real_project_review": {
       "$ref": "#/$defs/artifact",
       "description": "Required by the validator exactly when the selected cases include score_tier real-project. Its digest and completed independent-review readiness are checked before freeze validation can succeed."
@@ -65,7 +71,30 @@
     "fixture_revision": {
       "type": "string",
       "pattern": "^sha256:[0-9a-f]{64}$",
-      "description": "sha256:-prefixed corpus digest as emitted by the runners; it must match across every report in the freeze."
+      "description": "sha256:-prefixed corpus digest as emitted by the runners, over the case set a run was given."
+    },
+    "report_fixture_set": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fixture_revision", "source", "case_paths"],
+      "properties": {
+        "fixture_revision": {
+          "$ref": "#/$defs/fixture_revision",
+          "description": "The revision the run set hashes to; it differs from benchmark.fixture_revision."
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^(canonical|population:[A-Za-z0-9._-]+)$",
+          "description": "Where the run set came from when the freeze was built: the canonical case roots, or a named pinned population."
+        },
+        "case_paths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Repository-relative path of every case in the run set; the revision is recomputed from these cases and their fixtures.",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
     },
     "track": {
       "enum": ["value-flow", "taint", "typestate", "witness", "performance"],
@@ -117,7 +146,7 @@
         },
         "fixture_revision": {
           "$ref": "#/$defs/fixture_revision",
-          "description": "The single corpus fixture revision every frozen report must declare, recomputed from the manifest's own cases and fixtures at validation time; mixed revisions are rejected."
+          "description": "The corpus fixture revision of the selected cases, recomputed from the manifest's own cases and fixtures at validation time. Every frozen report declares it, or the revision of one of report_fixture_sets that holds all of the report's cases; any other revision is rejected."
         },
         "dirty": {
           "const": false,
