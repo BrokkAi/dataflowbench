@@ -138,7 +138,7 @@ pub(crate) fn validate_freeze_at(root: &Path, manifest_path: &Path, check_git: b
         bail!("freeze fixture revision does not match selected case and fixture bytes");
     }
     let report_fixture_sets =
-        validate_report_fixture_sets(root, &manifest, &computed_fixture_revision)?;
+        validate_report_fixture_sets(root, &manifest, &computed_fixture_revision, &case_schema)?;
     require_set_matches(&claim["tracks"], &actual_tracks, "claim tracks")?;
     require_set_matches(&claim["score_tiers"], &actual_tiers, "claim score tiers")?;
     require_set_matches(
@@ -631,6 +631,7 @@ fn validate_report_fixture_sets(
     root: &Path,
     manifest: &Value,
     selected_revision: &str,
+    case_schema: &JSONSchema,
 ) -> Result<BTreeMap<String, BTreeSet<PathBuf>>> {
     let mut sets = BTreeMap::new();
     for set in manifest
@@ -651,6 +652,13 @@ fn validate_report_fixture_sets(
         {
             let relative = path.as_str().expect("freeze schema validated");
             let resolved = repository_path(root, relative)?;
+            // Hashing reads fixture_files, so an unselected member must be a
+            // valid case first; an edited one is stale evidence, not a panic.
+            let case: Value = serde_json::from_slice(
+                &fs::read(&resolved).with_context(|| format!("read run-set case {relative}"))?,
+            )
+            .with_context(|| format!("parse run-set case {relative}"))?;
+            validate_value(case_schema, &case, &resolved)?;
             if !paths.insert(resolved.clone()) {
                 bail!("report fixture set {revision} lists {relative:?} more than once");
             }

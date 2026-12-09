@@ -522,6 +522,19 @@ pub(crate) fn freeze_binds_a_report_run_over_a_wider_canonical_set() -> anyhow::
         format!("{error:#}").contains("does not match its case and fixture bytes"),
         "{error:#}"
     );
+
+    // A run-set member that is no longer a valid case is reported, not hashed.
+    other
+        .as_object_mut()
+        .map(|case| case.remove("fixture_files"));
+    fs::write(
+        fixture.root.join("cases/taint/other/case.json"),
+        serde_json::to_vec_pretty(&other)?,
+    )?;
+    let Err(error) = validate_freeze_at(&fixture.root, &fixture.manifest, false) else {
+        anyhow::bail!("a malformed run-set member validated");
+    };
+    assert!(format!("{error:#}").contains("fixture_files"), "{error:#}");
     Ok(())
 }
 
