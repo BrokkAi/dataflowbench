@@ -436,12 +436,98 @@ pub(crate) fn create_freeze_manifest_binds_precision_gap_case() -> anyhow::Resul
     assert_eq!(cases[0]["id"], CASE_ID);
     assert_eq!(cases[0]["path"], case_relative.as_str());
     assert_eq!(cases[0]["score_tier"], "core");
+    assert_eq!(cases[0]["scoring_tier"], "precision-gap");
+    assert_eq!(manifest["claim"]["score_tiers"], json!(["precision-gap"]));
     assert_eq!(
         cases[0]["fixture_digests"].as_array().map(Vec::len),
         Some(1)
     );
     assert_eq!(manifest["reports"][0]["case_ids"], json!([CASE_ID]));
     Ok(())
+}
+
+/// A precision-gap case keeps its declared `core` tier (its bytes are bound by
+/// the case-set digest), but the freeze states `scoring_tier: precision-gap`,
+/// validation re-derives it from the path, and generated results report the
+/// case in its own `precision-gap` section rather than in `core`.
+#[test]
+pub(crate) fn precision_gap_case_validates_and_scores_in_its_own_tier() -> anyhow::Result<()> {
+    const CASE_DIR: &str =
+        "populations/precision-gaps-v1/cases/taint/c/constant-string-selector-negative";
+    const CASE_ID: &str = "dfb-taint-c-constant-string-selector-negative";
+    let case_relative = format!("{CASE_DIR}/case.json");
+    let root = unique_test_dir("freeze-precision-gap-results");
+    let outcome = (|| -> anyhow::Result<()> {
+        fs::create_dir_all(root.join("schemas"))?;
+        for schema in [
+            "case.schema.json",
+            "result.schema.json",
+            "freeze.schema.json",
+        ] {
+            fs::copy(
+                Path::new("schemas").join(schema),
+                root.join("schemas").join(schema),
+            )?;
+        }
+        let manifest = freeze_single_precision_gap_case(&root, CASE_DIR, CASE_ID, &case_relative)?;
+        let manifest_path = root.join("reports/freeze.json");
+        let write = |manifest: &Value| -> anyhow::Result<()> {
+            Ok(fs::write(
+                &manifest_path,
+                serde_json::to_vec_pretty(manifest)?,
+            )?)
+        };
+        write(&manifest)?;
+        validate_freeze_at(&root, &manifest_path, false)?;
+
+        let output = root.join("generated");
+        generate_results_at(&root, &manifest_path, &output, false, false)?;
+        let results: Value = serde_json::from_slice(&fs::read(output.join("results.json"))?)?;
+        let tiers = &results["scorecards"][0]["languages"][0]["score_tiers"];
+        assert_eq!(tiers.as_array().map(Vec::len), Some(1));
+        assert_eq!(tiers[0]["score_tier"], "precision-gap");
+        assert_eq!(tiers[0]["scored"], true);
+        assert_eq!(tiers[0]["cases"][0]["case_id"], CASE_ID);
+
+        // The derived tier is mandatory and cannot be dropped or restated.
+        let mut missing = manifest.clone();
+        missing["cases"][0]
+            .as_object_mut()
+            .context("case entry")?
+            .remove("scoring_tier");
+        write(&missing)?;
+        let error = validate_freeze_at(&root, &manifest_path, false)
+            .unwrap_err()
+            .to_string();
+        assert!(error.contains("scores as \"precision-gap\""), "{error}");
+        let mut restated = manifest.clone();
+        restated["cases"][0]["scoring_tier"] = json!("core");
+        write(&restated)?;
+        assert!(validate_freeze_at(&root, &manifest_path, false).is_err());
+        Ok(())
+    })();
+    fs::remove_dir_all(&root)?;
+    outcome
+}
+
+/// A case outside the precision-gap root scores under its declared tier, so
+/// a stated `scoring_tier` there is rejected rather than silently relabelling
+/// the case.
+#[test]
+pub(crate) fn freeze_rejects_scoring_tier_on_a_case_outside_precision_gaps() {
+    let fixture = FreezeFixture::new("reached", json!({"state": "complete"}));
+    validate_freeze_at(&fixture.root, &fixture.manifest, false).unwrap();
+    let mut manifest = fixture.read_manifest();
+    manifest["cases"][0]["scoring_tier"] = json!("precision-gap");
+    manifest["claim"]["score_tiers"] = json!(["precision-gap"]);
+    fixture.write_manifest(&manifest);
+    let error = validate_freeze_at(&fixture.root, &fixture.manifest, false)
+        .unwrap_err()
+        .to_string();
+    assert!(
+        error.contains("dfb-taint-test states scoring tier"),
+        "{error}"
+    );
 }
 
 /// Copy one precision-gap case into `root`, write a synthetic normalized

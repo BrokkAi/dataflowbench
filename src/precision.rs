@@ -12,6 +12,27 @@ use std::{collections::BTreeSet, fs, path::Path, path::PathBuf, sync::OnceLock};
 
 static INVENTORY: OnceLock<Value> = OnceLock::new();
 
+/// Repository-relative root of the precision-gap population.
+pub(crate) const POPULATION_ROOT: &str = "populations/precision-gaps-v1";
+
+/// The result tier precision-gap cases are scored under. Their case files
+/// declare `score_tier: "core"`, and those bytes are bound by the case-set
+/// digest every v0.10.0 report declares, so the tier is derived from
+/// population membership instead of restamped. Keeping them out of `core`
+/// keeps each language's core scorecard like-for-like with earlier snapshots.
+pub(crate) const SCORE_TIER: &str = "precision-gap";
+
+/// The tier a selected case is scored and reported under: `precision-gap` for
+/// a case file under [`POPULATION_ROOT`], otherwise the case's own declared
+/// `score_tier`. Selection and execution keep using the declared tier.
+pub(crate) fn scoring_tier<'a>(relative_path: &str, declared: &'a str) -> &'a str {
+    if Path::new(relative_path).starts_with(POPULATION_ROOT) {
+        SCORE_TIER
+    } else {
+        declared
+    }
+}
+
 pub(crate) const PREDECESSOR_REVISION: &str = "86092336d8f9ca32fe9e2c4042c2dced76c1feb1";
 const PREDECESSOR_FILES: [(&str, &str, &str); 1] = [(
     "src/adapters/joern/swift.rs",

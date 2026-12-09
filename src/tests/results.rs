@@ -251,4 +251,5 @@ pub(crate) fn scorecard_staleness_caveat_is_generator_emitted() {
 #[test]
 pub(crate) fn the_result_tier_order_carries_modeling() {
     assert!(SCORE_TIER_ORDER.contains(&"modeling"));
+    assert!(SCORE_TIER_ORDER.contains(&"precision-gap"));
 }

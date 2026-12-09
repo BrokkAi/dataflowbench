@@ -471,8 +471,9 @@ export interface CorePopulation {
  * breadth baseline's two-case cores never become kernels of their own.
  *
  * Non-core tiers are excluded explicitly at every schema version:
- * `calibration` (unscored), `language-extension` (v0.3.0+) and `modeling`
- * (v0.5.0+) never enter, and neither does any `tool-native` scorecard.
+ * `calibration` (unscored), `language-extension` (v0.3.0+), `modeling`
+ * (v0.5.0+) and `precision-gap` (v0.10.0+) never enter, and neither does any
+ * `tool-native` scorecard.
  */
 export function coreKernelPopulations(results: ResultsModel): CorePopulation[] {
   const cards = results.scorecards.filter(

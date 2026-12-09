@@ -42,7 +42,7 @@ pub(crate) fn case_paths() -> Vec<PathBuf> {
 pub(crate) const CASE_ROOTS: [&str; 3] = [
     "cases",
     "populations/swift-opaque-v3",
-    "populations/precision-gaps-v1",
+    crate::precision::POPULATION_ROOT,
 ];
 
 pub(crate) fn all_case_paths() -> Vec<PathBuf> {

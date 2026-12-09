@@ -266,13 +266,26 @@ interface TierRow {
   runnerErrors: number;
 }
 
-function tierRows(profile: string, idFragment: string): TierRow[] {
+/**
+ * One row per analyzer and language tier. With `onlyTier`, only that tier is
+ * read from each matching card, and an analyzer's dedicated single-language
+ * card wins over a breadth card for the same language, so a population that
+ * rides inside the kernel cards is counted once per analyzer.
+ */
+function tierRows(profile: string, idFragment: string, onlyTier?: string): TierRow[] {
   const rows: TierRow[] = [];
-  for (const card of scorecards) {
-    if (card.model_profile !== profile) continue;
-    if (!card.id.includes(idFragment)) continue;
+  const taken = new Set<string>();
+  const cards = scorecards
+    .filter((card) => card.model_profile === profile && card.id.includes(idFragment))
+    .sort((left, right) => left.languages.length - right.languages.length);
+  for (const card of cards) {
     for (const language of card.languages) {
       for (const tier of language.score_tiers) {
+        if (onlyTier !== undefined) {
+          const key = `${card.adapter.tool}\n${language.language}`;
+          if (tier.score_tier !== onlyTier || taken.has(key)) continue;
+          taken.add(key);
+        }
         const stats = statsOf(card, tier);
         const decided = stats.truePositives + stats.trueNegatives +
           stats.falsePositives + stats.falseNegatives;
@@ -306,6 +319,10 @@ function tierRows(profile: string, idFragment: string): TierRow[] {
 
 const modelingRows = tierRows('benchmark-controlled', '-modeling-');
 const nativeRows = tierRows('tool-native', '-native-');
+// Precision-gap cases ride inside the benchmark-controlled kernel cards but in
+// their own `precision-gap` tier, so the kernel cores above stay the case set
+// earlier snapshots published. Snapshots before v0.10.0 have none.
+const gapRows = tierRows('benchmark-controlled', '', 'precision-gap');
 
 /** How a row reads when it has no decisive answer: keep errors distinct. */
 function tierVerdict(row: TierRow): string {
@@ -426,6 +443,7 @@ function tierCards(rows: TierRow[]): TierCard[] {
 }
 const modelingCards = tierCards(modelingRows);
 const nativeCards = tierCards(nativeRows);
+const gapCards = tierCards(gapRows);
 
 /** Scored-partition span across a population's tiers, the load-bearing range. */
 function scoredSpan(rows: TierRow[]): {
@@ -502,6 +520,7 @@ const snapshotPage = `/snapshots/${snapshot.slug}`;
   <a class="ds-chip" href="#meaning">What it means</a>
   <a class="ds-chip" href="#landscape">Analyzer landscape</a>
   <a class="ds-chip" href="#modeling-matrix">Modeling matrix</a>
+  {gapCards.length > 0 && <a class="ds-chip" href="#precision-gaps">Precision gaps</a>}
   <a class="ds-chip" href="#tool-native-probes">Tool-native probes</a>
   <a class="ds-chip" href="#latency">Latency</a>
   <a class="ds-chip" href="#kernels">Kernels</a>
@@ -973,6 +992,69 @@ const snapshotPage = `/snapshots/${snapshot.slug}`;
   template-by-template <code>model-*</code> outcomes on the
   <a href={`${snapshotPage}/templates/`}>semantic templates</a> page.
 </p>
+
+{gapCards.length > 0 && (
+<>
+<h2 id="precision-gaps">Precision gaps — harder siblings, scored apart from core</h2>
+
+<p>
+  The precision-gap population (<code>populations/precision-gaps-v1</code>)
+  adds harder siblings of existing control-flow and container-separation
+  cases: one positive and one negative per template and language. Each case
+  file declares <code>core</code>, but the freeze scores these cases in their
+  own <code>precision-gap</code> tier, derived from the population they belong
+  to. <strong>They never enter a kernel's core denominator</strong>, so the
+  kernel cards above cover the same case set as earlier snapshots. Each bar is
+  one analyzer on one language's gap cases; nothing is summed across
+  languages or analyzers.
+</p>
+
+<div class="card-grid">
+  {gapCards.map((card) => (
+    <div class:list={['summary-card', card.colorClass]}>
+      <p class="card-title">
+        <span class="vendor-dot" aria-hidden="true"></span>
+        <span class="card-name">{card.name}</span>
+        <span class="card-version">{card.toolVersion}</span>
+      </p>
+      {card.rows.map((row) => (
+        <div class="tier-row">
+          <span class="tier-lang">{row.language}</span>
+          <div
+            class="bar"
+            role="img"
+            aria-label={`${row.language}: ${row.correct} correct, ${row.falsePositives} false positives, ${row.falseNegatives} false negatives of ${row.total}; ${row.inconclusive} inconclusive, ${row.runnerErrors} runner errors, ${row.unsupported} unsupported`}
+          >
+            <span
+              class="seg correct"
+              style={`width:${barWidth(row.correct, row.total)}`}></span>
+            <span
+              class="seg wrong"
+              style={`width:${barWidth(row.falsePositives + row.falseNegatives, row.total)}`}></span>
+            <span
+              class="seg incomplete"
+              style={`width:${barWidth(row.inconclusive + row.runnerErrors, row.total)}`}></span>
+            <span
+              class="seg declined"
+              style={`width:${barWidth(row.unsupported, row.total)}`}></span>
+          </div>
+          <p class="tier-meta">
+            <span class="tier-verdict">
+              {tierVerdict(row)}
+              {row.falsePositives > 0 ? ` · ${row.falsePositives} FP` : ''}
+              {row.falseNegatives > 0 ? ` · ${row.falseNegatives} FN` : ''}
+            </span>
+            <span class="tier-scored">
+              {row.scored} scored · {row.unsupported} unsupported · {row.runnerErrors} runner errors of {row.total}
+            </span>
+          </p>
+        </div>
+      ))}
+    </div>
+  ))}
+</div>
+</>
+)}
 
 <h2 id="tool-native-probes">Tool-native probes — what ships and decides on its own</h2>
 

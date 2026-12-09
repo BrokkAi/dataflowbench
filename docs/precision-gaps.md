@@ -10,7 +10,9 @@ not analyzer accuracy, qualification, or a published release.
 
 Each applicable template has exactly one positive and one negative per
 language, on the `taint` track with `core` tier and `benchmark-controlled`
-profile. The source and sink markers, witness checkpoints, provenance, and
+profile. Freezes score them apart from `core`, in a `precision-gap` tier derived
+from this population's root and stated as each frozen case's `scoring_tier`; the
+case files keep `core`, because the case-set digest binds their bytes. The source and sink markers, witness checkpoints, provenance, and
 negative mechanisms follow the existing case contract. New API variants use
 separate identities only when they ask a distinct question; the constant-string
 selector remains one semantic identity.

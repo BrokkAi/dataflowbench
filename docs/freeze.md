@@ -30,12 +30,15 @@ The manifest binds:
 - the exact benchmark Git revision, release name, case and normalized-result
   schema versions, fixture revision, and a clean-worktree assertion;
 - every selected case, its semantic track/tier/profile metadata, case digest,
-  and the SHA-256 digest of every fixture;
+  and the SHA-256 digest of every fixture, plus a `scoring_tier` exactly where
+  the case scores outside its declared tier (cases under
+  `populations/precision-gaps-v1` declare `core` and score as `precision-gap`;
+  validation re-derives the value from the case path);
 - each adapter's version, analyzer version, build identity, configuration hash,
   semantic track, score dimension, and model profile;
 - each normalized report, its digest, selected case IDs and outcomes, and one
   retained raw-evidence digest per result; and
-- the claim scope, explicit exclusions, score tiers, and model profiles.
+- the claim scope, explicit exclusions, scoring tiers, and model profiles.
 
 Validation rejects missing files, altered bytes, stale case or fixture
 metadata, mixed benchmark fixture revisions, duplicate or incomplete result

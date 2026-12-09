@@ -83,6 +83,10 @@
       "enum": ["calibration", "core", "language-extension", "modeling", "real-project"],
       "description": "Score tier (see the case schema). Tiers have separate denominators and result sections and are never pooled."
     },
+    "scoring_tier": {
+      "enum": ["calibration", "core", "precision-gap", "language-extension", "modeling", "real-project"],
+      "description": "The tier a case is scored and reported under: its declared score_tier, except that a case under populations/precision-gaps-v1 scores as precision-gap. Those case files declare core, and their bytes are bound by the case-set digest their reports declare, so the tier is derived from population membership rather than restamped. Tiers have separate denominators and result sections and are never pooled."
+    },
     "outcome": {
       "enum": ["reached", "not-reached", "inconclusive", "unsupported", "runner-error"],
       "description": "Normalized outcome (see the result schema). inconclusive, unsupported, and runner-error remain evidence outcomes and are never converted into negatives."
@@ -170,8 +174,8 @@
           "type": "array",
           "minItems": 1,
           "uniqueItems": true,
-          "description": "The score tiers this claim covers.",
-          "items": { "$ref": "#/$defs/score_tier" }
+          "description": "The scoring tiers this claim covers: each selected case's scoring_tier where stated, otherwise its score_tier.",
+          "items": { "$ref": "#/$defs/scoring_tier" }
         },
         "model_profiles": {
           "type": "array",
@@ -231,6 +235,10 @@
         "score_tier": {
           "$ref": "#/$defs/score_tier",
           "description": "The case's own score tier, restated so drift from the case file is rejected."
+        },
+        "scoring_tier": {
+          "$ref": "#/$defs/scoring_tier",
+          "description": "Present exactly when the case scores under a tier other than its declared score_tier; today only precision-gap, for cases under populations/precision-gaps-v1. The validator derives it from the case path and rejects a missing, stale or superfluous value."
         },
         "model_profile": {
           "$ref": "#/$defs/profile",
