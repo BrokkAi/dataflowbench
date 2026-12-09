@@ -36,18 +36,23 @@ pub(crate) fn case_paths() -> Vec<PathBuf> {
     all_case_paths()
 }
 
+/// Repository-relative directories that hold case files. Canonical case
+/// discovery and freeze assembly both walk exactly these roots, so a new case
+/// population is added here once rather than kept in step by hand.
+pub(crate) const CASE_ROOTS: [&str; 3] = [
+    "cases",
+    "populations/swift-opaque-v3",
+    "populations/precision-gaps-v1",
+];
+
 pub(crate) fn all_case_paths() -> Vec<PathBuf> {
-    let mut paths: Vec<_> = [
-        "cases",
-        "populations/swift-opaque-v3",
-        "populations/precision-gaps-v1",
-    ]
-    .into_iter()
-    .flat_map(WalkDir::new)
-    .filter_map(Result::ok)
-    .filter(|entry| entry.file_type().is_file() && entry.file_name() == "case.json")
-    .map(|entry| entry.into_path())
-    .collect();
+    let mut paths: Vec<_> = CASE_ROOTS
+        .into_iter()
+        .flat_map(WalkDir::new)
+        .filter_map(Result::ok)
+        .filter(|entry| entry.file_type().is_file() && entry.file_name() == "case.json")
+        .map(|entry| entry.into_path())
+        .collect();
     paths.sort();
     paths
 }
