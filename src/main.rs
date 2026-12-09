@@ -32,6 +32,7 @@ mod report;
 mod report_diff;
 mod results;
 mod runtime;
+mod supersession;
 mod templates;
 #[cfg(test)]
 mod tests;

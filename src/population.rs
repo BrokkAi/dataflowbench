@@ -21,15 +21,21 @@ const SWIFT_V3: &str = include_str!("../populations/swift-synthetic-v3.json");
 const SWIFT_V3_SHA256: &str = "8a324597f77a2948920c0471ac6fce6809e202afdc3c3e30c062809b8a863efa";
 const V0_9: &str = include_str!("../populations/v0.9.0.json");
 const V0_9_SHA256: &str = "d05be4f2d9effe7b14a2ce5544238364f171e1fb763db2f79ff486526ca7c890";
+/// The canonical case set v0.10.0 execution-01 ran, before A41 superseded the
+/// closure-capture pairs; its retained reports declare this revision.
+const V0_10_PRE_A41: &str = include_str!("../populations/v0.10.0-pre-a41.json");
+const V0_10_PRE_A41_SHA256: &str =
+    "0047ee9e16f3beb9d2b86632cc5ec647d5b4bfea49f63f05e93258de76d8c24e";
 static ACTIVE: OnceLock<Population> = OnceLock::new();
 
 /// Every pinned population manifest, with its name and manifest digest.
-const PINNED: [(&str, &str, &str); 5] = [
+const PINNED: [(&str, &str, &str); 6] = [
     ("v0.7.0", BASELINE, BASELINE_SHA256),
     ("swift-synthetic-v1", SWIFT, SWIFT_SHA256),
     ("swift-synthetic-v2", SWIFT_V2, SWIFT_V2_SHA256),
     ("swift-synthetic-v3", SWIFT_V3, SWIFT_V3_SHA256),
     ("v0.9.0", V0_9, V0_9_SHA256),
+    ("v0.10.0-pre-a41", V0_10_PRE_A41, V0_10_PRE_A41_SHA256),
 ];
 
 /// The pinned population whose manifest declares `revision`, loaded and
@@ -75,8 +81,14 @@ pub(crate) fn initialize(name: Option<&str>) -> Result<()> {
         "swift-synthetic-v2" => Population::load_swift_v2(Path::new("."))?,
         "swift-synthetic-v3" => Population::load_swift_v3(Path::new("."))?,
         "v0.9.0" => Population::load_v0_9(Path::new("."))?,
+        "v0.10.0-pre-a41" => Population::load_manifest(
+            Path::new("."),
+            "v0.10.0-pre-a41",
+            V0_10_PRE_A41,
+            V0_10_PRE_A41_SHA256,
+        )?,
         _ => bail!(
-            "unknown population {name:?}; supported: v0.7.0, v0.9.0, swift-synthetic-v1, swift-synthetic-v2, swift-synthetic-v3"
+            "unknown population {name:?}; supported: v0.7.0, v0.9.0, v0.10.0-pre-a41, swift-synthetic-v1, swift-synthetic-v2, swift-synthetic-v3"
         ),
     };
     ACTIVE
@@ -580,7 +592,19 @@ mod tests {
         assert_eq!(population.paths().len(), 852);
         let selected: BTreeSet<_> = population.paths().into_iter().collect();
         let current: BTreeSet<_> = crate::cases::all_case_paths().into_iter().collect();
-        assert!(selected.is_subset(&current));
+        // The baseline still selects the pairs A41 supersedes; current
+        // discovery leaves out exactly those.
+        let superseded: BTreeSet<_> = crate::supersession::superseded_cases()
+            .into_iter()
+            .map(|(path, _)| path)
+            .collect();
+        assert_eq!(
+            selected
+                .difference(&current)
+                .cloned()
+                .collect::<BTreeSet<_>>(),
+            superseded
+        );
         assert!(!current.difference(&selected).collect::<Vec<_>>().is_empty());
         let mut ids: BTreeSet<_> = population.cases.keys().cloned().collect();
         population.validate_case_ids(&ids).unwrap();

@@ -199,6 +199,8 @@ other by `model_profile` and never pooled:
 
 - [Swift v2 addition partitions (A40)](swift-v2-partitions.md) — prospective native decisions and separate Result execution.
 
+- [Closure-capture program entry (A41)](closure-capture-entry-amendment.md) — corrected closure-capture pairs in twelve languages replace the historical pairs in current discovery.
+
 - [Swift release preparation, 2026-09-23](releases/swift-preparation-2026-09-23.md) — dated pin audit and blocked common-revision plan; opaque-template choice pending.
 
 - [Swift candidate compatibility](swift-candidate-qualification.md) — isolated proposed-runtime identity and non-scored controls; no active pin promotion.

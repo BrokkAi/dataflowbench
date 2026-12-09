@@ -278,9 +278,12 @@ fn codeql_213_rerun_evidence_reconciles_with_the_corrected_decoder() {
             .map(|result| result["case_id"].as_str().unwrap())
             .collect::<std::collections::BTreeSet<_>>();
         assert_eq!(ids.len(), results.len(), "duplicate historical report case");
+        // The retained attempt also ran pairs A41 later superseded; replay
+        // those from their unchanged historical files.
         let cases = codeql_c_family_cases(kernel)
             .unwrap()
             .into_iter()
+            .chain(crate::supersession::superseded_cases())
             .filter(|(_, case)| ids.contains(case["id"].as_str().unwrap()))
             .collect::<Vec<_>>();
         assert_eq!(results.len(), cases.len());

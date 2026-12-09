@@ -5,7 +5,7 @@
 //! contribute transitions, and coverage outcomes remain distinct from
 //! affirmative `not-reached` evidence.
 
-use crate::cases::cached_case_scan;
+use crate::cases::retained_case_paths;
 use anyhow::{Context, Result, bail};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -59,7 +59,7 @@ pub(crate) struct ReportSet {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub(crate) struct CaseContext {
-    language: Option<String>,
+    pub(crate) language: Option<String>,
     polarity: Option<String>,
     template_id: Option<String>,
 }
@@ -143,12 +143,18 @@ fn digest(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
 
+/// Metadata for every retained case, superseded ones included, since the
+/// reports being compared may predate a supersession.
 pub(crate) fn case_contexts() -> Result<BTreeMap<String, CaseContext>> {
-    let mut case_scan = None;
-    let loaded = cached_case_scan(&mut case_scan)?;
+    let mut loaded = Vec::new();
+    for path in retained_case_paths() {
+        let case: Value = serde_json::from_str(&fs::read_to_string(&path)?)
+            .with_context(|| format!("parse case {}", path.display()))?;
+        loaded.push(case);
+    }
     Ok(loaded
         .iter()
-        .map(|(_, case)| {
+        .map(|case| {
             (
                 case["id"].as_str().unwrap_or_default().to_string(),
                 CaseContext {
