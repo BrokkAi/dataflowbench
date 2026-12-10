@@ -1,0 +1,1647 @@
+{
+  "adapter_version": "0.1.0",
+  "cold_or_warm": "cold",
+  "configuration_hash": "eff9c5d510d5ee7670b55350b72f5d15a87b536fe961870910a44eb75c8b5d59",
+  "ended_at_unix_seconds": 1796851853,
+  "fixture_revision": "sha256:9c88633fe74e4be46f9abd863088dec815b4f738dfbfa277c597f7f8f4101fb5",
+  "results": [
+    {
+      "case_id": "dfb-taint-php-alias-propagation-negative",
+      "diagnostics": [],
+      "duration_ms": 944,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-alias-propagation-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: alias-propagation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: alias-propagation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-alias-propagation-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 582,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-alias-propagation-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: alias-propagation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: alias-propagation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-anonymous-implementation-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[anonymous_implementation_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for anonymous_implementation_negative.php:anonymous_implementation_negative.php.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for anonymous_implementation_negative.php:anonymous_implementation_negative.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `handle` at anonymous_implementation_negative.php bytes 645..672 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition; definition lookup diagnostics: [\\\\\\\"unsupported_php_receiver\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for anonymous_implementation_negative.php:anonymous_implementation_negative.php.run.handle is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for anonymous_implementation_negative.php:anonymous_implementation_negative.php.run is unknown"
+      ],
+      "duration_ms": 570,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-anonymous-implementation-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: anonymous-implementation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: anonymous-implementation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-anonymous-implementation-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[anonymous_implementation_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for anonymous_implementation_positive.php:anonymous_implementation_positive.php.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for anonymous_implementation_positive.php:anonymous_implementation_positive.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `handle` at anonymous_implementation_positive.php bytes 645..672 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition; definition lookup diagnostics: [\\\\\\\"unsupported_php_receiver\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for anonymous_implementation_positive.php:anonymous_implementation_positive.php.run.handle is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for anonymous_implementation_positive.php:anonymous_implementation_positive.php.run is unknown"
+      ],
+      "duration_ms": 570,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-anonymous-implementation-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: anonymous-implementation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: anonymous-implementation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-argument-position-negative",
+      "diagnostics": [],
+      "duration_ms": 563,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-argument-position-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: argument-position-negative-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: argument-position-negative-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-argument-position-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 575,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-argument-position-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: argument-position-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: argument-position-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-array-element-negative",
+      "diagnostics": [],
+      "duration_ms": 568,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-array-element-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: array-element-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: array-element-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-array-element-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 576,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-array-element-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: array-element-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: array-element-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-branch-join-negative",
+      "diagnostics": [],
+      "duration_ms": 567,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-branch-join-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: branch-join-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: branch-join-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-branch-join-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 566,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-branch-join-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: branch-join-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: branch-join-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-call-context-negative",
+      "diagnostics": [],
+      "duration_ms": 569,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-call-context-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: call-context-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: call-context-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-call-context-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 570,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-call-context-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: call-context-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: call-context-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-callback-registration-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[callback_registration_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: access-path resolution for callback_registration_negative.php:callback_registration_negative.php.Registry.register is unsupported (index_memory)",
+        "taint discovery is incomplete: call binding for callback_registration_negative.php:callback_registration_negative.php.Registry.fire is unproven; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for callback_registration_negative.php:callback_registration_negative.php.Registry.register is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for callback_registration_negative.php:callback_registration_negative.php.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for callback_registration_negative.php:callback_registration_negative.php.Registry.fire is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at callback_registration_negative.php bytes 299..312 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for callback_registration_negative.php:callback_registration_negative.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `fire` at callback_registration_negative.php bytes 667..696 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: member, late-static, or runtime-class dispatch may select an override, constructor, or magic method; receiver/runtime class and complete target coverage require class-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: member, late-static, or runtime-class dispatch may select an override, constructor, or magic method; receiver/runtime class and complete target coverage require class-hierarchy refinement\\\")\"] entered_targets=[\"callback_registration_negative.php:11:5 Registry::fire\"] binding_coverage=Some([Answered { status: Unproven }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for callback_registration_negative.php:callback_registration_negative.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `register` at callback_registration_negative.php bytes 575..661 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: member, late-static, or runtime-class dispatch may select an override, constructor, or magic method; receiver/runtime class and complete target coverage require class-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: member, late-static, or runtime-class dispatch may select an override, constructor, or magic method; receiver/runtime class and complete target coverage require class-hierarchy refinement\\\")\"] entered_targets=[\"callback_registration_negative.php:6:5 Registry::register\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for callback_registration_negative.php:callback_registration_negative.php.run is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for callback_registration_negative.php:callback_registration_negative.php.Registry.fire is unknown",
+        "taint discovery is incomplete: procedure semantics for callback_registration_negative.php:callback_registration_negative.php.Registry.register is unsupported (index_memory)",
+        "taint discovery is incomplete: procedure semantics for callback_registration_negative.php:callback_registration_negative.php.run is unknown",
+        "taint discovery is incomplete: procedure value-flow snapshot for callback_registration_negative.php:callback_registration_negative.php.Registry.register is unsupported (index_memory)"
+      ],
+      "duration_ms": 586,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-callback-registration-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: callback-registration-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: callback-registration-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-callback-registration-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[callback_registration_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: access-path resolution for callback_registration_positive.php:callback_registration_positive.php.Registry.register is unsupported (index_memory)",
+        "taint discovery is incomplete: call binding for callback_registration_positive.php:callback_registration_positive.php.Registry.fire is unproven; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for callback_registration_positive.php:callback_registration_positive.php.Registry.register is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for callback_registration_positive.php:callback_registration_positive.php.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for callback_registration_positive.php:callback_registration_positive.php.Registry.fire is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at callback_registration_positive.php bytes 299..312 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for callback_registration_positive.php:callback_registration_positive.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `fire` at callback_registration_positive.php bytes 666..695 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: member, late-static, or runtime-class dispatch may select an override, constructor, or magic method; receiver/runtime class and complete target coverage require class-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: member, late-static, or runtime-class dispatch may select an override, constructor, or magic method; receiver/runtime class and complete target coverage require class-hierarchy refinement\\\")\"] entered_targets=[\"callback_registration_positive.php:11:5 Registry::fire\"] binding_coverage=Some([Answered { status: Unproven }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for callback_registration_positive.php:callback_registration_positive.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `register` at callback_registration_positive.php bytes 575..660 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: member, late-static, or runtime-class dispatch may select an override, constructor, or magic method; receiver/runtime class and complete target coverage require class-hierarchy refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: member, late-static, or runtime-class dispatch may select an override, constructor, or magic method; receiver/runtime class and complete target coverage require class-hierarchy refinement\\\")\"] entered_targets=[\"callback_registration_positive.php:6:5 Registry::register\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for callback_registration_positive.php:callback_registration_positive.php.run is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for callback_registration_positive.php:callback_registration_positive.php.Registry.fire is unknown",
+        "taint discovery is incomplete: procedure semantics for callback_registration_positive.php:callback_registration_positive.php.Registry.register is unsupported (index_memory)",
+        "taint discovery is incomplete: procedure semantics for callback_registration_positive.php:callback_registration_positive.php.run is unknown",
+        "taint discovery is incomplete: procedure value-flow snapshot for callback_registration_positive.php:callback_registration_positive.php.Registry.register is unsupported (index_memory)"
+      ],
+      "duration_ms": 576,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-callback-registration-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: callback-registration-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: callback-registration-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-computed-property-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[computed_property_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: procedure semantics for computed_property_negative.php:computed_property_negative.php.run is unsupported (assignments)"
+      ],
+      "duration_ms": 566,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-computed-property-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: computed-property-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: computed-property-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-computed-property-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[computed_property_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: procedure semantics for computed_property_positive.php:computed_property_positive.php.run is unsupported (assignments)"
+      ],
+      "duration_ms": 564,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-computed-property-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: computed-property-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: computed-property-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-context-pair-depth2-negative",
+      "diagnostics": [],
+      "duration_ms": 569,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-context-pair-depth2-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: context-pair-depth2-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: context-pair-depth2-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-context-pair-depth2-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 592,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-context-pair-depth2-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: context-pair-depth2-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: context-pair-depth2-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-deep-relay-chain-negative",
+      "diagnostics": [],
+      "duration_ms": 567,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-deep-relay-chain-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: deep-relay-chain-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: deep-relay-chain-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-deep-relay-chain-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 582,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-deep-relay-chain-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: deep-relay-chain-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: deep-relay-chain-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-direct-negative",
+      "diagnostics": [],
+      "duration_ms": 570,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-direct-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: direct-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: direct-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-direct-positive",
+      "diagnostics": [
+        "Controlled input reaches the direct benchmark sink"
+      ],
+      "duration_ms": 577,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-direct-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: direct-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: direct-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-dispatch-table-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[dispatch_table_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: access-path resolution for dispatch_table_negative.php:dispatch_table_negative.php.run is unsupported (index_memory)",
+        "taint discovery is incomplete: call binding for dispatch_table_negative.php:dispatch_table_negative.php.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for dispatch_table_negative.php:dispatch_table_negative.php.run is unsupported (index_memory); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at dispatch_table_negative.php bytes 465..491 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for dispatch_table_negative.php:dispatch_table_negative.php.run is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for dispatch_table_negative.php:dispatch_table_negative.php.run is unsupported (index_memory)",
+        "taint discovery is incomplete: procedure value-flow snapshot for dispatch_table_negative.php:dispatch_table_negative.php.run is unsupported (index_memory)"
+      ],
+      "duration_ms": 579,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-dispatch-table-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: dispatch-table-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: dispatch-table-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-dispatch-table-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[dispatch_table_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: access-path resolution for dispatch_table_positive.php:dispatch_table_positive.php.run is unsupported (index_memory)",
+        "taint discovery is incomplete: call binding for dispatch_table_positive.php:dispatch_table_positive.php.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for dispatch_table_positive.php:dispatch_table_positive.php.run is unsupported (index_memory); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at dispatch_table_positive.php bytes 465..491 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for dispatch_table_positive.php:dispatch_table_positive.php.run is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for dispatch_table_positive.php:dispatch_table_positive.php.run is unsupported (index_memory)",
+        "taint discovery is incomplete: procedure value-flow snapshot for dispatch_table_positive.php:dispatch_table_positive.php.run is unsupported (index_memory)"
+      ],
+      "duration_ms": 572,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-dispatch-table-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: dispatch-table-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: dispatch-table-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-element-object-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[element_object_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: access-path resolution for element_object_negative.php:element_object_negative.php.run is unknown",
+        "taint discovery is incomplete: procedure semantics for element_object_negative.php:element_object_negative.php.run is unknown"
+      ],
+      "duration_ms": 574,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-element-object-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: element-object-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: element-object-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-element-object-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[element_object_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: access-path resolution for element_object_positive.php:element_object_positive.php.run is unknown",
+        "taint discovery is incomplete: procedure semantics for element_object_positive.php:element_object_positive.php.run is unknown"
+      ],
+      "duration_ms": 577,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-element-object-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: element-object-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: element-object-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-exception-catch-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[exception_catch_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for exception_catch_negative.php:exception_catch_negative.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `FlowException` at exception_catch_negative.php bytes 306..331 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"unmaterialized exception_catch_negative.php:2:1 FlowException proof=Proven completeness=Partial(\\\"equivalent callable declarations have no published workspace body\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for exception_catch_negative.php:exception_catch_negative.php.run is unknown"
+      ],
+      "duration_ms": 595,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-exception-catch-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: exception-catch-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: exception-catch-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-exception-catch-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[exception_catch_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for exception_catch_positive.php:exception_catch_positive.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `FlowException` at exception_catch_positive.php bytes 306..331 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"unmaterialized exception_catch_positive.php:2:1 FlowException proof=Proven completeness=Partial(\\\"equivalent callable declarations have no published workspace body\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for exception_catch_positive.php:exception_catch_positive.php.run is unknown"
+      ],
+      "duration_ms": 573,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-exception-catch-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: exception-catch-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: exception-catch-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-expression-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[expression_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: procedure semantics for expression_negative.php:expression_negative.php.run is unknown"
+      ],
+      "duration_ms": 582,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-expression-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: expression-negative-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: expression-negative-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-expression-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[expression_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: procedure semantics for expression_positive.php:expression_positive.php.run is unknown"
+      ],
+      "duration_ms": 576,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-expression-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: expression-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: expression-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-function-field-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[function_field_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for function_field_negative.php:function_field_negative.php.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for function_field_negative.php:function_field_negative.php.dispatch is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `fn` at function_field_negative.php bytes 287..308 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"unmaterialized function_field_negative.php:4:5 fn proof=Proven completeness=Partial(\\\"equivalent callable declarations have no published workspace body\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for function_field_negative.php:function_field_negative.php.run.$holder->fn is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for function_field_negative.php:function_field_negative.php.run.$other->fn is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for function_field_negative.php:function_field_negative.php.run is unknown"
+      ],
+      "duration_ms": 581,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-function-field-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: function-field-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: function-field-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-function-field-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[function_field_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for function_field_positive.php:function_field_positive.php.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for function_field_positive.php:function_field_positive.php.dispatch is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `fn` at function_field_positive.php bytes 287..308 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"unmaterialized function_field_positive.php:4:5 fn proof=Proven completeness=Partial(\\\"equivalent callable declarations have no published workspace body\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for function_field_positive.php:function_field_positive.php.run.$holder->fn is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for function_field_positive.php:function_field_positive.php.run.$other->fn is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for function_field_positive.php:function_field_positive.php.run is unknown"
+      ],
+      "duration_ms": 578,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-function-field-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: function-field-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: function-field-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-infeasible-branch-negative",
+      "diagnostics": [],
+      "duration_ms": 573,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-infeasible-branch-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: infeasible-branch-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: infeasible-branch-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-infeasible-branch-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 578,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-infeasible-branch-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: infeasible-branch-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: infeasible-branch-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-interprocedural-exception-persistence-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[interprocedural_exception_persistence_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: call binding for interprocedural_exception_persistence_negative.php:interprocedural_exception_persistence_negative.php.recover is unsupported (exceptional_control_flow); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for interprocedural_exception_persistence_negative.php:interprocedural_exception_persistence_negative.php.store_and_throw is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for interprocedural_exception_persistence_negative.php:interprocedural_exception_persistence_negative.php.recover is unsupported (exceptional_control_flow); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `store_and_throw` at interprocedural_exception_persistence_negative.php bytes 754..783 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"interprocedural_exception_persistence_negative.php:22:1 store_and_throw\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for interprocedural_exception_persistence_negative.php:interprocedural_exception_persistence_negative.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `recover` at interprocedural_exception_persistence_negative.php bytes 975..1017 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"interprocedural_exception_persistence_negative.php:29:1 recover\"] binding_coverage=Some([Answered { status: Unsupported { capability: ExceptionalControlFlow } }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for interprocedural_exception_persistence_negative.php:interprocedural_exception_persistence_negative.php.store_and_throw is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `FlowException` at interprocedural_exception_persistence_negative.php bytes 594..631 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"unmaterialized interprocedural_exception_persistence_negative.php:8:1 FlowException proof=Proven completeness=Partial(\\\"equivalent callable declarations have no published workspace body\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for interprocedural_exception_persistence_negative.php:interprocedural_exception_persistence_negative.php.recover is unsupported (exceptional_control_flow)",
+        "taint discovery is incomplete: procedure semantics for interprocedural_exception_persistence_negative.php:interprocedural_exception_persistence_negative.php.store_and_throw is unknown"
+      ],
+      "duration_ms": 582,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-interprocedural-exception-persistence-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: exception-persistence-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: exception-persistence-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-interprocedural-exception-persistence-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[interprocedural_exception_persistence_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: call binding for interprocedural_exception_persistence_positive.php:interprocedural_exception_persistence_positive.php.recover is unsupported (exceptional_control_flow); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for interprocedural_exception_persistence_positive.php:interprocedural_exception_persistence_positive.php.store_and_throw is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for interprocedural_exception_persistence_positive.php:interprocedural_exception_persistence_positive.php.recover is unsupported (exceptional_control_flow); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `store_and_throw` at interprocedural_exception_persistence_positive.php bytes 684..713 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"interprocedural_exception_persistence_positive.php:22:1 store_and_throw\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for interprocedural_exception_persistence_positive.php:interprocedural_exception_persistence_positive.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `recover` at interprocedural_exception_persistence_positive.php bytes 905..947 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"interprocedural_exception_persistence_positive.php:28:1 recover\"] binding_coverage=Some([Answered { status: Unsupported { capability: ExceptionalControlFlow } }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for interprocedural_exception_persistence_positive.php:interprocedural_exception_persistence_positive.php.store_and_throw is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `FlowException` at interprocedural_exception_persistence_positive.php bytes 524..561 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"unmaterialized interprocedural_exception_persistence_positive.php:8:1 FlowException proof=Proven completeness=Partial(\\\"equivalent callable declarations have no published workspace body\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for interprocedural_exception_persistence_positive.php:interprocedural_exception_persistence_positive.php.recover is unsupported (exceptional_control_flow)",
+        "taint discovery is incomplete: procedure semantics for interprocedural_exception_persistence_positive.php:interprocedural_exception_persistence_positive.php.store_and_throw is unknown"
+      ],
+      "duration_ms": 577,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-interprocedural-exception-persistence-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: exception-persistence-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: exception-persistence-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-local-chain-negative",
+      "diagnostics": [],
+      "duration_ms": 606,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-local-chain-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: local-chain-negative-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: local-chain-negative-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-local-chain-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 610,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-local-chain-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: local-chain-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: local-chain-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-local-overwrite-negative",
+      "diagnostics": [],
+      "duration_ms": 576,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-local-overwrite-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: local-overwrite-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: local-overwrite-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-local-overwrite-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 583,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-local-overwrite-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: local-overwrite-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: local-overwrite-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-loop-carried-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[loop_carried_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: procedure semantics for loop_carried_negative.php:loop_carried_negative.php.run is unknown"
+      ],
+      "duration_ms": 581,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-loop-carried-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: loop-carried-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: loop-carried-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-loop-carried-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[loop_carried_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: procedure semantics for loop_carried_positive.php:loop_carried_positive.php.run is unknown"
+      ],
+      "duration_ms": 583,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-loop-carried-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: loop-carried-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: loop-carried-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-map-iteration-negative",
+      "diagnostics": [],
+      "duration_ms": 581,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-map-iteration-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: map-iteration-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: map-iteration-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-map-iteration-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 586,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-map-iteration-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: map-iteration-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: map-iteration-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-mutual-recursive-transform-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[mutual_recursive_transform_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for mutual_recursive_transform_negative.php:mutual_recursive_transform_negative.php.walkA is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for mutual_recursive_transform_negative.php:mutual_recursive_transform_negative.php.walkB is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for mutual_recursive_transform_negative.php:mutual_recursive_transform_negative.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walkA` at mutual_recursive_transform_negative.php bytes 1073..1095 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"mutual_recursive_transform_negative.php:8:1 walkA\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for mutual_recursive_transform_negative.php:mutual_recursive_transform_negative.php.walkA is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walkB` at mutual_recursive_transform_negative.php bytes 448..472 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"mutual_recursive_transform_negative.php:19:1 walkB\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for mutual_recursive_transform_negative.php:mutual_recursive_transform_negative.php.walkB is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walkA` at mutual_recursive_transform_negative.php bytes 874..898 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"mutual_recursive_transform_negative.php:8:1 walkA\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for mutual_recursive_transform_negative.php:mutual_recursive_transform_negative.php.walkA is unknown",
+        "taint discovery is incomplete: procedure semantics for mutual_recursive_transform_negative.php:mutual_recursive_transform_negative.php.walkB is unknown"
+      ],
+      "duration_ms": 582,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-mutual-recursive-transform-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: mutual-recursive-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: mutual-recursive-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-mutual-recursive-transform-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[mutual_recursive_transform_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: call binding for mutual_recursive_transform_positive.php:mutual_recursive_transform_positive.php.walkA is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for mutual_recursive_transform_positive.php:mutual_recursive_transform_positive.php.walkB is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for mutual_recursive_transform_positive.php:mutual_recursive_transform_positive.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walkA` at mutual_recursive_transform_positive.php bytes 877..899 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"mutual_recursive_transform_positive.php:8:1 walkA\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for mutual_recursive_transform_positive.php:mutual_recursive_transform_positive.php.walkA is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walkB` at mutual_recursive_transform_positive.php bytes 325..349 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"mutual_recursive_transform_positive.php:18:1 walkB\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for mutual_recursive_transform_positive.php:mutual_recursive_transform_positive.php.walkB is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walkA` at mutual_recursive_transform_positive.php bytes 678..702 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"mutual_recursive_transform_positive.php:8:1 walkA\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for mutual_recursive_transform_positive.php:mutual_recursive_transform_positive.php.walkA is unknown",
+        "taint discovery is incomplete: procedure semantics for mutual_recursive_transform_positive.php:mutual_recursive_transform_positive.php.walkB is unknown"
+      ],
+      "duration_ms": 590,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-mutual-recursive-transform-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: mutual-recursive-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: mutual-recursive-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-nested-access-path-negative",
+      "diagnostics": [],
+      "duration_ms": 609,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-nested-access-path-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: nested-access-path-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: nested-access-path-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-nested-access-path-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 584,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-nested-access-path-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: nested-access-path-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: nested-access-path-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-object-separation-negative",
+      "diagnostics": [],
+      "duration_ms": 578,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-object-separation-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: object-separation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: object-separation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-object-separation-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 591,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-object-separation-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: object-separation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: object-separation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-recursive-callback-transform-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[recursive_callback_transform_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for recursive_callback_transform_negative.php:recursive_callback_transform_negative.php.walk is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for recursive_callback_transform_negative.php:recursive_callback_transform_negative.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walk` at recursive_callback_transform_negative.php bytes 884..913 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_callback_transform_negative.php:8:1 walk\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for recursive_callback_transform_negative.php:recursive_callback_transform_negative.php.walk is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at recursive_callback_transform_negative.php bytes 437..462 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for recursive_callback_transform_negative.php:recursive_callback_transform_negative.php.walk is unknown"
+      ],
+      "duration_ms": 587,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-recursive-callback-transform-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-callback-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-callback-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-recursive-callback-transform-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[recursive_callback_transform_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: call binding for recursive_callback_transform_positive.php:recursive_callback_transform_positive.php.walk is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for recursive_callback_transform_positive.php:recursive_callback_transform_positive.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walk` at recursive_callback_transform_positive.php bytes 811..840 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_callback_transform_positive.php:8:1 walk\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for recursive_callback_transform_positive.php:recursive_callback_transform_positive.php.walk is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at recursive_callback_transform_positive.php bytes 364..389 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for recursive_callback_transform_positive.php:recursive_callback_transform_positive.php.walk is unknown"
+      ],
+      "duration_ms": 582,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-recursive-callback-transform-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-callback-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-callback-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-recursive-carry-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[recursive_carry_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for recursive_carry_negative.php:recursive_carry_negative.php.carry is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for recursive_carry_negative.php:recursive_carry_negative.php.carry is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `carry` at recursive_carry_negative.php bytes 331..356 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_carry_negative.php:8:1 carry\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for recursive_carry_negative.php:recursive_carry_negative.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `carry` at recursive_carry_negative.php bytes 397..419 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_carry_negative.php:8:1 carry\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for recursive_carry_negative.php:recursive_carry_negative.php.carry is unknown"
+      ],
+      "duration_ms": 579,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-recursive-carry-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-carry-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-carry-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-recursive-carry-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[recursive_carry_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: call binding for recursive_carry_positive.php:recursive_carry_positive.php.carry is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for recursive_carry_positive.php:recursive_carry_positive.php.carry is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `carry` at recursive_carry_positive.php bytes 330..355 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_carry_positive.php:8:1 carry\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for recursive_carry_positive.php:recursive_carry_positive.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `carry` at recursive_carry_positive.php bytes 396..418 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_carry_positive.php:8:1 carry\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for recursive_carry_positive.php:recursive_carry_positive.php.carry is unknown"
+      ],
+      "duration_ms": 588,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-recursive-carry-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-carry-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-carry-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-recursive-exception-persistence-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[recursive_exception_persistence_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: call binding for recursive_exception_persistence_negative.php:recursive_exception_persistence_negative.php.walk is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for recursive_exception_persistence_negative.php:recursive_exception_persistence_negative.php.run is unsupported (exceptional_control_flow); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walk` at recursive_exception_persistence_negative.php bytes 915..942 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_exception_persistence_negative.php:22:1 walk\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for recursive_exception_persistence_negative.php:recursive_exception_persistence_negative.php.walk is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `RecursiveSignal` at recursive_exception_persistence_negative.php bytes 652..689 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"unmaterialized recursive_exception_persistence_negative.php:2:1 RecursiveSignal proof=Proven completeness=Partial(\\\"equivalent callable declarations have no published workspace body\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for recursive_exception_persistence_negative.php:recursive_exception_persistence_negative.php.walk is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walk` at recursive_exception_persistence_negative.php bytes 755..785 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_exception_persistence_negative.php:22:1 walk\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for recursive_exception_persistence_negative.php:recursive_exception_persistence_negative.php.run is unsupported (exceptional_control_flow)",
+        "taint discovery is incomplete: procedure semantics for recursive_exception_persistence_negative.php:recursive_exception_persistence_negative.php.walk is unknown"
+      ],
+      "duration_ms": 585,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-recursive-exception-persistence-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-exception-persistence-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-exception-persistence-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-recursive-exception-persistence-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[recursive_exception_persistence_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: call binding for recursive_exception_persistence_positive.php:recursive_exception_persistence_positive.php.walk is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for recursive_exception_persistence_positive.php:recursive_exception_persistence_positive.php.run is unsupported (exceptional_control_flow); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walk` at recursive_exception_persistence_positive.php bytes 834..861 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_exception_persistence_positive.php:22:1 walk\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for recursive_exception_persistence_positive.php:recursive_exception_persistence_positive.php.walk is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `RecursiveSignal` at recursive_exception_persistence_positive.php bytes 571..608 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"unmaterialized recursive_exception_persistence_positive.php:2:1 RecursiveSignal proof=Proven completeness=Partial(\\\"equivalent callable declarations have no published workspace body\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for recursive_exception_persistence_positive.php:recursive_exception_persistence_positive.php.walk is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walk` at recursive_exception_persistence_positive.php bytes 674..704 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_exception_persistence_positive.php:22:1 walk\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for recursive_exception_persistence_positive.php:recursive_exception_persistence_positive.php.run is unsupported (exceptional_control_flow)",
+        "taint discovery is incomplete: procedure semantics for recursive_exception_persistence_positive.php:recursive_exception_persistence_positive.php.walk is unknown"
+      ],
+      "duration_ms": 593,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-recursive-exception-persistence-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-exception-persistence-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-exception-persistence-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-recursive-heap-unwind-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[recursive_heap_unwind_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for recursive_heap_unwind_negative.php:recursive_heap_unwind_negative.php.walk is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for recursive_heap_unwind_negative.php:recursive_heap_unwind_negative.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walk` at recursive_heap_unwind_negative.php bytes 782..809 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_heap_unwind_negative.php:18:1 walk\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for recursive_heap_unwind_negative.php:recursive_heap_unwind_negative.php.walk is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walk` at recursive_heap_unwind_negative.php bytes 565..595 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_heap_unwind_negative.php:18:1 walk\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for recursive_heap_unwind_negative.php:recursive_heap_unwind_negative.php.walk is unknown"
+      ],
+      "duration_ms": 580,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-recursive-heap-unwind-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-heap-unwind-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-heap-unwind-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-recursive-heap-unwind-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[recursive_heap_unwind_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: call binding for recursive_heap_unwind_positive.php:recursive_heap_unwind_positive.php.walk is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for recursive_heap_unwind_positive.php:recursive_heap_unwind_positive.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walk` at recursive_heap_unwind_positive.php bytes 711..738 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_heap_unwind_positive.php:18:1 walk\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for recursive_heap_unwind_positive.php:recursive_heap_unwind_positive.php.walk is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walk` at recursive_heap_unwind_positive.php bytes 494..524 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_heap_unwind_positive.php:18:1 walk\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for recursive_heap_unwind_positive.php:recursive_heap_unwind_positive.php.walk is unknown"
+      ],
+      "duration_ms": 598,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-recursive-heap-unwind-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-heap-unwind-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-heap-unwind-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-recursive-payload-transform-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[recursive_payload_transform_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for recursive_payload_transform_negative.php:recursive_payload_transform_negative.php.walk is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for recursive_payload_transform_negative.php:recursive_payload_transform_negative.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walk` at recursive_payload_transform_negative.php bytes 643..664 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_payload_transform_negative.php:8:1 walk\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for recursive_payload_transform_negative.php:recursive_payload_transform_negative.php.walk is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walk` at recursive_payload_transform_negative.php bytes 447..470 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_payload_transform_negative.php:8:1 walk\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for recursive_payload_transform_negative.php:recursive_payload_transform_negative.php.walk is unknown"
+      ],
+      "duration_ms": 588,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-recursive-payload-transform-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-payload-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-payload-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-recursive-payload-transform-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[recursive_payload_transform_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: call binding for recursive_payload_transform_positive.php:recursive_payload_transform_positive.php.walk is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for recursive_payload_transform_positive.php:recursive_payload_transform_positive.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walk` at recursive_payload_transform_positive.php bytes 571..592 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_payload_transform_positive.php:8:1 walk\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for recursive_payload_transform_positive.php:recursive_payload_transform_positive.php.walk is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `walk` at recursive_payload_transform_positive.php bytes 375..398 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_payload_transform_positive.php:8:1 walk\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for recursive_payload_transform_positive.php:recursive_payload_transform_positive.php.walk is unknown"
+      ],
+      "duration_ms": 596,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-recursive-payload-transform-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-payload-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-payload-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-reflective-invocation-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[reflective_invocation_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for reflective_invocation_negative.php:reflective_invocation_negative.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at reflective_invocation_negative.php bytes 452..480 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for reflective_invocation_negative.php:reflective_invocation_negative.php.Target.drop is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for reflective_invocation_negative.php:reflective_invocation_negative.php.Target.leak is incomplete coverage"
+      ],
+      "duration_ms": 590,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-reflective-invocation-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: reflective-invocation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: reflective-invocation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-reflective-invocation-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[reflective_invocation_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for reflective_invocation_positive.php:reflective_invocation_positive.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at reflective_invocation_positive.php bytes 452..480 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for reflective_invocation_positive.php:reflective_invocation_positive.php.Target.drop is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for reflective_invocation_positive.php:reflective_invocation_positive.php.Target.leak is incomplete coverage"
+      ],
+      "duration_ms": 585,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-reflective-invocation-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: reflective-invocation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: reflective-invocation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-return-relay-one-hop-negative",
+      "diagnostics": [],
+      "duration_ms": 580,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-return-relay-one-hop-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: return-one-hop-negative-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: return-one-hop-negative-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-return-relay-one-hop-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 590,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-return-relay-one-hop-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: return-one-hop-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: return-one-hop-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-return-relay-two-hop-negative",
+      "diagnostics": [],
+      "duration_ms": 585,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-return-relay-two-hop-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: return-two-hop-negative-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: return-two-hop-negative-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-return-relay-two-hop-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 590,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-return-relay-two-hop-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: return-two-hop-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: return-two-hop-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-same-object-field-negative",
+      "diagnostics": [],
+      "duration_ms": 582,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-same-object-field-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: same-object-field-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: same-object-field-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-same-object-field-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 593,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-same-object-field-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: same-object-field-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: same-object-field-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-closure-capture-entry-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[closure_capture_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for closure_capture_negative.php:closure_capture_negative.php.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for closure_capture_negative.php:closure_capture_negative.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at closure_capture_negative.php bytes 449..460 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for closure_capture_negative.php:closure_capture_negative.php.makeReporter is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for closure_capture_negative.php:closure_capture_negative.php.makeReporter is unknown"
+      ],
+      "duration_ms": 585,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-closure-capture-entry-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: closure-capture-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: closure-capture-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-closure-capture-entry-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[closure_capture_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for closure_capture_positive.php:closure_capture_positive.php.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for closure_capture_positive.php:closure_capture_positive.php.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at closure_capture_positive.php bytes 425..436 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for closure_capture_positive.php:closure_capture_positive.php.makeReporter is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for closure_capture_positive.php:closure_capture_positive.php.makeReporter is unknown"
+      ],
+      "duration_ms": 586,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-closure-capture-entry-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: closure-capture-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: closure-capture-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-constant-string-selector-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: {\"type\":\"run\"}",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint policy `dataflowbench.taint.core-php-kernel` bound no sink endpoint: its sink selectors matched no location in the scanned workspace, so this run reports zero findings vacuously rather than proving that no flow exists",
+        "taint policy `dataflowbench.taint.core-php-kernel` bound no source endpoint: its source selectors matched no location in the scanned workspace, so this run reports zero findings vacuously rather than proving that no flow exists",
+        "taint semantic binding refused one site: the selector row at constant_string_selector_negative.php:273..285 does not identify a semantic call site",
+        "taint semantic binding refused one site: the selector row at constant_string_selector_negative.php:377..393 does not identify a semantic call site"
+      ],
+      "duration_ms": 595,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-constant-string-selector-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: constant-selector-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: constant-selector-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-constant-string-selector-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: {\"type\":\"run\"}",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint policy `dataflowbench.taint.core-php-kernel` bound no sink endpoint: its sink selectors matched no location in the scanned workspace, so this run reports zero findings vacuously rather than proving that no flow exists",
+        "taint policy `dataflowbench.taint.core-php-kernel` bound no source endpoint: its source selectors matched no location in the scanned workspace, so this run reports zero findings vacuously rather than proving that no flow exists",
+        "taint semantic binding refused one site: the selector row at constant_string_selector_positive.php:285..297 does not identify a semantic call site",
+        "taint semantic binding refused one site: the selector row at constant_string_selector_positive.php:468..484 does not identify a semantic call site"
+      ],
+      "duration_ms": 582,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-constant-string-selector-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: constant-selector-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: constant-selector-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-folded-local-constant-conditional-expression-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[folded_local_constant_conditional_expression_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: procedure semantics for folded_local_constant_conditional_expression_negative.php:folded_local_constant_conditional_expression_negative.php.run_case is unknown"
+      ],
+      "duration_ms": 583,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-folded-local-constant-conditional-expression-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: folded-local-constant-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: folded-local-constant-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-folded-local-constant-conditional-expression-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[folded_local_constant_conditional_expression_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: procedure semantics for folded_local_constant_conditional_expression_positive.php:folded_local_constant_conditional_expression_positive.php.run_case is unknown"
+      ],
+      "duration_ms": 592,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-folded-local-constant-conditional-expression-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: folded-local-constant-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: folded-local-constant-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-folded-local-constant-if-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[folded_local_constant_if_negative.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: procedure semantics for folded_local_constant_if_negative.php:folded_local_constant_if_negative.php.run_case is unknown"
+      ],
+      "duration_ms": 589,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-folded-local-constant-if-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: folded-local-constant-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: folded-local-constant-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-folded-local-constant-if-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[folded_local_constant_if_positive.php], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: procedure semantics for folded_local_constant_if_positive.php:folded_local_constant_if_positive.php.run_case is unknown"
+      ],
+      "duration_ms": 593,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-folded-local-constant-if-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: folded-local-constant-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: folded-local-constant-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-list-removal-index-shift-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: {\"type\":\"run\"}",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint policy `dataflowbench.taint.core-php-kernel` bound no sink endpoint: its sink selectors matched no location in the scanned workspace, so this run reports zero findings vacuously rather than proving that no flow exists",
+        "taint policy `dataflowbench.taint.core-php-kernel` bound no source endpoint: its source selectors matched no location in the scanned workspace, so this run reports zero findings vacuously rather than proving that no flow exists",
+        "taint semantic binding refused one site: the selector row at list_removal_index_shift.php:284..296 does not identify a semantic call site",
+        "taint semantic binding refused one site: the selector row at list_removal_index_shift.php:399..419 does not identify a semantic call site"
+      ],
+      "duration_ms": 579,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-list-removal-index-shift-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: list-removal-index-shift-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: list-removal-index-shift-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-list-removal-index-shift-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: {\"type\":\"run\"}",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint policy `dataflowbench.taint.core-php-kernel` bound no sink endpoint: its sink selectors matched no location in the scanned workspace, so this run reports zero findings vacuously rather than proving that no flow exists",
+        "taint policy `dataflowbench.taint.core-php-kernel` bound no source endpoint: its source selectors matched no location in the scanned workspace, so this run reports zero findings vacuously rather than proving that no flow exists",
+        "taint semantic binding refused one site: the selector row at list_removal_index_shift.php:284..296 does not identify a semantic call site",
+        "taint semantic binding refused one site: the selector row at list_removal_index_shift.php:399..419 does not identify a semantic call site"
+      ],
+      "duration_ms": 581,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-list-removal-index-shift-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: list-removal-index-shift-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: list-removal-index-shift-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-same-map-computed-key-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[SameMapComputedKeyNegative.php], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: access-path resolution for SameMapComputedKeyNegative.php:SameMapComputedKeyNegative.php.run is unsupported (index_memory)",
+        "taint discovery is incomplete: procedure semantics for SameMapComputedKeyNegative.php:SameMapComputedKeyNegative.php.run is unsupported (index_memory)",
+        "taint discovery is incomplete: procedure value-flow snapshot for SameMapComputedKeyNegative.php:SameMapComputedKeyNegative.php.run is unsupported (index_memory)"
+      ],
+      "duration_ms": 595,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-same-map-computed-key-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-same-map-computed-key-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[SameMapComputedKeyPositive.php], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: access-path resolution for SameMapComputedKeyPositive.php:SameMapComputedKeyPositive.php.run is unsupported (index_memory)",
+        "taint discovery is incomplete: procedure value-flow snapshot for SameMapComputedKeyPositive.php:SameMapComputedKeyPositive.php.run is unsupported (index_memory)"
+      ],
+      "duration_ms": 590,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-same-map-computed-key-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-same-map-constant-keys-negative",
+      "diagnostics": [],
+      "duration_ms": 587,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-same-map-constant-keys-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-same-map-constant-keys-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 592,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-same-map-constant-keys-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-same-map-escaping-callee-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[SameMapEscapingCalleeNegative.php], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: procedure semantics for SameMapEscapingCalleeNegative.php:SameMapEscapingCalleeNegative.php.write_source is unsupported (parameter_flow)"
+      ],
+      "duration_ms": 587,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-same-map-escaping-callee-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-php-same-map-escaping-callee-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[SameMapEscapingCalleePositive.php], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: procedure semantics for SameMapEscapingCalleePositive.php:SameMapEscapingCalleePositive.php.write_source is unsupported (parameter_flow)"
+      ],
+      "duration_ms": 587,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-php-kernel/dfb-taint-php-same-map-escaping-callee-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    }
+  ],
+  "schema_version": 1,
+  "started_at_unix_seconds": 1796851803,
+  "tool": "bifrost",
+  "tool_build_identity": "5fddba999212cb83f5e44a7df5675bb13de4e83b",
+  "tool_version": "bifrost 0.15.5"
+}

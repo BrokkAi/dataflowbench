@@ -1,0 +1,1629 @@
+{
+  "adapter_version": "0.1.0",
+  "cold_or_warm": "cold",
+  "configuration_hash": "8ffa260f17d570afc01df63034130d26f19afe260949b2fadee3f27af6f26a98",
+  "ended_at_unix_seconds": 1796852145,
+  "fixture_revision": "sha256:9c88633fe74e4be46f9abd863088dec815b4f738dfbfa277c597f7f8f4101fb5",
+  "results": [
+    {
+      "case_id": "dfb-taint-python-alias-propagation-negative",
+      "diagnostics": [],
+      "duration_ms": 1041,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-alias-propagation-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: alias-propagation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: alias-propagation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-alias-propagation-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 615,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-alias-propagation-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: alias-propagation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: alias-propagation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-anonymous-implementation-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[anonymous_implementation.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for anonymous_implementation.py:anonymous_implementation.py.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for anonymous_implementation.py:anonymous_implementation.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `drop` at anonymous_implementation.py bytes 307..325 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for anonymous_implementation.py:anonymous_implementation.py.run.drop is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for anonymous_implementation.py:anonymous_implementation.py.run.leak is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for anonymous_implementation.py:anonymous_implementation.py.run is unknown"
+      ],
+      "duration_ms": 612,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-anonymous-implementation-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: anonymous-implementation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: anonymous-implementation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-anonymous-implementation-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[anonymous_implementation.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for anonymous_implementation.py:anonymous_implementation.py.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for anonymous_implementation.py:anonymous_implementation.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `leak` at anonymous_implementation.py bytes 307..325 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for anonymous_implementation.py:anonymous_implementation.py.run.drop is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for anonymous_implementation.py:anonymous_implementation.py.run.leak is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for anonymous_implementation.py:anonymous_implementation.py.run is unknown"
+      ],
+      "duration_ms": 608,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-anonymous-implementation-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: anonymous-implementation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: anonymous-implementation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-argument-position-negative",
+      "diagnostics": [],
+      "duration_ms": 594,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-argument-position-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: argument-position-negative-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: argument-position-negative-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-argument-position-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 614,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-argument-position-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: argument-position-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: argument-position-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-arithmetic-expression-negative",
+      "diagnostics": [],
+      "duration_ms": 592,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-arithmetic-expression-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: expression-negative-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: expression-negative-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-arithmetic-expression-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 619,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-arithmetic-expression-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: expression-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: expression-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-array-element-negative",
+      "diagnostics": [],
+      "duration_ms": 588,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-array-element-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: array-element-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: array-element-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-array-element-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 609,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-array-element-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: array-element-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: array-element-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-branch-join-negative",
+      "diagnostics": [],
+      "duration_ms": 615,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-branch-join-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: branch-join-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: branch-join-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-branch-join-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 599,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-branch-join-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: branch-join-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: branch-join-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-call-context-negative",
+      "diagnostics": [],
+      "duration_ms": 603,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-call-context-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: call-context-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: call-context-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-call-context-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 618,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-call-context-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: call-context-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: call-context-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-callback-registration-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[callback_registration.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for callback_registration.py:callback_registration.py.Registry.__init__ is unproven; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for callback_registration.py:callback_registration.py.Registry.fire is unproven; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for callback_registration.py:callback_registration.py.Registry.register is unproven; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for callback_registration.py:callback_registration.py.Registry.fire is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `hook` at callback_registration.py bytes 398..409 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for callback_registration.py:callback_registration.py.Registry.register is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `append` at callback_registration.py bytes 259..282 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external self.hooks::append proof=Unproven(\\\"exact dispatch status is incomplete\\\") completeness=Partial(\\\"the retained canonical callee does not prove one resolved dispatch target\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: attribute dispatch may use descriptors, dynamic attribute lookup, or runtime mutation; complete target coverage requires value and type refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: attribute dispatch may use descriptors, dynamic attribute lookup, or runtime mutation; complete target coverage requires value and type refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for callback_registration.py:callback_registration.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `fire` at callback_registration.py bytes 522..549 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: attribute dispatch may use descriptors, dynamic attribute lookup, or runtime mutation; complete target coverage requires value and type refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: attribute dispatch may use descriptors, dynamic attribute lookup, or runtime mutation; complete target coverage requires value and type refinement\\\")\"] entered_targets=[\"callback_registration.py:16:5 Registry::fire\"] binding_coverage=Some([Answered { status: Unproven }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for callback_registration.py:callback_registration.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `register` at callback_registration.py bytes 494..517 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: attribute dispatch may use descriptors, dynamic attribute lookup, or runtime mutation; complete target coverage requires value and type refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: attribute dispatch may use descriptors, dynamic attribute lookup, or runtime mutation; complete target coverage requires value and type refinement\\\")\"] entered_targets=[\"callback_registration.py:13:5 Registry::register\"] binding_coverage=Some([Answered { status: Unproven }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for callback_registration.py:callback_registration.py.drop is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for callback_registration.py:callback_registration.py.Registry.__init__ is unknown",
+        "taint discovery is incomplete: procedure semantics for callback_registration.py:callback_registration.py.Registry.register is unknown"
+      ],
+      "duration_ms": 642,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-callback-registration-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: callback-registration-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: callback-registration-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-callback-registration-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[callback_registration.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for callback_registration.py:callback_registration.py.Registry.__init__ is unproven; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for callback_registration.py:callback_registration.py.Registry.fire is unproven; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for callback_registration.py:callback_registration.py.Registry.register is unproven; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for callback_registration.py:callback_registration.py.Registry.fire is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `hook` at callback_registration.py bytes 398..409 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for callback_registration.py:callback_registration.py.Registry.register is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `append` at callback_registration.py bytes 259..282 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"external self.hooks::append proof=Unproven(\\\"exact dispatch status is incomplete\\\") completeness=Partial(\\\"the retained canonical callee does not prove one resolved dispatch target\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: attribute dispatch may use descriptors, dynamic attribute lookup, or runtime mutation; complete target coverage requires value and type refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: attribute dispatch may use descriptors, dynamic attribute lookup, or runtime mutation; complete target coverage requires value and type refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for callback_registration.py:callback_registration.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `fire` at callback_registration.py bytes 520..547 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: attribute dispatch may use descriptors, dynamic attribute lookup, or runtime mutation; complete target coverage requires value and type refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: attribute dispatch may use descriptors, dynamic attribute lookup, or runtime mutation; complete target coverage requires value and type refinement\\\")\"] entered_targets=[\"callback_registration.py:16:5 Registry::fire\"] binding_coverage=Some([Answered { status: Unproven }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for callback_registration.py:callback_registration.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `register` at callback_registration.py bytes 492..515 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: attribute dispatch may use descriptors, dynamic attribute lookup, or runtime mutation; complete target coverage requires value and type refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: attribute dispatch may use descriptors, dynamic attribute lookup, or runtime mutation; complete target coverage requires value and type refinement\\\")\"] entered_targets=[\"callback_registration.py:13:5 Registry::register\"] binding_coverage=Some([Answered { status: Unproven }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for callback_registration.py:callback_registration.py.leak is incomplete coverage",
+        "taint discovery is incomplete: procedure semantics for callback_registration.py:callback_registration.py.Registry.__init__ is unknown",
+        "taint discovery is incomplete: procedure semantics for callback_registration.py:callback_registration.py.Registry.register is unknown"
+      ],
+      "duration_ms": 629,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-callback-registration-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: callback-registration-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: callback-registration-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-computed-property-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[computed_property.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for computed_property.py:computed_property.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `getattr` at computed_property.py bytes 461..486 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition; definition lookup diagnostics: [\\\\\\\"predeclared_symbol_reference\\\\\\\", \\\\\\\"query_obligation\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for computed_property.py:computed_property.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `setattr` at computed_property.py bytes 328..368 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition; definition lookup diagnostics: [\\\\\\\"predeclared_symbol_reference\\\\\\\", \\\\\\\"query_obligation\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for computed_property.py:computed_property.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `setattr` at computed_property.py bytes 413..447 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition; definition lookup diagnostics: [\\\\\\\"predeclared_symbol_reference\\\\\\\", \\\\\\\"query_obligation\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 621,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-computed-property-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: computed-property-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: computed-property-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-computed-property-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[computed_property.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for computed_property.py:computed_property.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `getattr` at computed_property.py bytes 388..408 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition; definition lookup diagnostics: [\\\\\\\"predeclared_symbol_reference\\\\\\\", \\\\\\\"query_obligation\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for computed_property.py:computed_property.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `setattr` at computed_property.py bytes 300..334 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition; definition lookup diagnostics: [\\\\\\\"predeclared_symbol_reference\\\\\\\", \\\\\\\"query_obligation\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 626,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-computed-property-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: computed-property-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: computed-property-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-context-pair-depth2-negative",
+      "diagnostics": [],
+      "duration_ms": 609,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-context-pair-depth2-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: context-pair-depth2-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: context-pair-depth2-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-context-pair-depth2-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 617,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-context-pair-depth2-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: context-pair-depth2-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: context-pair-depth2-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-deep-relay-chain-negative",
+      "diagnostics": [],
+      "duration_ms": 617,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-deep-relay-chain-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: deep-relay-chain-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: deep-relay-chain-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-deep-relay-chain-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 628,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-deep-relay-chain-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: deep-relay-chain-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: deep-relay-chain-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-direct-negative",
+      "diagnostics": [],
+      "duration_ms": 619,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-direct-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: direct-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: direct-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-direct-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 596,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-direct-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: direct-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: direct-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-dispatch-table-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[dispatch_table.py], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: access-path resolution for dispatch_table.py:dispatch_table.py.run is unsupported (index_memory)",
+        "taint discovery is incomplete: call resolution for dispatch_table.py:dispatch_table.py.run is unsupported (index_memory); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at dispatch_table.py bytes 332..356 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for dispatch_table.py:dispatch_table.py.drop is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for dispatch_table.py:dispatch_table.py.leak is incomplete coverage",
+        "taint discovery is incomplete: procedure value-flow snapshot for dispatch_table.py:dispatch_table.py.run is unsupported (index_memory)"
+      ],
+      "duration_ms": 605,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-dispatch-table-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: dispatch-table-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: dispatch-table-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-dispatch-table-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[dispatch_table.py], truncated=false",
+        "Bifrost reported incomplete analysis: capability_incomplete",
+        "taint discovery is incomplete: access-path resolution for dispatch_table.py:dispatch_table.py.run is unsupported (index_memory)",
+        "taint discovery is incomplete: call resolution for dispatch_table.py:dispatch_table.py.run is unsupported (index_memory); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `<unavailable from call shape>` at dispatch_table.py bytes 332..356 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for dispatch_table.py:dispatch_table.py.drop is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for dispatch_table.py:dispatch_table.py.leak is incomplete coverage",
+        "taint discovery is incomplete: procedure value-flow snapshot for dispatch_table.py:dispatch_table.py.run is unsupported (index_memory)"
+      ],
+      "duration_ms": 618,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-dispatch-table-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: dispatch-table-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: dispatch-table-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-element-object-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[element_object.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for element_object.py:element_object.py.dfb_sink is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for element_object.py:element_object.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `dfb_sink` at element_object.py bytes 353..377 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"element_object.py:5:1 dfb_sink\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for element_object.py:element_object.py.run is unknown"
+      ],
+      "duration_ms": 622,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-element-object-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: element-object-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: element-object-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-element-object-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[element_object.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: call binding for element_object.py:element_object.py.dfb_sink is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for element_object.py:element_object.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `dfb_sink` at element_object.py bytes 353..377 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"element_object.py:5:1 dfb_sink\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for element_object.py:element_object.py.run is unknown"
+      ],
+      "duration_ms": 613,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-element-object-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: element-object-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: element-object-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-exception-catch-negative",
+      "diagnostics": [],
+      "duration_ms": 630,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-exception-catch-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: exception-catch-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: exception-catch-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-exception-catch-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 619,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-exception-catch-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: exception-catch-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: exception-catch-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-function-field-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[function_field.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for function_field.py:function_field.py.dispatch is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `fn` at function_field.py bytes 318..334 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is incomplete; definition lookup diagnostics: [\\\\\\\"incomplete_binding\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for function_field.py:function_field.py.drop is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for function_field.py:function_field.py.leak is incomplete coverage"
+      ],
+      "duration_ms": 610,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-function-field-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: function-field-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: function-field-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-function-field-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[function_field.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for function_field.py:function_field.py.dispatch is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `fn` at function_field.py bytes 318..334 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is incomplete; definition lookup diagnostics: [\\\\\\\"incomplete_binding\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for function_field.py:function_field.py.drop is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for function_field.py:function_field.py.leak is incomplete coverage"
+      ],
+      "duration_ms": 611,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-function-field-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: function-field-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: function-field-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-infeasible-branch-negative",
+      "diagnostics": [],
+      "duration_ms": 598,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-infeasible-branch-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: infeasible-branch-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: infeasible-branch-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-infeasible-branch-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 608,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-infeasible-branch-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: infeasible-branch-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: infeasible-branch-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-interprocedural-exception-persistence-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[interprocedural_exception_persistence.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding coverage for interprocedural_exception_persistence.py:interprocedural_exception_persistence.py.store_and_throw is incomplete coverage; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for interprocedural_exception_persistence.py:interprocedural_exception_persistence.py.recover is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for interprocedural_exception_persistence.py:interprocedural_exception_persistence.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `recover` at interprocedural_exception_persistence.py bytes 779..805 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"interprocedural_exception_persistence.py:24:1 recover\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for interprocedural_exception_persistence.py:interprocedural_exception_persistence.py.store_and_throw is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `FlowException` at interprocedural_exception_persistence.py bytes 450..483 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unmaterialized interprocedural_exception_persistence.py:1:1 FlowException proof=Proven completeness=Partial(\\\"equivalent callable declarations have no published workspace body\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: callable names may be rebound through globals, closures, or local assignment; complete target coverage requires lexical and value-flow refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: callable names may be rebound through globals, closures, or local assignment; complete target coverage requires lexical and value-flow refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for interprocedural_exception_persistence.py:interprocedural_exception_persistence.py.recover is unknown",
+        "taint discovery is incomplete: procedure semantics for interprocedural_exception_persistence.py:interprocedural_exception_persistence.py.store_and_throw is unknown"
+      ],
+      "duration_ms": 618,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-interprocedural-exception-persistence-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: exception-persistence-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: exception-persistence-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-interprocedural-exception-persistence-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[interprocedural_exception_persistence.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding coverage for interprocedural_exception_persistence.py:interprocedural_exception_persistence.py.store_and_throw is incomplete coverage; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for interprocedural_exception_persistence.py:interprocedural_exception_persistence.py.recover is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for interprocedural_exception_persistence.py:interprocedural_exception_persistence.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `recover` at interprocedural_exception_persistence.py bytes 712..738 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"interprocedural_exception_persistence.py:23:1 recover\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for interprocedural_exception_persistence.py:interprocedural_exception_persistence.py.store_and_throw is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `FlowException` at interprocedural_exception_persistence.py bytes 383..416 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unmaterialized interprocedural_exception_persistence.py:1:1 FlowException proof=Proven completeness=Partial(\\\"equivalent callable declarations have no published workspace body\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: callable names may be rebound through globals, closures, or local assignment; complete target coverage requires lexical and value-flow refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: callable names may be rebound through globals, closures, or local assignment; complete target coverage requires lexical and value-flow refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for interprocedural_exception_persistence.py:interprocedural_exception_persistence.py.recover is unknown",
+        "taint discovery is incomplete: procedure semantics for interprocedural_exception_persistence.py:interprocedural_exception_persistence.py.store_and_throw is unknown"
+      ],
+      "duration_ms": 616,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-interprocedural-exception-persistence-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: exception-persistence-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: exception-persistence-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-local-chain-negative",
+      "diagnostics": [],
+      "duration_ms": 626,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-local-chain-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: local-chain-negative-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: local-chain-negative-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-local-chain-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 607,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-local-chain-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: local-chain-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: local-chain-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-local-overwrite-negative",
+      "diagnostics": [],
+      "duration_ms": 608,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-local-overwrite-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: local-overwrite-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: local-overwrite-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-local-overwrite-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 607,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-local-overwrite-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: local-overwrite-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: local-overwrite-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-loop-carried-negative",
+      "diagnostics": [],
+      "duration_ms": 608,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-loop-carried-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: loop-carried-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: loop-carried-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-loop-carried-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 622,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-loop-carried-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: loop-carried-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: loop-carried-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-map-iteration-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[map_iteration.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for map_iteration.py:map_iteration.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `items` at map_iteration.py bytes 310..324 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is incomplete; definition lookup diagnostics: [\\\\\\\"incomplete_binding\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for map_iteration.py:map_iteration.py.run is unknown"
+      ],
+      "duration_ms": 612,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-map-iteration-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: map-iteration-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: map-iteration-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-map-iteration-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[map_iteration.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for map_iteration.py:map_iteration.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `items` at map_iteration.py bytes 263..278 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is incomplete; definition lookup diagnostics: [\\\\\\\"incomplete_binding\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for map_iteration.py:map_iteration.py.run is unknown"
+      ],
+      "duration_ms": 608,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-map-iteration-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: map-iteration-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: map-iteration-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-mutual-recursive-transform-negative",
+      "diagnostics": [],
+      "duration_ms": 618,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-mutual-recursive-transform-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: mutual-recursive-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: mutual-recursive-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-mutual-recursive-transform-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 620,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-mutual-recursive-transform-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: mutual-recursive-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: mutual-recursive-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-nested-access-path-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[nested_access_path.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for nested_access_path.py:nested_access_path.py.dfb_sink is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for nested_access_path.py:nested_access_path.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `dfb_sink` at nested_access_path.py bytes 545..579 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"nested_access_path.py:5:1 dfb_sink\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for nested_access_path.py:nested_access_path.py.run is unknown"
+      ],
+      "duration_ms": 635,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-nested-access-path-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: nested-access-path-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: nested-access-path-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-nested-access-path-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[nested_access_path.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: call binding for nested_access_path.py:nested_access_path.py.dfb_sink is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for nested_access_path.py:nested_access_path.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `dfb_sink` at nested_access_path.py bytes 506..540 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"nested_access_path.py:5:1 dfb_sink\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for nested_access_path.py:nested_access_path.py.run is unknown"
+      ],
+      "duration_ms": 617,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-nested-access-path-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: nested-access-path-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: nested-access-path-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-object-separation-negative",
+      "diagnostics": [],
+      "duration_ms": 615,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-object-separation-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: object-separation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: object-separation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-object-separation-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 614,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-object-separation-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: object-separation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: object-separation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-recursive-callback-transform-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[recursive_callback_transform.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for recursive_callback_transform.py:recursive_callback_transform.py.walk is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `step` at recursive_callback_transform.py bytes 368..390 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 616,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-recursive-callback-transform-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-callback-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-callback-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-recursive-callback-transform-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[recursive_callback_transform.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: call resolution for recursive_callback_transform.py:recursive_callback_transform.py.walk is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `step` at recursive_callback_transform.py bytes 293..315 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 625,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-recursive-callback-transform-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-callback-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-callback-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-recursive-carry-negative",
+      "diagnostics": [],
+      "duration_ms": 613,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-recursive-carry-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-carry-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-carry-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-recursive-carry-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 615,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-recursive-carry-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-carry-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-carry-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-recursive-exception-persistence-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[recursive_exception_persistence.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding coverage for recursive_exception_persistence.py:recursive_exception_persistence.py.walk is incomplete coverage; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for recursive_exception_persistence.py:recursive_exception_persistence.py.walk is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `FlowException` at recursive_exception_persistence.py bytes 509..552 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unmaterialized recursive_exception_persistence.py:1:1 FlowException proof=Proven completeness=Partial(\\\"equivalent callable declarations have no published workspace body\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: callable names may be rebound through globals, closures, or local assignment; complete target coverage requires lexical and value-flow refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: callable names may be rebound through globals, closures, or local assignment; complete target coverage requires lexical and value-flow refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for recursive_exception_persistence.py:recursive_exception_persistence.py.run is unknown",
+        "taint discovery is incomplete: procedure semantics for recursive_exception_persistence.py:recursive_exception_persistence.py.walk is unknown"
+      ],
+      "duration_ms": 631,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-recursive-exception-persistence-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-exception-persistence-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-exception-persistence-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-recursive-exception-persistence-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[recursive_exception_persistence.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding coverage for recursive_exception_persistence.py:recursive_exception_persistence.py.walk is incomplete coverage; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for recursive_exception_persistence.py:recursive_exception_persistence.py.walk is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `FlowException` at recursive_exception_persistence.py bytes 427..470 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unmaterialized recursive_exception_persistence.py:1:1 FlowException proof=Proven completeness=Partial(\\\"equivalent callable declarations have no published workspace body\\\")\", \"unresolved proof=Unproven(\\\"unknown dynamic-dispatch evidence does not prove the complete target set: callable names may be rebound through globals, closures, or local assignment; complete target coverage requires lexical and value-flow refinement\\\") completeness=Partial(\\\"dynamic-dispatch target coverage is incomplete: callable names may be rebound through globals, closures, or local assignment; complete target coverage requires lexical and value-flow refinement\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for recursive_exception_persistence.py:recursive_exception_persistence.py.run is unknown",
+        "taint discovery is incomplete: procedure semantics for recursive_exception_persistence.py:recursive_exception_persistence.py.walk is unknown"
+      ],
+      "duration_ms": 621,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-recursive-exception-persistence-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-exception-persistence-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-exception-persistence-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-recursive-heap-unwind-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[recursive_heap_unwind.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding coverage for recursive_heap_unwind.py:recursive_heap_unwind.py.walk is incomplete coverage; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for recursive_heap_unwind.py:recursive_heap_unwind.py.dfb_sink is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for recursive_heap_unwind.py:recursive_heap_unwind.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `dfb_sink` at recursive_heap_unwind.py bytes 651..670 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_heap_unwind.py:10:1 dfb_sink\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for recursive_heap_unwind.py:recursive_heap_unwind.py.run is unknown",
+        "taint discovery is incomplete: procedure semantics for recursive_heap_unwind.py:recursive_heap_unwind.py.walk is unknown"
+      ],
+      "duration_ms": 617,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-recursive-heap-unwind-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-heap-unwind-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-heap-unwind-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-recursive-heap-unwind-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[recursive_heap_unwind.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding coverage for recursive_heap_unwind.py:recursive_heap_unwind.py.walk is incomplete coverage; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for recursive_heap_unwind.py:recursive_heap_unwind.py.dfb_sink is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for recursive_heap_unwind.py:recursive_heap_unwind.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `dfb_sink` at recursive_heap_unwind.py bytes 579..598 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"recursive_heap_unwind.py:10:1 dfb_sink\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for recursive_heap_unwind.py:recursive_heap_unwind.py.run is unknown",
+        "taint discovery is incomplete: procedure semantics for recursive_heap_unwind.py:recursive_heap_unwind.py.walk is unknown"
+      ],
+      "duration_ms": 620,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-recursive-heap-unwind-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-heap-unwind-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-heap-unwind-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-recursive-payload-transform-negative",
+      "diagnostics": [],
+      "duration_ms": 639,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-recursive-payload-transform-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-payload-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-payload-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-recursive-payload-transform-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 618,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-recursive-payload-transform-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: recursive-payload-transform-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: recursive-payload-transform-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-reflective-invocation-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[reflective_invocation.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for reflective_invocation.py:reflective_invocation.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `getattr` at reflective_invocation.py bytes 341..362 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition; definition lookup diagnostics: [\\\\\\\"predeclared_symbol_reference\\\\\\\", \\\\\\\"query_obligation\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for reflective_invocation.py:reflective_invocation.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `method` at reflective_invocation.py bytes 413..433 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for reflective_invocation.py:reflective_invocation.py.Target.drop is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for reflective_invocation.py:reflective_invocation.py.Target.leak is incomplete coverage"
+      ],
+      "duration_ms": 621,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-reflective-invocation-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: reflective-invocation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: reflective-invocation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-reflective-invocation-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[reflective_invocation.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call resolution for reflective_invocation.py:reflective_invocation.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `getattr` at reflective_invocation.py bytes 341..362 has dispatch status unknown; the resolver left the call incomplete; resolver boundary status: dispatch_status=unknown candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is no_definition; definition lookup diagnostics: [\\\\\\\"predeclared_symbol_reference\\\\\\\", \\\\\\\"query_obligation\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for reflective_invocation.py:reflective_invocation.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `method` at reflective_invocation.py bytes 413..433 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for reflective_invocation.py:reflective_invocation.py.Target.drop is incomplete coverage",
+        "taint discovery is incomplete: procedure entry for reflective_invocation.py:reflective_invocation.py.Target.leak is incomplete coverage"
+      ],
+      "duration_ms": 637,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-reflective-invocation-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: reflective-invocation-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: reflective-invocation-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-return-relay-one-hop-negative",
+      "diagnostics": [],
+      "duration_ms": 611,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-return-relay-one-hop-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: return-one-hop-negative-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: return-one-hop-negative-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-return-relay-one-hop-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 620,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-return-relay-one-hop-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: return-one-hop-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: return-one-hop-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-return-relay-two-hop-negative",
+      "diagnostics": [],
+      "duration_ms": 617,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-return-relay-two-hop-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: return-two-hop-negative-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: return-two-hop-negative-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-return-relay-two-hop-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 617,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-return-relay-two-hop-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: return-two-hop-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: return-two-hop-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-same-object-field-negative",
+      "diagnostics": [],
+      "duration_ms": 614,
+      "outcome": "not-reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-same-object-field-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: same-object-field-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: same-object-field-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-same-object-field-positive",
+      "diagnostics": [
+        "Controlled input reaches the benchmark sink"
+      ],
+      "duration_ms": 624,
+      "outcome": "reached",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-same-object-field-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: same-object-field-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: same-object-field-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-closure-capture-entry-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[closure_capture.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for closure_capture.py:closure_capture.py.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for closure_capture.py:closure_capture.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `reporter` at closure_capture.py bytes 369..379 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for closure_capture.py:closure_capture.py.make_reporter.reporter is incomplete coverage"
+      ],
+      "duration_ms": 616,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-closure-capture-entry-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: closure-capture-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: closure-capture-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-closure-capture-entry-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[closure_capture.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: call binding for closure_capture.py:closure_capture.py.dfb_sink is unsupported (captures); this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for closure_capture.py:closure_capture.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `reporter` at closure_capture.py bytes 347..357 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is resolved\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure entry for closure_capture.py:closure_capture.py.make_reporter.reporter is incomplete coverage"
+      ],
+      "duration_ms": 617,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-closure-capture-entry-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: closure-capture-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: closure-capture-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-constant-string-selector-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[constant_string_selector_negative.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: call resolution for constant_string_selector_negative.py:constant_string_selector_negative.py.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `print` at constant_string_selector_negative.py bytes 144..156 has dispatch status complete; the resolver left the call incomplete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"external builtins::print proof=Proven completeness=Partial(\\\"external callee body is outside the indexed workspace; transfers require an applicable summary\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 623,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-constant-string-selector-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: constant-selector-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: constant-selector-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-constant-string-selector-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[constant_string_selector_positive.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: call resolution for constant_string_selector_positive.py:constant_string_selector_positive.py.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `print` at constant_string_selector_positive.py bytes 144..156 has dispatch status complete; the resolver left the call incomplete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"external builtins::print proof=Proven completeness=Partial(\\\"external callee body is outside the indexed workspace; transfers require an applicable summary\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 625,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-constant-string-selector-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: constant-selector-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: constant-selector-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-folded-local-constant-conditional-expression-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[folded_local_constant_conditional_expression_negative.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: call resolution for folded_local_constant_conditional_expression_negative.py:folded_local_constant_conditional_expression_negative.py.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `print` at folded_local_constant_conditional_expression_negative.py bytes 167..179 has dispatch status complete; the resolver left the call incomplete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"external builtins::print proof=Proven completeness=Partial(\\\"external callee body is outside the indexed workspace; transfers require an applicable summary\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 623,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-folded-local-constant-conditional-expression-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: folded-local-constant-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: folded-local-constant-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-folded-local-constant-conditional-expression-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[folded_local_constant_conditional_expression_positive.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: call resolution for folded_local_constant_conditional_expression_positive.py:folded_local_constant_conditional_expression_positive.py.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `print` at folded_local_constant_conditional_expression_positive.py bytes 167..179 has dispatch status complete; the resolver left the call incomplete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"external builtins::print proof=Proven completeness=Partial(\\\"external callee body is outside the indexed workspace; transfers require an applicable summary\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 659,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-folded-local-constant-conditional-expression-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: folded-local-constant-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: folded-local-constant-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-folded-local-constant-if-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[folded_local_constant_if_negative.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: call resolution for folded_local_constant_if_negative.py:folded_local_constant_if_negative.py.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `print` at folded_local_constant_if_negative.py bytes 167..179 has dispatch status complete; the resolver left the call incomplete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"external builtins::print proof=Proven completeness=Partial(\\\"external callee body is outside the indexed workspace; transfers require an applicable summary\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 625,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-folded-local-constant-if-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: folded-local-constant-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: folded-local-constant-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-folded-local-constant-if-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[folded_local_constant_if_positive.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: call resolution for folded_local_constant_if_positive.py:folded_local_constant_if_positive.py.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `print` at folded_local_constant_if_positive.py bytes 167..179 has dispatch status complete; the resolver left the call incomplete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"external builtins::print proof=Proven completeness=Partial(\\\"external callee body is outside the indexed workspace; transfers require an applicable summary\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement"
+      ],
+      "duration_ms": 627,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-folded-local-constant-if-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: folded-local-constant-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: folded-local-constant-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-list-removal-index-shift-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[list_removal_index_shift.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: access-path resolution for list_removal_index_shift.py:list_removal_index_shift.py.dfb_source is unknown",
+        "taint discovery is incomplete: call binding for list_removal_index_shift.py:list_removal_index_shift.py.dfb_sink is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for list_removal_index_shift.py:list_removal_index_shift.py.<file> is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `append` at list_removal_index_shift.py bytes 208..229 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is incomplete; definition lookup diagnostics: [\\\\\\\"incomplete_binding\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for list_removal_index_shift.py:list_removal_index_shift.py.<file> is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `append` at list_removal_index_shift.py bytes 230..257 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is incomplete; definition lookup diagnostics: [\\\\\\\"incomplete_binding\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for list_removal_index_shift.py:list_removal_index_shift.py.<file> is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `append` at list_removal_index_shift.py bytes 258..284 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is incomplete; definition lookup diagnostics: [\\\\\\\"incomplete_binding\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for list_removal_index_shift.py:list_removal_index_shift.py.<file> is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `dfb_sink` at list_removal_index_shift.py bytes 353..372 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"list_removal_index_shift.py:8:1 dfb_sink\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for list_removal_index_shift.py:list_removal_index_shift.py.<file> is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `pop` at list_removal_index_shift.py bytes 285..298 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is incomplete; definition lookup diagnostics: [\\\\\\\"incomplete_binding\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for list_removal_index_shift.py:list_removal_index_shift.py.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `print` at list_removal_index_shift.py bytes 181..193 has dispatch status complete; the resolver left the call incomplete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"external builtins::print proof=Proven completeness=Partial(\\\"external callee body is outside the indexed workspace; transfers require an applicable summary\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for list_removal_index_shift.py:list_removal_index_shift.py.<file> is unknown",
+        "taint discovery is incomplete: procedure semantics for list_removal_index_shift.py:list_removal_index_shift.py.dfb_source is unknown"
+      ],
+      "duration_ms": 660,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-list-removal-index-shift-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: list-removal-index-shift-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: list-removal-index-shift-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-list-removal-index-shift-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[list_removal_index_shift.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: access-path resolution for list_removal_index_shift.py:list_removal_index_shift.py.dfb_source is unknown",
+        "taint discovery is incomplete: call binding for list_removal_index_shift.py:list_removal_index_shift.py.dfb_sink is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for list_removal_index_shift.py:list_removal_index_shift.py.<file> is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `append` at list_removal_index_shift.py bytes 208..229 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is incomplete; definition lookup diagnostics: [\\\\\\\"incomplete_binding\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for list_removal_index_shift.py:list_removal_index_shift.py.<file> is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `append` at list_removal_index_shift.py bytes 230..257 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is incomplete; definition lookup diagnostics: [\\\\\\\"incomplete_binding\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for list_removal_index_shift.py:list_removal_index_shift.py.<file> is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `append` at list_removal_index_shift.py bytes 258..284 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is incomplete; definition lookup diagnostics: [\\\\\\\"incomplete_binding\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for list_removal_index_shift.py:list_removal_index_shift.py.<file> is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `dfb_sink` at list_removal_index_shift.py bytes 353..372 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"list_removal_index_shift.py:8:1 dfb_sink\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for list_removal_index_shift.py:list_removal_index_shift.py.<file> is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `pop` at list_removal_index_shift.py bytes 285..298 has dispatch status unproven; the resolver left the call incomplete; resolver boundary status: dispatch_status=unproven candidate_coverage=Open uncovered_boundary=true truncated=false arms=[\"unresolved proof=Unproven(\\\"exact dispatch status is incomplete; definition lookup diagnostics: [\\\\\\\"incomplete_binding\\\\\\\"]\\\") completeness=Partial(\\\"no materialized workspace target is available\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for list_removal_index_shift.py:list_removal_index_shift.py.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `print` at list_removal_index_shift.py bytes 181..193 has dispatch status complete; the resolver left the call incomplete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"external builtins::print proof=Proven completeness=Partial(\\\"external callee body is outside the indexed workspace; transfers require an applicable summary\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for list_removal_index_shift.py:list_removal_index_shift.py.<file> is unknown",
+        "taint discovery is incomplete: procedure semantics for list_removal_index_shift.py:list_removal_index_shift.py.dfb_source is unknown"
+      ],
+      "duration_ms": 631,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-list-removal-index-shift-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: list-removal-index-shift-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: list-removal-index-shift-input"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-same-map-computed-key-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[SameMapComputedKeyNegative.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: access-path resolution for SameMapComputedKeyNegative.py:SameMapComputedKeyNegative.py.run is unsupported (index_memory)",
+        "taint discovery is incomplete: call binding for SameMapComputedKeyNegative.py:SameMapComputedKeyNegative.py.dfb_sink is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for SameMapComputedKeyNegative.py:SameMapComputedKeyNegative.py.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `print` at SameMapComputedKeyNegative.py bytes 129..141 has dispatch status complete; the resolver left the call incomplete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"external builtins::print proof=Proven completeness=Partial(\\\"external callee body is outside the indexed workspace; transfers require an applicable summary\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for SameMapComputedKeyNegative.py:SameMapComputedKeyNegative.py.run is unsupported (index_memory); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `dfb_sink` at SameMapComputedKeyNegative.py bytes 330..357 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"SameMapComputedKeyNegative.py:3:1 dfb_sink\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for SameMapComputedKeyNegative.py:SameMapComputedKeyNegative.py.run is unsupported (index_memory)",
+        "taint discovery is incomplete: procedure value-flow snapshot for SameMapComputedKeyNegative.py:SameMapComputedKeyNegative.py.run is unsupported (index_memory)"
+      ],
+      "duration_ms": 633,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-same-map-computed-key-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-same-map-computed-key-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[SameMapComputedKeyPositive.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: access-path resolution for SameMapComputedKeyPositive.py:SameMapComputedKeyPositive.py.run is unsupported (index_memory)",
+        "taint discovery is incomplete: call binding for SameMapComputedKeyPositive.py:SameMapComputedKeyPositive.py.dfb_sink is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for SameMapComputedKeyPositive.py:SameMapComputedKeyPositive.py.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `print` at SameMapComputedKeyPositive.py bytes 129..141 has dispatch status complete; the resolver left the call incomplete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"external builtins::print proof=Proven completeness=Partial(\\\"external callee body is outside the indexed workspace; transfers require an applicable summary\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for SameMapComputedKeyPositive.py:SameMapComputedKeyPositive.py.run is unsupported (index_memory); this exact call has neither a completely resolved executable target nor an applicable complete external model; call `dfb_sink` at SameMapComputedKeyPositive.py bytes 297..324 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"SameMapComputedKeyPositive.py:3:1 dfb_sink\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for SameMapComputedKeyPositive.py:SameMapComputedKeyPositive.py.run is unsupported (index_memory)",
+        "taint discovery is incomplete: procedure value-flow snapshot for SameMapComputedKeyPositive.py:SameMapComputedKeyPositive.py.run is unsupported (index_memory)"
+      ],
+      "duration_ms": 630,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-same-map-computed-key-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-same-map-constant-keys-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[SameMapConstantKeysNegative.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: access-path resolution for SameMapConstantKeysNegative.py:SameMapConstantKeysNegative.py.run is unknown",
+        "taint discovery is incomplete: call binding for SameMapConstantKeysNegative.py:SameMapConstantKeysNegative.py.dfb_sink is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for SameMapConstantKeysNegative.py:SameMapConstantKeysNegative.py.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `print` at SameMapConstantKeysNegative.py bytes 129..141 has dispatch status complete; the resolver left the call incomplete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"external builtins::print proof=Proven completeness=Partial(\\\"external callee body is outside the indexed workspace; transfers require an applicable summary\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for SameMapConstantKeysNegative.py:SameMapConstantKeysNegative.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `dfb_sink` at SameMapConstantKeysNegative.py bytes 282..309 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"SameMapConstantKeysNegative.py:3:1 dfb_sink\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for SameMapConstantKeysNegative.py:SameMapConstantKeysNegative.py.run is unknown"
+      ],
+      "duration_ms": 619,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-same-map-constant-keys-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-same-map-constant-keys-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[SameMapConstantKeysPositive.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: access-path resolution for SameMapConstantKeysPositive.py:SameMapConstantKeysPositive.py.run is unknown",
+        "taint discovery is incomplete: call binding for SameMapConstantKeysPositive.py:SameMapConstantKeysPositive.py.dfb_sink is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for SameMapConstantKeysPositive.py:SameMapConstantKeysPositive.py.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `print` at SameMapConstantKeysPositive.py bytes 129..141 has dispatch status complete; the resolver left the call incomplete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"external builtins::print proof=Proven completeness=Partial(\\\"external callee body is outside the indexed workspace; transfers require an applicable summary\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for SameMapConstantKeysPositive.py:SameMapConstantKeysPositive.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `dfb_sink` at SameMapConstantKeysPositive.py bytes 282..309 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"SameMapConstantKeysPositive.py:3:1 dfb_sink\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for SameMapConstantKeysPositive.py:SameMapConstantKeysPositive.py.run is unknown"
+      ],
+      "duration_ms": 625,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-same-map-constant-keys-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-same-map-escaping-callee-negative",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[SameMapEscapingCalleeNegative.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "taint discovery is incomplete: access-path resolution for SameMapEscapingCalleeNegative.py:SameMapEscapingCalleeNegative.py.run is unknown",
+        "taint discovery is incomplete: call binding coverage for SameMapEscapingCalleeNegative.py:SameMapEscapingCalleeNegative.py.write_source is incomplete coverage; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call binding for SameMapEscapingCalleeNegative.py:SameMapEscapingCalleeNegative.py.dfb_sink is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for SameMapEscapingCalleeNegative.py:SameMapEscapingCalleeNegative.py.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `print` at SameMapEscapingCalleeNegative.py bytes 129..141 has dispatch status complete; the resolver left the call incomplete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"external builtins::print proof=Proven completeness=Partial(\\\"external callee body is outside the indexed workspace; transfers require an applicable summary\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for SameMapEscapingCalleeNegative.py:SameMapEscapingCalleeNegative.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `dfb_sink` at SameMapEscapingCalleeNegative.py bytes 353..380 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"SameMapEscapingCalleeNegative.py:3:1 dfb_sink\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for SameMapEscapingCalleeNegative.py:SameMapEscapingCalleeNegative.py.run is unknown",
+        "taint discovery is incomplete: procedure semantics for SameMapEscapingCalleeNegative.py:SameMapEscapingCalleeNegative.py.write_source is unknown"
+      ],
+      "duration_ms": 626,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-same-map-escaping-callee-negative.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    },
+    {
+      "case_id": "dfb-taint-python-same-map-escaping-callee-positive",
+      "diagnostics": [
+        "Bifrost incomplete analysis scope: files=[SameMapEscapingCalleePositive.py], truncated=false",
+        "Bifrost reported incomplete analysis: partial_discovery",
+        "Controlled input reaches the benchmark sink",
+        "taint discovery is incomplete: access-path resolution for SameMapEscapingCalleePositive.py:SameMapEscapingCalleePositive.py.run is unknown",
+        "taint discovery is incomplete: call binding for SameMapEscapingCalleePositive.py:SameMapEscapingCalleePositive.py.dfb_sink is unknown; this exact call binding is not completely covered by executable code or an applicable complete external model",
+        "taint discovery is incomplete: call resolution for SameMapEscapingCalleePositive.py:SameMapEscapingCalleePositive.py.dfb_sink is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `print` at SameMapEscapingCalleePositive.py bytes 129..141 has dispatch status complete; the resolver left the call incomplete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=true truncated=false arms=[\"external builtins::print proof=Proven completeness=Partial(\\\"external callee body is outside the indexed workspace; transfers require an applicable summary\\\")\"] entered_targets=[] binding_coverage=Some([]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: call resolution for SameMapEscapingCalleePositive.py:SameMapEscapingCalleePositive.py.run is unknown; this exact call has neither a completely resolved executable target nor an applicable complete external model; call `dfb_sink` at SameMapEscapingCalleePositive.py bytes 353..380 has dispatch status complete; the resolver edge is complete; resolver boundary status: dispatch_status=complete candidate_coverage=Exhaustive uncovered_boundary=false truncated=false arms=[] entered_targets=[\"SameMapEscapingCalleePositive.py:3:1 dfb_sink\"] binding_coverage=Some([Answered { status: Unknown }]); call semantic gap: unknown: call target requires whole-program dispatch refinement",
+        "taint discovery is incomplete: procedure semantics for SameMapEscapingCalleePositive.py:SameMapEscapingCalleePositive.py.run is unknown",
+        "taint discovery is incomplete: procedure semantics for SameMapEscapingCalleePositive.py:SameMapEscapingCalleePositive.py.write_source is unknown"
+      ],
+      "duration_ms": 629,
+      "outcome": "inconclusive",
+      "peak_memory_mb": null,
+      "raw_output": "reports/raw/bifrost-python-kernel/dfb-taint-python-same-map-escaping-callee-positive.json",
+      "sink_anchors": [
+        "DFB-SINK: issue303-sink"
+      ],
+      "source_anchors": [
+        "DFB-SOURCE: issue303-source"
+      ],
+      "witness_checkpoints": []
+    }
+  ],
+  "schema_version": 1,
+  "started_at_unix_seconds": 1796852093,
+  "tool": "bifrost",
+  "tool_build_identity": "5fddba999212cb83f5e44a7df5675bb13de4e83b",
+  "tool_version": "bifrost 0.15.5"
+}
