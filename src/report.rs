@@ -310,7 +310,7 @@ pub(crate) fn configuration_hash_state_for_report(
 /// scala-library POM was added by PR 298 after the existing v0.14.0 attempt
 /// had already run, so that version has two valid, hash-distinguishable
 /// profiles. Older recorded releases only used the policy. The v0.14.4,
-/// v0.15.0, v0.15.1 and v0.15.5 targets require the policy plus the
+/// v0.15.0, v0.15.1, v0.15.5 and v0.16.0 targets require the policy plus the
 /// materialized POM.
 fn bifrost_scala_configuration_hash_state_for_report(
     tool_version: &str,
@@ -327,6 +327,7 @@ fn bifrost_scala_configuration_hash_state_for_report(
     const V0144: &str = "bifrost 0.14.4";
     const V0150: &str = "bifrost 0.15.0";
     const V0151: &str = "bifrost 0.15.1";
+    const V0155: &str = "bifrost 0.15.5";
 
     let Some(pom_paths) = current_configuration_paths("bifrost-scala-kernel", case_scan)? else {
         return Ok(ConfigurationHashState::NotDerivable);
@@ -365,6 +366,7 @@ fn bifrost_scala_configuration_hash_state_for_report(
     if tool_version == V0144
         || tool_version == V0150
         || tool_version == V0151
+        || tool_version == V0155
         || tool_version == crate::adapters::pins::BIFROST_VERSION
     {
         // These replacement releases must include the POM. In particular, do

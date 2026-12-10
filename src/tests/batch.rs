@@ -30,7 +30,7 @@ struct TestIdentity {
 
 fn fake_bifrost_binary_contents() -> String {
     let acquisition: Value = serde_json::from_slice(
-        &fs::read("reports/releases/v0.10.0/acquisition/bifrost-v0155-01/acquisition-receipt.json")
+        &fs::read("reports/releases/v0.10.0/acquisition/bifrost-v0160-01/acquisition-receipt.json")
             .expect("read the pinned Bifrost acquisition receipt for the test binary"),
     )
     .unwrap();
@@ -41,7 +41,7 @@ fn fake_bifrost_binary_contents() -> String {
     assert_eq!(
         version_lines.len(),
         3,
-        "the Bifrost 0.15.5 banner has the version, pack-approval-inventory and catalog lines"
+        "the Bifrost 0.16.0 banner has the version, pack-approval-inventory and catalog lines"
     );
     assert_eq!(version_lines[0], IDENTITY.version);
     assert_eq!(

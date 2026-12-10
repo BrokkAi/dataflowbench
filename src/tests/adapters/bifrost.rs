@@ -79,10 +79,10 @@ fn fake_bifrost_binary(
 #[test]
 pub(crate) fn bifrost_identity_requires_exact_version_and_catalog_banner() {
     let evidence_path =
-        Path::new("reports/releases/v0.10.0/acquisition/bifrost-v0155-01/acquisition-receipt.json");
+        Path::new("reports/releases/v0.10.0/acquisition/bifrost-v0160-01/acquisition-receipt.json");
     let evidence: Value = serde_json::from_slice(&fs::read(evidence_path).unwrap()).unwrap();
     let version_banner = evidence["binary"]["version_output"].as_str().unwrap();
-    assert_eq!(version_banner.trim_end(), BIFROST_0155_BANNER);
+    assert_eq!(version_banner.trim_end(), BIFROST_0160_BANNER);
     let lines: Vec<_> = version_banner.lines().collect();
     assert_eq!(lines.len(), 3);
     assert_eq!(lines[0], crate::adapters::pins::BIFROST_VERSION);
@@ -121,8 +121,9 @@ pub(crate) fn bifrost_identity_requires_exact_version_and_catalog_banner() {
 
     let near_miss_banners = [
         format!("bifrost 0.15.1\n{}", lines[2]),
-        format!("bifrost 0.15.4\n{}\n{}", lines[1], lines[2]),
-        format!("bifrost 0.15.6-dev\n{}\n{}", lines[1], lines[2]),
+        format!("bifrost 0.15.5\n{}\n{}", lines[1], lines[2]),
+        format!("bifrost 0.16.1-dev\n{}\n{}", lines[1], lines[2]),
+        BIFROST_0155_BANNER.to_string(),
         format!("{}\n{}", lines[0], lines[2]),
         format!(
             "{}\n{}\nbuiltin-policy-catalog sha256={}",
@@ -162,6 +163,10 @@ pub(crate) fn bifrost_identity_requires_exact_version_and_catalog_banner() {
 
     fs::remove_dir_all(root).unwrap();
 }
+
+/// The Bifrost 0.16.0 `--version` banner, as the release binary prints it. Its
+/// pack-approval inventory differs from 0.15.5's; the catalog does not.
+const BIFROST_0160_BANNER: &str = "bifrost 0.16.0\npack-approval-inventory source=compiled_default sha256=2943b70df0ea9014570e4bc1ec4d16f0b10432a16a2544b3a9fd1eb87f3d0d36 approval_identity=1f80ad1a2a55f3031ae43e439a8b354d506bc2e54448232e117152048ea32294\nbuiltin-policy-catalog sha256=f9d3b4efcf20e0ca8e8a976d6524556f114f4a4ccab3f4b0cc761f0b9248d206";
 
 /// The Bifrost 0.15.5 `--version` banner, as the release binary prints it.
 const BIFROST_0155_BANNER: &str = "bifrost 0.15.5\npack-approval-inventory source=compiled_default sha256=970b1659e73389eb64117aba981bfc0cf9bf38d562ea16c53ecda9139d81afad approval_identity=c1edcbd3bb6765b0745acdc8d1fede91569eca73a7d65924f2083376ee274a15\nbuiltin-policy-catalog sha256=f9d3b4efcf20e0ca8e8a976d6524556f114f4a4ccab3f4b0cc761f0b9248d206";
@@ -746,11 +751,98 @@ pub(crate) fn bifrost_schema26_failed_report_is_a_runner_error() {
     );
 }
 
-/// Accepting schema 26 does not widen the range: the schemas between 6 and 26,
-/// and any later one, are still refused before their runs are read.
+fn schema34_fixture(name: &str) -> Value {
+    let raw = match name {
+        "complete" => include_str!("fixtures/bifrost-schema34/complete.json"),
+        "reached" => include_str!("fixtures/bifrost-schema34/reached.json"),
+        "inconclusive-gap-sites" => {
+            include_str!("fixtures/bifrost-schema34/inconclusive-gap-sites.json")
+        }
+        other => panic!("no schema-34 fixture named {other}"),
+    };
+    let report: Value = serde_json::from_str(raw).unwrap();
+    assert_eq!(report["schema_version"], 34);
+    report
+}
+
+/// A real Bifrost 0.16.0 complete run with no findings is a decisive miss, as
+/// it is under schema 26.
+#[test]
+pub(crate) fn bifrost_schema34_complete_report_is_a_decisive_miss() {
+    let (outcome, diagnostics) = normalize_schema26(&schema34_fixture("complete"), Some(0));
+    assert_eq!(outcome, "not-reached", "{diagnostics:#?}");
+    assert!(
+        diagnostics
+            .iter()
+            .all(|diagnostic| !diagnostic.contains("schema")),
+        "{diagnostics:#?}"
+    );
+}
+
+/// A real Bifrost 0.16.0 finding keeps the `primary.path` and
+/// `primary.region.start_line` shape the sink-anchor match reads.
+#[test]
+pub(crate) fn bifrost_schema34_finding_matches_the_case_sink_anchor() {
+    let case_path = Path::new("cases/taint/python/alias-propagation-positive/case.json");
+    let case: Value = serde_json::from_slice(&fs::read(case_path).unwrap()).unwrap();
+    let (outcome, diagnostics, _) = normalize_bifrost_report(
+        case_path,
+        &case,
+        &schema34_fixture("reached"),
+        Some(0),
+        AnchorDialect::Python,
+    )
+    .unwrap();
+    assert_eq!(outcome, "reached", "{diagnostics:#?}");
+}
+
+/// A real Bifrost 0.16.0 inconclusive run carries the schema-28
+/// `completion.gap_sites` beside the unchanged schema-6 `files` scope. The
+/// adapter keeps the typed reason and scope, ignores `gap_sites`, and still
+/// refuses an inconclusive run without its scope.
+#[test]
+pub(crate) fn bifrost_schema34_inconclusive_report_keeps_its_completion_scope() {
+    let report = schema34_fixture("inconclusive-gap-sites");
+    assert!(report["runs"][0]["completion"]["gap_sites"]["items"].is_array());
+    let (outcome, diagnostics) = normalize_schema26(&report, Some(0));
+    assert_eq!(outcome, "inconclusive", "{diagnostics:#?}");
+    assert!(diagnostics.iter().any(|diagnostic| {
+        diagnostic == "Bifrost reported incomplete analysis: partial_discovery"
+    }));
+    assert!(diagnostics.iter().any(|diagnostic| {
+        diagnostic
+            == "Bifrost incomplete analysis scope: files=[anonymous_implementation.py], truncated=false"
+    }));
+
+    let mut unscoped = report.clone();
+    unscoped["runs"][0]["completion"]
+        .as_object_mut()
+        .unwrap()
+        .remove("scope");
+    let (outcome, diagnostics) = normalize_schema26(&unscoped, Some(0));
+    assert_eq!(outcome, "runner-error");
+    assert!(diagnostics.iter().any(|diagnostic| {
+        diagnostic == "Bifrost schema 34 run 0 lacks the typed inconclusive completion scope"
+    }));
+
+    // The schema-34 completion reasons arrive on inconclusive runs and stay
+    // inconclusive.
+    for reason in ["stale_workspace_membership", "execution_memory_budget"] {
+        let mut budget = report.clone();
+        budget["runs"][0]["completion"]["reasons"] = json!([reason]);
+        let (outcome, diagnostics) = normalize_schema26(&budget, Some(0));
+        assert_eq!(outcome, "inconclusive", "{diagnostics:#?}");
+        assert!(diagnostics.iter().any(|diagnostic| {
+            diagnostic == &format!("Bifrost reported incomplete analysis: {reason}")
+        }));
+    }
+}
+
+/// Accepting schemas 26 and 34 does not widen the range: the schemas between
+/// them, and any later one, are still refused before their runs are read.
 #[test]
 pub(crate) fn bifrost_rejects_unreviewed_report_schemas() {
-    for schema_version in [3, 7, 25, 27] {
+    for schema_version in [3, 7, 25, 27, 33, 35] {
         let mut report = schema26_fixture("complete");
         report["schema_version"] = json!(schema_version);
         let (outcome, diagnostics) = normalize_schema26(&report, Some(0));
@@ -758,7 +850,7 @@ pub(crate) fn bifrost_rejects_unreviewed_report_schemas() {
         assert!(
             diagnostics.iter().any(|diagnostic| diagnostic
                 == &format!(
-                    "Bifrost report schema version {schema_version} is not reviewed by the adapter (supported: 4, 5, 6, 26)"
+                    "Bifrost report schema version {schema_version} is not reviewed by the adapter (supported: 4, 5, 6, 26, 34)"
                 )),
             "{diagnostics:#?}"
         );
@@ -1829,7 +1921,11 @@ pub(crate) fn bifrost_scala_configuration_history_is_version_and_hash_bound() {
         },
         "the v0.14.4 target cannot reuse the legacy policy-only closure"
     );
-    for version in ["bifrost 0.15.0", crate::adapters::pins::BIFROST_VERSION] {
+    for version in [
+        "bifrost 0.15.0",
+        "bifrost 0.15.5",
+        crate::adapters::pins::BIFROST_VERSION,
+    ] {
         assert_eq!(
             configuration_hash_state_for_report(
                 "bifrost-scala-kernel",
@@ -1942,7 +2038,11 @@ pub(crate) fn bifrost_scala_legacy_hashes_do_not_require_post_0140_pom() {
             "the v0.14.4 profile must require its POM, got: {modern_error}"
         );
 
-        for version in ["bifrost 0.15.0", crate::adapters::pins::BIFROST_VERSION] {
+        for version in [
+            "bifrost 0.15.0",
+            "bifrost 0.15.5",
+            crate::adapters::pins::BIFROST_VERSION,
+        ] {
             let modern_error = configuration_hash_state_for_report(
                 "bifrost-scala-kernel",
                 version,
