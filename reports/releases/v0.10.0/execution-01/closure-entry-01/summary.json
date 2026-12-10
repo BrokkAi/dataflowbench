@@ -1,0 +1,1345 @@
+{
+ "schema": "v0100-closure-entry-summary/v1",
+ "contract": "reports/releases/v0.10.0/execution-01/closure-entry-01/contract.json",
+ "amendment": "A41 (#326)",
+ "issue": "BrokkAi/bifrost-dev#17467",
+ "groups_run": 45,
+ "all_exit_zero": true,
+ "any_timed_out": false,
+ "all_gates_passed": true,
+ "closure_pair_outcome_changed": [
+  "bifrost-go-kernel"
+ ],
+ "closure_entry_outcomes_by_tool": {
+  "bifrost": {
+   "inconclusive": 18,
+   "TN": 3,
+   "TP": 3
+  },
+  "codeql": {
+   "TN": 10,
+   "FN": 3,
+   "TP": 7
+  },
+  "flowdroid": {
+   "TN": 2,
+   "FN": 1,
+   "TP": 1
+  },
+  "infer": {
+   "TN": 2,
+   "FN": 1,
+   "TP": 1
+  },
+  "joern": {
+   "TN": 6,
+   "TP": 5,
+   "FN": 1
+  },
+  "opentaint": {
+   "TN": 2,
+   "TP": 2
+  },
+  "pysa": {
+   "TN": 1,
+   "FN": 1
+  },
+  "semgrep": {
+   "unsupported": 20
+  }
+ },
+ "groups": {
+  "bifrost-cpp-kernel": {
+   "tool": "bifrost",
+   "rows": 82,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-cpp-closure-capture-negative",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-cpp-closure-capture-entry-negative",
+     "new": "inconclusive"
+    },
+    "positive": {
+     "old_id": "dfb-taint-cpp-closure-capture-positive",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-cpp-closure-capture-entry-positive",
+     "new": "inconclusive"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 51.031,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 192.1,
+   "report_sha256": "3ecc3d032e9a421dab956c3ffa7285344b0dd23eb0c9fb4ab4cba5acba7375a2"
+  },
+  "bifrost-csharp-kernel": {
+   "tool": "bifrost",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-csharp-closure-capture-negative",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-csharp-closure-capture-entry-negative",
+     "new": "inconclusive"
+    },
+    "positive": {
+     "old_id": "dfb-taint-csharp-closure-capture-positive",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-csharp-closure-capture-entry-positive",
+     "new": "inconclusive"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 52.841,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 2705.5,
+   "report_sha256": "ce6b3227c757ad859010b9d50ce3373662380ebaeb26c60a3633df58597ee2a0"
+  },
+  "bifrost-go-kernel": {
+   "tool": "bifrost",
+   "rows": 82,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-go-closure-capture-negative",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-go-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-go-closure-capture-positive",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-go-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 82.025,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 145.0,
+   "report_sha256": "471439cb5469aad8275ec1d456f32e28bf344153420116d7a1b44e9329678198"
+  },
+  "bifrost-java-kernel": {
+   "tool": "bifrost",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-java-closure-capture-negative",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-java-closure-capture-entry-negative",
+     "new": "inconclusive"
+    },
+    "positive": {
+     "old_id": "dfb-taint-java-closure-capture-positive",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-java-closure-capture-entry-positive",
+     "new": "inconclusive"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 124.129,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 3198.5,
+   "report_sha256": "2cf61dcd5f34a997cb1eb1141e8fffeb0ac6c63a33ace1854acc038c068e51f0"
+  },
+  "bifrost-javascript-kernel": {
+   "tool": "bifrost",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-javascript-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-javascript-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-javascript-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-javascript-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 51.63,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 168.6,
+   "report_sha256": "46cb903746f1567101158899782315e871082fb1b0ef9185aac200ba1a8d128d"
+  },
+  "bifrost-kotlin-kernel": {
+   "tool": "bifrost",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-kotlin-closure-capture-negative",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-kotlin-closure-capture-entry-negative",
+     "new": "inconclusive"
+    },
+    "positive": {
+     "old_id": "dfb-taint-kotlin-closure-capture-positive",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-kotlin-closure-capture-entry-positive",
+     "new": "inconclusive"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 125.693,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 262.9,
+   "report_sha256": "81064e21f0ea6d7700e176d48fed94afee8782cbbc5b8e35fd379aaf475f2905"
+  },
+  "bifrost-php-kernel": {
+   "tool": "bifrost",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-php-closure-capture-negative",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-php-closure-capture-entry-negative",
+     "new": "inconclusive"
+    },
+    "positive": {
+     "old_id": "dfb-taint-php-closure-capture-positive",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-php-closure-capture-entry-positive",
+     "new": "inconclusive"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 50.382,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 451.4,
+   "report_sha256": "eb80b5354a4df89295c7935eb0c3d96b0426bd57a80594b9978736b38a65e4c3"
+  },
+  "bifrost-python-kernel": {
+   "tool": "bifrost",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-python-closure-capture-negative",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-python-closure-capture-entry-negative",
+     "new": "inconclusive"
+    },
+    "positive": {
+     "old_id": "dfb-taint-python-closure-capture-positive",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-python-closure-capture-entry-positive",
+     "new": "inconclusive"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 53.451,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 239.2,
+   "report_sha256": "c9ec81312612109f369e49a1dd24995e4263337e3d1952f11430e4b50bd771bd"
+  },
+  "bifrost-ruby-kernel": {
+   "tool": "bifrost",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-ruby-closure-capture-negative",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-ruby-closure-capture-entry-negative",
+     "new": "inconclusive"
+    },
+    "positive": {
+     "old_id": "dfb-taint-ruby-closure-capture-positive",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-ruby-closure-capture-entry-positive",
+     "new": "inconclusive"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 50.194,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 262.8,
+   "report_sha256": "a1e847c8d5e86ad8b37e3217b2efb2592cb5007a569383dcc5d4676dc1501bff"
+  },
+  "bifrost-rust-kernel": {
+   "tool": "bifrost",
+   "rows": 78,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-rust-closure-capture-negative",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-rust-closure-capture-entry-negative",
+     "new": "inconclusive"
+    },
+    "positive": {
+     "old_id": "dfb-taint-rust-closure-capture-positive",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-rust-closure-capture-entry-positive",
+     "new": "inconclusive"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 66.299,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 192.2,
+   "report_sha256": "3c0951abea44feb0fdd5442aaf074e5b8b2c1547d07908ec535a10caf2434054"
+  },
+  "bifrost-scala-kernel": {
+   "tool": "bifrost",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-scala-closure-capture-negative",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-scala-closure-capture-entry-negative",
+     "new": "inconclusive"
+    },
+    "positive": {
+     "old_id": "dfb-taint-scala-closure-capture-positive",
+     "old": "inconclusive",
+     "new_id": "dfb-taint-scala-closure-capture-entry-positive",
+     "new": "inconclusive"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 730.775,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 145.0,
+   "report_sha256": "2f034233f1641c7e9398c3b4b61b81141373b0c658dad7d5396b84d35662889a"
+  },
+  "bifrost-typescript-kernel": {
+   "tool": "bifrost",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-typescript-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-typescript-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-typescript-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-typescript-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 50.703,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 404.1,
+   "report_sha256": "bb54a83585fce928cd3de80141bb64b9b9f2deafdd394a5f893e757594df73f6"
+  },
+  "codeql-cpp-kernel": {
+   "tool": "codeql",
+   "rows": 82,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-cpp-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-cpp-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-cpp-closure-capture-positive",
+     "old": "FN",
+     "new_id": "dfb-taint-cpp-closure-capture-entry-positive",
+     "new": "FN"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 810.798,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 593.0,
+   "report_sha256": "4e50b772e55baed431931eaa67f6a97cf0daca3696891b3908ed5f00410c3c15"
+  },
+  "codeql-csharp-kernel": {
+   "tool": "codeql",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-csharp-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-csharp-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-csharp-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-csharp-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 1540.088,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 145.1,
+   "report_sha256": "cb29acf69a45a4c357aae2be025bfdecd24c501c35c5aa0e0d9ff62f1ccb992b"
+  },
+  "codeql-go-kernel": {
+   "tool": "codeql",
+   "rows": 82,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-go-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-go-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-go-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-go-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 486.334,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 145.1,
+   "report_sha256": "50d9ee59efdc57716479d7a5495e75fbdf8d5ce7a5da3a24c8bfc61dc1008335"
+  },
+  "codeql-java-kernel": {
+   "tool": "codeql",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-java-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-java-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-java-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-java-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 752.451,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 663.8,
+   "report_sha256": "6f5e5f2eeaf28d8d06013201873c8273e490315e905ca441a5fdbd6d9962d4b1"
+  },
+  "codeql-javascript-kernel": {
+   "tool": "codeql",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-javascript-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-javascript-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-javascript-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-javascript-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 607.62,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 145.1,
+   "report_sha256": "2c60a6ec6b2578e27b8187fe8f9094dff3f9a5092e0e9e534ac398f536ba9379"
+  },
+  "codeql-kotlin-kernel": {
+   "tool": "codeql",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-kotlin-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-kotlin-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-kotlin-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-kotlin-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 1186.52,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 333.7,
+   "report_sha256": "7e13d928b0739bf54728e2ce8dd8234fc66c4373c9be5fabd52101350d72fce1"
+  },
+  "codeql-python-kernel": {
+   "tool": "codeql",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-python-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-python-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-python-closure-capture-positive",
+     "old": "FN",
+     "new_id": "dfb-taint-python-closure-capture-entry-positive",
+     "new": "FN"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 421.504,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 428.1,
+   "report_sha256": "ace6ed3f29771f92059a3a92418620376ead4effaea3c8ebcb6e35e08a027480"
+  },
+  "codeql-ruby-kernel": {
+   "tool": "codeql",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-ruby-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-ruby-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-ruby-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-ruby-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 338.168,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 145.1,
+   "report_sha256": "b57f4b154dafa31a2d341575b8a68314b63022827f69a95eeecf51f3e22e7e4a"
+  },
+  "codeql-rust-kernel": {
+   "tool": "codeql",
+   "rows": 78,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-rust-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-rust-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-rust-closure-capture-positive",
+     "old": "FN",
+     "new_id": "dfb-taint-rust-closure-capture-entry-positive",
+     "new": "FN"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 3395.278,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 145.1,
+   "report_sha256": "c12161b084de13551c4c4972a84ce5ab8ad160d7db93352077a5c709e50c2e98"
+  },
+  "codeql-typescript-kernel": {
+   "tool": "codeql",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-typescript-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-typescript-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-typescript-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-typescript-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 618.74,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 145.0,
+   "report_sha256": "0cab8d1c4038fb80024b79df913591d14392acd30bc8233aa9e5261c2430faca"
+  },
+  "flowdroid-java-kernel": {
+   "tool": "flowdroid",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-java-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-java-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-java-closure-capture-positive",
+     "old": "FN",
+     "new_id": "dfb-taint-java-closure-capture-entry-positive",
+     "new": "FN"
+    }
+   },
+   "other_changes_vs_execution_01": [
+    [
+     "dfb-taint-java-constant-string-selector-negative",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-constant-string-selector-positive",
+     "runner-error",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-list-removal-index-shift-negative",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-list-removal-index-shift-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-same-map-computed-key-negative",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-same-map-computed-key-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-same-map-constant-keys-negative",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-same-map-constant-keys-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-same-map-escaping-callee-negative",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-java-same-map-escaping-callee-positive",
+     "inconclusive",
+     "reached"
+    ]
+   ],
+   "other_changes_explained": "#318 FlowDroid entry fix; identical to addendum flowdroid-gap-01",
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 121.803,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 145.0,
+   "report_sha256": "1b18c95fa33e52902afd8d3ba26d60afed7a43c0a02b94423db56aace2b1d573"
+  },
+  "flowdroid-kotlin-kernel": {
+   "tool": "flowdroid",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-kotlin-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-kotlin-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-kotlin-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-kotlin-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [
+    [
+     "dfb-taint-kotlin-constant-string-selector-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-kotlin-constant-string-selector-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-kotlin-folded-local-constant-conditional-expression-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-kotlin-folded-local-constant-conditional-expression-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-kotlin-folded-local-constant-if-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-kotlin-folded-local-constant-if-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-kotlin-list-removal-index-shift-negative",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-kotlin-list-removal-index-shift-positive",
+     "inconclusive",
+     "not-reached"
+    ],
+    [
+     "dfb-taint-kotlin-same-map-computed-key-negative",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-kotlin-same-map-computed-key-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-kotlin-same-map-constant-keys-negative",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-kotlin-same-map-constant-keys-positive",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-kotlin-same-map-escaping-callee-negative",
+     "inconclusive",
+     "reached"
+    ],
+    [
+     "dfb-taint-kotlin-same-map-escaping-callee-positive",
+     "inconclusive",
+     "reached"
+    ]
+   ],
+   "other_changes_explained": "#318 FlowDroid entry fix; identical to addendum flowdroid-gap-01",
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 567.244,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 145.0,
+   "report_sha256": "397a825741a1f93b0b7ab5a291799f9a427fde03889260ef12714ccb0a47c797"
+  },
+  "infer-cpp-kernel": {
+   "tool": "infer",
+   "rows": 82,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-cpp-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-cpp-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-cpp-closure-capture-positive",
+     "old": "FN",
+     "new_id": "dfb-taint-cpp-closure-capture-entry-positive",
+     "new": "FN"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 61.66,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 144.9,
+   "report_sha256": "bf58cca904c3c9d02ae53d058a46b55e4d33f5f9bb34e1f33d1b57b9fac874d2"
+  },
+  "infer-java-kernel": {
+   "tool": "infer",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-java-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-java-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-java-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-java-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 278.966,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 144.9,
+   "report_sha256": "ad10c4c1c990049c38f19e2e8b33964c48cbba64bc805799df508acd384f9a1b"
+  },
+  "joern-java-kernel": {
+   "tool": "joern",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-java-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-java-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-java-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-java-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 666.356,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 262.8,
+   "report_sha256": "efebcf8df8449228687cb533b2a79880d41ca9c6b1010363241fbe0ac462252d"
+  },
+  "joern-javascript-kernel": {
+   "tool": "joern",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-javascript-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-javascript-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-javascript-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-javascript-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 323.369,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 286.5,
+   "report_sha256": "84302507fe22d540f444e135f607df791264055484d5be38b3e4a3459e449773"
+  },
+  "joern-php-kernel": {
+   "tool": "joern",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-php-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-php-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-php-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-php-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 310.324,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 239.3,
+   "report_sha256": "0c3df8d1464dfa67e109aa84e903c4ed7b3cb899de99dcbef11a50449199ff80"
+  },
+  "joern-python-kernel": {
+   "tool": "joern",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-python-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-python-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-python-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-python-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 336.655,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 145.0,
+   "report_sha256": "bb482e8770e7aef1336a063742fbfbf2209c0f629819eb3d809cbc47f663a1d8"
+  },
+  "joern-ruby-kernel": {
+   "tool": "joern",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-ruby-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-ruby-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-ruby-closure-capture-positive",
+     "old": "FN",
+     "new_id": "dfb-taint-ruby-closure-capture-entry-positive",
+     "new": "FN"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 508.078,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 333.6,
+   "report_sha256": "3039082123ca44bb0c500e0435138442078bd5defec1ffb7bd805f585566dc7d"
+  },
+  "joern-rust-kernel": {
+   "tool": "joern",
+   "rows": 76,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-rust-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-rust-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-rust-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-rust-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 393.804,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 1912.8,
+   "report_sha256": "d964f744fa0de4cf535c3176a27ba877670ec510e600c716047f535fa7caf2a5"
+  },
+  "opentaint-java-kernel": {
+   "tool": "opentaint",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-java-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-java-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-java-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-java-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 325.362,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 144.9,
+   "report_sha256": "593f07802251a36ac186b3bb9a9a37bd14d629d4bfe1f5631e0959829241f674"
+  },
+  "opentaint-kotlin-kernel": {
+   "tool": "opentaint",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-kotlin-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-kotlin-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-kotlin-closure-capture-positive",
+     "old": "TP",
+     "new_id": "dfb-taint-kotlin-closure-capture-entry-positive",
+     "new": "TP"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 468.298,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 215.7,
+   "report_sha256": "ee7f9aa029cd5bf13254ea76bda84ba08812d3ea47bfad1f29a2769c83ad5f06"
+  },
+  "pysa-python-kernel": {
+   "tool": "pysa",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-python-closure-capture-negative",
+     "old": "TN",
+     "new_id": "dfb-taint-python-closure-capture-entry-negative",
+     "new": "TN"
+    },
+    "positive": {
+     "old_id": "dfb-taint-python-closure-capture-positive",
+     "old": "FN",
+     "new_id": "dfb-taint-python-closure-capture-entry-positive",
+     "new": "FN"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 208.584,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 145.0,
+   "report_sha256": "034a69e257144500f565e27bc9bea2790edb67b901fc718c2e7a8686a33226d9"
+  },
+  "semgrep-cpp-kernel": {
+   "tool": "semgrep",
+   "rows": 82,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-cpp-closure-capture-negative",
+     "old": "unsupported",
+     "new_id": "dfb-taint-cpp-closure-capture-entry-negative",
+     "new": "unsupported"
+    },
+    "positive": {
+     "old_id": "dfb-taint-cpp-closure-capture-positive",
+     "old": "unsupported",
+     "new_id": "dfb-taint-cpp-closure-capture-entry-positive",
+     "new": "unsupported"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 18.576,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 144.9,
+   "report_sha256": "3a61b70fdf35f0819be313e9ebbe238c644264cfeff8f658e8f87b58e255be7d"
+  },
+  "semgrep-go-kernel": {
+   "tool": "semgrep",
+   "rows": 82,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-go-closure-capture-negative",
+     "old": "unsupported",
+     "new_id": "dfb-taint-go-closure-capture-entry-negative",
+     "new": "unsupported"
+    },
+    "positive": {
+     "old_id": "dfb-taint-go-closure-capture-positive",
+     "old": "unsupported",
+     "new_id": "dfb-taint-go-closure-capture-entry-positive",
+     "new": "unsupported"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 17.402,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 239.2,
+   "report_sha256": "103530547b205db07d14197391a5d8f4e60b2a3db52ed2de14b3e081fe1a10d8"
+  },
+  "semgrep-java-kernel": {
+   "tool": "semgrep",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-java-closure-capture-negative",
+     "old": "unsupported",
+     "new_id": "dfb-taint-java-closure-capture-entry-negative",
+     "new": "unsupported"
+    },
+    "positive": {
+     "old_id": "dfb-taint-java-closure-capture-positive",
+     "old": "unsupported",
+     "new_id": "dfb-taint-java-closure-capture-entry-positive",
+     "new": "unsupported"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 17.742,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 144.9,
+   "report_sha256": "92e2f7beb6c468c1a3800c2d1ca898fda64621b3e1f9afd335e85ac77e6a2fdf"
+  },
+  "semgrep-javascript-kernel": {
+   "tool": "semgrep",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-javascript-closure-capture-negative",
+     "old": "unsupported",
+     "new_id": "dfb-taint-javascript-closure-capture-entry-negative",
+     "new": "unsupported"
+    },
+    "positive": {
+     "old_id": "dfb-taint-javascript-closure-capture-positive",
+     "old": "unsupported",
+     "new_id": "dfb-taint-javascript-closure-capture-entry-positive",
+     "new": "unsupported"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 17.775,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 144.9,
+   "report_sha256": "1219fca2aa0f97132874bc01b6361ec47edd8442ce2f9b5689c0642611f93e16"
+  },
+  "semgrep-kotlin-kernel": {
+   "tool": "semgrep",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-kotlin-closure-capture-negative",
+     "old": "unsupported",
+     "new_id": "dfb-taint-kotlin-closure-capture-entry-negative",
+     "new": "unsupported"
+    },
+    "positive": {
+     "old_id": "dfb-taint-kotlin-closure-capture-positive",
+     "old": "unsupported",
+     "new_id": "dfb-taint-kotlin-closure-capture-entry-positive",
+     "new": "unsupported"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 17.733,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 309.8,
+   "report_sha256": "12077d3be557421b1c8c5352b82a77ebd4202a4184658580830a3a13b6576c37"
+  },
+  "semgrep-php-kernel": {
+   "tool": "semgrep",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-php-closure-capture-negative",
+     "old": "unsupported",
+     "new_id": "dfb-taint-php-closure-capture-entry-negative",
+     "new": "unsupported"
+    },
+    "positive": {
+     "old_id": "dfb-taint-php-closure-capture-positive",
+     "old": "unsupported",
+     "new_id": "dfb-taint-php-closure-capture-entry-positive",
+     "new": "unsupported"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 17.727,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 144.8,
+   "report_sha256": "073b6b2261dd0303fbb8caa8869e79b016d1cda816311c42bea116fa8b4f50ce"
+  },
+  "semgrep-python-kernel": {
+   "tool": "semgrep",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-python-closure-capture-negative",
+     "old": "unsupported",
+     "new_id": "dfb-taint-python-closure-capture-entry-negative",
+     "new": "unsupported"
+    },
+    "positive": {
+     "old_id": "dfb-taint-python-closure-capture-positive",
+     "old": "unsupported",
+     "new_id": "dfb-taint-python-closure-capture-entry-positive",
+     "new": "unsupported"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 17.789,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 262.7,
+   "report_sha256": "0fe166a21c050c649b8ecc69f608c79ce490289ea1dba465303dcdea5f3a2635"
+  },
+  "semgrep-ruby-kernel": {
+   "tool": "semgrep",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-ruby-closure-capture-negative",
+     "old": "unsupported",
+     "new_id": "dfb-taint-ruby-closure-capture-entry-negative",
+     "new": "unsupported"
+    },
+    "positive": {
+     "old_id": "dfb-taint-ruby-closure-capture-positive",
+     "old": "unsupported",
+     "new_id": "dfb-taint-ruby-closure-capture-entry-positive",
+     "new": "unsupported"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 17.785,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 144.8,
+   "report_sha256": "c83cc8583b5b6719decc77418ce8cd555644e09b911e60639e7d4d9f20ff9d0f"
+  },
+  "semgrep-rust-kernel": {
+   "tool": "semgrep",
+   "rows": 76,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-rust-closure-capture-negative",
+     "old": "unsupported",
+     "new_id": "dfb-taint-rust-closure-capture-entry-negative",
+     "new": "unsupported"
+    },
+    "positive": {
+     "old_id": "dfb-taint-rust-closure-capture-positive",
+     "old": "unsupported",
+     "new_id": "dfb-taint-rust-closure-capture-entry-positive",
+     "new": "unsupported"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 17.816,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 309.8,
+   "report_sha256": "86ec6afb47c7a675ba85d13765c2fb8f54e3990b1720692b8b83c67d297c361b"
+  },
+  "semgrep-typescript-kernel": {
+   "tool": "semgrep",
+   "rows": 84,
+   "closure_pair": {
+    "negative": {
+     "old_id": "dfb-taint-typescript-closure-capture-negative",
+     "old": "unsupported",
+     "new_id": "dfb-taint-typescript-closure-capture-entry-negative",
+     "new": "unsupported"
+    },
+    "positive": {
+     "old_id": "dfb-taint-typescript-closure-capture-positive",
+     "old": "unsupported",
+     "new_id": "dfb-taint-typescript-closure-capture-entry-positive",
+     "new": "unsupported"
+    }
+   },
+   "other_changes_vs_execution_01": [],
+   "other_changes_explained": null,
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 18.675,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 144.9,
+   "report_sha256": "c3729963c95bee381f5c386683021fa924ed6831e9172856d171963c8effaecb"
+  }
+ }
+}
