@@ -1,0 +1,591 @@
+{
+ "schema": "v0100-bifrost-0160-summary/v1",
+ "contract": "reports/releases/v0.10.0/execution-01/bifrost-0160-01/contract.json",
+ "baseline": "Bifrost 0.15.5: execution-01, with closure-entry-01 for the 12 groups it re-ran",
+ "groups_run": 20,
+ "all_exit_zero": true,
+ "any_timed_out": false,
+ "all_gates_passed": true,
+ "totals_by_tier_0155": {
+  "core": {
+   "TP": 260,
+   "FP": 0,
+   "FN": 0,
+   "TN": 260,
+   "inconclusive": 370,
+   "unsupported": 0,
+   "runner-error": 0
+  },
+  "precision-gap": {
+   "TP": 3,
+   "FP": 2,
+   "FN": 0,
+   "TN": 1,
+   "inconclusive": 168,
+   "unsupported": 0,
+   "runner-error": 0
+  },
+  "modeling": {
+   "TP": 10,
+   "FP": 0,
+   "FN": 0,
+   "TN": 8,
+   "inconclusive": 6,
+   "unsupported": 48,
+   "runner-error": 0
+  },
+  "native": {
+   "TP": 0,
+   "FP": 0,
+   "FN": 0,
+   "TN": 0,
+   "inconclusive": 0,
+   "unsupported": 36,
+   "runner-error": 0
+  },
+  "smoke": {
+   "TP": 59,
+   "FP": 0,
+   "FN": 0,
+   "TN": 58,
+   "inconclusive": 0,
+   "unsupported": 1,
+   "runner-error": 0
+  }
+ },
+ "totals_by_tier_0160": {
+  "core": {
+   "TP": 268,
+   "FP": 0,
+   "FN": 0,
+   "TN": 268,
+   "inconclusive": 354,
+   "unsupported": 0,
+   "runner-error": 0
+  },
+  "precision-gap": {
+   "TP": 1,
+   "FP": 0,
+   "FN": 0,
+   "TN": 1,
+   "inconclusive": 172,
+   "unsupported": 0,
+   "runner-error": 0
+  },
+  "modeling": {
+   "TP": 10,
+   "FP": 0,
+   "FN": 0,
+   "TN": 8,
+   "inconclusive": 6,
+   "unsupported": 48,
+   "runner-error": 0
+  },
+  "native": {
+   "TP": 0,
+   "FP": 0,
+   "FN": 0,
+   "TN": 0,
+   "inconclusive": 0,
+   "unsupported": 36,
+   "runner-error": 0
+  },
+  "smoke": {
+   "TP": 59,
+   "FP": 0,
+   "FN": 0,
+   "TN": 58,
+   "inconclusive": 0,
+   "unsupported": 1,
+   "runner-error": 0
+  }
+ },
+ "groups": {
+  "bifrost-c-kernel": {
+   "rows": 66,
+   "outcomes": {
+    "TP": 22,
+    "TN": 21,
+    "inconclusive": 23
+   },
+   "baseline": "execution-01/groups/bifrost-c-kernel",
+   "changes_vs_0155": [],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 40.519,
+   "baseline_duration_s": 46.531,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 143.7,
+   "report_sha256": "8f358d68a3f869387a9701dd378b5e4aa2d0fa0c462a75849c1c560fe3196aef"
+  },
+  "bifrost-cpp-kernel": {
+   "rows": 82,
+   "outcomes": {
+    "TP": 15,
+    "TN": 15,
+    "inconclusive": 52
+   },
+   "baseline": "execution-01/closure-entry-01/groups/bifrost-cpp-kernel",
+   "changes_vs_0155": [],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 48.625,
+   "baseline_duration_s": 51.031,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 143.8,
+   "report_sha256": "f7d56d8eb75054aa05288c8202bcd0f15aed6d23e639539dd58c72e71cef8713"
+  },
+  "bifrost-csharp-kernel": {
+   "rows": 84,
+   "outcomes": {
+    "TP": 23,
+    "TN": 23,
+    "inconclusive": 38
+   },
+   "baseline": "execution-01/closure-entry-01/groups/bifrost-csharp-kernel",
+   "changes_vs_0155": [
+    {
+     "case": "dfb-taint-csharp-element-object-negative",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TN"
+    },
+    {
+     "case": "dfb-taint-csharp-element-object-positive",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TP"
+    }
+   ],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 51.008,
+   "baseline_duration_s": 52.841,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 307.9,
+   "report_sha256": "7621c4aa1a861379b73c8588a9553bf1b0cc5bcdda73469077f62e010fcb74c7"
+  },
+  "bifrost-go-kernel": {
+   "rows": 82,
+   "outcomes": {
+    "TP": 21,
+    "TN": 21,
+    "inconclusive": 40
+   },
+   "baseline": "execution-01/closure-entry-01/groups/bifrost-go-kernel",
+   "changes_vs_0155": [
+    {
+     "case": "dfb-taint-go-alias-propagation-negative",
+     "tier": "core",
+     "before": "TN",
+     "after": "inconclusive"
+    },
+    {
+     "case": "dfb-taint-go-alias-propagation-positive",
+     "tier": "core",
+     "before": "TP",
+     "after": "inconclusive"
+    },
+    {
+     "case": "dfb-taint-go-folded-local-constant-if-negative",
+     "tier": "precision-gap",
+     "before": "FP",
+     "after": "inconclusive"
+    },
+    {
+     "case": "dfb-taint-go-folded-local-constant-if-positive",
+     "tier": "precision-gap",
+     "before": "TP",
+     "after": "inconclusive"
+    },
+    {
+     "case": "dfb-taint-go-nested-access-path-negative",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TN"
+    },
+    {
+     "case": "dfb-taint-go-nested-access-path-positive",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TP"
+    }
+   ],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 63.547,
+   "baseline_duration_s": 82.025,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 237.5,
+   "report_sha256": "dd998a4583d771923258843ee34bcc7194e9a4c2a2c3d31c408e71c101ba9b75"
+  },
+  "bifrost-java-kernel": {
+   "rows": 84,
+   "outcomes": {
+    "TP": 23,
+    "TN": 23,
+    "inconclusive": 38
+   },
+   "baseline": "execution-01/closure-entry-01/groups/bifrost-java-kernel",
+   "changes_vs_0155": [],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 86.379,
+   "baseline_duration_s": 124.129,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 143.8,
+   "report_sha256": "0797df282030201c063cb3495867ea8e21d4cdcb86f64f51b2273cd14b37c7d0"
+  },
+  "bifrost-java-modeling": {
+   "rows": 24,
+   "outcomes": {
+    "TP": 4,
+    "TN": 3,
+    "inconclusive": 1,
+    "unsupported": 16
+   },
+   "baseline": "execution-01/groups/bifrost-java-modeling",
+   "changes_vs_0155": [],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 15.32,
+   "baseline_duration_s": 18.483,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 1537.9,
+   "report_sha256": "db09601dcdf0c2cde0c239f2d577b18562d3f808a14ca11eeed9a64ea63c3918"
+  },
+  "bifrost-java-native": {
+   "rows": 12,
+   "outcomes": {
+    "unsupported": 12
+   },
+   "baseline": "execution-01/groups/bifrost-java-native",
+   "changes_vs_0155": [],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 1.006,
+   "baseline_duration_s": 1.028,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 143.7,
+   "report_sha256": "d8a44ff2eacf24353235b256c398f800d2db7906835cd743e4f8c1799d8222a9"
+  },
+  "bifrost-javascript-kernel": {
+   "rows": 84,
+   "outcomes": {
+    "TP": 24,
+    "TN": 24,
+    "inconclusive": 36
+   },
+   "baseline": "execution-01/closure-entry-01/groups/bifrost-javascript-kernel",
+   "changes_vs_0155": [],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 49.294,
+   "baseline_duration_s": 51.63,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 354.0,
+   "report_sha256": "e3394195c0d0e9502c7d1c6652c7efafc7bc9ca3891f95e4900b9369a475ec48"
+  },
+  "bifrost-javascript-modeling": {
+   "rows": 24,
+   "outcomes": {
+    "TP": 2,
+    "TN": 2,
+    "inconclusive": 4,
+    "unsupported": 16
+   },
+   "baseline": "execution-01/groups/bifrost-javascript-modeling",
+   "changes_vs_0155": [],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 5.712,
+   "baseline_duration_s": 5.899,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 143.7,
+   "report_sha256": "79c30b55052a0d6b53f6430cc4cf7e4e61dffb180aaa1a9340c994b66f5555ed"
+  },
+  "bifrost-javascript-native": {
+   "rows": 12,
+   "outcomes": {
+    "unsupported": 12
+   },
+   "baseline": "execution-01/groups/bifrost-javascript-native",
+   "changes_vs_0155": [],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 1.326,
+   "baseline_duration_s": 1.017,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 143.7,
+   "report_sha256": "55d3e8e0d8d12edf3fdd2c7ce3ec11e2646f66912b202f91ab9b1a5a5709355a"
+  },
+  "bifrost-kotlin-kernel": {
+   "rows": 84,
+   "outcomes": {
+    "TP": 20,
+    "TN": 20,
+    "inconclusive": 44
+   },
+   "baseline": "execution-01/closure-entry-01/groups/bifrost-kotlin-kernel",
+   "changes_vs_0155": [
+    {
+     "case": "dfb-taint-kotlin-alias-propagation-negative",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TN"
+    },
+    {
+     "case": "dfb-taint-kotlin-alias-propagation-positive",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TP"
+    },
+    {
+     "case": "dfb-taint-kotlin-object-separation-negative",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TN"
+    },
+    {
+     "case": "dfb-taint-kotlin-object-separation-positive",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TP"
+    },
+    {
+     "case": "dfb-taint-kotlin-recursive-heap-unwind-negative",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TN"
+    },
+    {
+     "case": "dfb-taint-kotlin-recursive-heap-unwind-positive",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TP"
+    },
+    {
+     "case": "dfb-taint-kotlin-same-object-field-negative",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TN"
+    },
+    {
+     "case": "dfb-taint-kotlin-same-object-field-positive",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TP"
+    }
+   ],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 166.402,
+   "baseline_duration_s": 125.693,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 143.7,
+   "report_sha256": "c2baa8a4340870cfd8d2e4803863fc39a0b2986499c172649d61e6cecdd82d98"
+  },
+  "bifrost-php-kernel": {
+   "rows": 84,
+   "outcomes": {
+    "TP": 18,
+    "TN": 18,
+    "inconclusive": 48
+   },
+   "baseline": "execution-01/closure-entry-01/groups/bifrost-php-kernel",
+   "changes_vs_0155": [],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 48.398,
+   "baseline_duration_s": 50.382,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 143.7,
+   "report_sha256": "7b67dc49aff3d13bbe3ec7a6f5abdae0868e8203ed3accf4c059a70fad027659"
+  },
+  "bifrost-python-kernel": {
+   "rows": 84,
+   "outcomes": {
+    "TP": 21,
+    "TN": 21,
+    "inconclusive": 42
+   },
+   "baseline": "execution-01/closure-entry-01/groups/bifrost-python-kernel",
+   "changes_vs_0155": [],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 52.142,
+   "baseline_duration_s": 53.451,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 143.7,
+   "report_sha256": "7be7909532ac4adcb74d3b65bf7cdb74c7b7dadebf0e7f13ebabaf4bd36c8d5d"
+  },
+  "bifrost-python-modeling": {
+   "rows": 24,
+   "outcomes": {
+    "TP": 4,
+    "TN": 3,
+    "inconclusive": 1,
+    "unsupported": 16
+   },
+   "baseline": "execution-01/groups/bifrost-python-modeling",
+   "changes_vs_0155": [],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 6.033,
+   "baseline_duration_s": 6.041,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 143.7,
+   "report_sha256": "2475c7f569605ea68ad4ee3bba6c36502e910eceb090b9695ee10c03eef75547"
+  },
+  "bifrost-python-native": {
+   "rows": 12,
+   "outcomes": {
+    "unsupported": 12
+   },
+   "baseline": "execution-01/groups/bifrost-python-native",
+   "changes_vs_0155": [],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 1.015,
+   "baseline_duration_s": 1.04,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 143.7,
+   "report_sha256": "bf35b984ca3d4af1281da0739940cccdf735269f2da2378409c7622581766589"
+  },
+  "bifrost-ruby-kernel": {
+   "rows": 84,
+   "outcomes": {
+    "TP": 18,
+    "TN": 18,
+    "inconclusive": 48
+   },
+   "baseline": "execution-01/closure-entry-01/groups/bifrost-ruby-kernel",
+   "changes_vs_0155": [],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 48.227,
+   "baseline_duration_s": 50.194,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 143.7,
+   "report_sha256": "6114e24cacb608f17ad3ff6297389e172ede2beb164d88cc4ec3ef9aa56721b4"
+  },
+  "bifrost-rust-kernel": {
+   "rows": 78,
+   "outcomes": {
+    "TP": 21,
+    "TN": 22,
+    "inconclusive": 35
+   },
+   "baseline": "execution-01/closure-entry-01/groups/bifrost-rust-kernel",
+   "changes_vs_0155": [
+    {
+     "case": "dfb-taint-rust-folded-local-constant-if-negative",
+     "tier": "precision-gap",
+     "before": "FP",
+     "after": "inconclusive"
+    },
+    {
+     "case": "dfb-taint-rust-folded-local-constant-if-positive",
+     "tier": "precision-gap",
+     "before": "TP",
+     "after": "inconclusive"
+    }
+   ],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 58.705,
+   "baseline_duration_s": 66.299,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 284.2,
+   "report_sha256": "10e40f48e31bff4215b8eddcacf924bcae42430903ab2f8b109b505622c41b0c"
+  },
+  "bifrost-scala-kernel": {
+   "rows": 84,
+   "outcomes": {
+    "TP": 20,
+    "TN": 20,
+    "inconclusive": 44
+   },
+   "baseline": "execution-01/closure-entry-01/groups/bifrost-scala-kernel",
+   "changes_vs_0155": [
+    {
+     "case": "dfb-taint-scala-alias-propagation-negative",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TN"
+    },
+    {
+     "case": "dfb-taint-scala-alias-propagation-positive",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TP"
+    },
+    {
+     "case": "dfb-taint-scala-object-separation-negative",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TN"
+    },
+    {
+     "case": "dfb-taint-scala-object-separation-positive",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TP"
+    },
+    {
+     "case": "dfb-taint-scala-same-object-field-negative",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TN"
+    },
+    {
+     "case": "dfb-taint-scala-same-object-field-positive",
+     "tier": "core",
+     "before": "inconclusive",
+     "after": "TP"
+    }
+   ],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 787.963,
+   "baseline_duration_s": 730.775,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 143.8,
+   "report_sha256": "b0f76c52b41e405183568de268de2bfcf452309313e92692644ed35cdd1bbacb"
+  },
+  "bifrost-smoke": {
+   "rows": 118,
+   "outcomes": {
+    "TP": 59,
+    "TN": 58,
+    "unsupported": 1
+   },
+   "baseline": "execution-01/groups/bifrost-smoke",
+   "changes_vs_0155": [],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 88.798,
+   "baseline_duration_s": 104.425,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 1288.7,
+   "report_sha256": "12e46ede08b37579d86ee80e06b481527de13b4d6d5eebeb4395fd08eca395a5"
+  },
+  "bifrost-typescript-kernel": {
+   "rows": 84,
+   "outcomes": {
+    "TP": 23,
+    "TN": 23,
+    "inconclusive": 38
+   },
+   "baseline": "execution-01/closure-entry-01/groups/bifrost-typescript-kernel",
+   "changes_vs_0155": [],
+   "exit": 0,
+   "timed_out": false,
+   "duration_s": 48.594,
+   "baseline_duration_s": 50.703,
+   "quiet_gate_passed": true,
+   "quiet_gate_wait_s": 143.7,
+   "report_sha256": "d3e83c6745a26a878df1790dc836fe845bd69a474b243e3021ec5e27212c1a74"
+  }
+ }
+}
