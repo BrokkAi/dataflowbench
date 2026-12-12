@@ -1,9 +1,12 @@
 //! The prospective analyzer pin set for the v0.10.0 measurement profile.
 //!
-//! v0.10.0 opens with Bifrost re-pinned to 0.15.5. The 2026-12-04 pin-currency
-//! review moves CodeQL to 2.27.6, Joern to 4.0.699, Semgrep CE to 1.188.0 and
-//! Pyrefly to 1.5.2; pyre-check, OpenTaint, Infer and FlowDroid were already
-//! current and keep their v0.9.2 pins.
+//! v0.10.0 opened with Bifrost re-pinned to 0.15.5, which execution-01
+//! measured. On 2026-12-10 the prospective pin moves to Bifrost 0.16.0
+//! (acquisition only; no run has measured it yet), whose policy reports use
+//! schema 34. The 2026-12-04 pin-currency review moves CodeQL to 2.27.6,
+//! Joern to 4.0.699, Semgrep CE to 1.188.0 and Pyrefly to 1.5.2; pyre-check,
+//! OpenTaint, Infer and FlowDroid were already current and keep their v0.9.2
+//! pins.
 //!
 //! Historical reports and their versioned evidence keep the identities they
 //! actually witnessed. These constants describe only the next prospective
@@ -12,10 +15,10 @@
 
 pub(crate) const PROFILE: &str = "v0.10.0";
 
-pub(crate) const BIFROST_VERSION: &str = "bifrost 0.15.5";
-pub(crate) const BIFROST_BUILD_IDENTITY: &str = "5fddba999212cb83f5e44a7df5675bb13de4e83b";
+pub(crate) const BIFROST_VERSION: &str = "bifrost 0.16.0";
+pub(crate) const BIFROST_BUILD_IDENTITY: &str = "e9c1103f2e2af93cd645de4d832b74bd80131016";
 pub(crate) const BIFROST_BINARY_SHA256: &str =
-    "a313a589abe5094f5692c23003e25b1e76803d81b6d91c4ca46ffadb82c2254a";
+    "f1785a17215e4f7cbe8196f9ce916d48db0e765fc603545822e5f80189a10d4c";
 pub(crate) const BIFROST_CATALOG_SHA256: &str =
     "f9d3b4efcf20e0ca8e8a976d6524556f114f4a4ccab3f4b0cc761f0b9248d206";
 pub(crate) const BIFROST_OPEN_PACKS_DISABLE_ENV: &str = "BIFROST_OPEN_PACKS_DISABLE";

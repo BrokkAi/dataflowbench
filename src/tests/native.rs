@@ -17,18 +17,19 @@ use crate::modeling::{
     modeling_case, modeling_supported_templates, validate_modeling_cases,
 };
 use crate::native::{
-    BIFROST_V0_12_0_VERSION, BIFROST_V0_13_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_13_VERSION,
+    BIFROST_PROBED_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_12_0_VERSION,
+    BIFROST_V0_13_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_13_VERSION,
     BIFROST_V0_14_0_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_14_0_VERSION,
     BIFROST_V0_14_4_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_14_4_VERSION,
-    BIFROST_V0_15_1_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_15_1_VERSION,
-    BIFROST_V0_15_5_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_15_5_VERSION, NATIVE_CASE_COUNT,
-    NATIVE_MODEL_PROFILE, NATIVE_PARTITION, NATIVE_PARTITION_AMENDMENTS, NATIVE_TEMPLATE_IDS,
-    NATIVE_TEMPLATE_PREFIX, benchmark_model_artifacts, native_activation,
-    native_anchor_tally_outcome, native_case, native_category, native_configuration_hash,
-    native_partition_outcome, native_partition_reason, native_raw_dir, native_report_path,
-    native_sarif_outcome, native_sink_anchor_locations, native_supported_templates,
-    native_unsupported_reason, require_no_benchmark_models, select_native_cases,
-    validate_native_cases, validate_native_population, validate_profile_disjoint_populations,
+    BIFROST_V0_15_1_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_15_1_VERSION, BIFROST_V0_15_5_VERSION,
+    BIFROST_V0_16_0_VERSION, NATIVE_CASE_COUNT, NATIVE_MODEL_PROFILE, NATIVE_PARTITION,
+    NATIVE_PARTITION_AMENDMENTS, NATIVE_TEMPLATE_IDS, NATIVE_TEMPLATE_PREFIX,
+    benchmark_model_artifacts, native_activation, native_anchor_tally_outcome, native_case,
+    native_category, native_configuration_hash, native_partition_outcome, native_partition_reason,
+    native_raw_dir, native_report_path, native_sarif_outcome, native_sink_anchor_locations,
+    native_supported_templates, native_unsupported_reason, require_no_benchmark_models,
+    select_native_cases, validate_native_cases, validate_native_population,
+    validate_profile_disjoint_populations,
 };
 use crate::tests::modeling::modeling_population;
 use crate::tests::support::{WITNESSED_IDENTITY, unique_test_dir};
@@ -649,7 +650,7 @@ pub(crate) fn bifrost_v0151_native_amendment_binds_fresh_evidence_and_env() {
     assert_ne!(
         BIFROST_V0_15_1_VERSION,
         crate::adapters::pins::BIFROST_VERSION,
-        "v0.15.1 is historical once the profile moves to v0.15.5"
+        "v0.15.1 is historical once the profile moves past it"
     );
 
     let v0151 = native_activation(
@@ -702,16 +703,21 @@ pub(crate) fn bifrost_v0151_native_amendment_binds_fresh_evidence_and_env() {
     assert!(reason.contains("90d820b9ee3b1bcca9e3dd2a049b1b51dc854b69"));
     assert!(!reason.contains("bifrost-v0144-01"));
     assert!(!reason.contains("bifrost-v0155-01"));
+    assert!(!reason.contains("bifrost-v0160-01"));
 }
 
-/// The v0.15.5 native activation is bound to its own acquisition receipt and
-/// identity probes. v0.15.1 keeps its own controls and cannot borrow them.
+/// The v0.15.5 native activation that execution-01 measured is bound to its
+/// own acquisition receipt and identity probes. It stays fixed after the
+/// prospective pin moves to v0.16.0: the activation hash and the retained
+/// unsupported reason in the execution-01 report are reproduced exactly, and
+/// v0.15.1 keeps its own controls.
 #[test]
 pub(crate) fn bifrost_v0155_native_activation_binds_acquisition_probes_and_env() {
     assert_eq!(BIFROST_V0_15_5_VERSION, "bifrost 0.15.5");
-    assert_eq!(
+    assert_ne!(
         BIFROST_V0_15_5_VERSION,
-        crate::adapters::pins::BIFROST_VERSION
+        crate::adapters::pins::BIFROST_VERSION,
+        "v0.15.5 is historical once the profile moves to v0.16.0"
     );
 
     let v0155 = native_activation(
@@ -723,7 +729,7 @@ pub(crate) fn bifrost_v0155_native_activation_binds_acquisition_probes_and_env()
     assert_eq!(
         v0155.identity,
         format!(
-            "{BIFROST_V0_15_5_VERSION} — {BIFROST_V0_15_5_NATIVE_ACTIVATION_IDENTITY}; BIFROST_OPEN_PACKS_DISABLE=1"
+            "{BIFROST_V0_15_5_VERSION} — {BIFROST_PROBED_NATIVE_ACTIVATION_IDENTITY}; BIFROST_OPEN_PACKS_DISABLE=1"
         )
     );
     assert_eq!(
@@ -756,6 +762,95 @@ pub(crate) fn bifrost_v0155_native_activation_binds_acquisition_probes_and_env()
     assert!(reason.contains("bifrost-v0155-01"));
     assert!(reason.contains("5fddba999212cb83f5e44a7df5675bb13de4e83b"));
     assert!(!reason.contains("bifrost-v0151-01"));
+    assert!(!reason.contains("bifrost-v0160-01"));
+
+    let retained: Value = serde_json::from_slice(
+        &fs::read("reports/releases/v0.10.0/execution-01/groups/bifrost-python-native/report.json")
+            .unwrap(),
+    )
+    .unwrap();
+    assert_eq!(retained["tool_version"], BIFROST_V0_15_5_VERSION);
+    assert_eq!(
+        retained["configuration_hash"],
+        native_configuration_hash(&v0155).unwrap()
+    );
+    let retained_reason = retained["results"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|result| result["case_id"] == "dfb-taint-python-native-source-sink-negative")
+        .unwrap()["diagnostics"][0]
+        .as_str()
+        .unwrap();
+    assert!(
+        retained_reason.ends_with(&reason),
+        "the execution-01 report retains the v0.15.5 reason verbatim"
+    );
+}
+
+/// The prospective v0.16.0 native activation is bound to its own acquisition
+/// receipt and identity probes, and cannot borrow v0.15.5's or v0.15.1's.
+#[test]
+pub(crate) fn bifrost_v0160_native_activation_binds_acquisition_probes_and_env() {
+    assert_eq!(BIFROST_V0_16_0_VERSION, "bifrost 0.16.0");
+    assert_eq!(
+        BIFROST_V0_16_0_VERSION,
+        crate::adapters::pins::BIFROST_VERSION
+    );
+
+    let v0160 = native_activation(
+        ModelingTool::Bifrost,
+        ModelingLanguage::Python,
+        BIFROST_V0_16_0_VERSION,
+    )
+    .unwrap();
+    assert_eq!(
+        v0160.identity,
+        format!(
+            "{BIFROST_V0_16_0_VERSION} — {BIFROST_PROBED_NATIVE_ACTIVATION_IDENTITY}; BIFROST_OPEN_PACKS_DISABLE=1"
+        )
+    );
+    assert_eq!(
+        v0160.arguments,
+        vec![BIFROST_NATIVE_DEFAULT_PACKS_FLAG.to_string()]
+    );
+    let acquisition = "reports/releases/v0.10.0/acquisition/bifrost-v0160-01";
+    let expected_paths = BTreeSet::from([
+        PathBuf::from(format!("{acquisition}/version.stdout.txt")),
+        PathBuf::from(format!("{acquisition}/build-identity.stdout.txt")),
+        PathBuf::from(format!("{acquisition}/catalog-list-policies.stdout.txt")),
+        PathBuf::from(format!("{acquisition}/help.stdout.txt")),
+        PathBuf::from(format!("{acquisition}/acquisition-receipt.json")),
+        PathBuf::from("adapters/pins/v0.10.0-bifrost-v0160.json"),
+    ]);
+    assert_eq!(v0160.configuration_paths, expected_paths);
+    assert!(v0160.configuration_paths.iter().all(|path| path.is_file()));
+
+    let reason = native_unsupported_reason(
+        ModelingTool::Bifrost,
+        ModelingLanguage::Python,
+        "dfb-template-native-source-sink",
+        BIFROST_V0_16_0_VERSION,
+    )
+    .unwrap()
+    .expect("the empty v0.16.0 catalog still declines the native cell");
+    assert!(reason.contains("schema version 2 with `packs: []`"));
+    assert!(reason.contains("BIFROST_OPEN_PACKS_DISABLE=1"));
+    assert!(reason.contains("unsupported"));
+    assert!(reason.contains("bifrost-v0160-01"));
+    assert!(reason.contains("e9c1103f2e2af93cd645de4d832b74bd80131016"));
+    assert!(!reason.contains("bifrost-v0155-01"));
+    assert!(!reason.contains("bifrost-v0151-01"));
+
+    // A near-match identity cannot borrow the v0.16.0 probes.
+    assert!(
+        native_activation(
+            ModelingTool::Bifrost,
+            ModelingLanguage::Python,
+            "bifrost 0.16.1",
+        )
+        .is_err()
+    );
 }
 
 /// A declined cell writes its retained decision beside the report without

@@ -101,9 +101,9 @@ pub(crate) const BIFROST_SCALA_DEPENDENCY_EVIDENCE: &str =
 /// policy that kept that default would not be measuring activation.
 pub(crate) const BIFROST_MODELING_CALL_MODELING: &str = "require-model";
 const BIFROST_ACQUISITION_EVIDENCE: &str =
-    "reports/releases/v0.10.0/acquisition/bifrost-v0155-01/acquisition-receipt.json";
+    "reports/releases/v0.10.0/acquisition/bifrost-v0160-01/acquisition-receipt.json";
 
-/// Apply the prospective process boundary that prevents Bifrost 0.15.5
+/// Apply the prospective process boundary that prevents Bifrost 0.16.0
 /// from implicitly acquiring host open packs. The benchmark's shipped-catalog
 /// profile is measured with acquisition disabled; explicitly supplied files
 /// and native catalog evidence remain separate inputs.
@@ -136,7 +136,7 @@ const PROFILE_BIFROST_PIN: BifrostIdentityPin<'static> = BifrostIdentityPin {
 #[derive(Debug, PartialEq, Eq)]
 pub(crate) struct BifrostVersionBanner<'a> {
     pub(crate) version: &'a str,
-    /// The `pack-approval-inventory` line Bifrost 0.15.5 prints between the
+    /// The `pack-approval-inventory` line Bifrost 0.15.5 and later print between the
     /// version and catalog lines; absent from older banners.
     pub(crate) pack_approval_inventory: Option<&'a str>,
     pub(crate) catalog_sha256: &'a str,
@@ -173,8 +173,8 @@ fn is_pack_approval_inventory_line(line: &str) -> bool {
 }
 
 /// Parse a Bifrost `--version` banner. Releases up to 0.15.4 print the version
-/// line and then the built-in catalog witness. Bifrost 0.15.5 prints a
-/// `pack-approval-inventory` line between them. Any other line count, an
+/// line and then the built-in catalog witness. Bifrost 0.15.5 and 0.16.0
+/// print a `pack-approval-inventory` line between them. Any other line count, an
 /// inventory line of another shape, or a malformed catalog witness is refused.
 pub(crate) fn parse_bifrost_version_banner(banner: &str) -> Result<BifrostVersionBanner<'_>> {
     let lines: Vec<_> = banner.trim_end().lines().collect();
@@ -1328,8 +1328,9 @@ enum BifrostReportContract {
     Historical,
     /// Schema 5: obligation records on every run.
     Obligations,
-    /// Schema 6, and schema 26 (Bifrost 0.15.5): obligation records plus a
-    /// typed completion scope on every inconclusive run.
+    /// Schema 6, schema 26 (Bifrost 0.15.5) and schema 34 (Bifrost 0.16.0):
+    /// obligation records plus a typed completion scope on every inconclusive
+    /// run.
     ScopedObligations,
 }
 
@@ -1351,17 +1352,47 @@ enum BifrostReportContract {
 /// - A taint policy with an unresolved endpoint identity now completes as
 ///   `not_run` rather than `failed`. Any completion other than `complete`
 ///   counts as incompleteness, so it can never normalize to a clean miss.
+///
+/// Schema 34 was reviewed for Bifrost 0.16.0 against its CHANGELOG and the
+/// report writer's schema history (schemas 27 to 34), and against real 0.16.0
+/// reports for Python kernel cases compared path by path with the 0.15.5
+/// reports for the same cases. Every change lies outside what the adapter
+/// reads, so schema 34 keeps the schema-26 contract:
+///
+/// - Schema 27 adds the inconclusive reason `stale_workspace_membership`
+///   (a resident listing refusal) and schema 34 the reason
+///   `execution_memory_budget`. Both arrive on `inconclusive` runs, whose
+///   reasons the adapter carries through verbatim; an inconclusive run stays
+///   inconclusive whatever its reasons are.
+/// - Schema 28 adds `runs[].completion.gap_sites` beside `completion.scope` on
+///   inconclusive runs. The adapter still validates only `completion.scope`,
+///   whose `files` and `run` shapes are unchanged, and ignores `gap_sites`.
+/// - Schema 29 adds the finding certainty reason `policy_declared`. The
+///   adapter reads a finding's primary location only, never its certainty.
+/// - Schema 30 adds the report diagnostic code `stdlib-models-unavailable`
+///   and schema 33 adds `diagnostic_causes[].origins`. Neither changes the
+///   `runs[].diagnostics[]` `code.type` / `family` fields the empty-selection
+///   check reads, and neither carries a `findings` key the finding sweep could
+///   pick up.
+/// - Schema 31 (field sink bindings) and schema 32 (directive-row anchors)
+///   change which sinks and anchors a policy may declare. The committed
+///   policies declare `:schema-version 1` and use neither (a field sink needs
+///   policy document schema 4), and a finding's `primary.path` and
+///   `primary.region.start_line` keep their shape.
+/// - The 0.16.0 reports also add `evaluation.budget.effective_grant.receiver`
+///   counters and `packs.decisions[].summary_matches_complete`, neither of
+///   which the adapter reads.
 fn reviewed_report_contract(schema_version: u64) -> Option<BifrostReportContract> {
     match schema_version {
         4 => Some(BifrostReportContract::Historical),
         5 => Some(BifrostReportContract::Obligations),
-        6 | 26 => Some(BifrostReportContract::ScopedObligations),
+        6 | 26 | 34 => Some(BifrostReportContract::ScopedObligations),
         _ => None,
     }
 }
 
-/// Validate the report-contract guarantees needed to interpret schema 5, 6
-/// and 26 obligations. Schema 4 is retained for historical reports and focused
+/// Validate the report-contract guarantees needed to interpret schema 5, 6,
+/// 26 and 34 obligations. Schema 4 is retained for historical reports and focused
 /// adapter fixtures. Missing schema versions are accepted only for the small
 /// unit fixtures that exercise normalization independently of acquisition.
 fn report_contract_errors(value: &Value) -> Vec<String> {
@@ -1373,7 +1404,7 @@ fn report_contract_errors(value: &Value) -> Vec<String> {
     };
     let Some(contract) = reviewed_report_contract(schema_version) else {
         return vec![format!(
-            "Bifrost report schema version {schema_version} is not reviewed by the adapter (supported: 4, 5, 6, 26)"
+            "Bifrost report schema version {schema_version} is not reviewed by the adapter (supported: 4, 5, 6, 26, 34)"
         )];
     };
 

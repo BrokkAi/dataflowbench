@@ -157,27 +157,93 @@ const BIFROST_V0_15_1_BINARY: &str =
     "reports/releases/v0.9.2/acquisition/bifrost-v0151-01/acquisition-receipt.json";
 const BIFROST_V0_15_1_PIN_PROFILE: &str = "adapters/pins/v0.9.2-bifrost-v0151.json";
 
-/// The prospective v0.10.0 activation profile is bound to the v0.15.5 release
-/// receipt and the identity probes captured with it: version banner, build
-/// identity, CLI help and the shipped policy catalog. No native controls have
-/// run for this build yet; the probes are what the activation depends on.
-pub(crate) const BIFROST_V0_15_5_VERSION: &str = pins::BIFROST_VERSION;
-const BIFROST_V0_15_5_BUILD_IDENTITY: &str = pins::BIFROST_BUILD_IDENTITY;
-pub(crate) const BIFROST_V0_15_5_NATIVE_ACTIVATION_IDENTITY: &str =
+/// A Bifrost release whose native activation is bound to its acquisition
+/// receipt and the identity probes captured with it (version banner, build
+/// identity, CLI help and the shipped policy catalog) rather than to fresh
+/// native controls. The probe files live under `acquisition_dir` with the
+/// fixed names the acquisition writes.
+struct BifrostProbedRelease {
+    /// The release as it is named in messages, for example `v0.15.5`.
+    label: &'static str,
+    version: &'static str,
+    build_identity: &'static str,
+    binary_sha256: &'static str,
+    catalog_sha256: &'static str,
+    acquisition_dir: &'static str,
+    pin_profile: &'static str,
+}
+
+impl BifrostProbedRelease {
+    fn version_evidence(&self) -> String {
+        format!("{}/version.stdout.txt", self.acquisition_dir)
+    }
+
+    fn build_evidence(&self) -> String {
+        format!("{}/build-identity.stdout.txt", self.acquisition_dir)
+    }
+
+    fn catalog(&self) -> String {
+        format!("{}/catalog-list-policies.stdout.txt", self.acquisition_dir)
+    }
+
+    fn help(&self) -> String {
+        format!("{}/help.stdout.txt", self.acquisition_dir)
+    }
+
+    fn binary_receipt(&self) -> String {
+        format!("{}/acquisition-receipt.json", self.acquisition_dir)
+    }
+
+    fn configuration_paths(&self) -> BTreeSet<PathBuf> {
+        BTreeSet::from([
+            PathBuf::from(self.version_evidence()),
+            PathBuf::from(self.build_evidence()),
+            PathBuf::from(self.catalog()),
+            PathBuf::from(self.help()),
+            PathBuf::from(self.binary_receipt()),
+            PathBuf::from(self.pin_profile),
+        ])
+    }
+}
+
+pub(crate) const BIFROST_PROBED_NATIVE_ACTIVATION_IDENTITY: &str =
     "standalone engine; empty shipped policy catalog; open-pack acquisition disabled";
-const BIFROST_V0_15_5_ACQUISITION_DIR: &str =
-    "reports/releases/v0.10.0/acquisition/bifrost-v0155-01";
-const BIFROST_V0_15_5_VERSION_EVIDENCE: &str =
-    "reports/releases/v0.10.0/acquisition/bifrost-v0155-01/version.stdout.txt";
-const BIFROST_V0_15_5_BUILD_EVIDENCE: &str =
-    "reports/releases/v0.10.0/acquisition/bifrost-v0155-01/build-identity.stdout.txt";
-const BIFROST_V0_15_5_CATALOG: &str =
-    "reports/releases/v0.10.0/acquisition/bifrost-v0155-01/catalog-list-policies.stdout.txt";
-const BIFROST_V0_15_5_HELP: &str =
-    "reports/releases/v0.10.0/acquisition/bifrost-v0155-01/help.stdout.txt";
-const BIFROST_V0_15_5_BINARY: &str =
-    "reports/releases/v0.10.0/acquisition/bifrost-v0155-01/acquisition-receipt.json";
-const BIFROST_V0_15_5_PIN_PROFILE: &str = "adapters/pins/v0.10.0-bifrost-v0155.json";
+
+/// The v0.10.0 execution-01 activation is bound to the v0.15.5 release
+/// receipt and its acquisition probes. No native controls ran for this build.
+/// Its identity is fixed here, not read from `pins`, so the execution-01
+/// reports keep validating after the prospective pin moves on.
+pub(crate) const BIFROST_V0_15_5_VERSION: &str = "bifrost 0.15.5";
+const BIFROST_V0_15_5: BifrostProbedRelease = BifrostProbedRelease {
+    label: "v0.15.5",
+    version: BIFROST_V0_15_5_VERSION,
+    build_identity: "5fddba999212cb83f5e44a7df5675bb13de4e83b",
+    binary_sha256: "a313a589abe5094f5692c23003e25b1e76803d81b6d91c4ca46ffadb82c2254a",
+    catalog_sha256: "f9d3b4efcf20e0ca8e8a976d6524556f114f4a4ccab3f4b0cc761f0b9248d206",
+    acquisition_dir: "reports/releases/v0.10.0/acquisition/bifrost-v0155-01",
+    pin_profile: "adapters/pins/v0.10.0-bifrost-v0155.json",
+};
+
+/// The prospective v0.10.0 activation profile is bound to the v0.16.0 release
+/// receipt and its acquisition probes. No native controls have run for this
+/// build yet; the probes are what the activation depends on.
+pub(crate) const BIFROST_V0_16_0_VERSION: &str = pins::BIFROST_VERSION;
+const BIFROST_V0_16_0: BifrostProbedRelease = BifrostProbedRelease {
+    label: "v0.16.0",
+    version: BIFROST_V0_16_0_VERSION,
+    build_identity: pins::BIFROST_BUILD_IDENTITY,
+    binary_sha256: pins::BIFROST_BINARY_SHA256,
+    catalog_sha256: pins::BIFROST_CATALOG_SHA256,
+    acquisition_dir: "reports/releases/v0.10.0/acquisition/bifrost-v0160-01",
+    pin_profile: "adapters/pins/v0.10.0-bifrost-v0160.json",
+};
+
+/// The probed release a witnessed version names, if any.
+fn bifrost_probed_release(version: &str) -> Option<&'static BifrostProbedRelease> {
+    [&BIFROST_V0_15_5, &BIFROST_V0_16_0]
+        .into_iter()
+        .find(|release| release.version == version)
+}
 
 fn is_bifrost_v0_13(version: &str) -> bool {
     version == BIFROST_V0_13_VERSION
@@ -197,10 +263,6 @@ fn is_bifrost_v0_14_4(version: &str) -> bool {
 
 fn is_bifrost_v0_15_1(version: &str) -> bool {
     version == BIFROST_V0_15_1_VERSION
-}
-
-fn is_bifrost_v0_15_5(version: &str) -> bool {
-    version == BIFROST_V0_15_5_VERSION
 }
 
 fn validate_bifrost_v0_14_0_evidence() -> Result<()> {
@@ -394,64 +456,65 @@ fn validate_bifrost_v0_15_1_evidence() -> Result<()> {
     Ok(())
 }
 
-fn validate_bifrost_v0_15_5_evidence() -> Result<()> {
-    let version = fs::read_to_string(BIFROST_V0_15_5_VERSION_EVIDENCE)?;
+fn validate_bifrost_probed_evidence(release: &BifrostProbedRelease) -> Result<()> {
+    let label = release.label;
+    let version = fs::read_to_string(release.version_evidence())?;
     let banner = parse_bifrost_version_banner(&version)
-        .context("Bifrost v0.15.5 version evidence is not a well-formed banner")?;
-    if banner.version != BIFROST_V0_15_5_VERSION {
+        .with_context(|| format!("Bifrost {label} version evidence is not a well-formed banner"))?;
+    if banner.version != release.version {
         bail!(
-            "Bifrost v0.15.5 acquisition probes record version {:?}, expected {:?}",
+            "Bifrost {label} acquisition probes record version {:?}, expected {:?}",
             banner.version,
-            BIFROST_V0_15_5_VERSION
+            release.version
         );
     }
     if banner.pack_approval_inventory.is_none() {
-        bail!("Bifrost v0.15.5 version evidence lacks its pack-approval-inventory witness");
+        bail!("Bifrost {label} version evidence lacks its pack-approval-inventory witness");
     }
-    if banner.catalog_sha256 != pins::BIFROST_CATALOG_SHA256 {
-        bail!("Bifrost v0.15.5 catalog digest witness is not the pinned catalog");
+    if banner.catalog_sha256 != release.catalog_sha256 {
+        bail!("Bifrost {label} catalog digest witness is not the pinned catalog");
     }
-    let build_identity = fs::read_to_string(BIFROST_V0_15_5_BUILD_EVIDENCE)?;
-    if build_identity.trim() != BIFROST_V0_15_5_BUILD_IDENTITY {
+    let build_identity = fs::read_to_string(release.build_evidence())?;
+    if build_identity.trim() != release.build_identity {
         bail!(
-            "Bifrost v0.15.5 acquisition probes record build identity {:?}, expected {:?}",
+            "Bifrost {label} acquisition probes record build identity {:?}, expected {:?}",
             build_identity.trim(),
-            BIFROST_V0_15_5_BUILD_IDENTITY
+            release.build_identity
         );
     }
-    let catalog: Value = serde_json::from_slice(&fs::read(BIFROST_V0_15_5_CATALOG)?)
-        .context("parse the Bifrost v0.15.5 shipped policy catalog")?;
+    let catalog: Value = serde_json::from_slice(&fs::read(release.catalog())?)
+        .with_context(|| format!("parse the Bifrost {label} shipped policy catalog"))?;
     if catalog["schema_version"].as_u64() != Some(2)
         || catalog["packs"]
             .as_array()
             .is_none_or(|packs| !packs.is_empty())
     {
-        bail!("Bifrost v0.15.5 native activation requires catalog schema_version 2 with packs: []");
+        bail!("Bifrost {label} native activation requires catalog schema_version 2 with packs: []");
     }
-    let help = fs::read_to_string(BIFROST_V0_15_5_HELP)?;
+    let help = fs::read_to_string(release.help())?;
     if !help.contains("--policy") || !help.contains("--policy-file") {
-        bail!("Bifrost v0.15.5 captured help lacks its policy activation surface");
+        bail!("Bifrost {label} captured help lacks its policy activation surface");
     }
-    let acquisition: Value = serde_json::from_slice(&fs::read(BIFROST_V0_15_5_BINARY)?)
-        .context("parse the Bifrost v0.15.5 binary acquisition receipt")?;
+    let acquisition: Value = serde_json::from_slice(&fs::read(release.binary_receipt())?)
+        .with_context(|| format!("parse the Bifrost {label} binary acquisition receipt"))?;
     let acquired_version = acquisition["binary"]["version_output"]
         .as_str()
-        .context("Bifrost v0.15.5 acquisition receipt lacks version output")?;
+        .with_context(|| format!("Bifrost {label} acquisition receipt lacks version output"))?;
     if acquired_version.trim_end() != version.trim_end() {
-        bail!("Bifrost v0.15.5 version probe disagrees with its acquisition receipt");
+        bail!("Bifrost {label} version probe disagrees with its acquisition receipt");
     }
     let acquired_build_identity = acquisition["binary"]["build_identity_output"]
         .as_str()
-        .context("Bifrost v0.15.5 acquisition receipt lacks build identity")?
+        .with_context(|| format!("Bifrost {label} acquisition receipt lacks build identity"))?
         .trim();
-    if acquired_build_identity != BIFROST_V0_15_5_BUILD_IDENTITY {
-        bail!("Bifrost v0.15.5 acquisition receipt has a different build identity");
+    if acquired_build_identity != release.build_identity {
+        bail!("Bifrost {label} acquisition receipt has a different build identity");
     }
     let binary_digest = acquisition["binary"]["sha256"]
         .as_str()
-        .context("Bifrost v0.15.5 acquisition receipt lacks binary sha256")?;
-    if binary_digest != pins::BIFROST_BINARY_SHA256 {
-        bail!("Bifrost v0.15.5 acquisition receipt has a different binary SHA-256 digest");
+        .with_context(|| format!("Bifrost {label} acquisition receipt lacks binary sha256"))?;
+    if binary_digest != release.binary_sha256 {
+        bail!("Bifrost {label} acquisition receipt has a different binary SHA-256 digest");
     }
     Ok(())
 }
@@ -1307,15 +1370,23 @@ pub(crate) fn native_unsupported_reason(
         return Ok(None);
     };
     let category = native_category(template).expect("partition resolved the category");
-    let (provenance, retained_reason) = if tool == ModelingTool::Bifrost
-        && is_bifrost_v0_15_5(identity)
-    {
+    let probed_release = (tool == ModelingTool::Bifrost)
+        .then(|| bifrost_probed_release(identity))
+        .flatten();
+    let (provenance, retained_reason) = if let Some(release) = probed_release {
         (
             format!(
-                "Acquisition probes for the exact witnessed `{BIFROST_V0_15_5_VERSION}` build are recorded under `{BIFROST_V0_15_5_ACQUISITION_DIR}`: `{BIFROST_V0_15_5_CATALOG}` is schema version 2 with `packs: []`, `{BIFROST_V0_15_5_HELP}` records the default `--policy` and explicit `--policy-file` boundary, and `{BIFROST_V0_15_5_BUILD_EVIDENCE}` witnesses build `{}`. The prospective profile `{BIFROST_V0_15_5_PIN_PROFILE}` sets `{}={}` to disable automatic open-pack acquisition, keeping host-supplied packs outside this shipped-catalog activation. The report also binds the acquired binary receipt `{BIFROST_V0_15_5_BINARY}`: ",
-                BIFROST_V0_15_5_BUILD_IDENTITY,
+                "Acquisition probes for the exact witnessed `{}` build are recorded under `{}`: `{}` is schema version 2 with `packs: []`, `{}` records the default `--policy` and explicit `--policy-file` boundary, and `{}` witnesses build `{}`. The prospective profile `{}` sets `{}={}` to disable automatic open-pack acquisition, keeping host-supplied packs outside this shipped-catalog activation. The report also binds the acquired binary receipt `{}`: ",
+                release.version,
+                release.acquisition_dir,
+                release.catalog(),
+                release.help(),
+                release.build_evidence(),
+                release.build_identity,
+                release.pin_profile,
                 pins::BIFROST_OPEN_PACKS_DISABLE_ENV,
                 pins::BIFROST_OPEN_PACKS_DISABLE_VALUE,
+                release.binary_receipt(),
             ),
             "The six native template cells therefore remain `unsupported`; zero coverage is `unsupported`, never a clean `not-reached` negative. A host configured with Bifrost packs is a separate product profile and is not benchmark-invented model input."
                 .to_string(),
@@ -1506,7 +1577,7 @@ pub(crate) fn native_activation(
         // zero-configuration default `bifrost scan` runs, spelled on the flag
         // surface as `--policy` with no selector. The exact historical v0.12.0
         // identity retains its generic activation; v0.13.0, v0.14.0, v0.14.4,
-        // v0.15.1 and v0.15.5 have separate empty-catalog evidence. Unknown versions
+        // v0.15.1, v0.15.5 and v0.16.0 have separate empty-catalog evidence. Unknown versions
         // fail closed. Host-supplied Bifrost-packs are a separate product
         // profile and are never injected here.
         ModelingTool::Bifrost => {
@@ -1514,7 +1585,7 @@ pub(crate) fn native_activation(
             let is_v0140 = is_bifrost_v0_14_0(identity);
             let is_v0144 = is_bifrost_v0_14_4(identity);
             let is_v0151 = is_bifrost_v0_15_1(identity);
-            let is_v0155 = is_bifrost_v0_15_5(identity);
+            let probed = bifrost_probed_release(identity);
             if is_v0140 {
                 validate_bifrost_v0_14_0_evidence()?;
             }
@@ -1524,14 +1595,14 @@ pub(crate) fn native_activation(
             if is_v0151 {
                 validate_bifrost_v0_15_1_evidence()?;
             }
-            if is_v0155 {
-                validate_bifrost_v0_15_5_evidence()?;
+            if let Some(release) = probed {
+                validate_bifrost_probed_evidence(release)?;
             }
             if !is_v0120
                 && !is_v0140
                 && !is_v0144
                 && !is_v0151
-                && !is_v0155
+                && probed.is_none()
                 && !is_bifrost_v0_13(identity)
             {
                 bail!(
@@ -1539,9 +1610,9 @@ pub(crate) fn native_activation(
                 );
             }
             NativeActivation {
-                identity: if is_v0155 {
+                identity: if probed.is_some() {
                     format!(
-                        "{identity} — {BIFROST_V0_15_5_NATIVE_ACTIVATION_IDENTITY}; {}={}",
+                        "{identity} — {BIFROST_PROBED_NATIVE_ACTIVATION_IDENTITY}; {}={}",
                         pins::BIFROST_OPEN_PACKS_DISABLE_ENV,
                         pins::BIFROST_OPEN_PACKS_DISABLE_VALUE
                     )
@@ -1569,15 +1640,8 @@ pub(crate) fn native_activation(
                     format!("{identity} built-in policy packs")
                 },
                 arguments: vec![BIFROST_NATIVE_DEFAULT_PACKS_FLAG.to_string()],
-                configuration_paths: if is_v0155 {
-                    BTreeSet::from([
-                        PathBuf::from(BIFROST_V0_15_5_VERSION_EVIDENCE),
-                        PathBuf::from(BIFROST_V0_15_5_BUILD_EVIDENCE),
-                        PathBuf::from(BIFROST_V0_15_5_CATALOG),
-                        PathBuf::from(BIFROST_V0_15_5_HELP),
-                        PathBuf::from(BIFROST_V0_15_5_BINARY),
-                        PathBuf::from(BIFROST_V0_15_5_PIN_PROFILE),
-                    ])
+                configuration_paths: if let Some(release) = probed {
+                    release.configuration_paths()
                 } else if is_v0151 {
                     BTreeSet::from([
                         PathBuf::from(BIFROST_V0_15_1_VERSION_EVIDENCE),
