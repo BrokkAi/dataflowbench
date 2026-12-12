@@ -1,0 +1,257 @@
+{
+ "schema": "v0100-execution-contract/v1",
+ "profile": "v0.10.0",
+ "harness_commit": "637ee7ae150b68661cbe6b8f7c55916533491a58",
+ "harness_tree_clean": true,
+ "harness_binary_sha256": "bedfa93873150a3d7ab02abb287ece89d8076116a399441860bae80d355920b0",
+ "tools": {
+  "bifrost": "f1785a17215e4f7cbe8196f9ce916d48db0e765fc603545822e5f80189a10d4c",
+  "codeql": "63a1703830e5c322eac4df1f911cbb6e2bf43bebadb94193a40f71a01a4a2b98",
+  "joern": "0df7e8db4282ef2c6fc37998917aca694176e23192de5f0c631511d993e99736"
+ },
+ "quiet_gate": {
+  "min_idle_percent": 85.0,
+  "window_s": 120,
+  "sample_every_s": 20,
+  "max_wait_s": 3600
+ },
+ "execution": "serial; one group at a time; deadline per group, process group killed on expiry",
+ "skipped": [
+  "codeql-swift-common108",
+  "joern-swift-common108"
+ ],
+ "groups": [
+  {
+   "id": "bifrost-c-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-c-kernel",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-cpp-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-cpp-kernel",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-csharp-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-csharp-kernel",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-go-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-go-kernel",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-java-kernel",
+   "tool": "bifrost",
+   "deadline_s": 1184,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-java-kernel",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-java-modeling",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-modeling",
+    "--language",
+    "java",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-java-native",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-native",
+    "--language",
+    "java",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-javascript-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-javascript-kernel",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-javascript-modeling",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-modeling",
+    "--language",
+    "javascript",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-javascript-native",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-native",
+    "--language",
+    "javascript",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-kotlin-kernel",
+   "tool": "bifrost",
+   "deadline_s": 1056,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-kotlin-kernel",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-php-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-php-kernel",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-python-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-python-kernel",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-python-modeling",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-modeling",
+    "--language",
+    "python",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-python-native",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-native",
+    "--language",
+    "python",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-ruby-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-ruby-kernel",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-rust-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-rust-kernel",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-scala-kernel",
+   "tool": "bifrost",
+   "deadline_s": 1046,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-scala-kernel",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-smoke",
+   "tool": "bifrost",
+   "deadline_s": 706,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-smoke",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  },
+  {
+   "id": "bifrost-typescript-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "target/release/dataflowbench",
+    "run-bifrost-typescript-kernel",
+    "--bifrost",
+    "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/v0100-new-pins/execution-state/v0100/tools/bifrost0160/extracted/bifrost-v0.16.0-universal-apple-darwin/bifrost"
+   ]
+  }
+ ]
+}
