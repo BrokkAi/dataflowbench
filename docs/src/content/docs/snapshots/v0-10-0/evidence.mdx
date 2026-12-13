@@ -1,0 +1,24 @@
+---
+title: Case evidence — v0.10.0
+description: Every v0.10.0 result, classification, and raw evidence reference.
+---
+
+import CaseEvidence from '../../../../components/CaseEvidence.astro';
+import { snapshots, evidenceUrl } from '../../../../data/snapshots';
+
+export const snapshot = snapshots.find((s) => s.version === 'v0.10.0');
+
+Every result names its raw-evidence artifact, digest-bound in the
+<a href={evidenceUrl(snapshot, snapshot.results.manifest.path)}>freeze manifest</a>.
+Inconclusive and unsupported results
+retain separate coverage classifications; runner-error results retain their
+failed-execution classification. None becomes a clean negative. No latency
+corpus or timing supplement is attached to this snapshot.
+
+{snapshot.results.scorecards.map((scorecard) =>
+  scorecard.languages.map((language) =>
+    language.score_tiers.map((tier) => (
+      <><h2><code>{scorecard.id}</code> — <code>{language.language}</code>, {tier.score_tier} (<code>{scorecard.model_profile}</code>)</h2><CaseEvidence snapshot={snapshot} tier={tier} /></>
+    )),
+  ),
+)}

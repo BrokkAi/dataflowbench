@@ -26,6 +26,7 @@ EXECUTION = "reports/releases/v0.10.0/execution-01"
 SCOPE = "reports/releases/v0.10.0/publication-v1"
 CAPTURE = f"{SCOPE}/capture"
 BUNDLE = "evidence-delivery/v0.10.0-publication-01/detail"
+SITE_EVIDENCE = "docs/public/evidence/v0-10-0"  # git-ignored build output
 JOERN_PLAN = "adapters/joern/swift-common-v2/plan-v0100-02/execution-plan-qualified.json"
 # Later layers replace a group's report from an earlier one. Each names the prefix of its host
 # manifest keys and the worktree directory those keys are relative to.
@@ -191,11 +192,11 @@ def prepare(root: Path, worktrees: Path) -> None:
     (root / SCOPE / "manifest.json").write_bytes(encode(expected_manifest(listed, published, root)))
 
 
-def hydrate(root: Path) -> None:
-    """Restore the raw output from the committed bundle, replacing any earlier restore."""
+def hydrate(root: Path, bundle: Path) -> None:
+    """Restore the raw output from the bundle, replacing any earlier restore."""
     with tempfile.TemporaryDirectory(dir=root / SCOPE, prefix=".restore-") as directory:
         restored = Path(directory) / "bundle"
-        evidence_bundle.check(root / BUNDLE, restored)
+        evidence_bundle.check(bundle, restored)
         shutil.rmtree(root / CAPTURE, ignore_errors=True)
         (restored / CAPTURE).rename(root / CAPTURE)
 
@@ -226,19 +227,28 @@ def verify(root: Path) -> dict:
     return {"reports": len(listed), "rows": rows, "raw_files": len(bound), "rows_without_run_digest": unpinned}
 
 
+def stage_site(root: Path) -> None:
+    """Copy the raw output into the static site, replacing any earlier copy."""
+    shutil.rmtree(root / SITE_EVIDENCE, ignore_errors=True)
+    shutil.copytree(root / CAPTURE / "raw", root / SITE_EVIDENCE)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("prepare", "hydrate", "verify"))
+    parser.add_argument("command", choices=("prepare", "hydrate", "verify", "stage-site"))
     parser.add_argument("--root", type=Path, default=Path("."))
     parser.add_argument("--worktrees", type=Path, help="prepare only: directory holding the run worktrees")
+    parser.add_argument("--bundle", type=Path, help="hydrate only: read the bundle from another checkout")
     args = parser.parse_args()
     root = args.root.resolve()
     if args.command == "prepare":
         require(args.worktrees is not None, "prepare needs --worktrees")
         prepare(root, args.worktrees.resolve())
     elif args.command == "hydrate":
-        hydrate(root)
+        hydrate(root, args.bundle or root / BUNDLE)
     print(json.dumps(verify(root)))
+    if args.command == "stage-site":
+        stage_site(root)
 
 
 if __name__ == "__main__":

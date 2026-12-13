@@ -1,0 +1,52 @@
+---
+title: Snapshot v0.10.0
+description: Eight analyzers re-run, five of them on newer versions, with precision-gap cases scored in their own tier.
+---
+
+import SnapshotBanner from '../../../../components/SnapshotBanner.astro';
+import { snapshots, evidenceUrl } from '../../../../data/snapshots';
+
+export const snapshot = snapshots.find((s) => s.version === 'v0.10.0');
+
+<SnapshotBanner snapshot={snapshot} />
+
+v0.10.0 re-runs all eight analyzers, five of them on newer versions, and adds the precision-gap cases. Counts and rates come from the scorecards below; analyzer
+populations keep separate denominators. Inconclusive outcomes preserve
+incomplete proof; unsupported outcomes record declared coverage; runner-error
+outcomes record failed executions. None is converted into a negative finding.
+
+Bifrost was measured at v0.16.0, in the bifrost-0160-01 addendum. CodeQL runs CLI 2.27.6 with its query packs
+held at v0.9.2; Joern runs 4.0.699, Semgrep CE 1.188.0, and Pysa pyre-check
+0.10.0 with Pyrefly 1.5.2. OpenTaint, Infer and FlowDroid keep their v0.9.2
+pins. The other 33 kernel groups that ran the old closure-capture pairs come from
+the closure-entry-01 addendum, which re-ran them on Amendment A41's
+closure-capture-entry pairs; its FlowDroid kernels include the flowdroid-gap-01
+entry fix. Swift comes from the swift-01 addendum
+(CodeQL 2.27.6 and Joern 4.0.699 on the v0.9.0 Swift population); as in v0.9.2,
+its lanes publish unscored.
+
+The precision-gap cases (`precision-gaps-v1`) score in their own
+`precision-gap` tier. Each language's core matches v0.9.2's, except that A41
+replaced the closure-capture pair in 12 languages. Pins changed between the two, so read deltas as nearly the
+same exam on newer tools.
+
+No latency corpus or timing supplement is published for this snapshot.
+
+## Claim
+
+- Scope: <code>{snapshot.results.claim.scope}</code>
+- Tracks: {snapshot.results.claim.tracks.map((t) => <code>{t} </code>)}
+- Score tiers: {snapshot.results.claim.score_tiers.map((t) => <code>{t} </code>)}
+- Model profiles: {snapshot.results.claim.model_profiles.map((p) => <code>{p} </code>)}
+- Exclusions: {snapshot.results.claim.exclusions.length === 0 ? 'none' : ''}
+
+## Bound evidence
+
+Freeze ID (manifest SHA-256): <code>{snapshot.results.manifest.sha256}</code>
+
+Freeze manifest: <a href={evidenceUrl(snapshot, snapshot.results.manifest.path)}><code>{snapshot.results.manifest.path}</code></a>
+
+Release notes: <a href={evidenceUrl(snapshot, 'docs/releases/v0.10.0.md')}>v0.10.0</a>
+
+Continue to [analyzers](./analyzers/), [languages](./languages/), [semantic
+templates](./templates/), or [case evidence](./evidence/).

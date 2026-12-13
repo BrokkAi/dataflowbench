@@ -104,17 +104,20 @@ test('v0.9.0 timing archives retain recorder paths and the exact release binding
 });
 
 
-test('v0.9.2 current model binds its own release revision without latency evidence', () => {
+test('v0.9.2 archived model binds its own release revision without latency evidence', () => {
   const archived = snapshotByVersion('v0.9.0');
-  assert.equal(currentSnapshot.version, 'v0.9.2');
-  assert.equal(currentSnapshot.current, true);
-  assert.equal(currentSnapshot.publicationRef, 'v0.9.2');
-  assert.equal(currentSnapshot.results.benchmark.release, 'v0.9.2');
-  assert.ok(evidenceUrl(currentSnapshot, currentSnapshot.results.manifest.path).includes('/blob/v0.9.2/'));
-  assert.ok(evidenceUrl(currentSnapshot, 'docs/releases/v0.9.2-case-variation.md').includes('/blob/v0.9.2/'));
-  assert.equal(currentSnapshot.evidenceRef, currentSnapshot.results.benchmark.revision);
-  assert.equal(hasLatencyEvidence(currentSnapshot), false);
-  const codeqlNative = currentSnapshot.results.scorecards
+  assert.equal(currentSnapshot.version, 'v0.10.0');
+  const v092 = snapshotByVersion('v0.9.2');
+  assert.equal(v092.current, false);
+  const v092Freeze = fs.readFileSync(new URL('../../../reports/releases/v0.9.2/freeze.json', import.meta.url));
+  assert.equal(v092.results.manifest.sha256, createHash('sha256').update(v092Freeze).digest('hex'));
+  assert.equal(v092.publicationRef, 'v0.9.2');
+  assert.equal(v092.results.benchmark.release, 'v0.9.2');
+  assert.ok(evidenceUrl(v092, v092.results.manifest.path).includes('/blob/v0.9.2/'));
+  assert.ok(evidenceUrl(v092, 'docs/releases/v0.9.2-case-variation.md').includes('/blob/v0.9.2/'));
+  assert.equal(v092.evidenceRef, v092.results.benchmark.revision);
+  assert.equal(hasLatencyEvidence(v092), false);
+  const codeqlNative = v092.results.scorecards
     .filter((card) => card.adapter.tool === 'codeql' && card.model_profile === 'tool-native')
     .flatMap((card) => card.languages.flatMap((language) =>
       language.score_tiers.flatMap((tier) => tier.cases.map((result) => ({
@@ -137,6 +140,18 @@ test('v0.9.2 current model binds its own release revision without latency eviden
   const archivedFreeze = fs.readFileSync(new URL('../../../reports/releases/v0.9.0/freeze.json', import.meta.url));
   assert.equal(archived.results.manifest.sha256, createHash('sha256').update(archivedFreeze).digest('hex'));
   assert.equal(hasLatencyEvidence(archived), true);
+});
+
+test('v0.10.0 is current and binds its own release, freeze and raw evidence', () => {
+  const freeze = fs.readFileSync(new URL('../../../reports/freeze.json', import.meta.url));
+  assert.equal(currentSnapshot.version, 'v0.10.0');
+  assert.equal(currentSnapshot.publicationRef, 'v0.10.0');
+  assert.equal(currentSnapshot.results.benchmark.release, 'v0.10.0');
+  assert.equal(currentSnapshot.results.manifest.sha256, createHash('sha256').update(freeze).digest('hex'));
+  assert.equal(hasLatencyEvidence(currentSnapshot), false);
+  const raw = 'reports/releases/v0.10.0/publication-v1/capture/raw/';
+  assert.equal(evidenceUrl(currentSnapshot, `${raw}a/b c/raw.json`), '/evidence/v0-10-0/a/b%20c/raw.json');
+  assert.ok(evidenceUrl(currentSnapshot, `${raw}../escape.json`).startsWith('https://github.com/'));
 });
 
 test('v0.9.2 raw capture routes encode adapter and filename path segments', () => {

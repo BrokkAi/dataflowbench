@@ -26,6 +26,8 @@ OLD_FREEZE = "reports/freeze.json"
 OLD_RESULTS = "results/results.json"
 RETAINED_V090_FREEZE = "reports/releases/v0.9.0/freeze.json"
 RETAINED_V090_RESULTS = "docs/src/data/archive/v0-9-0-results.json"
+# Releases published after the history migration. Each has its own release gate.
+SUCCESSOR_RELEASES = ("v0.9.2", "v0.10.0")
 REVISION_RE = re.compile(r"^[0-9a-f]{40}$")
 
 
@@ -84,24 +86,27 @@ def _current_release(root: Path) -> tuple[Path, dict[str, Any], str]:
     benchmark = freeze.get("benchmark")
     if not isinstance(benchmark, dict) or not isinstance(benchmark.get("release"), str):
         raise PublicationEvidenceError("current freeze lacks benchmark.release")
-    if benchmark["release"] == "v0.9.2" and _read_regular(root_path, OLD_FREEZE) != freeze_bytes:
+    if benchmark["release"] in SUCCESSOR_RELEASES and _read_regular(root_path, OLD_FREEZE) != freeze_bytes:
         raise PublicationEvidenceError("working reports/freeze.json differs from current HEAD")
     return root_path, freeze, benchmark["release"]
 
 
-def _verify_v092_freeze(freeze: dict[str, Any]) -> None:
-    if type(freeze.get("schema_version")) is not int or freeze["schema_version"] != 1:
-        raise PublicationEvidenceError("current v0.9.2 freeze has an unsupported schema_version")
+def _verify_successor_freeze(freeze: dict[str, Any]) -> str:
+    """Check the current freeze's release claim and return its release."""
     benchmark = freeze.get("benchmark")
     claim = freeze.get("claim")
-    if not isinstance(benchmark, dict) or benchmark.get("release") != "v0.9.2":
-        raise PublicationEvidenceError("current freeze is not v0.9.2")
+    if not isinstance(benchmark, dict) or benchmark.get("release") not in SUCCESSOR_RELEASES:
+        raise PublicationEvidenceError(f"current freeze is not one of {', '.join(SUCCESSOR_RELEASES)}")
+    release = benchmark["release"]
+    if type(freeze.get("schema_version")) is not int or freeze["schema_version"] != 1:
+        raise PublicationEvidenceError(f"current {release} freeze has an unsupported schema_version")
     if benchmark.get("dirty") is not False:
-        raise PublicationEvidenceError("current v0.9.2 freeze must declare benchmark.dirty=false")
+        raise PublicationEvidenceError(f"current {release} freeze must declare benchmark.dirty=false")
     if not isinstance(benchmark.get("revision"), str) or not REVISION_RE.fullmatch(benchmark["revision"]):
-        raise PublicationEvidenceError("current v0.9.2 freeze revision must be a full lowercase SHA-1")
+        raise PublicationEvidenceError(f"current {release} freeze revision must be a full lowercase SHA-1")
     if not isinstance(claim, dict) or claim.get("scope") != "release":
-        raise PublicationEvidenceError("current v0.9.2 freeze claim.scope must be release")
+        raise PublicationEvidenceError(f"current {release} freeze claim.scope must be release")
+    return release
 
 
 def _verify_retained_v090_files(
@@ -149,7 +154,7 @@ def _successor_state(root: Path) -> tuple[dict[str, Any], Path, dict[str, Any], 
     historical._check_filtered_tree(root_path, archive_repo, manifest, manifest["rewritten_base"])
     _verify_retained_v090_files(root_path, archive_repo, manifest, head)
     freeze = _decode_json(_read_regular(root_path, OLD_FREEZE), OLD_FREEZE)
-    _verify_v092_freeze(freeze)
+    release = _verify_successor_freeze(freeze)
     return (
         {
             "verified": True,
@@ -162,7 +167,7 @@ def _successor_state(root: Path) -> tuple[dict[str, Any], Path, dict[str, Any], 
             "removed_files": len(manifest["removed_paths"]["files"]),
             "bundle_sha256": manifest["bundle"]["sha256"],
             "retained_v090_files": 2,
-            "current_release_validation": "pending-v0.9.2-release-gate",
+            "current_release_validation": f"pending-{release}-release-gate",
             "publication_qualification": "not-evaluated",
         },
         root_path,
@@ -172,12 +177,12 @@ def _successor_state(root: Path) -> tuple[dict[str, Any], Path, dict[str, Any], 
 
 
 def verify(root: Path) -> dict[str, Any]:
-    """Delegate v0.9.0 unchanged; prove only historical boundaries for v0.9.2."""
+    """Delegate v0.9.0 unchanged; prove only historical boundaries for later releases."""
     _assert_frozen_helper()
     _, _, release = _current_release(Path(root))
     if release == "v0.9.0":
         return historical.verify(Path(root))
-    if release != "v0.9.2":
+    if release not in SUCCESSOR_RELEASES:
         raise PublicationEvidenceError(f"unsupported current release for historical wrapper: {release!r}")
     result, _, _, _ = _successor_state(Path(root))
     return result
@@ -189,7 +194,7 @@ def hydrate(root: Path) -> dict[str, Any]:
     _, _, release = _current_release(Path(root))
     if release == "v0.9.0":
         return historical.hydrate(Path(root))
-    if release != "v0.9.2":
+    if release not in SUCCESSOR_RELEASES:
         raise PublicationEvidenceError(f"unsupported current release for historical wrapper: {release!r}")
     _, root_path, manifest, archive_repo = _successor_state(Path(root))
     selected = historical._selected_original_entries(archive_repo, manifest)
@@ -217,7 +222,7 @@ def hydrate(root: Path) -> dict[str, Any]:
         "restored_bytes": restored_bytes,
         "already_present_bytes": already_present_bytes,
         "bundle_sha256": manifest["bundle"]["sha256"],
-        "current_release_validation": "pending-v0.9.2-release-gate",
+        "current_release_validation": f"pending-{release}-release-gate",
         "publication_qualification": "not-evaluated",
     }
 

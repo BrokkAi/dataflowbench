@@ -1,14 +1,14 @@
 # DataFlowBench frozen results
 
-Generated from freeze manifest `reports/freeze.json` (`sha256:750e3b8c1275ee05b027017a1e993e84847e292344224976ca3447257ad15d69`), benchmark release `v0.9.2` at revision `1ae46241bca35fad8979857f6b46a90535c0de88`, fixture revision `sha256:7c8619b2d4a93467fd0a502ed03668bfc8f3b9878a7bd5e9271c7aca31f75f62`.
+Generated from freeze manifest `reports/freeze.json` (`sha256:2cf7f163bd32098593f3106be71c4c163ab9a33857e7bb7d89a23fad4a949692`), benchmark release `v0.10.0` at revision `1cffb93d822f6bd5b6fcbe81834a0546c3cf7ca9`, fixture revision `sha256:64e9718fc0150b233ecbede663f11b1753b0d371fbf0ca4c449a4d2e4cd51fd1`.
 
 Claim scope `release`. Every number on these pages is derived from the immutable freeze evidence above; none are maintained by hand. Tracks, score dimensions, score tiers, and model profiles are separate result populations and are never combined into one leaderboard.
 
-Caveat: `inconclusive` outcomes are excluded from every TPR and FPR denominator on these pages, so rate columns cover only each population's conclusive subset. In this freeze every `inconclusive` outcome is produced by: `bifrost-c-kernel` (15), `bifrost-cpp-kernel` (38), `bifrost-csharp-kernel` (26), `bifrost-go-kernel` (26), `bifrost-java-kernel` (24), `bifrost-java-modeling` (1), `bifrost-javascript-kernel` (22), `bifrost-javascript-modeling` (4), `bifrost-kotlin-kernel` (38), `bifrost-php-kernel` (36), `bifrost-python-kernel` (28), `bifrost-python-modeling` (1), `bifrost-ruby-kernel` (34), `bifrost-rust-kernel` (21), `bifrost-scala-kernel` (28), `bifrost-typescript-kernel` (24), `codeql-c-kernel` (1), `codeql-cpp-kernel` (1), `codeql-csharp-kernel` (1), `codeql-go-kernel` (1), `codeql-python-kernel` (1), `codeql-ruby-kernel` (1), `codeql-swift-calibration` (4), `codeql-swift-core` (65), `codeql-swift-language-extension` (2), `codeql-swift-modeling` (24), `codeql-swift-native` (12), `joern-rust-kernel` (62), `joern-swift-calibration` (4), `joern-swift-core` (66), `joern-swift-language-extension` (2), `joern-swift-modeling` (24). Compare rate columns across adapters with that exclusion in mind.
+Caveat: `inconclusive` outcomes are excluded from every TPR and FPR denominator on these pages, so rate columns cover only each population's conclusive subset. In this freeze every `inconclusive` outcome is produced by: `bifrost-c-kernel` (23), `bifrost-cpp-kernel` (52), `bifrost-csharp-kernel` (38), `bifrost-go-kernel` (40), `bifrost-java-kernel` (38), `bifrost-java-modeling` (1), `bifrost-javascript-kernel` (36), `bifrost-javascript-modeling` (4), `bifrost-kotlin-kernel` (44), `bifrost-php-kernel` (48), `bifrost-python-kernel` (42), `bifrost-python-modeling` (1), `bifrost-ruby-kernel` (48), `bifrost-rust-kernel` (35), `bifrost-scala-kernel` (44), `bifrost-typescript-kernel` (38), `codeql-c-kernel` (3), `codeql-cpp-kernel` (3), `codeql-csharp-kernel` (1), `codeql-go-kernel` (1), `codeql-java-kernel` (2), `codeql-kotlin-kernel` (2), `codeql-python-kernel` (1), `codeql-ruby-kernel` (1), `codeql-swift-calibration` (4), `codeql-swift-core` (65), `codeql-swift-language-extension` (2), `codeql-swift-modeling` (24), `codeql-swift-native` (12), `joern-rust-kernel` (6), `joern-swift-calibration` (4), `joern-swift-core` (66), `joern-swift-language-extension` (2), `joern-swift-modeling` (24), `opentaint-kotlin-kernel` (5). Compare rate columns across adapters with that exclusion in mind.
 
 - Tracks: `taint`
 - Score dimensions: `taint`
-- Score tiers: `calibration`, `core`, `language-extension`, `modeling`
+- Score tiers: `calibration`, `core`, `language-extension`, `modeling`, `precision-gap`
 - Model profiles: `benchmark-controlled`, `tool-native`
 
 ## Exclusions
@@ -17,6 +17,26 @@ None.
 
 ## Scorecards
 
+- [`bifrost-c-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-c-kernel-taint-taint-benchmark-controlled.md)
+- [`bifrost-cpp-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-cpp-kernel-taint-taint-benchmark-controlled.md)
+- [`bifrost-csharp-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-csharp-kernel-taint-taint-benchmark-controlled.md)
+- [`bifrost-go-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-go-kernel-taint-taint-benchmark-controlled.md)
+- [`bifrost-java-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-java-kernel-taint-taint-benchmark-controlled.md)
+- [`bifrost-java-modeling-taint-taint-benchmark-controlled`](scorecards/bifrost-java-modeling-taint-taint-benchmark-controlled.md)
+- [`bifrost-java-native-taint-taint-tool-native`](scorecards/bifrost-java-native-taint-taint-tool-native.md)
+- [`bifrost-javascript-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-javascript-kernel-taint-taint-benchmark-controlled.md)
+- [`bifrost-javascript-modeling-taint-taint-benchmark-controlled`](scorecards/bifrost-javascript-modeling-taint-taint-benchmark-controlled.md)
+- [`bifrost-javascript-native-taint-taint-tool-native`](scorecards/bifrost-javascript-native-taint-taint-tool-native.md)
+- [`bifrost-kotlin-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-kotlin-kernel-taint-taint-benchmark-controlled.md)
+- [`bifrost-php-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-php-kernel-taint-taint-benchmark-controlled.md)
+- [`bifrost-python-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-python-kernel-taint-taint-benchmark-controlled.md)
+- [`bifrost-python-modeling-taint-taint-benchmark-controlled`](scorecards/bifrost-python-modeling-taint-taint-benchmark-controlled.md)
+- [`bifrost-python-native-taint-taint-tool-native`](scorecards/bifrost-python-native-taint-taint-tool-native.md)
+- [`bifrost-ruby-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-ruby-kernel-taint-taint-benchmark-controlled.md)
+- [`bifrost-rust-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-rust-kernel-taint-taint-benchmark-controlled.md)
+- [`bifrost-scala-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-scala-kernel-taint-taint-benchmark-controlled.md)
+- [`bifrost-smoke-taint-taint-benchmark-controlled`](scorecards/bifrost-smoke-taint-taint-benchmark-controlled.md)
+- [`bifrost-typescript-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-typescript-kernel-taint-taint-benchmark-controlled.md)
 - [`codeql-c-kernel-taint-taint-benchmark-controlled`](scorecards/codeql-c-kernel-taint-taint-benchmark-controlled.md)
 - [`codeql-cpp-kernel-taint-taint-benchmark-controlled`](scorecards/codeql-cpp-kernel-taint-taint-benchmark-controlled.md)
 - [`codeql-csharp-kernel-taint-taint-benchmark-controlled`](scorecards/codeql-csharp-kernel-taint-taint-benchmark-controlled.md)
@@ -33,6 +53,11 @@ None.
 - [`codeql-python-native-taint-taint-tool-native`](scorecards/codeql-python-native-taint-taint-tool-native.md)
 - [`codeql-ruby-kernel-taint-taint-benchmark-controlled`](scorecards/codeql-ruby-kernel-taint-taint-benchmark-controlled.md)
 - [`codeql-rust-kernel-taint-taint-benchmark-controlled`](scorecards/codeql-rust-kernel-taint-taint-benchmark-controlled.md)
+- [`codeql-swift-calibration-taint-taint-benchmark-controlled`](scorecards/codeql-swift-calibration-taint-taint-benchmark-controlled.md)
+- [`codeql-swift-core-taint-taint-benchmark-controlled`](scorecards/codeql-swift-core-taint-taint-benchmark-controlled.md)
+- [`codeql-swift-language-extension-taint-taint-benchmark-controlled`](scorecards/codeql-swift-language-extension-taint-taint-benchmark-controlled.md)
+- [`codeql-swift-modeling-taint-taint-benchmark-controlled`](scorecards/codeql-swift-modeling-taint-taint-benchmark-controlled.md)
+- [`codeql-swift-native-taint-taint-tool-native`](scorecards/codeql-swift-native-taint-taint-tool-native.md)
 - [`codeql-typescript-kernel-taint-taint-benchmark-controlled`](scorecards/codeql-typescript-kernel-taint-taint-benchmark-controlled.md)
 - [`flowdroid-java-kernel-taint-taint-benchmark-controlled`](scorecards/flowdroid-java-kernel-taint-taint-benchmark-controlled.md)
 - [`flowdroid-java-modeling-taint-taint-benchmark-controlled`](scorecards/flowdroid-java-modeling-taint-taint-benchmark-controlled.md)
@@ -55,6 +80,11 @@ None.
 - [`joern-python-native-taint-taint-tool-native`](scorecards/joern-python-native-taint-taint-tool-native.md)
 - [`joern-ruby-kernel-taint-taint-benchmark-controlled`](scorecards/joern-ruby-kernel-taint-taint-benchmark-controlled.md)
 - [`joern-rust-kernel-taint-taint-benchmark-controlled`](scorecards/joern-rust-kernel-taint-taint-benchmark-controlled.md)
+- [`joern-swift-calibration-taint-taint-benchmark-controlled`](scorecards/joern-swift-calibration-taint-taint-benchmark-controlled.md)
+- [`joern-swift-core-taint-taint-benchmark-controlled`](scorecards/joern-swift-core-taint-taint-benchmark-controlled.md)
+- [`joern-swift-language-extension-taint-taint-benchmark-controlled`](scorecards/joern-swift-language-extension-taint-taint-benchmark-controlled.md)
+- [`joern-swift-modeling-taint-taint-benchmark-controlled`](scorecards/joern-swift-modeling-taint-taint-benchmark-controlled.md)
+- [`joern-swift-native-taint-taint-tool-native`](scorecards/joern-swift-native-taint-taint-tool-native.md)
 - [`opentaint-java-kernel-taint-taint-benchmark-controlled`](scorecards/opentaint-java-kernel-taint-taint-benchmark-controlled.md)
 - [`opentaint-java-modeling-taint-taint-benchmark-controlled`](scorecards/opentaint-java-modeling-taint-taint-benchmark-controlled.md)
 - [`opentaint-java-native-taint-taint-tool-native`](scorecards/opentaint-java-native-taint-taint-tool-native.md)
@@ -79,33 +109,3 @@ None.
 - [`semgrep-ruby-kernel-taint-taint-benchmark-controlled`](scorecards/semgrep-ruby-kernel-taint-taint-benchmark-controlled.md)
 - [`semgrep-rust-kernel-taint-taint-benchmark-controlled`](scorecards/semgrep-rust-kernel-taint-taint-benchmark-controlled.md)
 - [`semgrep-typescript-kernel-taint-taint-benchmark-controlled`](scorecards/semgrep-typescript-kernel-taint-taint-benchmark-controlled.md)
-- [`codeql-swift-core-taint-taint-benchmark-controlled`](scorecards/codeql-swift-core-taint-taint-benchmark-controlled.md)
-- [`codeql-swift-modeling-taint-taint-benchmark-controlled`](scorecards/codeql-swift-modeling-taint-taint-benchmark-controlled.md)
-- [`codeql-swift-calibration-taint-taint-benchmark-controlled`](scorecards/codeql-swift-calibration-taint-taint-benchmark-controlled.md)
-- [`codeql-swift-native-taint-taint-tool-native`](scorecards/codeql-swift-native-taint-taint-tool-native.md)
-- [`codeql-swift-language-extension-taint-taint-benchmark-controlled`](scorecards/codeql-swift-language-extension-taint-taint-benchmark-controlled.md)
-- [`joern-swift-core-taint-taint-benchmark-controlled`](scorecards/joern-swift-core-taint-taint-benchmark-controlled.md)
-- [`joern-swift-modeling-taint-taint-benchmark-controlled`](scorecards/joern-swift-modeling-taint-taint-benchmark-controlled.md)
-- [`joern-swift-calibration-taint-taint-benchmark-controlled`](scorecards/joern-swift-calibration-taint-taint-benchmark-controlled.md)
-- [`joern-swift-native-taint-taint-tool-native`](scorecards/joern-swift-native-taint-taint-tool-native.md)
-- [`joern-swift-language-extension-taint-taint-benchmark-controlled`](scorecards/joern-swift-language-extension-taint-taint-benchmark-controlled.md)
-- [`bifrost-c-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-c-kernel-taint-taint-benchmark-controlled.md)
-- [`bifrost-cpp-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-cpp-kernel-taint-taint-benchmark-controlled.md)
-- [`bifrost-csharp-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-csharp-kernel-taint-taint-benchmark-controlled.md)
-- [`bifrost-go-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-go-kernel-taint-taint-benchmark-controlled.md)
-- [`bifrost-java-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-java-kernel-taint-taint-benchmark-controlled.md)
-- [`bifrost-java-modeling-taint-taint-benchmark-controlled`](scorecards/bifrost-java-modeling-taint-taint-benchmark-controlled.md)
-- [`bifrost-java-native-taint-taint-tool-native`](scorecards/bifrost-java-native-taint-taint-tool-native.md)
-- [`bifrost-javascript-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-javascript-kernel-taint-taint-benchmark-controlled.md)
-- [`bifrost-javascript-modeling-taint-taint-benchmark-controlled`](scorecards/bifrost-javascript-modeling-taint-taint-benchmark-controlled.md)
-- [`bifrost-javascript-native-taint-taint-tool-native`](scorecards/bifrost-javascript-native-taint-taint-tool-native.md)
-- [`bifrost-kotlin-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-kotlin-kernel-taint-taint-benchmark-controlled.md)
-- [`bifrost-php-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-php-kernel-taint-taint-benchmark-controlled.md)
-- [`bifrost-python-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-python-kernel-taint-taint-benchmark-controlled.md)
-- [`bifrost-python-modeling-taint-taint-benchmark-controlled`](scorecards/bifrost-python-modeling-taint-taint-benchmark-controlled.md)
-- [`bifrost-python-native-taint-taint-tool-native`](scorecards/bifrost-python-native-taint-taint-tool-native.md)
-- [`bifrost-ruby-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-ruby-kernel-taint-taint-benchmark-controlled.md)
-- [`bifrost-rust-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-rust-kernel-taint-taint-benchmark-controlled.md)
-- [`bifrost-scala-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-scala-kernel-taint-taint-benchmark-controlled.md)
-- [`bifrost-smoke-taint-taint-benchmark-controlled`](scorecards/bifrost-smoke-taint-taint-benchmark-controlled.md)
-- [`bifrost-typescript-kernel-taint-taint-benchmark-controlled`](scorecards/bifrost-typescript-kernel-taint-taint-benchmark-controlled.md)
