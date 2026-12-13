@@ -3,7 +3,7 @@
 
 A release freeze only validates where its tag exists. Until v0.10.0 is tagged, this adds the tag
 inside the clone, so the freeze can be checked before release. It never changes this checkout or
-pushes anything. Once the real tag exists, the clone uses that instead.
+pushes anything. Once the real tag exists, the freeze and results must match it exactly.
 """
 import argparse
 import subprocess
@@ -29,7 +29,12 @@ def main() -> None:
         # The clone keeps Git LFS pointers; the one bundle it needs is read from this checkout.
         run(ROOT, "git", "-c", "filter.lfs.smudge=", "-c", "filter.lfs.process=", "-c", "filter.lfs.required=false",
             "clone", "--quiet", "--shared", str(ROOT), str(clone))
-        if not run(clone, "git", "tag", "--list", TAG).strip():
+        if run(clone, "git", "tag", "--list", TAG).strip():
+            # A released freeze is immutable, so the tag must hold exactly what is checked here.
+            changed = run(clone, "git", "diff", "--name-only", TAG, "HEAD", "--", "reports/freeze.json", "results")
+            if changed:
+                raise SystemExit(f"these files differ from the released {TAG} tag:\n{changed}")
+        else:
             run(clone, "git", "tag", TAG)
         run(clone, sys.executable, "-B", "scripts/v0100_publication_evidence.py", "hydrate",
             "--bundle", str(ROOT / BUNDLE))
