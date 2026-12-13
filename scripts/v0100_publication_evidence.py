@@ -12,6 +12,7 @@ No analyzer runs here, and no outcome, diagnostic or identity is changed.
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import json
 import shutil
@@ -145,6 +146,15 @@ def raw_files(item: dict, pins: dict) -> list[tuple[str, str, str | None]]:
     return files
 
 
+def bundled_digests(root: Path) -> dict[str, str]:
+    """Return the digest of every bundled file, from the inventory the bundle index pins."""
+    index = load(root / BUNDLE / "bundle.json")["manifest"]
+    inventory = (root / BUNDLE / index["path"]).read_bytes()
+    require(sha256(inventory) == index["sha256"], "the bundle inventory does not match its index")
+    records = map(json.loads, gzip.decompress(inventory).splitlines())
+    return {record["path"]: record["sha256"] for record in records}
+
+
 def expected_manifest(listed: list[dict], published: dict[str, bytes], root: Path) -> dict:
     return {
         "schema": "dataflowbench-v0.10.0-publication-evidence/v1",
@@ -209,8 +219,10 @@ def verify(root: Path) -> dict:
             require(pin in (None, digest), f"{recorded} changed since the run")
             bound.add(captured(recorded))
             rows, unpinned = rows + 1, unpinned + (pin is None)
-    present = {path.relative_to(root).as_posix() for path in (root / CAPTURE).rglob("*") if path.is_file()}
-    require(present == bound, f"restored files differ from the cited ones: {sorted(present ^ bound)[:3]}")
+    present = {path.relative_to(root).as_posix(): sha256(path.read_bytes())
+               for path in (root / CAPTURE).rglob("*") if path.is_file()}
+    require(present == bundled_digests(root), "restored files differ from the bundle")
+    require(present.keys() == bound, f"restored files differ from the cited ones: {sorted(present.keys() ^ bound)[:3]}")
     return {"reports": len(listed), "rows": rows, "raw_files": len(bound), "rows_without_run_digest": unpinned}
 
 

@@ -59,6 +59,12 @@ class VerifyTest(unittest.TestCase):
         with altered(raw, raw.read_bytes() + b" "), self.assertRaisesRegex(SystemExit, "changed since the run"):
             publication.verify(ROOT)
 
+    def test_detects_a_change_to_raw_output_without_a_run_digest(self):
+        report = json.loads((NORMAL / "codeql-swift-core.json").read_text(encoding="utf-8"))
+        raw = ROOT / report["results"][0]["raw_output"]
+        with altered(raw, raw.read_bytes() + b" "), self.assertRaisesRegex(SystemExit, "differ from the bundle"):
+            publication.verify(ROOT)
+
 
 if __name__ == "__main__":
     unittest.main()
