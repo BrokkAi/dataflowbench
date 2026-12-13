@@ -1,10 +1,10 @@
 # Scorecard `joern-swift-calibration-taint-taint-benchmark-controlled`
 
-Adapter `joern-swift-calibration`: `joern` `4.0.660` (build `joern-cli:4.0.660;engine:309ff2c75b0d7314cd9003a13ae298325827a680580efad9be55d6c168363e00;frontend:d8e0746dd2aa6d3919f2f44e329014d4fcff7fab641bcdef5696a33ea6690f07`, adapter version `joern-normal-v092`, configuration `5a546670420814104d2b6a78eeb70bd75399009127da21096d0141b470e2b39e`).
+Adapter `joern-swift-calibration`: `joern` `4.0.699` (build `joern-cli:4.0.699;engine:1204437f8f115e919c4776108e4df0db97e359683b15325adc62cbbc30fd5254;frontend:f8cf5be6fdbff08cd1f34f05057bedd33f012ac7d2484a8b3f4f0d688cc56bde`, adapter version `joern-normal-v0100`, configuration `55811dfb618896846b38f29ba3792942ef37d09045e5384dd45e64478b5ce39b`).
 
 Track `taint`, score dimension `taint`, model profile `benchmark-controlled`. This scorecard is a single result population; it is never pooled with other tracks, dimensions, or model profiles.
 
-Normalized report: `reports/releases/v0.9.2/publication-v1/normal/joern-swift-calibration.json` (`sha256:d141666ef28c1e6a491c11e89168abe1094c8dee6510410cfc6a5246ca282dde`, normalized `sha256:d141666ef28c1e6a491c11e89168abe1094c8dee6510410cfc6a5246ca282dde`). Generated from freeze manifest `reports/freeze.json` (`sha256:750e3b8c1275ee05b027017a1e993e84847e292344224976ca3447257ad15d69`).
+Normalized report: `reports/releases/v0.10.0/publication-v1/normal/joern-swift-calibration.json` (`sha256:5947a86f8e3a6bc9bdac286ad1297fd510ea7df1f9e99c60347e257a0b0f9f82`, normalized `sha256:5947a86f8e3a6bc9bdac286ad1297fd510ea7df1f9e99c60347e257a0b0f9f82`). Generated from freeze manifest `reports/freeze.json` (`sha256:2cf7f163bd32098593f3106be71c4c163ab9a33857e7bb7d89a23fad4a949692`).
 
 ## Language `swift`, tier `calibration`
 
@@ -16,7 +16,7 @@ Calibration cases exercise schemas and adapters; they do not contribute to a cor
 
 | Template | Case | Polarity | Outcome | Classification | Raw evidence | Raw SHA-256 |
 | --- | --- | --- | --- | --- | --- | --- |
-| `dfb-template-modeled-external-summary` | `dfb-taint-swift-modeled-external-summary-negative` | negative | `inconclusive` | inconclusive | `reports/releases/v0.9.2/publication-v1/capture/raw/joern-swift-calibration/dfb-taint-swift-modeled-external-summary-negative.json` | `0754a8dbdb9481d5e9ee70a2c422c865862830bf54193643fc5157824475711f` |
-| `dfb-template-modeled-external-summary` | `dfb-taint-swift-modeled-external-summary-positive` | positive | `inconclusive` | inconclusive | `reports/releases/v0.9.2/publication-v1/capture/raw/joern-swift-calibration/dfb-taint-swift-modeled-external-summary-positive.json` | `e923572fe8be408d972b941dd5538439e2de2de346f822ee193667a9f2862036` |
-| `dfb-template-one-hop-relay` | `dfb-taint-swift-one-hop-relay-negative` | negative | `inconclusive` | inconclusive | `reports/releases/v0.9.2/publication-v1/capture/raw/joern-swift-calibration/dfb-taint-swift-one-hop-relay-negative.json` | `e5ffd52b15ca386c889a2d5e17cefbcd87221c5d04844dae19ebfec288a457ca` |
-| `dfb-template-one-hop-relay` | `dfb-taint-swift-one-hop-relay-positive` | positive | `inconclusive` | inconclusive | `reports/releases/v0.9.2/publication-v1/capture/raw/joern-swift-calibration/dfb-taint-swift-one-hop-relay-positive.json` | `ef61e2af0b2886ff2758e8cba02c63edaa302472153471d85dcf9b9577859c19` |
+| `dfb-template-modeled-external-summary` | `dfb-taint-swift-modeled-external-summary-negative` | negative | `inconclusive` | inconclusive | `reports/releases/v0.10.0/publication-v1/capture/raw/joern-common-v2/current108-v0100-01/dfb-taint-swift-modeled-external-summary-negative/raw.json` | `369fc06619dd4404bc350797de458cd020c3b4f527fb8f97888e0e1a2968b5a7` |
+| `dfb-template-modeled-external-summary` | `dfb-taint-swift-modeled-external-summary-positive` | positive | `inconclusive` | inconclusive | `reports/releases/v0.10.0/publication-v1/capture/raw/joern-common-v2/current108-v0100-01/dfb-taint-swift-modeled-external-summary-positive/raw.json` | `4d25ac0b99f0b203561c8bc94044657f85610ae04d6fefd91c72a64e61fdb61f` |
+| `dfb-template-one-hop-relay` | `dfb-taint-swift-one-hop-relay-negative` | negative | `inconclusive` | inconclusive | `reports/releases/v0.10.0/publication-v1/capture/raw/joern-common-v2/current108-v0100-01/dfb-taint-swift-one-hop-relay-negative/raw.json` | `a7107b4dd630349a072ddfdac0ebc44e788dcc08fc59124fb6de171753e36069` |
+| `dfb-template-one-hop-relay` | `dfb-taint-swift-one-hop-relay-positive` | positive | `inconclusive` | inconclusive | `reports/releases/v0.10.0/publication-v1/capture/raw/joern-common-v2/current108-v0100-01/dfb-taint-swift-one-hop-relay-positive/raw.json` | `2bc941a9278a8828c3574f683505a3b6a09b306522fa46f2479344a0707a4874` |

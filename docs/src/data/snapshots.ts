@@ -3,6 +3,7 @@
 // `cargo run -- generate-results` from a validated immutable freeze — never
 // from hand-authored prose. CI proves the checked-in model is current.
 import currentResults from '../../../results/results.json' with { type: 'json' };
+import v092Results from './archive/v0-9-2-results.json' with { type: 'json' };
 import v090Results from './archive/v0-9-0-results.json' with { type: 'json' };
 import v080Results from './archive/v0-8-0-results.json' with { type: 'json' };
 import v071Results from './archive/v0-7-1-results.json' with { type: 'json' };
@@ -141,13 +142,21 @@ export const repository = 'https://github.com/BrokkAi/dataflowbench';
 
 export const snapshots: Snapshot[] = [
   {
-    version: 'v0.9.2',
-    publicationRef: 'v0.9.2',
-    slug: 'v0-9-2',
-    // The evidence ref is taken from the generated, immutable current model.
+    version: 'v0.10.0',
+    publicationRef: 'v0.10.0',
+    slug: 'v0-10-0',
     evidenceRef: currentResults.benchmark.revision,
     current: true,
     results: currentResults as unknown as ResultsModel,
+  },
+  {
+    version: 'v0.9.2',
+    publicationRef: 'v0.9.2',
+    slug: 'v0-9-2',
+    // The evidence ref is taken from the archived v0.9.2 model.
+    evidenceRef: v092Results.benchmark.revision,
+    current: false,
+    results: v092Results as unknown as ResultsModel,
   },
   {
     version: 'v0.9.0',
@@ -314,6 +323,14 @@ export function snapshotScale(results: ResultsModel): SnapshotScale {
 
 /** Link into the repository tree that holds this snapshot's frozen evidence. */
 export function evidenceUrl(snapshot: Snapshot, path: string): string {
+  const v0100RawPrefix = 'reports/releases/v0.10.0/publication-v1/capture/raw/';
+  if (snapshot.version === 'v0.10.0' && path.startsWith(v0100RawPrefix)) {
+    const segments = path.slice(v0100RawPrefix.length).split('/');
+    if (segments.every((segment) => segment.length > 0 && segment !== '.' && segment !== '..')) {
+      return `/evidence/v0-10-0/${segments.map(encodeURIComponent).join('/')}`;
+    }
+  }
+
   const v092RawPrefix =
     'reports/releases/v0.9.2/publication-v1/capture/raw/';
   if (snapshot.version === 'v0.9.2' && path.startsWith(v092RawPrefix)) {

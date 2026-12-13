@@ -191,11 +191,11 @@ def prepare(root: Path, worktrees: Path) -> None:
     (root / SCOPE / "manifest.json").write_bytes(encode(expected_manifest(listed, published, root)))
 
 
-def hydrate(root: Path) -> None:
-    """Restore the raw output from the committed bundle, replacing any earlier restore."""
+def hydrate(root: Path, bundle: Path) -> None:
+    """Restore the raw output from the bundle, replacing any earlier restore."""
     with tempfile.TemporaryDirectory(dir=root / SCOPE, prefix=".restore-") as directory:
         restored = Path(directory) / "bundle"
-        evidence_bundle.check(root / BUNDLE, restored)
+        evidence_bundle.check(bundle, restored)
         shutil.rmtree(root / CAPTURE, ignore_errors=True)
         (restored / CAPTURE).rename(root / CAPTURE)
 
@@ -226,19 +226,30 @@ def verify(root: Path) -> dict:
     return {"reports": len(listed), "rows": rows, "raw_files": len(bound), "rows_without_run_digest": unpinned}
 
 
+def stage_site(root: Path, output: Path) -> None:
+    """Copy the raw output into the static site, replacing any earlier copy."""
+    shutil.rmtree(output, ignore_errors=True)
+    shutil.copytree(root / CAPTURE / "raw", output)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("prepare", "hydrate", "verify"))
+    parser.add_argument("command", choices=("prepare", "hydrate", "verify", "stage-site"))
     parser.add_argument("--root", type=Path, default=Path("."))
     parser.add_argument("--worktrees", type=Path, help="prepare only: directory holding the run worktrees")
+    parser.add_argument("--bundle", type=Path, help="hydrate only: read the bundle from another checkout")
+    parser.add_argument("--output", type=Path, help="stage-site only: directory to write")
     args = parser.parse_args()
     root = args.root.resolve()
     if args.command == "prepare":
         require(args.worktrees is not None, "prepare needs --worktrees")
         prepare(root, args.worktrees.resolve())
     elif args.command == "hydrate":
-        hydrate(root)
+        hydrate(root, args.bundle or root / BUNDLE)
     print(json.dumps(verify(root)))
+    if args.command == "stage-site":
+        require(args.output is not None, "stage-site needs --output")
+        stage_site(root, args.output)
 
 
 if __name__ == "__main__":
