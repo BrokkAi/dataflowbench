@@ -1328,9 +1328,9 @@ enum BifrostReportContract {
     Historical,
     /// Schema 5: obligation records on every run.
     Obligations,
-    /// Schema 6, schema 26 (Bifrost 0.15.5) and schema 34 (Bifrost 0.16.0):
-    /// obligation records plus a typed completion scope on every inconclusive
-    /// run.
+    /// Schema 6, schema 26 (Bifrost 0.15.5), schema 34 (Bifrost 0.16.0) and
+    /// schema 35 (Bifrost 0.17.1): obligation records plus a typed completion
+    /// scope on every inconclusive run.
     ScopedObligations,
 }
 
@@ -1382,17 +1382,32 @@ enum BifrostReportContract {
 /// - The 0.16.0 reports also add `evaluation.budget.effective_grant.receiver`
 ///   counters and `packs.decisions[].summary_matches_complete`, neither of
 ///   which the adapter reads.
+///
+/// Schema 35 was reviewed for Bifrost 0.17.1 against the `bifrost-policy-api`
+/// diff from 0.17.0 (still schema 34) and against real 0.17.1 reports for the
+/// three Python kernel cases of the schema-34 fixtures, whose JSON field paths
+/// are unchanged. Its one report change lies outside what the adapter reads,
+/// so schema 35 keeps the schema-26 contract:
+///
+/// - A row assertion can now declare a violation inconclusive. Such a run
+///   carries an obligation of kind `declared_inconclusive` with
+///   `declared_reason` and `certainty` in place of `partitions`. The adapter
+///   requires only that each obligation has a string `kind`, and an
+///   obligation still forces inconclusive completion. The committed policies
+///   declare no such assertion, and other obligations serialize as before.
+/// - Bifrost 0.17.2 writes schema 35 too; its `bifrost-policy-api` changes
+///   only dependency versions.
 fn reviewed_report_contract(schema_version: u64) -> Option<BifrostReportContract> {
     match schema_version {
         4 => Some(BifrostReportContract::Historical),
         5 => Some(BifrostReportContract::Obligations),
-        6 | 26 | 34 => Some(BifrostReportContract::ScopedObligations),
+        6 | 26 | 34 | 35 => Some(BifrostReportContract::ScopedObligations),
         _ => None,
     }
 }
 
 /// Validate the report-contract guarantees needed to interpret schema 5, 6,
-/// 26 and 34 obligations. Schema 4 is retained for historical reports and focused
+/// 26, 34 and 35 obligations. Schema 4 is retained for historical reports and focused
 /// adapter fixtures. Missing schema versions are accepted only for the small
 /// unit fixtures that exercise normalization independently of acquisition.
 fn report_contract_errors(value: &Value) -> Vec<String> {
@@ -1404,7 +1419,7 @@ fn report_contract_errors(value: &Value) -> Vec<String> {
     };
     let Some(contract) = reviewed_report_contract(schema_version) else {
         return vec![format!(
-            "Bifrost report schema version {schema_version} is not reviewed by the adapter (supported: 4, 5, 6, 26, 34)"
+            "Bifrost report schema version {schema_version} is not reviewed by the adapter (supported: 4, 5, 6, 26, 34, 35)"
         )];
     };
 

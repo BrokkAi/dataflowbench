@@ -838,11 +838,100 @@ pub(crate) fn bifrost_schema34_inconclusive_report_keeps_its_completion_scope() 
     }
 }
 
-/// Accepting schemas 26 and 34 does not widen the range: the schemas between
-/// them, and any later one, are still refused before their runs are read.
+fn schema35_fixture(name: &str) -> Value {
+    let raw = match name {
+        "complete" => include_str!("fixtures/bifrost-schema35/complete.json"),
+        "reached" => include_str!("fixtures/bifrost-schema35/reached.json"),
+        "inconclusive-gap-sites" => {
+            include_str!("fixtures/bifrost-schema35/inconclusive-gap-sites.json")
+        }
+        other => panic!("no schema-35 fixture named {other}"),
+    };
+    let report: Value = serde_json::from_str(raw).unwrap();
+    assert_eq!(report["schema_version"], 35);
+    report
+}
+
+/// Real Bifrost 0.17.1 reports for the schema-34 fixture cases normalize as
+/// the 0.16.0 ones do: a decisive miss, a reached sink anchor, and an
+/// inconclusive run that keeps its typed reason and scope.
+#[test]
+pub(crate) fn bifrost_schema35_reports_normalize_like_schema34() {
+    let (outcome, diagnostics) = normalize_schema26(&schema35_fixture("complete"), Some(0));
+    assert_eq!(outcome, "not-reached", "{diagnostics:#?}");
+    assert!(
+        diagnostics
+            .iter()
+            .all(|diagnostic| !diagnostic.contains("schema")),
+        "{diagnostics:#?}"
+    );
+
+    let case_path = Path::new("cases/taint/python/alias-propagation-positive/case.json");
+    let case: Value = serde_json::from_slice(&fs::read(case_path).unwrap()).unwrap();
+    let (outcome, diagnostics, _) = normalize_bifrost_report(
+        case_path,
+        &case,
+        &schema35_fixture("reached"),
+        Some(0),
+        AnchorDialect::Python,
+    )
+    .unwrap();
+    assert_eq!(outcome, "reached", "{diagnostics:#?}");
+
+    let report = schema35_fixture("inconclusive-gap-sites");
+    let (outcome, diagnostics) = normalize_schema26(&report, Some(0));
+    assert_eq!(outcome, "inconclusive", "{diagnostics:#?}");
+    assert!(diagnostics.iter().any(|diagnostic| {
+        diagnostic
+            == "Bifrost incomplete analysis scope: files=[anonymous_implementation.py], truncated=false"
+    }));
+
+    let mut unscoped = report;
+    unscoped["runs"][0]["completion"]
+        .as_object_mut()
+        .unwrap()
+        .remove("scope");
+    let (outcome, diagnostics) = normalize_schema26(&unscoped, Some(0));
+    assert_eq!(outcome, "runner-error");
+    assert!(diagnostics.iter().any(|diagnostic| {
+        diagnostic == "Bifrost schema 35 run 0 lacks the typed inconclusive completion scope"
+    }));
+}
+
+/// Schema 35's `declared_inconclusive` obligation, with `declared_reason` and
+/// `certainty` in place of `partitions`, keeps a run inconclusive, and still
+/// cannot sit on a complete run.
+#[test]
+pub(crate) fn bifrost_schema35_declared_inconclusive_obligation_stays_inconclusive() {
+    let declared = json!({
+        "assertion": "assertion",
+        "kind": "declared_inconclusive",
+        "group": "group",
+        "declared_reason": "authored reason",
+        "certainty": "possible",
+        "reasons": []
+    });
+    let mut report = schema35_fixture("inconclusive-gap-sites");
+    report["runs"][0]["obligations"] = json!([declared]);
+    let (outcome, diagnostics) = normalize_schema26(&report, Some(0));
+    assert_eq!(outcome, "inconclusive", "{diagnostics:#?}");
+
+    let mut complete = schema35_fixture("complete");
+    complete["runs"][0]["obligations"] = json!([declared]);
+    let (outcome, diagnostics) = normalize_schema26(&complete, Some(0));
+    assert_eq!(outcome, "runner-error");
+    assert!(diagnostics.iter().any(|diagnostic| {
+        diagnostic
+            == "Bifrost schema 35 run 0 reports unmet obligations without inconclusive completion"
+    }));
+}
+
+/// Accepting schemas 26, 34 and 35 does not widen the range: the schemas
+/// between them, and any later one, are still refused before their runs are
+/// read.
 #[test]
 pub(crate) fn bifrost_rejects_unreviewed_report_schemas() {
-    for schema_version in [3, 7, 25, 27, 33, 35] {
+    for schema_version in [3, 7, 25, 27, 33, 36] {
         let mut report = schema26_fixture("complete");
         report["schema_version"] = json!(schema_version);
         let (outcome, diagnostics) = normalize_schema26(&report, Some(0));
@@ -850,7 +939,7 @@ pub(crate) fn bifrost_rejects_unreviewed_report_schemas() {
         assert!(
             diagnostics.iter().any(|diagnostic| diagnostic
                 == &format!(
-                    "Bifrost report schema version {schema_version} is not reviewed by the adapter (supported: 4, 5, 6, 26, 34)"
+                    "Bifrost report schema version {schema_version} is not reviewed by the adapter (supported: 4, 5, 6, 26, 34, 35)"
                 )),
             "{diagnostics:#?}"
         );
