@@ -1,0 +1,43 @@
+{
+  "schema": "v0101-human-authorization/v1",
+  "profile": "v0.10.1",
+  "authorized_by": "David Baker Effendi",
+  "channel": "Claude Code session chat, 2026-12-27",
+  "verbatim": [
+    {
+      "context": "Opening request of the session",
+      "reply": "Please prep a new patch version where all candidates are upgraded to their latest versions"
+    },
+    {
+      "context": "Asked whether to move the CodeQL packs and the Semgrep rules to the newest compatible versions before committing",
+      "reply": "Move both"
+    }
+  ],
+  "scope": {
+    "pin_bumps": {
+      "bifrost": "0.16.0 -> 0.17.4",
+      "codeql": "2.27.6 -> 2.27.7",
+      "joern": "4.0.699 -> 4.0.720",
+      "semgrep_ce": "1.188.0 -> 1.190.0",
+      "opentaint": "0.4.6 -> 0.5.0",
+      "pyrefly": "1.5.2 -> 1.5.3"
+    },
+    "unchanged_pins": {
+      "pyre_check": "0.10.0",
+      "infer": "v1.3.0",
+      "flowdroid": "2.15.1"
+    },
+    "pack_and_rule_bumps": {
+      "codeql_packs": "v0.9.2 set -> newest for CLI 2.27.7 (adapters/codeql/v0.10.1/profile.json)",
+      "semgrep_rules": "17e31e11ebac -> bcee624f7732"
+    }
+  },
+  "run": {
+    "approved": false,
+    "note": "The request covers preparing the version. The full v0.10.1 run is a separate decision."
+  },
+  "publication": {
+    "approved": false,
+    "note": "Freezing or publishing v0.10.1 is a separate decision."
+  }
+}

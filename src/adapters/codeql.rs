@@ -104,50 +104,70 @@ pub(crate) const CODEQL_V092_PROFILE: &str = "adapters/codeql/v0.9.2/profile.jso
 /// The v0.10.0 CLI profile. It reuses the v0.9.2 query root and packs and
 /// binds CLI 2.27.6 plus the packs' complete locked dependency closure.
 pub(crate) const CODEQL_V0100_PROFILE: &str = "adapters/codeql/v0.10.0/profile.json";
+/// The v0.10.1 CLI profile. It binds CLI 2.27.7 and the v0.10.1 query root,
+/// whose library packs are the newest that CLI resolves.
+pub(crate) const CODEQL_V0101_PROFILE: &str = "adapters/codeql/v0.10.1/profile.json";
+/// The versioned query root v0.9.2 and v0.10.0 reports ran and hashed.
+const CODEQL_V092_QUERY_ROOT: &str = "adapters/codeql/v0.9.2";
+/// The versioned query root current runs execute and hash.
+const CODEQL_CURRENT_QUERY_ROOT: &str = "adapters/codeql/v0.10.1";
 
-/// Resolve a historical benchmark query/config path to its prospective
-/// versioned copy. Case declarations remain frozen at their original paths;
-/// only the path passed to CodeQL or included in a new report hash is moved.
+/// Resolve a historical benchmark query/config path to its copy under a
+/// versioned query root. Case declarations remain frozen at their original
+/// paths; only the path passed to CodeQL or included in a report hash is moved.
 /// Swift has its own independently versioned qualification plan and pack, so
 /// its paths are intentionally left to that plan.
-pub(crate) fn codeql_v092_path(path: &Path) -> PathBuf {
+fn codeql_versioned_path(path: &Path, root: &str) -> PathBuf {
     let text = path.to_string_lossy();
     let Some(rest) = text.strip_prefix("adapters/codeql/") else {
         return path.to_path_buf();
     };
-    if rest.starts_with("swift") || rest.starts_with("v0.9.2/") {
+    if rest.starts_with("swift") || text.starts_with(&format!("{root}/")) {
         return path.to_path_buf();
     }
-    PathBuf::from(format!("adapters/codeql/v0.9.2/{rest}"))
+    PathBuf::from(format!("{root}/{rest}"))
 }
 
-/// The configuration closure a current (v0.10.0, CLI 2.27.6) CodeQL run hashes:
-/// the versioned v0.9.2 query copies plus the current CLI profile.
-pub(crate) fn codeql_v092_configuration_paths(paths: &BTreeSet<PathBuf>) -> BTreeSet<PathBuf> {
-    codeql_versioned_configuration_paths(paths, CODEQL_V0100_PROFILE)
+/// The copy of a declared query a current run passes to CodeQL.
+pub(crate) fn codeql_current_path(path: &Path) -> PathBuf {
+    codeql_versioned_path(path, CODEQL_CURRENT_QUERY_ROOT)
+}
+
+/// The configuration closure a current (v0.10.1, CLI 2.27.7) CodeQL run hashes:
+/// the v0.10.1 query copies plus the v0.10.1 CLI profile.
+pub(crate) fn codeql_current_configuration_paths(paths: &BTreeSet<PathBuf>) -> BTreeSet<PathBuf> {
+    codeql_versioned_configuration_paths(paths, CODEQL_CURRENT_QUERY_ROOT, CODEQL_V0101_PROFILE)
+}
+
+/// The closure retained CLI 2.27.6 (v0.10.0) reports were stamped with.
+pub(crate) fn codeql_v0100_historical_configuration_paths(
+    paths: &BTreeSet<PathBuf>,
+) -> BTreeSet<PathBuf> {
+    codeql_versioned_configuration_paths(paths, CODEQL_V092_QUERY_ROOT, CODEQL_V0100_PROFILE)
 }
 
 /// The closure retained CLI 2.27.2 (v0.9.2) reports were stamped with.
 pub(crate) fn codeql_v092_historical_configuration_paths(
     paths: &BTreeSet<PathBuf>,
 ) -> BTreeSet<PathBuf> {
-    codeql_versioned_configuration_paths(paths, CODEQL_V092_PROFILE)
+    codeql_versioned_configuration_paths(paths, CODEQL_V092_QUERY_ROOT, CODEQL_V092_PROFILE)
 }
 
 fn codeql_versioned_configuration_paths(
     paths: &BTreeSet<PathBuf>,
+    root: &str,
     profile: &str,
 ) -> BTreeSet<PathBuf> {
     let mut paths = paths
         .iter()
-        .map(|path| codeql_v092_path(path))
+        .map(|path| codeql_versioned_path(path, root))
         .collect::<BTreeSet<_>>();
     paths.insert(PathBuf::from(profile));
     paths
 }
 
-fn hash_codeql_v092_configuration(paths: &BTreeSet<PathBuf>) -> Result<String> {
-    hash_paths(&codeql_v092_configuration_paths(paths))
+fn hash_codeql_current_configuration(paths: &BTreeSet<PathBuf>) -> Result<String> {
+    hash_paths(&codeql_current_configuration_paths(paths))
 }
 /// The module manifest written into every Go CodeQL workspace. The Go
 /// extractor has no `none` build mode, so it must observe a real `go build`;
@@ -157,7 +177,7 @@ fn hash_codeql_v092_configuration(paths: &BTreeSet<PathBuf>) -> Result<String> {
 /// enough that the installed toolchain never fetches another one.
 pub(crate) const GO_MODULE_MANIFEST: &str = "module dataflowbench\n\ngo 1.21\n";
 /// The pinned CodeQL **query** pack each language's native run resolves its
-/// shipped security suite from, verified downloadable against CLI 2.27.0.
+/// shipped security suite from, verified downloadable against CLI 2.27.7.
 ///
 /// These are query packs, not the library packs the benchmark-controlled
 /// adapter pins: each bundles its own `<language>-all` at a version of its own
@@ -167,9 +187,9 @@ pub(crate) const GO_MODULE_MANIFEST: &str = "module dataflowbench\n\ngo 1.21\n";
 /// measure the shipped product as shipped — and is one more reason the two are
 /// never pooled.
 pub(crate) const CODEQL_NATIVE_QUERY_PACKS: [(&str, &str); 3] = [
-    ("codeql/java-queries", "1.11.12"),
-    ("codeql/javascript-queries", "2.4.7"),
-    ("codeql/python-queries", "1.8.12"),
+    ("codeql/java-queries", "1.12.2"),
+    ("codeql/javascript-queries", "2.5.2"),
+    ("codeql/python-queries", "1.9.2"),
 ];
 
 /// The shipped suite the native profile selects. `security-extended` is the
@@ -486,7 +506,7 @@ pub(crate) fn run_codeql_java_kernel(binary: &Path, packs: Option<&Path>) -> Res
     configuration_paths.insert(PathBuf::from(CODEQL_JAVA_ENDPOINT_PROBE));
     configuration_paths.insert(PathBuf::from("adapters/codeql/qlpack.yml"));
     configuration_paths.insert(PathBuf::from("adapters/codeql/codeql-pack.lock.yml"));
-    let configuration_hash = hash_codeql_v092_configuration(&configuration_paths)?;
+    let configuration_hash = hash_codeql_current_configuration(&configuration_paths)?;
     let report = normalized_report(
         "codeql",
         &identity,
@@ -661,7 +681,7 @@ pub(crate) fn run_codeql_ecma_kernel(
     if pack_lock.is_file() {
         configuration_paths.insert(pack_lock);
     }
-    let configuration_hash = hash_codeql_v092_configuration(&configuration_paths)?;
+    let configuration_hash = hash_codeql_current_configuration(&configuration_paths)?;
     let report = normalized_report(
         kernel.tool(),
         &identity,
@@ -717,7 +737,7 @@ pub(crate) fn run_codeql_python_kernel(binary: &Path, packs: Option<&Path>) -> R
     }
 
     let configuration_paths = codeql_python_configuration_paths(&query_paths);
-    let configuration_hash = hash_codeql_v092_configuration(&configuration_paths)?;
+    let configuration_hash = hash_codeql_current_configuration(&configuration_paths)?;
     let report = normalized_report(
         "codeql",
         &identity,
@@ -773,7 +793,8 @@ pub(crate) fn run_codeql_kotlin_kernel(
         ));
     }
 
-    let configuration_hash = hash_codeql_v092_configuration(&codeql_kotlin_configuration_paths())?;
+    let configuration_hash =
+        hash_codeql_current_configuration(&codeql_kotlin_configuration_paths())?;
     let report = normalized_report(
         "codeql",
         &identity,
@@ -825,7 +846,8 @@ pub(crate) fn run_codeql_csharp_kernel(binary: &Path, packs: Option<&Path>) -> R
         ));
     }
 
-    let configuration_hash = hash_codeql_v092_configuration(&codeql_csharp_configuration_paths())?;
+    let configuration_hash =
+        hash_codeql_current_configuration(&codeql_csharp_configuration_paths())?;
     let report = normalized_report(
         "codeql",
         &identity,
@@ -877,7 +899,7 @@ pub(crate) fn run_codeql_go_kernel(binary: &Path, packs: Option<&Path>, go: &Pat
         ));
     }
 
-    let configuration_hash = hash_codeql_v092_configuration(&codeql_go_configuration_paths())?;
+    let configuration_hash = hash_codeql_current_configuration(&codeql_go_configuration_paths())?;
     let report = normalized_report(
         "codeql",
         &identity,
@@ -989,7 +1011,7 @@ pub(crate) fn run_codeql_c_family_kernel(
     }
 
     let configuration_hash =
-        hash_codeql_v092_configuration(&codeql_c_family_configuration_paths(kernel))?;
+        hash_codeql_current_configuration(&codeql_c_family_configuration_paths(kernel))?;
     let report = normalized_report(
         "codeql",
         &identity,
@@ -1108,7 +1130,7 @@ pub(crate) fn run_codeql_rust_kernel(binary: &Path, packs: Option<&Path>) -> Res
         ));
     }
 
-    let configuration_hash = hash_codeql_v092_configuration(&codeql_rust_configuration_paths())?;
+    let configuration_hash = hash_codeql_current_configuration(&codeql_rust_configuration_paths())?;
     let report = normalized_report(
         "codeql",
         &identity,
@@ -1161,7 +1183,7 @@ pub(crate) fn run_codeql_ruby_kernel(binary: &Path, packs: Option<&Path>) -> Res
         ));
     }
 
-    let configuration_hash = hash_codeql_v092_configuration(&codeql_ruby_configuration_paths())?;
+    let configuration_hash = hash_codeql_current_configuration(&codeql_ruby_configuration_paths())?;
     let report = normalized_report(
         "codeql",
         &identity,
@@ -1588,8 +1610,8 @@ pub(crate) fn run_codeql_ecma_case(
         }
 
         let mut analyze = Command::new(binary);
-        let runtime_query = codeql_v092_path(query);
-        let runtime_endpoint_probe = codeql_v092_path(Path::new(kernel.endpoint_probe()));
+        let runtime_query = codeql_current_path(query);
+        let runtime_endpoint_probe = codeql_current_path(Path::new(kernel.endpoint_probe()));
         analyze
             .arg("database")
             .arg("analyze")
@@ -2058,7 +2080,7 @@ pub(crate) fn codeql_sarif_for_case(
     let runtime_analysis = analysis
         .iter()
         .map(|item| {
-            codeql_v092_path(Path::new(item))
+            codeql_current_path(Path::new(item))
                 .to_string_lossy()
                 .into_owned()
         })
@@ -2697,7 +2719,7 @@ pub(crate) fn overhead_run_codeql(
     }
 
     let mut analyze = Command::new(binary);
-    let runtime_query = codeql_v092_path(Path::new(query));
+    let runtime_query = codeql_current_path(Path::new(query));
     analyze
         .arg("database")
         .arg("analyze")

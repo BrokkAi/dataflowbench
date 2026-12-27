@@ -101,9 +101,9 @@ pub(crate) const BIFROST_SCALA_DEPENDENCY_EVIDENCE: &str =
 /// policy that kept that default would not be measuring activation.
 pub(crate) const BIFROST_MODELING_CALL_MODELING: &str = "require-model";
 const BIFROST_ACQUISITION_EVIDENCE: &str =
-    "reports/releases/v0.10.0/acquisition/bifrost-v0160-01/acquisition-receipt.json";
+    "reports/releases/v0.10.1/acquisition/bifrost-v0174-01/acquisition-receipt.json";
 
-/// Apply the prospective process boundary that prevents Bifrost 0.16.0
+/// Apply the prospective process boundary that prevents Bifrost 0.17.4
 /// from implicitly acquiring host open packs. The benchmark's shipped-catalog
 /// profile is measured with acquisition disabled; explicitly supplied files
 /// and native catalog evidence remain separate inputs.
@@ -173,7 +173,7 @@ fn is_pack_approval_inventory_line(line: &str) -> bool {
 }
 
 /// Parse a Bifrost `--version` banner. Releases up to 0.15.4 print the version
-/// line and then the built-in catalog witness. Bifrost 0.15.5 and 0.16.0
+/// line and then the built-in catalog witness. Bifrost 0.15.5 and later
 /// print a `pack-approval-inventory` line between them. Any other line count, an
 /// inventory line of another shape, or a malformed catalog witness is refused.
 pub(crate) fn parse_bifrost_version_banner(banner: &str) -> Result<BifrostVersionBanner<'_>> {

@@ -12,12 +12,12 @@ use crate::adapters::bifrost::{
 };
 use crate::adapters::codeql::{
     CFamilyKernel, EcmaKernel, codeql_c_family_configuration_paths,
-    codeql_csharp_configuration_paths, codeql_ecma_kernel_configuration_paths,
-    codeql_go_configuration_paths, codeql_java_kernel_configuration_paths,
-    codeql_kotlin_configuration_paths, codeql_python_kernel_configuration_paths,
-    codeql_ruby_configuration_paths, codeql_rust_configuration_paths,
-    codeql_swift_configuration_paths, codeql_v092_configuration_paths,
-    codeql_v092_historical_configuration_paths,
+    codeql_csharp_configuration_paths, codeql_current_configuration_paths,
+    codeql_ecma_kernel_configuration_paths, codeql_go_configuration_paths,
+    codeql_java_kernel_configuration_paths, codeql_kotlin_configuration_paths,
+    codeql_python_kernel_configuration_paths, codeql_ruby_configuration_paths,
+    codeql_rust_configuration_paths, codeql_swift_configuration_paths,
+    codeql_v092_historical_configuration_paths, codeql_v0100_historical_configuration_paths,
 };
 use crate::adapters::flowdroid::flowdroid_template_paths;
 use crate::adapters::infer::infer_config_paths;
@@ -221,8 +221,9 @@ pub(crate) fn configuration_hash_state(
 
 /// Compare a retained report against the configuration for the exact analyzer
 /// version it records. Historical CodeQL 2.27.0 and 2.27.1 reports keep their
-/// original configuration paths; v0.9.2 (2.27.2) reports hash the versioned
-/// copies with the v0.9.2 profile, and the current pin with its own profile. Common Swift reports from other historical
+/// original configuration paths; v0.9.2 (2.27.2) and v0.10.0 (2.27.6) reports
+/// hash the v0.9.2 query copies with their own CLI profile, and the current pin
+/// hashes the v0.10.1 copies. Common Swift reports from other historical
 /// versions remain `NotDerivable` when no version-specific closure is known.
 pub(crate) fn configuration_hash_state_for_report(
     stem: &str,
@@ -286,6 +287,10 @@ pub(crate) fn configuration_hash_state_for_report(
                 declared_configuration_paths(stem, case_scan)?
                     .map(|paths| codeql_v092_historical_configuration_paths(&paths))
             }
+            crate::adapters::pins::CODEQL_V0100_VERSION => {
+                declared_configuration_paths(stem, case_scan)?
+                    .map(|paths| codeql_v0100_historical_configuration_paths(&paths))
+            }
             crate::adapters::pins::CODEQL_VERSION => current_configuration_paths(stem, case_scan)?,
             other => {
                 let historical = declared_configuration_paths(stem, case_scan)?;
@@ -310,8 +315,8 @@ pub(crate) fn configuration_hash_state_for_report(
 /// scala-library POM was added by PR 298 after the existing v0.14.0 attempt
 /// had already run, so that version has two valid, hash-distinguishable
 /// profiles. Older recorded releases only used the policy. The v0.14.4,
-/// v0.15.0, v0.15.1, v0.15.5 and v0.16.0 targets require the policy plus the
-/// materialized POM.
+/// v0.15.0, v0.15.1, v0.15.5, v0.16.0 and v0.17.4 targets require the policy plus
+/// the materialized POM.
 fn bifrost_scala_configuration_hash_state_for_report(
     tool_version: &str,
     stamped: &str,
@@ -328,6 +333,7 @@ fn bifrost_scala_configuration_hash_state_for_report(
     const V0150: &str = "bifrost 0.15.0";
     const V0151: &str = "bifrost 0.15.1";
     const V0155: &str = "bifrost 0.15.5";
+    const V0160: &str = crate::native::BIFROST_V0_16_0_VERSION;
 
     let Some(pom_paths) = current_configuration_paths("bifrost-scala-kernel", case_scan)? else {
         return Ok(ConfigurationHashState::NotDerivable);
@@ -367,6 +373,7 @@ fn bifrost_scala_configuration_hash_state_for_report(
         || tool_version == V0150
         || tool_version == V0151
         || tool_version == V0155
+        || tool_version == V0160
         || tool_version == crate::adapters::pins::BIFROST_VERSION
     {
         // These replacement releases must include the POM. In particular, do
@@ -514,7 +521,7 @@ pub(crate) fn current_configuration_paths(
         return Ok(None);
     };
     if stem.starts_with("codeql-") && !stem.contains("swift") {
-        return Ok(Some(codeql_v092_configuration_paths(&paths)));
+        return Ok(Some(codeql_current_configuration_paths(&paths)));
     }
     Ok(Some(paths))
 }

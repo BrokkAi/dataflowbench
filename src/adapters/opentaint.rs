@@ -50,7 +50,7 @@ use std::{collections::BTreeSet, fs, path::Path, path::PathBuf, process::Command
 // ---------------------------------------------------------------------------
 
 /// The pinned OpenTaint semantic release. Its full distribution identifies
-/// the bundled analyzer as `analyzer/2026.09.04.c51dc3e`; the jar and model
+/// the bundled analyzer as `analyzer/2026.12.18.1c90623`; the jar and model
 /// digests below bind the exact components this adapter invokes.
 pub(crate) const OPENTAINT_RELEASE_TAG: &str = crate::adapters::pins::OPENTAINT_VERSION;
 
@@ -63,7 +63,7 @@ pub(crate) const OPENTAINT_RELEASE_TAG: &str = crate::adapters::pins::OPENTAINT_
 /// before any case is analyzed rather than publishing an asserted identity,
 /// per the identity-witnessing convention (#87).
 pub(crate) const OPENTAINT_ANALYZER_JAR_SHA256: &str =
-    "2ca93b6c33462bdbc23ceccdc5375e1a900682b33371cd906e5214dc7c48f569";
+    "8dcd5bf3e341322e8d0fc5c866d61c832a1eee054dcb0a9c27c7966a00f3dc21";
 
 /// SHA-256 of the pinned `opentaint-models.tar.gz` release asset — the
 /// analyzer's own shipped standard-library dataflow approximations and
@@ -73,13 +73,14 @@ pub(crate) const OPENTAINT_ANALYZER_JAR_SHA256: &str =
 /// benchmark-controlled sources and sinks come only from the committed rule
 /// templates below.
 pub(crate) const OPENTAINT_MODELS_ARCHIVE_SHA256: &str =
-    "20a96a50fba9ab6f6e98e8562019e5ecbe2a77de7947981eaf6e379f04065329";
+    "9761d0320a017b34a839d33c41d0439fdd4b64a175ef4ce6594bff3d2c1e469c";
 
 pub(crate) const OPENTAINT_RULES_DIR: &str = "adapters/opentaint/rules";
 
 /// The rule id both committed kernel rule templates declare. The analyzer's
-/// rule-load trace is checked for this id on every case, so a rule that fails
-/// to load can never turn an unanalyzed fixture into a clean negative.
+/// SARIF rule list is checked for this id on every case, and its rule-load
+/// report must be free of problems, so a rule that fails to load can never
+/// turn an unanalyzed fixture into a clean negative.
 pub(crate) const OPENTAINT_RULE_ID: &str = "dfb-opentaint-kernel";
 
 pub(crate) enum OpentaintKernel {
@@ -217,10 +218,93 @@ pub(crate) fn opentaint_rule_paths() -> BTreeSet<PathBuf> {
 pub(crate) struct OpentaintModels {
     pub(crate) passthrough_yaml: PathBuf,
     pub(crate) passthrough_config_dir: PathBuf,
-    /// The compiled approximation classes. The analyzer's
+    /// The compiled approximation classes, one directory per module in
+    /// [`OPENTAINT_DATAFLOW_MODULES`] order. The analyzer's repeatable
     /// `--java-dataflow-approximations` takes a class *directory* and rejects
-    /// the jar the archive also carries.
-    pub(crate) dataflow_approximations_classes: PathBuf,
+    /// the jars the archive also carries.
+    pub(crate) dataflow_approximations_classes: Vec<PathBuf>,
+}
+
+/// The Java dataflow model modules the pinned archive ships. v0.5.0 split the
+/// single class directory of v0.4.6 into these three.
+pub(crate) const OPENTAINT_DATAFLOW_MODULES: [&str; 3] = ["core", "stdlib", "kotlin"];
+
+/// Resolve the archive members the invocation names under an extracted models
+/// archive. A missing member is run-fatal, and so is a dataflow module this
+/// adapter does not pass: either means the layout moved away from the pin.
+pub(crate) fn resolve_opentaint_models(root: &Path) -> Result<OpentaintModels> {
+    let dataflow = root.join("java/dataflow");
+    let models = OpentaintModels {
+        passthrough_yaml: root.join("java/accumulated-fields.yaml"),
+        passthrough_config_dir: root.join("java/config"),
+        dataflow_approximations_classes: OPENTAINT_DATAFLOW_MODULES
+            .iter()
+            .map(|module| dataflow.join(module).join("build/classes/java/main"))
+            .collect(),
+    };
+    for expected in [&models.passthrough_yaml, &models.passthrough_config_dir]
+        .into_iter()
+        .chain(&models.dataflow_approximations_classes)
+    {
+        if !expected.exists() {
+            bail!(
+                "the pinned models archive did not yield {}; the archive layout no longer matches the pin",
+                expected.display()
+            );
+        }
+    }
+    for entry in fs::read_dir(&dataflow)? {
+        let entry = entry?;
+        let name = entry.file_name();
+        if entry.file_type()?.is_dir()
+            && !OPENTAINT_DATAFLOW_MODULES
+                .iter()
+                .any(|module| name == *module)
+        {
+            bail!(
+                "the pinned models archive carries an unregistered dataflow module {}; the archive layout no longer matches the pin",
+                entry.path().display()
+            );
+        }
+    }
+    Ok(models)
+}
+
+/// The analyzer arguments every pinned OpenTaint invocation shares.
+///
+/// The analyzer's entry-point discovery is Spring-shaped and the benchmark
+/// fixtures declare no framework entry point, so the documented all-methods
+/// selector is pinned as part of the invocation: without it Java's
+/// package-private statics are never analyzed. It changes which methods are
+/// analyzed, never what the engine claims about a flow.
+fn opentaint_analysis_arguments(
+    project: &Path,
+    rule: &Path,
+    load_report: &Path,
+    models: &OpentaintModels,
+    output_dir: &Path,
+) -> Vec<String> {
+    let mut arguments = vec![
+        format!("--project={}", project.display()),
+        "--project-kind=unknown".to_string(),
+        "--debug-run-analysis-on-selected-entry-points=*".to_string(),
+        format!("--semgrep-rule-set={}", rule.display()),
+        format!("--semgrep-rule-load-report={}", load_report.display()),
+    ];
+    for passthrough in [&models.passthrough_yaml, &models.passthrough_config_dir] {
+        arguments.push(format!(
+            "--passthrough-approximations={}",
+            passthrough.display()
+        ));
+    }
+    for classes in &models.dataflow_approximations_classes {
+        arguments.push(format!(
+            "--java-dataflow-approximations={}",
+            classes.display()
+        ));
+    }
+    arguments.push(format!("--output-dir={}", output_dir.display()));
+    arguments
 }
 
 pub(crate) fn extract_opentaint_models(models_archive: &Path) -> Result<OpentaintModels> {
@@ -243,24 +327,7 @@ pub(crate) fn extract_opentaint_models(models_archive: &Path) -> Result<Opentain
             models_archive.display()
         );
     }
-    let models = OpentaintModels {
-        passthrough_yaml: root.join("java/accumulated-fields.yaml"),
-        passthrough_config_dir: root.join("java/config"),
-        dataflow_approximations_classes: root.join("java/dataflow/build/classes/java/main"),
-    };
-    for expected in [
-        &models.passthrough_yaml,
-        &models.passthrough_config_dir,
-        &models.dataflow_approximations_classes,
-    ] {
-        if !expected.exists() {
-            bail!(
-                "the pinned models archive did not yield {}; the archive layout no longer matches the pin",
-                expected.display()
-            );
-        }
-    }
-    Ok(models)
+    resolve_opentaint_models(&root)
 }
 
 /// The package a JVM fixture declares, so the fixture can be materialized on
@@ -370,42 +437,63 @@ pub(crate) fn write_opentaint_error(
     write_runner_error("opentaint", raw_dir, id, stage, diagnostic, output)
 }
 
-/// Why the analyzer's rule-load trace disqualifies this run's evidence, if it
-/// does. The analyzer exits zero and writes a well-formed empty SARIF even
-/// when the rule set failed to load, so an unchecked load failure would read
-/// as a clean `not-reached`; this guard is what makes that impossible.
-pub(crate) fn opentaint_rule_load_failure(trace: &Value, rule_id: &str) -> Option<String> {
-    let mut registered = false;
-    for file in trace["fileTraces"].as_array().into_iter().flatten() {
-        for entry in file["entries"].as_array().into_iter().flatten() {
-            if entry["type"] == "Error" {
-                return Some(format!(
-                    "rule loading reported an error: {}",
-                    entry["message"].as_str().unwrap_or("without a message")
-                ));
-            }
-        }
-        for rule in file["ruleTraces"].as_array().into_iter().flatten() {
-            for entry in rule["entries"].as_array().into_iter().flatten() {
-                if entry["type"] == "Error" {
-                    return Some(format!(
-                        "rule {} reported a load error: {}",
-                        rule["ruleIdInFile"].as_str().unwrap_or("(unnamed)"),
-                        entry["message"].as_str().unwrap_or("without a message")
-                    ));
-                }
-            }
-            if rule["ruleIdInFile"] == rule_id {
-                registered = true;
-            }
-        }
+/// Why the analyzer's rule-load report disqualifies this run's evidence, if it
+/// does. The analyzer exits zero and writes a well-formed SARIF even when a
+/// rule failed to load, so an unchecked load failure would read as a clean
+/// `not-reached`.
+///
+/// Since v0.5.0 the report lists problems only, grouped by run, file and rule,
+/// and each group splits them into `errors` and `warnings`. The benchmark's
+/// rule set is one committed rule, so any problem, a warning included, means
+/// the rule may not have been compiled as written. A clean report does not
+/// name the rule; [`opentaint_rule_missing`] proves that it ran.
+pub(crate) fn opentaint_rule_load_failure(report: &Value) -> Option<String> {
+    fn problem(scope: &str, group: &Value) -> Option<String> {
+        ["errors", "warnings"].into_iter().find_map(|severity| {
+            let first = group[severity].as_array()?.first()?;
+            Some(format!(
+                "{scope} reported load {severity}: {}",
+                first["message"].as_str().unwrap_or("without a message")
+            ))
+        })
     }
-    if !registered {
-        return Some(format!(
-            "rule {rule_id:?} was never registered by the analyzer"
-        ));
+    if !report.is_object() {
+        return Some("the rule-load report is not a JSON object".to_string());
     }
-    None
+    problem("the rule set", report).or_else(|| {
+        report["files"].as_array()?.iter().find_map(|file| {
+            // The report lists a file or rule only when it has a problem, so
+            // an entry without a readable one is still disqualifying.
+            problem("the rule file", file)
+                .or_else(|| {
+                    file["rules"].as_array()?.iter().find_map(|rule| {
+                        let id = rule["id"].as_str().unwrap_or("(unnamed)");
+                        problem(&format!("rule {id}"), rule)
+                    })
+                })
+                .or_else(|| Some("the rule file was listed with an unrecognized problem".into()))
+        })
+    })
+}
+
+/// Why the SARIF report does not prove that the benchmark rule ran, if it does
+/// not. The analyzer lists every rule it loaded under `tool.driver.rules`,
+/// with or without findings, as `<path>:<id>`; the path is empty for a rule
+/// set given as one file.
+pub(crate) fn opentaint_rule_missing(sarif: &Value, rule_id: &str) -> Option<String> {
+    let registered = sarif["runs"].as_array().into_iter().flatten().any(|run| {
+        run["tool"]["driver"]["rules"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .any(|rule| {
+                rule["id"]
+                    .as_str()
+                    .and_then(|id| id.rsplit(':').next())
+                    .is_some_and(|id| id == rule_id)
+            })
+    });
+    (!registered).then(|| format!("rule {rule_id:?} was never registered by the analyzer"))
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -423,13 +511,13 @@ pub(crate) fn run_opentaint_case(
     let raw_path = raw_dir.join(format!("{id}.json"));
     let error_path = raw_dir.join(format!("{id}-error.json"));
     let rule_path = raw_dir.join(format!("{id}-rule.yaml"));
-    let trace_path = raw_dir.join(format!("{id}-load-trace.json"));
+    let report_path = raw_dir.join(format!("{id}-load-report.json"));
     let timing_path = case_timing_path(raw_dir, id);
     for stale in [
         &raw_path,
         &error_path,
         &rule_path,
-        &trace_path,
+        &report_path,
         &timing_path,
     ] {
         if stale.exists() {
@@ -552,37 +640,18 @@ pub(crate) fn run_opentaint_case(
         fs::write(&project_path, project)?;
 
         let resolved_rule = fs::canonicalize(&rule_path).unwrap_or_else(|_| rule_path.clone());
-        let scratch_trace = output_dir.join("load-trace.json");
+        let scratch_report = output_dir.join("load-report.json");
         let mut command = Command::new(java);
         command
             .arg("-jar")
             .arg(analyzer_jar)
-            .arg(format!("--project={}", project_path.display()))
-            .arg("--project-kind=unknown")
-            // The analyzer's entry-point discovery is Spring-shaped; the
-            // benchmark fixtures declare no framework entry point, so the
-            // documented all-methods selector is pinned as part of the
-            // invocation. It changes which methods are analyzed, never what
-            // the engine claims about a flow.
-            .arg("--debug-run-analysis-on-selected-entry-points=*")
-            .arg(format!("--semgrep-rule-set={}", resolved_rule.display()))
-            .arg(format!(
-                "--semgrep-rule-load-trace={}",
-                scratch_trace.display()
+            .args(opentaint_analysis_arguments(
+                &project_path,
+                &resolved_rule,
+                &scratch_report,
+                models,
+                &output_dir,
             ))
-            .arg(format!(
-                "--passthrough-approximations={}",
-                models.passthrough_yaml.display()
-            ))
-            .arg(format!(
-                "--passthrough-approximations={}",
-                models.passthrough_config_dir.display()
-            ))
-            .arg(format!(
-                "--java-dataflow-approximations={}",
-                models.dataflow_approximations_classes.display()
-            ))
-            .arg(format!("--output-dir={}", output_dir.display()))
             .stdin(std::process::Stdio::null());
         // One analyzer invocation is indivisible from the adapter's vantage:
         // `total`, per the timing convention. The fixture compile above is
@@ -601,8 +670,8 @@ pub(crate) fn run_opentaint_case(
             }
         };
         write_case_phase_timings(raw_dir, "opentaint", id, &[("total", invoked.elapsed())])?;
-        if scratch_trace.exists() {
-            fs::copy(&scratch_trace, &trace_path)?;
+        if scratch_report.exists() {
+            fs::copy(&scratch_report, &report_path)?;
         }
         if !output.status.success() {
             let diagnostic = format!(
@@ -619,16 +688,16 @@ pub(crate) fn run_opentaint_case(
             )?;
             return Ok(("runner-error", vec![diagnostic], path));
         }
-        if !trace_path.exists() {
+        if !report_path.exists() {
             let diagnostic =
-                "the analyzer wrote no rule-load trace, so rule activation cannot be proven"
+                "the analyzer wrote no rule-load report, so rule activation cannot be proven"
                     .to_string();
             let path = write_opentaint_error(raw_dir, id, "rule-load", &diagnostic, Some(&output))?;
             return Ok(("runner-error", vec![diagnostic], path));
         }
-        let trace: Value = serde_json::from_str(&fs::read_to_string(&trace_path)?)
-            .with_context(|| format!("parse rule-load trace {}", trace_path.display()))?;
-        if let Some(reason) = opentaint_rule_load_failure(&trace, OPENTAINT_RULE_ID) {
+        let load_report: Value = serde_json::from_str(&fs::read_to_string(&report_path)?)
+            .with_context(|| format!("parse rule-load report {}", report_path.display()))?;
+        if let Some(reason) = opentaint_rule_load_failure(&load_report) {
             let diagnostic = format!("the benchmark rule did not activate: {reason}");
             let path = write_opentaint_error(raw_dir, id, "rule-load", &diagnostic, Some(&output))?;
             return Ok(("runner-error", vec![diagnostic], path));
@@ -651,6 +720,11 @@ pub(crate) fn run_opentaint_case(
                 return Ok(("runner-error", vec![diagnostic], path));
             }
         };
+        if let Some(reason) = opentaint_rule_missing(&sarif, OPENTAINT_RULE_ID) {
+            let diagnostic = format!("the benchmark rule did not activate: {reason}");
+            let path = write_opentaint_error(raw_dir, id, "rule-load", &diagnostic, Some(&output))?;
+            return Ok(("runner-error", vec![diagnostic], path));
+        }
         let (outcome, diagnostics) =
             callsite_anchored_outcome(case_path, case, &sarif, kernel.dialect());
         Ok((outcome, diagnostics, raw_path.clone()))
@@ -674,7 +748,7 @@ pub(crate) fn run_opentaint_case(
 }
 
 /// The rule id the committed OpenTaint modeling artifact declares. Checked in
-/// the retained rule-load trace on every scored cell, exactly as the kernel
+/// the retained SARIF rule list on every scored cell, exactly as the kernel
 /// checks its own id: a modeling rule that fails to load must never turn an
 /// unanalyzed fixture into a clean negative.
 pub(crate) const OPENTAINT_MODEL_RULE_ID: &str = "dfb-opentaint-model";
@@ -706,9 +780,9 @@ pub(crate) fn run_opentaint_modeling_case(
     let id = required_string(case, "id", "modeling case")?;
     let raw_path = raw_dir.join(format!("{id}.json"));
     let error_path = raw_dir.join(format!("{id}-error.json"));
-    let trace_path = raw_dir.join(format!("{id}-load-trace.json"));
+    let report_path = raw_dir.join(format!("{id}-load-report.json"));
     let timing_path = case_timing_path(raw_dir, id);
-    for stale in [&raw_path, &error_path, &trace_path, &timing_path] {
+    for stale in [&raw_path, &error_path, &report_path, &timing_path] {
         if stale.exists() {
             fs::remove_file(stale).with_context(|| format!("clear {}", stale.display()))?;
         }
@@ -786,38 +860,18 @@ pub(crate) fn run_opentaint_modeling_case(
         let project_path = scratch.join("project.yaml");
         fs::write(&project_path, project)?;
 
-        let scratch_trace = output_dir.join("load-trace.json");
+        let scratch_report = output_dir.join("load-report.json");
         let mut command = Command::new(java);
         command
             .arg("-jar")
             .arg(analyzer_jar)
-            .arg(format!("--project={}", project_path.display()))
-            .arg("--project-kind=unknown")
-            // The same pinned all-methods entry-point selector the kernel
-            // uses, for the same reason: the fixtures declare no framework
-            // entry point, and without it Java's package-private statics are
-            // never analyzed. It changes which methods are analyzed, never
-            // what the engine claims about a flow — category E's roots are
-            // decided by the partition, not by this flag.
-            .arg("--debug-run-analysis-on-selected-entry-points=*")
-            .arg(format!("--semgrep-rule-set={}", rule.display()))
-            .arg(format!(
-                "--semgrep-rule-load-trace={}",
-                scratch_trace.display()
+            .args(opentaint_analysis_arguments(
+                &project_path,
+                rule,
+                &scratch_report,
+                models,
+                &output_dir,
             ))
-            .arg(format!(
-                "--passthrough-approximations={}",
-                models.passthrough_yaml.display()
-            ))
-            .arg(format!(
-                "--passthrough-approximations={}",
-                models.passthrough_config_dir.display()
-            ))
-            .arg(format!(
-                "--java-dataflow-approximations={}",
-                models.dataflow_approximations_classes.display()
-            ))
-            .arg(format!("--output-dir={}", output_dir.display()))
             .stdin(std::process::Stdio::null());
         let invoked = Instant::now();
         let output = match command.output() {
@@ -832,8 +886,8 @@ pub(crate) fn run_opentaint_modeling_case(
             }
         };
         write_case_phase_timings(raw_dir, "opentaint", id, &[("total", invoked.elapsed())])?;
-        if scratch_trace.exists() {
-            fs::copy(&scratch_trace, &trace_path)?;
+        if scratch_report.exists() {
+            fs::copy(&scratch_report, &report_path)?;
         }
         if !output.status.success() {
             let diagnostic = format!(
@@ -849,16 +903,16 @@ pub(crate) fn run_opentaint_modeling_case(
             )?;
             return Ok(("runner-error", vec![diagnostic], path));
         }
-        if !trace_path.exists() {
+        if !report_path.exists() {
             let diagnostic =
-                "the analyzer wrote no rule-load trace, so rule activation cannot be proven"
+                "the analyzer wrote no rule-load report, so rule activation cannot be proven"
                     .to_string();
             let path = write_opentaint_error(raw_dir, id, "rule-load", &diagnostic, Some(&output))?;
             return Ok(("runner-error", vec![diagnostic], path));
         }
-        let trace: Value = serde_json::from_str(&fs::read_to_string(&trace_path)?)
-            .with_context(|| format!("parse rule-load trace {}", trace_path.display()))?;
-        if let Some(reason) = opentaint_rule_load_failure(&trace, OPENTAINT_MODEL_RULE_ID) {
+        let load_report: Value = serde_json::from_str(&fs::read_to_string(&report_path)?)
+            .with_context(|| format!("parse rule-load report {}", report_path.display()))?;
+        if let Some(reason) = opentaint_rule_load_failure(&load_report) {
             let diagnostic = format!("the benchmark modeling rule did not activate: {reason}");
             let path = write_opentaint_error(raw_dir, id, "rule-load", &diagnostic, Some(&output))?;
             return Ok(("runner-error", vec![diagnostic], path));
@@ -881,6 +935,11 @@ pub(crate) fn run_opentaint_modeling_case(
                 return Ok(("runner-error", vec![diagnostic], path));
             }
         };
+        if let Some(reason) = opentaint_rule_missing(&sarif, OPENTAINT_MODEL_RULE_ID) {
+            let diagnostic = format!("the benchmark modeling rule did not activate: {reason}");
+            let path = write_opentaint_error(raw_dir, id, "rule-load", &diagnostic, Some(&output))?;
+            return Ok(("runner-error", vec![diagnostic], path));
+        }
         let (outcome, diagnostics) =
             callsite_anchored_outcome(case_path, case, &sarif, AnchorDialect::JavaMember);
         Ok((outcome, diagnostics, raw_path.clone()))
@@ -1171,27 +1230,13 @@ pub(crate) fn overhead_run_opentaint(
     command
         .arg("-jar")
         .arg(&tools.analyzer_jar)
-        .arg(format!("--project={}", project_path.display()))
-        .arg("--project-kind=unknown")
-        .arg("--debug-run-analysis-on-selected-entry-points=*")
-        .arg(format!("--semgrep-rule-set={}", resolved_rule.display()))
-        .arg(format!(
-            "--semgrep-rule-load-trace={}",
-            output_dir.join("load-trace.json").display()
+        .args(opentaint_analysis_arguments(
+            &project_path,
+            &resolved_rule,
+            &output_dir.join("load-report.json"),
+            &models,
+            &output_dir,
         ))
-        .arg(format!(
-            "--passthrough-approximations={}",
-            models.passthrough_yaml.display()
-        ))
-        .arg(format!(
-            "--passthrough-approximations={}",
-            models.passthrough_config_dir.display()
-        ))
-        .arg(format!(
-            "--java-dataflow-approximations={}",
-            models.dataflow_approximations_classes.display()
-        ))
-        .arg(format!("--output-dir={}", output_dir.display()))
         .stdin(std::process::Stdio::null());
     let load_before = load_average_one_minute();
     let invoked = Instant::now();

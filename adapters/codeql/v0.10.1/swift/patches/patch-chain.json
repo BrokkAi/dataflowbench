@@ -1,0 +1,90 @@
+{
+  "schema": "dataflowbench-codeql-swift-patch-chain/v1",
+  "profile": "v0.10.1",
+  "source_pack": "codeql/swift-all@6.8.9",
+  "candidate_pack": "codeql/swift-all@6.8.9-dfb.entry2",
+  "port_operation": "Rewrite only the versioned pack directory path; patch hunks unchanged. Every hunk applies to 6.8.9 with zero fuzz and no offset.",
+  "generic_extractor_patch": {
+    "path": "adapters/codeql/swift-entry-extractor-v1/repair.patch",
+    "sha256": "e7da7352a8b3a8e7679760e49e8f8abff05d7fa3e16007c7ed2987f49074f26a"
+  },
+  "database_schema": {
+    "sha256": "70053fdd5d9077245284d5d8ac2c159d7cd9bceca4d2352b26721c57a71b3e07",
+    "review": "swift.dbscheme is byte-identical in swift-all 6.8.5 and 6.8.9 and in the CLI 2.27.7 Swift extractor."
+  },
+  "pack_patch_set": [
+    {
+      "id": "user-defaults-suite-state-v4",
+      "source_patch": "adapters/codeql/v0.9.2/swift/patches/user-defaults-suite-state-v4-6.8.5.patch",
+      "source_patch_sha256": "2c281cc9d1737e2ec908ff0ab6156ab30dbec842584ebb69859e90f1a15a53e6",
+      "ported_patch": "adapters/codeql/v0.10.1/swift/patches/user-defaults-suite-state-v4-6.8.9.patch",
+      "ported_patch_sha256": "b5b6165086b37e52a4e25ed2ccdc4908f90bc9e7b2a070eabd77e35fb2fa3688",
+      "files": [
+        {
+          "path": "codeql/swift/dataflow/internal/DataFlowPrivate.qll",
+          "candidate_path": "codeql/swift-all/6.8.9-dfb.entry2/codeql/swift/dataflow/internal/DataFlowPrivate.qll",
+          "original_sha256": "90bda344af1b10db281c132e6dab264d8f6feb632fa036d2dba70ecab5b53181",
+          "patched_sha256": "7f5142e5c78d50716b338f73df40216e4b22e4371bdcebd6d47df3d6b55841ec",
+          "same_as_6_8_5_original": true
+        },
+        {
+          "path": "codeql/swift/dataflow/internal/DataFlowPublic.qll",
+          "candidate_path": "codeql/swift-all/6.8.9-dfb.entry2/codeql/swift/dataflow/internal/DataFlowPublic.qll",
+          "original_sha256": "1d3f424c3cf6e3b9031f3f170152b5f3547bb71cf813828316dd7a3b99ed65bc",
+          "patched_sha256": "4bc1aff3e10ee53cbe3be18c031f33cf4a7e2e0ace6978d21a519c833b3622c2",
+          "same_as_6_8_5_original": true
+        }
+      ]
+    },
+    {
+      "id": "conversion-identity-v2",
+      "source_patch": "adapters/codeql/v0.9.2/swift/patches/conversion-identity-v2-6.8.5.patch",
+      "source_patch_sha256": "c48a5459b438315075f0deec029c169042cebad0ba32945c49e4ef1d70a54a9f",
+      "ported_patch": "adapters/codeql/v0.10.1/swift/patches/conversion-identity-v2-6.8.9.patch",
+      "ported_patch_sha256": "bdb16897adb05ba216db225922e4965fa76260534f5dd7020dd76334e2fa1c3b",
+      "files": [
+        {
+          "path": "codeql/swift/dataflow/ExternalFlow.qll",
+          "candidate_path": "codeql/swift-all/6.8.9-dfb.entry2/codeql/swift/dataflow/ExternalFlow.qll",
+          "original_sha256": "bae2a16ba1a4176d48f8a83d373d3f1dc869b5df8512022424502a053475ca35",
+          "patched_sha256": "3379b69e9f054bbe045f0ad959323de1840960e83aa64ed92c22daae4eb677e7",
+          "same_as_6_8_5_original": true
+        }
+      ]
+    },
+    {
+      "id": "ssa-property-rhs-v1",
+      "source_patch": "adapters/codeql/v0.9.2/swift/patches/ssa-property-rhs-v1-6.8.5.patch",
+      "source_patch_sha256": "d7f21fe334237938d655fc07f07806fd4f65a120153021cfc3abcde7bdcfd7ec",
+      "ported_patch": "adapters/codeql/v0.10.1/swift/patches/ssa-property-rhs-v1-6.8.9.patch",
+      "ported_patch_sha256": "6e2ac6c9993bd7f98e8f062585644c33ed13f2a1dc6303f131169097f77b3ea7",
+      "files": [
+        {
+          "path": "codeql/swift/dataflow/Ssa.qll",
+          "candidate_path": "codeql/swift-all/6.8.9-dfb.entry2/codeql/swift/dataflow/Ssa.qll",
+          "original_sha256": "50259f376c2246c6bcd163088e9644de81e48b8d5de0969e149ca5ef66013d4d",
+          "patched_sha256": "fe435a0656f93afbc813faab91c2544761a776b54f68708e8e2876522e400591",
+          "same_as_6_8_5_original": true
+        }
+      ]
+    },
+    {
+      "id": "numeric-scalar-v1",
+      "source_patch": "adapters/codeql/v0.9.2/swift/patches/numeric-scalar-v1-6.8.5.patch",
+      "source_patch_sha256": "9294130849c34b12795f3b65d199a10161d5ae34d050085ec60744bfc6351020",
+      "ported_patch": "adapters/codeql/v0.10.1/swift/patches/numeric-scalar-v1-6.8.9.patch",
+      "ported_patch_sha256": "0e4dcd0fb02f99997fbec8ca0d28d6c0b8a4a346c2dabcec8b37cea69c703b81",
+      "files": [
+        {
+          "path": "codeql/swift/security/CommandInjectionExtensions.qll",
+          "candidate_path": "codeql/swift-all/6.8.9-dfb.entry2/codeql/swift/security/CommandInjectionExtensions.qll",
+          "original_sha256": "5985ca26f6b0a38c74951779f9a59f705c55a5add1415fc175be5f6fec4418a4",
+          "patched_sha256": "3d12d7e1eb7aba5115379e80c4c2da9d317f18c8e297721492846264e1abd7bf",
+          "same_as_6_8_5_original": true
+        }
+      ]
+    }
+  ],
+  "query_compilation": "2026-12-27: the native, standard and opaque packs pass codeql query compile --check-only on CLI 2.27.7 against the patched 6.8.9 pack.",
+  "status": "ported and compile-checked only; no database has been analyzed, and a v0.10.1 execution plan and fresh qualification are still required"
+}

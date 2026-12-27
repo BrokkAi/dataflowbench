@@ -235,6 +235,21 @@ pub(crate) fn run_joern_kernel(binary: &Path, kernel: JoernKernel) -> Result<()>
     Ok(())
 }
 
+/// The version in Joern's `--version` output. Releases up to 4.0.699 ignored
+/// the flag and printed the REPL banner's `Version: <version>` line; 4.0.720
+/// prints `joern <version>`.
+pub(crate) fn parse_joern_version(stdout: &str) -> Option<&str> {
+    stdout
+        .lines()
+        .map(str::trim)
+        .find_map(|line| {
+            line.strip_prefix("Version:")
+                .or_else(|| line.strip_prefix("joern "))
+        })
+        .map(str::trim)
+        .filter(|version| !version.is_empty())
+}
+
 /// The exact Joern version every normalized Joern report records. The pinned
 /// distribution reports no separate build SHA, so the released version is the
 /// build identity.
@@ -252,11 +267,7 @@ pub(crate) fn joern_version_identity(binary: &Path) -> Result<ToolIdentity> {
         );
     }
     let stdout = String::from_utf8_lossy(&output.stdout);
-    let version = stdout
-        .lines()
-        .find_map(|line| line.trim().strip_prefix("Version:"))
-        .map(str::trim)
-        .filter(|version| !version.is_empty())
+    let version = parse_joern_version(&stdout)
         .context("Joern did not report a version")?
         .to_string();
     if version != pins::JOERN_VERSION {
