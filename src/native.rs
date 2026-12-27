@@ -12,6 +12,7 @@ use crate::adapters::codeql::{
 use crate::adapters::flowdroid::FLOWDROID_NATIVE_CATALOG_ARGUMENT;
 use crate::adapters::joern::JOERN_MODELING_SCRIPT;
 use crate::adapters::normalized_report;
+use crate::adapters::opentaint::OPENTAINT_DATAFLOW_MODULES;
 use crate::adapters::pins;
 use crate::adapters::pysa::PYSA_NATIVE_SUITE_RELATIVE;
 use crate::adapters::semgrep::{
@@ -224,23 +225,37 @@ const BIFROST_V0_15_5: BifrostProbedRelease = BifrostProbedRelease {
     pin_profile: "adapters/pins/v0.10.0-bifrost-v0155.json",
 };
 
-/// The prospective v0.10.0 activation profile is bound to the v0.16.0 release
-/// receipt and its acquisition probes. No native controls have run for this
-/// build yet; the probes are what the activation depends on.
-pub(crate) const BIFROST_V0_16_0_VERSION: &str = pins::BIFROST_VERSION;
+/// The published v0.10.0 activation is bound to the v0.16.0 release receipt and
+/// its acquisition probes. Its identity is fixed here, as v0.15.5's is, so the
+/// v0.10.0 reports keep validating after the prospective pin moves on.
+pub(crate) const BIFROST_V0_16_0_VERSION: &str = "bifrost 0.16.0";
 const BIFROST_V0_16_0: BifrostProbedRelease = BifrostProbedRelease {
     label: "v0.16.0",
     version: BIFROST_V0_16_0_VERSION,
-    build_identity: pins::BIFROST_BUILD_IDENTITY,
-    binary_sha256: pins::BIFROST_BINARY_SHA256,
-    catalog_sha256: pins::BIFROST_CATALOG_SHA256,
+    build_identity: "e9c1103f2e2af93cd645de4d832b74bd80131016",
+    binary_sha256: "f1785a17215e4f7cbe8196f9ce916d48db0e765fc603545822e5f80189a10d4c",
+    catalog_sha256: "f9d3b4efcf20e0ca8e8a976d6524556f114f4a4ccab3f4b0cc761f0b9248d206",
     acquisition_dir: "reports/releases/v0.10.0/acquisition/bifrost-v0160-01",
     pin_profile: "adapters/pins/v0.10.0-bifrost-v0160.json",
 };
 
+/// The prospective v0.10.1 activation profile is bound to the v0.17.4 release
+/// receipt and its acquisition probes. No native controls have run for this
+/// build yet; the probes are what the activation depends on.
+pub(crate) const BIFROST_V0_17_4_VERSION: &str = pins::BIFROST_VERSION;
+const BIFROST_V0_17_4: BifrostProbedRelease = BifrostProbedRelease {
+    label: "v0.17.4",
+    version: BIFROST_V0_17_4_VERSION,
+    build_identity: pins::BIFROST_BUILD_IDENTITY,
+    binary_sha256: pins::BIFROST_BINARY_SHA256,
+    catalog_sha256: pins::BIFROST_CATALOG_SHA256,
+    acquisition_dir: "reports/releases/v0.10.1/acquisition/bifrost-v0174-01",
+    pin_profile: "adapters/pins/v0.10.1.json",
+};
+
 /// The probed release a witnessed version names, if any.
 fn bifrost_probed_release(version: &str) -> Option<&'static BifrostProbedRelease> {
-    [&BIFROST_V0_15_5, &BIFROST_V0_16_0]
+    [&BIFROST_V0_15_5, &BIFROST_V0_16_0, &BIFROST_V0_17_4]
         .into_iter()
         .find(|release| release.version == version)
 }
@@ -1577,8 +1592,8 @@ pub(crate) fn native_activation(
         // zero-configuration default `bifrost scan` runs, spelled on the flag
         // surface as `--policy` with no selector. The exact historical v0.12.0
         // identity retains its generic activation; v0.13.0, v0.14.0, v0.14.4,
-        // v0.15.1, v0.15.5 and v0.16.0 have separate empty-catalog evidence. Unknown versions
-        // fail closed. Host-supplied Bifrost-packs are a separate product
+        // v0.15.1, v0.15.5, v0.16.0 and v0.17.4 have separate empty-catalog evidence. Unknown
+        // versions fail closed. Host-supplied Bifrost-packs are a separate product
         // profile and are never injected here.
         ModelingTool::Bifrost => {
             let is_v0120 = is_bifrost_v0_12_0(identity);
@@ -1782,17 +1797,21 @@ pub(crate) fn native_activation(
                     language.display_name()
                 );
             }
+            let mut arguments = vec![
+                "--project-kind=unknown".to_string(),
+                "--debug-run-analysis-on-selected-entry-points=*".to_string(),
+                "--passthrough-approximations=opentaint-models.tar.gz!/java/accumulated-fields.yaml"
+                    .to_string(),
+                "--passthrough-approximations=opentaint-models.tar.gz!/java/config".to_string(),
+            ];
+            arguments.extend(OPENTAINT_DATAFLOW_MODULES.iter().map(|module| {
+                format!(
+                    "--java-dataflow-approximations=opentaint-models.tar.gz!/java/dataflow/{module}/build/classes/java/main"
+                )
+            }));
             NativeActivation {
                 identity: format!("{identity} shipped models archive only — no rule set"),
-                arguments: vec![
-                    "--project-kind=unknown".to_string(),
-                    "--debug-run-analysis-on-selected-entry-points=*".to_string(),
-                    "--passthrough-approximations=opentaint-models.tar.gz!/java/accumulated-fields.yaml"
-                        .to_string(),
-                    "--passthrough-approximations=opentaint-models.tar.gz!/java/config".to_string(),
-                    "--java-dataflow-approximations=opentaint-models.tar.gz!/java/dataflow/build/classes/java/main"
-                        .to_string(),
-                ],
+                arguments,
                 configuration_paths: BTreeSet::new(),
             }
         }

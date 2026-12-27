@@ -4,7 +4,7 @@ use crate::adapters::bifrost::{
     BIFROST_JAVA_POLICY, BIFROST_MODELING_CALL_MODELING, require_bifrost_modeling_load_bearing,
     smoke_population_case,
 };
-use crate::adapters::codeql::{codeql_v092_configuration_paths, modeling_codeql_language};
+use crate::adapters::codeql::{codeql_current_configuration_paths, modeling_codeql_language};
 use crate::adapters::flowdroid::{
     FLOWDROID_MODELING_SUMMARIES_DIR, FLOWDROID_MODELING_SUMMARY_FILES,
     require_flowdroid_modeling_declarations,
@@ -277,11 +277,11 @@ pub(crate) fn opentaint_modeling_is_java_only() {
 }
 
 /// The current CodeQL producer and the version-aware validator must bind the
-/// same prospective v0.9.2 model query and profile for every modeling
+/// same prospective v0.10.1 model query and profile for every modeling
 /// language. Historical CodeQL 2.27.0 and 2.27.1 reports continue to derive
 /// each language's original artifact-only closure.
 #[test]
-pub(crate) fn codeql_modeling_configuration_matches_v092_validator_without_changing_history() {
+pub(crate) fn codeql_modeling_configuration_matches_current_validator_without_changing_history() {
     let mut case_scan = None;
     let languages = [
         (
@@ -311,11 +311,11 @@ pub(crate) fn codeql_modeling_configuration_matches_v092_validator_without_chang
         );
 
         let plan = crate::modeling::plan_modeling_run(ModelingTool::Codeql, language).unwrap();
-        let expected_v092_paths = codeql_v092_configuration_paths(&historical_paths);
-        assert_eq!(plan.configuration_paths, expected_v092_paths, "{stem}");
+        let expected_paths = codeql_current_configuration_paths(&historical_paths);
+        assert_eq!(plan.configuration_paths, expected_paths, "{stem}");
         assert!(
             plan.configuration_paths
-                .contains(Path::new(crate::adapters::codeql::CODEQL_V0100_PROFILE)),
+                .contains(Path::new(crate::adapters::codeql::CODEQL_V0101_PROFILE)),
             "{stem} must bind the prospective profile"
         );
 

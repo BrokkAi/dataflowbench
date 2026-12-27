@@ -301,7 +301,7 @@ pub(crate) fn codeql_configuration_hashes_follow_the_reported_tool_version() {
     let prospective = current_configuration_paths("codeql-java-kernel", &mut case_scan)
         .unwrap()
         .expect("the current CodeQL kernel profile is derivable");
-    assert!(prospective.contains(Path::new("adapters/codeql/v0.10.0/profile.json")));
+    assert!(prospective.contains(Path::new("adapters/codeql/v0.10.1/profile.json")));
     assert_ne!(hash_paths(&prospective).unwrap(), stamped);
     let prospective_hash = hash_paths(&prospective).unwrap();
     assert_eq!(
@@ -314,6 +314,27 @@ pub(crate) fn codeql_configuration_hashes_follow_the_reported_tool_version() {
         )
         .unwrap(),
         ConfigurationHashState::Current
+    );
+    let published: Value = serde_json::from_slice(
+        &fs::read("reports/releases/v0.10.0/execution-01/groups/codeql-java-kernel/report.json")
+            .unwrap(),
+    )
+    .unwrap();
+    assert_eq!(
+        published["tool_version"],
+        crate::adapters::pins::CODEQL_V0100_VERSION
+    );
+    assert_eq!(
+        configuration_hash_state_for_report(
+            "codeql-java-kernel",
+            published["tool_version"].as_str().unwrap(),
+            published["adapter_version"].as_str().unwrap(),
+            published["configuration_hash"].as_str().unwrap(),
+            &mut case_scan,
+        )
+        .unwrap(),
+        ConfigurationHashState::Current,
+        "the published v0.10.0 reports keep their witnessed 2.27.6 closure"
     );
     let baseline: Value =
         serde_json::from_slice(&fs::read("reports/releases/v0.9.0/freeze.json").unwrap()).unwrap();

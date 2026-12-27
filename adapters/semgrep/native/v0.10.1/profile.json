@@ -1,0 +1,57 @@
+{
+  "schema": "semgrep-native-profile/v1",
+  "profile": "v0.10.1",
+  "engine": {
+    "name": "Semgrep CE",
+    "version": "1.190.0"
+  },
+  "upstream": {
+    "repository": "https://github.com/semgrep/semgrep-rules",
+    "commit": "bcee624f7732fd29d7fea9a3256a4aa9d3a9bbe3",
+    "commit_receipt": "reports/releases/v0.10.1/acquisition/competitor-pins-01/semgrep-rules-head.json",
+    "archive_receipt": "reports/releases/v0.10.1/acquisition/competitor-pins-01/acquisition-receipt.json",
+    "archive_sha256": "c08b07f70ff12a2083e42e7f88be757b29333e683a331aa5fb27119df266173c"
+  },
+  "baseline_comparison": {
+    "profile": "adapters/semgrep/native/v0.9.2/profile.json",
+    "upstream_commit": "17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9",
+    "selected_rule_documents": {
+      "java": 86,
+      "javascript": 30,
+      "python": 91
+    },
+    "changed_normalized_rule_documents": [
+      "java/rules/audit/crypto/weak-rsa.yaml",
+      "java/rules/audit/weak-ssl-context.yaml",
+      "python/rules/audit/weak-ssl-version.yaml"
+    ],
+    "review": "java rules/audit/crypto/weak-rsa.yaml raises its minimum key size from 2048 to 3072 bits. java rules/audit/weak-ssl-context.yaml and python rules/audit/weak-ssl-version.yaml change message, reference and autofix text only. No rule was added, removed or renamed."
+  },
+  "compatibility": {
+    "status": "pending-cli-validation",
+    "scored_activation": false
+  },
+  "snapshots": {
+    "java": {
+      "directory": "adapters/semgrep/native/v0.10.1/java",
+      "provenance_sha256": "d732192623e54bd000846b2d5dc366926a8e2f41188f66c66c64a9d244b279a9",
+      "tree_sha256": "e0dad1397a5392d6e73a3051c180eee6f856263859979a1ecc9fde14761d8b07",
+      "rule_document_count": 86,
+      "rule_id_count": 86
+    },
+    "javascript": {
+      "directory": "adapters/semgrep/native/v0.10.1/javascript",
+      "provenance_sha256": "31c59d240794709c77e727953c70bbad24bc1c2c1eaa220e68de5b1adf270300",
+      "tree_sha256": "d605212e7d06ea9e23715750c2f5f8a9cdb6fc99e7fde8c103f1d0964550268b",
+      "rule_document_count": 30,
+      "rule_id_count": 30
+    },
+    "python": {
+      "directory": "adapters/semgrep/native/v0.10.1/python",
+      "provenance_sha256": "891f84d96ac7d7a6ab4a896d9b8471ec28bebc24f8b7dc389af4ff7b8e1c8d2e",
+      "tree_sha256": "3b8438ca9b29a7cbd6301433b5ee3fba024d830dc7812a4d5ac9c5de7bd1f092",
+      "rule_document_count": 91,
+      "rule_id_count": 94
+    }
+  }
+}

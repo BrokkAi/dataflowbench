@@ -42,9 +42,9 @@ use std::{collections::BTreeSet, fs, path::Path, path::PathBuf, process::Command
 /// Semgrep report hashes this whole directory, so no report can cite a
 /// configuration hash that any committed rule no longer has.
 pub(crate) const SEMGREP_RULES_DIR: &str = "adapters/semgrep/rules";
-/// The prospective Semgrep native-rule snapshot selected for the v0.9.2
+/// The prospective Semgrep native-rule snapshot selected for the v0.10.1
 /// analyzer profile. Earlier snapshots remain at their historical paths.
-pub(crate) const SEMGREP_NATIVE_V092_DIR: &str = "adapters/semgrep/native/v0.9.2";
+pub(crate) const SEMGREP_NATIVE_V0101_DIR: &str = "adapters/semgrep/native/v0.10.1";
 /// The placeholder tokens in a committed rule file. Nothing else is templated.
 pub(crate) const SEMGREP_SOURCE_PLACEHOLDER: &str = "__DFB_SOURCE__";
 pub(crate) const SEMGREP_SINK_PLACEHOLDER: &str = "__DFB_SINK__";
@@ -64,11 +64,11 @@ pub(crate) fn require_semgrep_modeling_load_bearing(rule: &str, path: &str) -> R
     Ok(())
 }
 
-/// Where a language's pinned v0.9.2 snapshot of the official Semgrep rulesets
+/// Where a language's pinned v0.10.1 snapshot of the official Semgrep rulesets
 /// is vendored. Registry configurations are network-fetched and unpinnable at
 /// run time, so the native profile vendors instead of fetching.
 pub(crate) fn semgrep_native_rules_dir(language: ModelingLanguage) -> PathBuf {
-    PathBuf::from(format!("{SEMGREP_NATIVE_V092_DIR}/{}", language.key()))
+    PathBuf::from(format!("{SEMGREP_NATIVE_V0101_DIR}/{}", language.key()))
 }
 
 /// The provenance document a vendored snapshot must carry. A snapshot with no

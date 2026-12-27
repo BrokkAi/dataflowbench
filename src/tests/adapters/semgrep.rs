@@ -7,7 +7,7 @@ use crate::adapters::codeql::CODEQL_JAVASCRIPT_REPORT;
 use crate::adapters::joern::{JOERN_JAVA_RAW_DIR, JOERN_JAVA_REPORT};
 use crate::adapters::semgrep::{
     CHALLENGE_SEMGREP_PARTITION, SEMGREP_MODELING_ASSUME_SAFE_OPTION,
-    SEMGREP_NATIVE_PROVENANCE_FILE, SEMGREP_NATIVE_UPSTREAM, SEMGREP_NATIVE_V092_DIR,
+    SEMGREP_NATIVE_PROVENANCE_FILE, SEMGREP_NATIVE_UPSTREAM, SEMGREP_NATIVE_V0101_DIR,
     SEMGREP_SINK_PLACEHOLDER, SEMGREP_SOURCE_PLACEHOLDER, SemgrepKernel,
     challenge_semgrep_exclusion, native_semgrep_outcome, require_semgrep_modeling_load_bearing,
     select_semgrep_cases, semgrep_capability_exclusion, semgrep_finding_outcome,
@@ -24,6 +24,7 @@ use crate::templates::{
 };
 use crate::tests::support::unique_test_dir;
 use serde_json::{Value, json};
+use sha2::{Digest, Sha256};
 use std::{collections::BTreeMap, collections::BTreeSet, fs, path::Path, path::PathBuf};
 
 pub(crate) const SEMGREP_KERNELS: [SemgrepKernel; 11] = [
@@ -612,6 +613,21 @@ pub(crate) fn a_semgrep_modeling_rule_is_outside_the_kernel_configuration_hash()
     );
 }
 
+/// Every file under `directory`, at any depth.
+fn files_under(directory: &Path) -> BTreeSet<PathBuf> {
+    fs::read_dir(directory)
+        .unwrap()
+        .map(|entry| entry.unwrap().path())
+        .flat_map(|path| {
+            if path.is_dir() {
+                files_under(&path)
+            } else {
+                BTreeSet::from([path])
+            }
+        })
+        .collect()
+}
+
 /// The Semgrep vendoring convention: one directory per language under the
 /// adapter, disjoint from the benchmark-controlled rules directory, and a
 /// provenance document that the runner requires before it will run.
@@ -625,7 +641,7 @@ pub(crate) fn the_semgrep_native_vendoring_convention_is_pinned() {
         let dir = semgrep_native_rules_dir(language);
         assert_eq!(
             dir,
-            PathBuf::from(format!("{SEMGREP_NATIVE_V092_DIR}/{}", language.key()))
+            PathBuf::from(format!("{SEMGREP_NATIVE_V0101_DIR}/{}", language.key()))
         );
         let modeling_rule = PathBuf::from(language.artifact(ModelingTool::Semgrep).unwrap());
         assert!(!modeling_rule.starts_with(&dir));
@@ -656,8 +672,11 @@ pub(crate) fn the_semgrep_native_vendoring_convention_is_pinned() {
                 }
             };
             assert_eq!(provenance["kind"], "derived");
-            assert_eq!(provenance["profile"], "v0.9.2");
-            assert_eq!(provenance["engine"]["version"], "1.181.0");
+            assert_eq!(provenance["profile"], "v0.10.1");
+            assert_eq!(
+                provenance["engine"]["version"],
+                crate::adapters::pins::SEMGREP_VERSION
+            );
             assert_eq!(
                 fact("upstream_repository", "repository"),
                 SEMGREP_NATIVE_UPSTREAM,
@@ -677,18 +696,36 @@ pub(crate) fn the_semgrep_native_vendoring_convention_is_pinned() {
             assert!(dir.join("rules").is_dir());
             assert_eq!(
                 provenance["upstream"]["commit"],
-                "17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9"
+                "bcee624f7732fd29d7fea9a3256a4aa9d3a9bbe3"
             );
-            assert_eq!(
-                provenance["baseline_comparison"]["review_result"],
-                "same selected rule documents and normalized contents",
-                "the Semgrep native rule refresh must explicitly record its review"
-            );
-            assert_eq!(
-                provenance["baseline_comparison"]["normalized_content_changes"],
-                json!([]),
-                "unexpected rule changes require a separate compatibility review"
-            );
+            // The v0.10.1 refresh moved exactly these reviewed documents. Any
+            // other change needs its own compatibility review.
+            let reviewed_changes = match language {
+                ModelingLanguage::Java => json!([
+                    "rules/audit/crypto/weak-rsa.yaml",
+                    "rules/audit/weak-ssl-context.yaml"
+                ]),
+                ModelingLanguage::Python => json!(["rules/audit/weak-ssl-version.yaml"]),
+                _ => json!([]),
+            };
+            let baseline = &provenance["baseline_comparison"];
+            assert_eq!(baseline["normalized_content_changes"], reviewed_changes);
+            assert_eq!(baseline["added_rule_documents"], json!([]));
+            assert_eq!(baseline["removed_rule_documents"], json!([]));
+            // The provenance is all a native report hashes, so its recorded
+            // digests must describe the vendored bytes, with nothing extra.
+            let recorded = provenance["snapshot"]["files"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|file| {
+                    let path = dir.join(file["path"].as_str().unwrap());
+                    let digest = format!("{:x}", Sha256::digest(fs::read(&path).unwrap()));
+                    assert_eq!(file["sha256"], digest, "{}", path.display());
+                    path
+                })
+                .collect::<BTreeSet<_>>();
+            assert_eq!(recorded, files_under(&dir.join("rules")));
         }
     }
     assert_eq!(SEMGREP_NATIVE_PROVENANCE_FILE, "provenance.json");

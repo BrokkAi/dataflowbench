@@ -10,10 +10,10 @@ use crate::adapters::pysa::{PYSA_PINNED_PYRE_VERSION, PYSA_PINNED_PYREFLY_VERSIO
 use serde_json::Value;
 use std::{ffi::OsStr, process::Command};
 
-const PROFILE: &str = include_str!("../../../adapters/pins/v0.10.0-bifrost-v0160.json");
+const PROFILE: &str = include_str!("../../../adapters/pins/v0.10.1.json");
 
 #[test]
-pub(crate) fn v0100_pin_profile_matches_runtime_guards_and_pins() {
+pub(crate) fn v0101_pin_profile_matches_runtime_guards_and_pins() {
     let profile: Value = serde_json::from_str(PROFILE).unwrap();
     assert_eq!(profile["schema"], "dataflowbench-adapter-pin-profile/v1");
     assert_eq!(profile["profile"], pins::PROFILE);
@@ -35,16 +35,16 @@ pub(crate) fn v0100_pin_profile_matches_runtime_guards_and_pins() {
     );
     assert_eq!(
         profile["tools"]["bifrost"]["native_evidence"],
-        "reports/releases/v0.10.0/acquisition/bifrost-v0160-01"
+        "reports/releases/v0.10.1/acquisition/bifrost-v0174-01"
     );
     assert_eq!(
         profile["tools"]["bifrost"]["acquisition_receipt"],
-        "reports/releases/v0.10.0/acquisition/bifrost-v0160-01/acquisition-receipt.json"
+        "reports/releases/v0.10.1/acquisition/bifrost-v0174-01/acquisition-receipt.json"
     );
     assert_eq!(profile["tools"]["codeql"]["version"], pins::CODEQL_VERSION);
     assert_eq!(
         profile["tools"]["codeql"]["profile"],
-        crate::adapters::codeql::CODEQL_V0100_PROFILE
+        crate::adapters::codeql::CODEQL_V0101_PROFILE
     );
     assert_eq!(profile["tools"]["joern"]["version"], pins::JOERN_VERSION);
     assert_eq!(
@@ -53,7 +53,7 @@ pub(crate) fn v0100_pin_profile_matches_runtime_guards_and_pins() {
     );
     assert_eq!(
         profile["tools"]["semgrep_ce"]["native_rules_profile"],
-        "adapters/semgrep/native/v0.9.2/profile.json"
+        "adapters/semgrep/native/v0.10.1/profile.json"
     );
     assert_eq!(
         profile["tools"]["pysa"]["pyre_check"],
@@ -81,16 +81,16 @@ pub(crate) fn v0100_pin_profile_matches_runtime_guards_and_pins() {
         "fresh-engine-qualification-required"
     );
     assert_eq!(profile["swift_common_108"]["scored_activation"], false);
-    assert_eq!(ModelingTool::Bifrost.pinned_identity(), "Bifrost v0.16.0");
-    assert_eq!(ModelingTool::Codeql.pinned_identity(), "CodeQL CLI 2.27.6");
-    assert_eq!(ModelingTool::Joern.pinned_identity(), "Joern 4.0.699");
+    assert_eq!(ModelingTool::Bifrost.pinned_identity(), "Bifrost v0.17.4");
+    assert_eq!(ModelingTool::Codeql.pinned_identity(), "CodeQL CLI 2.27.7");
+    assert_eq!(ModelingTool::Joern.pinned_identity(), "Joern 4.0.720");
     assert_eq!(
         ModelingTool::Semgrep.pinned_identity(),
-        "Semgrep CE 1.188.0"
+        "Semgrep CE 1.190.0"
     );
     assert_eq!(
         ModelingTool::Pysa.pinned_identity(),
-        "Pysa (pyre-check 0.10.0 + Pyrefly 1.5.2)"
+        "Pysa (pyre-check 0.10.0 + Pyrefly 1.5.3)"
     );
 }
 

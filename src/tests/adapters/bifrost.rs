@@ -79,10 +79,10 @@ fn fake_bifrost_binary(
 #[test]
 pub(crate) fn bifrost_identity_requires_exact_version_and_catalog_banner() {
     let evidence_path =
-        Path::new("reports/releases/v0.10.0/acquisition/bifrost-v0160-01/acquisition-receipt.json");
+        Path::new("reports/releases/v0.10.1/acquisition/bifrost-v0174-01/acquisition-receipt.json");
     let evidence: Value = serde_json::from_slice(&fs::read(evidence_path).unwrap()).unwrap();
     let version_banner = evidence["binary"]["version_output"].as_str().unwrap();
-    assert_eq!(version_banner.trim_end(), BIFROST_0160_BANNER);
+    assert_eq!(version_banner.trim_end(), BIFROST_0174_BANNER);
     let lines: Vec<_> = version_banner.lines().collect();
     assert_eq!(lines.len(), 3);
     assert_eq!(lines[0], crate::adapters::pins::BIFROST_VERSION);
@@ -164,9 +164,10 @@ pub(crate) fn bifrost_identity_requires_exact_version_and_catalog_banner() {
     fs::remove_dir_all(root).unwrap();
 }
 
-/// The Bifrost 0.16.0 `--version` banner, as the release binary prints it. Its
-/// pack-approval inventory differs from 0.15.5's; the catalog does not.
-const BIFROST_0160_BANNER: &str = "bifrost 0.16.0\npack-approval-inventory source=compiled_default sha256=2943b70df0ea9014570e4bc1ec4d16f0b10432a16a2544b3a9fd1eb87f3d0d36 approval_identity=1f80ad1a2a55f3031ae43e439a8b354d506bc2e54448232e117152048ea32294\nbuiltin-policy-catalog sha256=f9d3b4efcf20e0ca8e8a976d6524556f114f4a4ccab3f4b0cc761f0b9248d206";
+/// The Bifrost 0.17.4 `--version` banner, as the release binary prints it. Its
+/// pack-approval inventory is 0.16.0's and differs from 0.15.5's; the catalog
+/// is the same in all three.
+const BIFROST_0174_BANNER: &str = "bifrost 0.17.4\npack-approval-inventory source=compiled_default sha256=2943b70df0ea9014570e4bc1ec4d16f0b10432a16a2544b3a9fd1eb87f3d0d36 approval_identity=1f80ad1a2a55f3031ae43e439a8b354d506bc2e54448232e117152048ea32294\nbuiltin-policy-catalog sha256=f9d3b4efcf20e0ca8e8a976d6524556f114f4a4ccab3f4b0cc761f0b9248d206";
 
 /// The Bifrost 0.15.5 `--version` banner, as the release binary prints it.
 const BIFROST_0155_BANNER: &str = "bifrost 0.15.5\npack-approval-inventory source=compiled_default sha256=970b1659e73389eb64117aba981bfc0cf9bf38d562ea16c53ecda9139d81afad approval_identity=c1edcbd3bb6765b0745acdc8d1fede91569eca73a7d65924f2083376ee274a15\nbuiltin-policy-catalog sha256=f9d3b4efcf20e0ca8e8a976d6524556f114f4a4ccab3f4b0cc761f0b9248d206";

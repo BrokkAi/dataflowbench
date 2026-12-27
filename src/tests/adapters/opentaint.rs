@@ -4,9 +4,10 @@
 
 use crate::adapters::KernelPopulation;
 use crate::adapters::opentaint::{
-    OPENTAINT_ANALYZER_JAR_SHA256, OPENTAINT_MODELS_ARCHIVE_SHA256, OPENTAINT_RULE_ID,
-    OpentaintKernel, jvm_fixture_package, opentaint_rule_load_failure, opentaint_rule_paths,
-    select_opentaint_cases, witness_opentaint_identity,
+    OPENTAINT_ANALYZER_JAR_SHA256, OPENTAINT_DATAFLOW_MODULES, OPENTAINT_MODELS_ARCHIVE_SHA256,
+    OPENTAINT_RULE_ID, OpentaintKernel, jvm_fixture_package, opentaint_rule_load_failure,
+    opentaint_rule_missing, opentaint_rule_paths, resolve_opentaint_models, select_opentaint_cases,
+    witness_opentaint_identity,
 };
 use crate::adapters::semgrep::{SEMGREP_SINK_PLACEHOLDER, SEMGREP_SOURCE_PLACEHOLDER};
 use crate::evidence::benchmark_endpoint_names;
@@ -18,7 +19,7 @@ use std::{fs, path::PathBuf};
 /// Both OpenTaint kernels select their language's whole expanded core and
 /// resolve every endpoint pair, on dedicated per-language paths, from
 /// committed rule templates that carry both placeholders and the pinned
-/// rule id the load-trace guard checks for.
+/// rule id the rule-load guard checks for.
 #[test]
 pub(crate) fn opentaint_kernels_are_language_scoped_and_resolvable() {
     let kernels = [
@@ -90,29 +91,88 @@ pub(crate) fn opentaint_identity_is_witnessed_against_the_pin() {
 }
 
 /// The rule-load guard is what keeps an unloaded rule from reading as a
-/// clean negative: a load error disqualifies the evidence, and so does a
-/// trace that never registered the benchmark rule.
+/// clean negative. A v0.5.0 report lists problems only, so an empty one passes
+/// and a problem at any level, a warning included, disqualifies the evidence.
 #[test]
-pub(crate) fn opentaint_rule_load_guard_refuses_silent_failures() {
-    let loaded: Value = json!({"fileTraces": [{"path": "", "ruleTraces": [
-        {"ruleId": ":dfb-opentaint-kernel", "ruleIdInFile": "dfb-opentaint-kernel",
-         "entries": [{"type": "Info", "message": "Generate 4 rules"}]}
-    ], "entries": [{"type": "Info", "message": "Register 1 rules"}]}]});
-    assert!(opentaint_rule_load_failure(&loaded, OPENTAINT_RULE_ID).is_none());
-    let errored: Value = json!({"fileTraces": [{"path": "", "entries": [
-        {"type": "Error", "message": "Failed to load rule set", "severity": "BLOCKING"}
-    ]}]});
-    assert!(
-        opentaint_rule_load_failure(&errored, OPENTAINT_RULE_ID)
-            .unwrap()
-            .contains("Failed to load rule set")
+pub(crate) fn opentaint_rule_load_guard_refuses_every_reported_problem() {
+    assert_eq!(opentaint_rule_load_failure(&json!({})), None);
+    for (report, expected) in [
+        (
+            json!({"errors": [{"message": "No rule is selected"}]}),
+            "No rule is selected",
+        ),
+        (
+            json!({"files": [{"path": "/r.yaml", "errors": [{"message": "Not a rules file"}]}]}),
+            "Not a rules file",
+        ),
+        (
+            json!({"files": [{"path": "/r.yaml", "rules": [
+                {"id": OPENTAINT_RULE_ID, "warnings": [{"message": "Unknown property"}]}
+            ]}]}),
+            "rule dfb-opentaint-kernel reported load warnings: Unknown property",
+        ),
+        (
+            json!({"files": [{"path": "/r.yaml", "problems": ["renamed again"]}]}),
+            "unrecognized problem",
+        ),
+        (json!([]), "not a JSON object"),
+    ] {
+        let reason = opentaint_rule_load_failure(&report).unwrap();
+        assert!(reason.contains(expected), "{reason}");
+    }
+}
+
+/// A clean load report does not name the rule, so the SARIF rule list is the
+/// positive proof that it ran, with or without findings.
+#[test]
+pub(crate) fn opentaint_rule_must_be_listed_by_the_sarif_driver() {
+    let sarif =
+        |rules: Value| json!({"runs": [{"tool": {"driver": {"rules": rules}}, "results": []}]});
+    let listed = sarif(json!([{"id": ":dfb-opentaint-kernel"}]));
+    assert_eq!(opentaint_rule_missing(&listed, OPENTAINT_RULE_ID), None);
+    for silent in [
+        sarif(json!([])),
+        sarif(json!([{"id": ":dfb-opentaint-kernel-2"}])),
+        json!({"runs": []}),
+    ] {
+        assert!(
+            opentaint_rule_missing(&silent, OPENTAINT_RULE_ID)
+                .unwrap()
+                .contains("never registered")
+        );
+    }
+}
+
+/// The models archive resolves to every registered dataflow module, and a
+/// module that disappears or appears is a layout change, not a silent loss of
+/// platform models.
+#[test]
+pub(crate) fn opentaint_models_layout_is_exact() {
+    let root = unique_test_dir("dataflowbench-opentaint-models-layout");
+    fs::create_dir_all(root.join("java/config")).unwrap();
+    fs::write(root.join("java/accumulated-fields.yaml"), "").unwrap();
+    let classes = |module: &str| {
+        root.join("java/dataflow")
+            .join(module)
+            .join("build/classes/java/main")
+    };
+    for module in OPENTAINT_DATAFLOW_MODULES {
+        fs::create_dir_all(classes(module)).unwrap();
+    }
+    let models = resolve_opentaint_models(&root).unwrap();
+    assert_eq!(
+        models.dataflow_approximations_classes,
+        OPENTAINT_DATAFLOW_MODULES.map(classes)
     );
-    let unregistered: Value = json!({"fileTraces": [{"path": "", "entries": []}]});
-    assert!(
-        opentaint_rule_load_failure(&unregistered, OPENTAINT_RULE_ID)
-            .unwrap()
-            .contains("never registered")
-    );
+
+    fs::create_dir_all(classes("guava")).unwrap();
+    let error = resolve_opentaint_models(&root).err().unwrap().to_string();
+    assert!(error.contains("unregistered dataflow module"), "{error}");
+    fs::remove_dir_all(root.join("java/dataflow/guava")).unwrap();
+    fs::remove_dir_all(root.join("java/dataflow/kotlin")).unwrap();
+    let error = resolve_opentaint_models(&root).err().unwrap().to_string();
+    assert!(error.contains("did not yield"), "{error}");
+    fs::remove_dir_all(&root).unwrap();
 }
 
 /// The package parser feeds the synthesized `project.yaml`; both JVM

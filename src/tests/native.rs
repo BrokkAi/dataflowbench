@@ -9,7 +9,7 @@ use crate::adapters::flowdroid::{
 };
 use crate::adapters::joern::JOERN_MODELING_SCRIPT;
 use crate::adapters::pysa::{PYSA_NATIVE_SINK_MODEL, PYSA_NATIVE_SUITE_RELATIVE};
-use crate::adapters::semgrep::{SEMGREP_NATIVE_UPSTREAM, SEMGREP_NATIVE_V092_DIR};
+use crate::adapters::semgrep::{SEMGREP_NATIVE_UPSTREAM, SEMGREP_NATIVE_V0101_DIR};
 use crate::adapters::{ModelingLanguage, ModelingTool};
 use crate::evidence::SarifAnchorMatch;
 use crate::modeling::{
@@ -22,8 +22,8 @@ use crate::native::{
     BIFROST_V0_14_0_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_14_0_VERSION,
     BIFROST_V0_14_4_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_14_4_VERSION,
     BIFROST_V0_15_1_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_15_1_VERSION, BIFROST_V0_15_5_VERSION,
-    BIFROST_V0_16_0_VERSION, NATIVE_CASE_COUNT, NATIVE_MODEL_PROFILE, NATIVE_PARTITION,
-    NATIVE_PARTITION_AMENDMENTS, NATIVE_TEMPLATE_IDS, NATIVE_TEMPLATE_PREFIX,
+    BIFROST_V0_16_0_VERSION, BIFROST_V0_17_4_VERSION, NATIVE_CASE_COUNT, NATIVE_MODEL_PROFILE,
+    NATIVE_PARTITION, NATIVE_PARTITION_AMENDMENTS, NATIVE_TEMPLATE_IDS, NATIVE_TEMPLATE_PREFIX,
     benchmark_model_artifacts, native_activation, native_anchor_tally_outcome, native_case,
     native_category, native_configuration_hash, native_partition_outcome, native_partition_reason,
     native_raw_dir, native_report_path, native_sarif_outcome, native_sink_anchor_locations,
@@ -788,14 +788,15 @@ pub(crate) fn bifrost_v0155_native_activation_binds_acquisition_probes_and_env()
     );
 }
 
-/// The prospective v0.16.0 native activation is bound to its own acquisition
-/// receipt and identity probes, and cannot borrow v0.15.5's or v0.15.1's.
+/// The published v0.10.0 reports were made with v0.16.0. Their activation hash
+/// must keep deriving after the prospective pin moves to v0.17.4.
 #[test]
 pub(crate) fn bifrost_v0160_native_activation_binds_acquisition_probes_and_env() {
     assert_eq!(BIFROST_V0_16_0_VERSION, "bifrost 0.16.0");
-    assert_eq!(
+    assert_ne!(
         BIFROST_V0_16_0_VERSION,
-        crate::adapters::pins::BIFROST_VERSION
+        crate::adapters::pins::BIFROST_VERSION,
+        "v0.16.0 is historical once the profile moves to v0.17.4"
     );
 
     let v0160 = native_activation(
@@ -842,12 +843,89 @@ pub(crate) fn bifrost_v0160_native_activation_binds_acquisition_probes_and_env()
     assert!(!reason.contains("bifrost-v0155-01"));
     assert!(!reason.contains("bifrost-v0151-01"));
 
+    let retained: Value = serde_json::from_slice(
+        &fs::read("reports/releases/v0.10.0/execution-01/bifrost-0160-01/groups/bifrost-python-native/report.json")
+            .unwrap(),
+    )
+    .unwrap();
+    assert_eq!(retained["tool_version"], BIFROST_V0_16_0_VERSION);
+    assert_eq!(
+        retained["configuration_hash"],
+        native_configuration_hash(&v0160).unwrap()
+    );
+
     // A near-match identity cannot borrow the v0.16.0 probes.
     assert!(
         native_activation(
             ModelingTool::Bifrost,
             ModelingLanguage::Python,
             "bifrost 0.16.1",
+        )
+        .is_err()
+    );
+}
+
+/// The prospective v0.17.4 native activation is bound to its own acquisition
+/// receipt and identity probes, and cannot borrow an earlier release's.
+#[test]
+pub(crate) fn bifrost_v0174_native_activation_binds_acquisition_probes_and_env() {
+    assert_eq!(BIFROST_V0_17_4_VERSION, "bifrost 0.17.4");
+    assert_eq!(
+        BIFROST_V0_17_4_VERSION,
+        crate::adapters::pins::BIFROST_VERSION
+    );
+
+    let v0174 = native_activation(
+        ModelingTool::Bifrost,
+        ModelingLanguage::Python,
+        BIFROST_V0_17_4_VERSION,
+    )
+    .unwrap();
+    assert_eq!(
+        v0174.identity,
+        format!(
+            "{BIFROST_V0_17_4_VERSION} — {BIFROST_PROBED_NATIVE_ACTIVATION_IDENTITY}; BIFROST_OPEN_PACKS_DISABLE=1"
+        )
+    );
+    assert_eq!(
+        v0174.arguments,
+        vec![BIFROST_NATIVE_DEFAULT_PACKS_FLAG.to_string()]
+    );
+    let acquisition = "reports/releases/v0.10.1/acquisition/bifrost-v0174-01";
+    let expected_paths = BTreeSet::from([
+        PathBuf::from(format!("{acquisition}/version.stdout.txt")),
+        PathBuf::from(format!("{acquisition}/build-identity.stdout.txt")),
+        PathBuf::from(format!("{acquisition}/catalog-list-policies.stdout.txt")),
+        PathBuf::from(format!("{acquisition}/help.stdout.txt")),
+        PathBuf::from(format!("{acquisition}/acquisition-receipt.json")),
+        PathBuf::from("adapters/pins/v0.10.1.json"),
+    ]);
+    assert_eq!(v0174.configuration_paths, expected_paths);
+    assert!(v0174.configuration_paths.iter().all(|path| path.is_file()));
+
+    let reason = native_unsupported_reason(
+        ModelingTool::Bifrost,
+        ModelingLanguage::Python,
+        "dfb-template-native-source-sink",
+        BIFROST_V0_17_4_VERSION,
+    )
+    .unwrap()
+    .expect("the empty v0.17.4 catalog still declines the native cell");
+    assert!(reason.contains("schema version 2 with `packs: []`"));
+    assert!(reason.contains("BIFROST_OPEN_PACKS_DISABLE=1"));
+    assert!(reason.contains("unsupported"));
+    assert!(reason.contains("bifrost-v0174-01"));
+    assert!(reason.contains("747382f2fe1d435ecf3aa337b9944b0a904f7c8a"));
+    assert!(!reason.contains("bifrost-v0160-01"));
+    assert!(!reason.contains("bifrost-v0155-01"));
+    assert!(!reason.contains("bifrost-v0151-01"));
+
+    // A near-match identity cannot borrow the v0.17.4 probes.
+    assert!(
+        native_activation(
+            ModelingTool::Bifrost,
+            ModelingLanguage::Python,
+            "bifrost 0.17.3",
         )
         .is_err()
     );
@@ -1108,7 +1186,7 @@ pub(crate) fn the_native_activation_shapes_are_pinned() {
         codeql.arguments,
         vec![
             "--threat-model=local".to_string(),
-            "codeql/java-queries@1.11.12:codeql-suites/java-security-extended.qls".to_string(),
+            "codeql/java-queries@1.12.2:codeql-suites/java-security-extended.qls".to_string(),
         ]
     );
     assert!(codeql.configuration_paths.is_empty());
@@ -1120,7 +1198,7 @@ pub(crate) fn the_native_activation_shapes_are_pinned() {
         )
         .unwrap()
         .arguments[1],
-        "codeql/javascript-queries@2.4.7:codeql-suites/javascript-security-extended.qls"
+        "codeql/javascript-queries@2.5.2:codeql-suites/javascript-security-extended.qls"
     );
     assert_eq!(
         native_activation(
@@ -1130,7 +1208,7 @@ pub(crate) fn the_native_activation_shapes_are_pinned() {
         )
         .unwrap()
         .arguments[1],
-        "codeql/python-queries@1.8.12:codeql-suites/python-security-extended.qls"
+        "codeql/python-queries@1.9.2:codeql-suites/python-security-extended.qls"
     );
 
     let semgrep = native_activation(
@@ -1143,13 +1221,13 @@ pub(crate) fn the_native_activation_shapes_are_pinned() {
         semgrep.arguments,
         vec![
             "--oss-only".to_string(),
-            format!("--config={SEMGREP_NATIVE_V092_DIR}/python"),
+            format!("--config={SEMGREP_NATIVE_V0101_DIR}/python"),
         ]
     );
     assert_eq!(
         semgrep.configuration_paths,
         BTreeSet::from([PathBuf::from(format!(
-            "{SEMGREP_NATIVE_V092_DIR}/python/provenance.json"
+            "{SEMGREP_NATIVE_V0101_DIR}/python/provenance.json"
         ))])
     );
     assert!(semgrep.identity.contains(SEMGREP_NATIVE_UPSTREAM));
@@ -1206,11 +1284,18 @@ pub(crate) fn the_native_activation_shapes_are_pinned() {
             .iter()
             .any(|argument| argument.contains("--passthrough-approximations"))
     );
-    assert!(
+    assert_eq!(
         opentaint
             .arguments
             .iter()
-            .any(|argument| argument.contains("--java-dataflow-approximations"))
+            .filter(|argument| argument.starts_with("--java-dataflow-approximations="))
+            .map(String::as_str)
+            .collect::<Vec<_>>(),
+        [
+            "--java-dataflow-approximations=opentaint-models.tar.gz!/java/dataflow/core/build/classes/java/main",
+            "--java-dataflow-approximations=opentaint-models.tar.gz!/java/dataflow/stdlib/build/classes/java/main",
+            "--java-dataflow-approximations=opentaint-models.tar.gz!/java/dataflow/kotlin/build/classes/java/main",
+        ]
     );
     require_no_benchmark_models(ModelingTool::Opentaint, &opentaint.arguments).unwrap();
     for language in [ModelingLanguage::Javascript, ModelingLanguage::Python] {

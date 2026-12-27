@@ -1,0 +1,53 @@
+{
+  "schema": "dataflowbench-adapter-pin-profile/v1",
+  "profile": "v0.10.1",
+  "tools": {
+    "bifrost": {
+      "version": "bifrost 0.17.4",
+      "build_identity": "747382f2fe1d435ecf3aa337b9944b0a904f7c8a",
+      "environment": {
+        "BIFROST_OPEN_PACKS_DISABLE": "1"
+      },
+      "native_evidence": "reports/releases/v0.10.1/acquisition/bifrost-v0174-01",
+      "binary_sha256": "537de0e24fa0fb0728aa7f76a873144e2054c2037884911adc586babbffa42ca",
+      "catalog_sha256": "f9d3b4efcf20e0ca8e8a976d6524556f114f4a4ccab3f4b0cc761f0b9248d206",
+      "acquisition_receipt": "reports/releases/v0.10.1/acquisition/bifrost-v0174-01/acquisition-receipt.json"
+    },
+    "codeql": {
+      "version": "2.27.7",
+      "profile": "adapters/codeql/v0.10.1/profile.json",
+      "acquisition_receipt": "reports/releases/v0.10.1/acquisition/competitor-pins-01/acquisition-receipt.json"
+    },
+    "joern": {
+      "version": "4.0.720",
+      "acquisition_receipt": "reports/releases/v0.10.1/acquisition/competitor-pins-01/acquisition-receipt.json"
+    },
+    "semgrep_ce": {
+      "version": "1.190.0",
+      "native_rules_profile": "adapters/semgrep/native/v0.10.1/profile.json",
+      "acquisition_receipt": "reports/releases/v0.10.1/acquisition/competitor-pins-01/acquisition-receipt.json"
+    },
+    "pysa": {
+      "pyre_check": "0.10.0",
+      "pyrefly": "1.5.3",
+      "acquisition_receipt": "reports/releases/v0.10.1/acquisition/competitor-pins-01/acquisition-receipt.json"
+    },
+    "opentaint": {
+      "version": "0.5.0",
+      "acquisition_receipt": "reports/releases/v0.10.1/acquisition/competitor-pins-01/acquisition-receipt.json"
+    },
+    "infer": {
+      "version": "v1.3.0"
+    },
+    "flowdroid": {
+      "version": "2.15.1"
+    }
+  },
+  "swift_common_108": {
+    "codeql_qualification": "adapters/codeql/swift-common-v2/plan-v092-01",
+    "joern_qualification": "adapters/joern/swift-common-v2/plan-v092-01",
+    "status": "fresh-engine-qualification-required",
+    "scored_activation": false
+  },
+  "pin_currency_review": "docs/releases/v0.10.1-pins.md"
+}

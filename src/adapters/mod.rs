@@ -113,14 +113,14 @@ impl ModelingTool {
     /// freeze cannot survive.
     pub(crate) fn pinned_identity(self) -> &'static str {
         match self {
-            Self::Bifrost => "Bifrost v0.16.0",
-            Self::Codeql => "CodeQL CLI 2.27.6",
+            Self::Bifrost => "Bifrost v0.17.4",
+            Self::Codeql => "CodeQL CLI 2.27.7",
             Self::Flowdroid => "FlowDroid 2.15.1",
             Self::Infer => "Infer v1.3.0",
-            Self::Joern => "Joern 4.0.699",
-            Self::Semgrep => "Semgrep CE 1.188.0",
-            Self::Pysa => "Pysa (pyre-check 0.10.0 + Pyrefly 1.5.2)",
-            Self::Opentaint => "OpenTaint v0.4.6",
+            Self::Joern => "Joern 4.0.720",
+            Self::Semgrep => "Semgrep CE 1.190.0",
+            Self::Pysa => "Pysa (pyre-check 0.10.0 + Pyrefly 1.5.3)",
+            Self::Opentaint => "OpenTaint v0.5.0",
         }
     }
 }

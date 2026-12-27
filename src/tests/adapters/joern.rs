@@ -5,7 +5,7 @@
 use crate::adapters::KernelPopulation;
 use crate::adapters::codeql::{CODEQL_JAVASCRIPT_RAW_DIR, CODEQL_JAVASCRIPT_REPORT};
 use crate::adapters::joern::{
-    JOERN_KERNEL_SCRIPT, JoernKernel, joern_flow_outcome, select_joern_cases,
+    JOERN_KERNEL_SCRIPT, JoernKernel, joern_flow_outcome, parse_joern_version, select_joern_cases,
 };
 use crate::cases::case_paths;
 use crate::evidence::{AnchorDialect, BenchmarkEndpoints, benchmark_endpoint_names};
@@ -81,6 +81,19 @@ pub(crate) fn joern_kernel_selections_are_language_disjoint_and_balanced() {
             }
         }
     }
+}
+
+#[test]
+pub(crate) fn joern_version_parses_both_output_forms() {
+    assert_eq!(
+        parse_joern_version(
+            "Warning: Unknown option --version\nVersion: 4.0.699\nType `help` to begin\n"
+        ),
+        Some("4.0.699")
+    );
+    assert_eq!(parse_joern_version("joern 4.0.720\n"), Some("4.0.720"));
+    assert_eq!(parse_joern_version("Version:\n"), None);
+    assert_eq!(parse_joern_version("Type `help` to begin\n"), None);
 }
 
 #[test]
