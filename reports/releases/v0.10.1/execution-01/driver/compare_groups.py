@@ -3,8 +3,10 @@
 
 Usage: compare_groups.py OUT [GROUP ...]     exits 1 if a group failed, timed out or lost a row
 
-A timed group must also match contract.json: same harness, binary, tools and terms, with the quiet gate passed.
+A timed group must also match contract.json: same harness, binary, tools and terms, with the quiet gate passed
+and the report as the run left it.
 """
+import hashlib
 import json
 import sys
 from collections import Counter
@@ -36,8 +38,8 @@ def verdict(case, outcome):
     return "right" if outcome == expected else "wrong"
 
 
-def contract_breaches(group, done):
-    """Name what a timed group did not share with its contract. A practice run has no contract."""
+def contract_breaches(group, done, report):
+    """Name what a timed group breaks of its contract or its own record. A practice run has no contract."""
     if done["practice"]:
         return []
     if not CONTRACT.exists():
@@ -51,6 +53,8 @@ def contract_breaches(group, done):
         breaches.append("terms")
     if not done["quiet_gate"]["passed"]:
         breaches.append("quiet gate")
+    if done.get("report_sha256") != hashlib.sha256(report.read_bytes()).hexdigest():
+        breaches.append("report changed after the run")
     return breaches
 
 
@@ -61,7 +65,7 @@ def compare(group, folder):
     if done["exit"] != 0 or done["timed_out"] or not path.exists():
         print(f"{group}: FAILED exit={done['exit']} timed_out={done['timed_out']} report={path.exists()}")
         return False
-    if breaches := contract_breaches(group, done):
+    if breaches := contract_breaches(group, done, path):
         print(f"{group}: NOT UNDER CONTRACT: {', '.join(breaches)}")
         return False
     report = json.loads(path.read_text())

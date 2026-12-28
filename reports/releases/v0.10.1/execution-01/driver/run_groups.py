@@ -342,11 +342,13 @@ def run(group, args):
             shutil.copytree(source, target)
         elif source.exists():
             shutil.copy2(source, target)
+    report = out / "reports" / f"{group['id']}.json"
     record = {"group": group["id"], "tool": group["tool"], "argv": argv, "env": env,
               "deadline_s": group["deadline_s"], "exit": code, "timed_out": timed_out, "duration_s": duration,
               "started_unix": started, "practice": args.practice, "jobs": args.jobs, "quiet_gate": gate,
               "harness_trees": trees, "harness_binary_sha256": sha256(RUNNER),
               "contract_terms": group_terms(group, args), "tool_digest": installed,
+              "report_sha256": sha256(report) if report.exists() else None,
               "loadavg_after": os.getloadavg()}
     done.write_text(json.dumps(record, indent=1) + "\n")
     line = {key: record[key] for key in ("group", "exit", "timed_out", "duration_s")}
