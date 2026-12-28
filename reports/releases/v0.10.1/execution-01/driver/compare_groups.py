@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Compare a run_groups.py output with the published v0.10.0 rows, case by case.
 
-Usage: compare_groups.py OUT [GROUP ...]     exits 1 if a group failed, timed out or lost a row
+Usage: compare_groups.py OUT [GROUP ...]     exits 1 if a group failed, timed out or lost a row,
+                                        or, without GROUP, if a timed run is unfinished
 
 A timed group must also match contract.json: same harness, binary, tools and terms, with the quiet gate passed
 and the report as the run left it.
@@ -83,12 +84,22 @@ def compare(group, folder):
     return not missing and not added
 
 
+def unfinished_groups(out, groups):
+    """List contract groups without a record, so an interrupted timed run does not look complete."""
+    if not CONTRACT.exists() or all(json.loads((out / g / "done.json").read_text())["practice"] for g in groups):
+        return []
+    return [row["id"] for row in json.loads(CONTRACT.read_text())["groups"] if row["id"] not in groups]
+
+
 def main():
     out = Path(sys.argv[1])
     groups = sys.argv[2:] or sorted(path.parent.name for path in out.glob("*/done.json"))
     if not groups:
         raise SystemExit(f"no finished groups under {out}")
-    return int(not all([compare(group, out / group) for group in groups]))
+    unfinished = [] if sys.argv[2:] else unfinished_groups(out, groups)
+    if unfinished:
+        print(f"NOT FINISHED ({len(unfinished)}): {', '.join(unfinished)}")
+    return int(not all([compare(group, out / group) for group in groups]) or bool(unfinished))
 
 
 if __name__ == "__main__":

@@ -398,7 +398,7 @@ def main():
         try:
             for record in pool.map(lambda group: run(group, args), groups):
                 print(record["group"], record["exit"], record["timed_out"], record["duration_s"], flush=True)
-                failed |= record["exit"] != 0
+                failed |= record["exit"] != 0 or record["timed_out"]
         except BaseException:
             STOPPING.set()
             pool.shutdown(wait=False, cancel_futures=True)

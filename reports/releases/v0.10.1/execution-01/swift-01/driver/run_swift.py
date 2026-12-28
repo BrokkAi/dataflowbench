@@ -153,7 +153,7 @@ def main():
     for gid in args.groups or GROUPS:
         record = run(gid, args.out, args.practice)
         print(gid, "exit", record["exit"], "complete", record["complete"], "timed_out", record["timed_out"], record["duration_s"], flush=True)
-        failed |= record["exit"] != 0 or not record["complete"]
+        failed |= record["exit"] != 0 or record["timed_out"] or not record["complete"]
     return int(failed)
 
 
