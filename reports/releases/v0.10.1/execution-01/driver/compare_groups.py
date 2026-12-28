@@ -85,10 +85,11 @@ def compare(group, folder):
 
 
 def unfinished_groups(out, groups):
-    """List contract groups without a record, so an interrupted timed run does not look complete."""
-    if not CONTRACT.exists() or all(json.loads((out / g / "done.json").read_text())["practice"] for g in groups):
+    """List contract groups without a timed record, so a partial timed run does not look complete."""
+    timed = [group for group in groups if not json.loads((out / group / "done.json").read_text())["practice"]]
+    if not timed or not CONTRACT.exists():
         return []
-    return [row["id"] for row in json.loads(CONTRACT.read_text())["groups"] if row["id"] not in groups]
+    return [row["id"] for row in json.loads(CONTRACT.read_text())["groups"] if row["id"] not in timed]
 
 
 def main():
