@@ -260,6 +260,20 @@ def execute(argv, env, deadline, out):
     return code, timed_out, round(duration, 3)
 
 
+def group_terms(group, args):
+    """What the contract fixes for one group, without this host's paths."""
+    shorten = lambda arg: arg.replace(str(args.tools), "{tools}").replace(str(Path.home()), "{home}")
+    return {"id": group["id"], "tool": group["tool"], "deadline_s": group["deadline_s"],
+            "argv": [shorten(arg) for arg in group["argv"]]}
+
+
+def tool_digests(tools):
+    return {name: sha256(tools / relative) for name, relative in {
+        "bifrost": "bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost",
+        "codeql": "codeql/x/codeql/codeql", "joern": "joern/x/joern-cli/joern",
+        "opentaint": "opentaint/opentaint-project-analyzer.jar"}.items()}
+
+
 def run(group, args):
     out = args.out / group["id"]
     done = out / "done.json"
@@ -286,6 +300,7 @@ def run(group, args):
               "deadline_s": group["deadline_s"], "exit": code, "timed_out": timed_out, "duration_s": duration,
               "started_unix": started, "practice": args.practice, "jobs": args.jobs, "quiet_gate": gate,
               "harness_trees": trees, "harness_binary_sha256": sha256(RUNNER),
+              "contract_terms": group_terms(group, args), "tools": tool_digests(args.tools),
               "loadavg_after": os.getloadavg()}
     done.write_text(json.dumps(record, indent=1) + "\n")
     line = {key: record[key] for key in ("group", "exit", "timed_out", "duration_s")}
@@ -296,17 +311,12 @@ def run(group, args):
 
 def write_contract(path, groups, args):
     trees = harness_trees()
-    shorten = lambda arg: arg.replace(str(args.tools), "{tools}").replace(str(Path.home()), "{home}")
     contract = {
         "schema": "v0101-execution-contract/v1", "profile": "v0.10.1", "harness_commit": git("rev-parse", "HEAD"),
         "harness_trees": trees, "harness_binary_sha256": sha256(RUNNER), "quiet_gate": GATE,
-        "tools": {name: sha256(args.tools / relative) for name, relative in {
-            "bifrost": "bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost",
-            "codeql": "codeql/x/codeql/codeql", "joern": "joern/x/joern-cli/joern",
-            "opentaint": "opentaint/opentaint-project-analyzer.jar"}.items()},
+        "tools": tool_digests(args.tools),
         "execution": "serial; one group at a time; deadline per group, its process tree killed on expiry",
-        "groups": [{"id": g["id"], "tool": g["tool"], "deadline_s": g["deadline_s"],
-                    "argv": [shorten(arg) for arg in g["argv"]]} for g in groups],
+        "groups": [group_terms(group, args) for group in groups],
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(contract, indent=1) + "\n")

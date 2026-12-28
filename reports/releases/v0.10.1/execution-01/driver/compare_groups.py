@@ -2,6 +2,8 @@
 """Compare a run_groups.py output with the published v0.10.0 rows, case by case.
 
 Usage: compare_groups.py OUT [GROUP ...]     exits 1 if a group failed, timed out or lost a row
+
+A timed group must also match contract.json: same harness, binary, tools and terms, with the quiet gate passed.
 """
 import json
 import sys
@@ -9,6 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[5]
+CONTRACT = Path(__file__).resolve().parents[1] / "contract.json"
 PUBLISHED = REPO / "reports/releases/v0.10.0/execution-01"
 # v0.10.0's addenda replace the base rows, latest first.
 LAYERS = ("bifrost-0160-01", "closure-entry-01", "flowdroid-gap-01", ".")
@@ -33,12 +36,31 @@ def verdict(case, outcome):
     return "right" if outcome == expected else "wrong"
 
 
+def contract_breaches(group, done):
+    """Name what a timed group did not share with its contract. A practice run has no contract."""
+    if done["practice"]:
+        return []
+    if not CONTRACT.exists():
+        return ["no contract.json"]
+    contract = json.loads(CONTRACT.read_text())
+    terms = {row["id"]: row for row in contract["groups"]}.get(group)
+    breaches = [key for key in ("harness_trees", "harness_binary_sha256", "tools") if done.get(key) != contract[key]]
+    if terms is None or done.get("contract_terms") != terms:
+        breaches.append("terms")
+    if not done["quiet_gate"]["passed"]:
+        breaches.append("quiet gate")
+    return breaches
+
+
 def compare(group, folder):
     """Print one group's differences and return whether the run itself is sound."""
     done = json.loads((folder / "done.json").read_text())
     path = folder / "reports" / f"{group}.json"
     if done["exit"] != 0 or done["timed_out"] or not path.exists():
         print(f"{group}: FAILED exit={done['exit']} timed_out={done['timed_out']} report={path.exists()}")
+        return False
+    if breaches := contract_breaches(group, done):
+        print(f"{group}: NOT UNDER CONTRACT: {', '.join(breaches)}")
         return False
     report = json.loads(path.read_text())
     old, new = rows(published(group)), rows(report)
