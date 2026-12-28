@@ -40,14 +40,15 @@ SCALA_SHA256 = {
     "scala-library-2.13.16-sources.jar": "c02edc324e7db59c52115214a6ef36e2d78d0a50dff635eda4dcee5502b1dea5",
     "scala-library-2.13.16.pom": "b25b72ba96eb30934868d86d307298d24d3ac154d362e7a4eeb37ba51ba86853",
 }
-# The files each tool runs from.
+# The files each tool runs from, with the JDK for the tools that use it. Bifrost reads JAVA_HOME.
 INSTALLED = {
-    "bifrost": ["{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin"],
-    "codeql": ["{tools}/codeql/x/codeql", "{tools}/codeql/packs-v0101"],
-    "flowdroid": ["{cache}/flowdroid"],
-    "infer": ["{cache}/infer-osx-arm64-v1.3.0"],
-    "joern": ["{tools}/joern/x/joern-cli"],
-    "opentaint": ["{tools}/opentaint/opentaint-models.tar.gz", "{tools}/opentaint/opentaint-project-analyzer.jar"],
+    "bifrost": ["{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin", "{java_home}"],
+    "codeql": ["{tools}/codeql/x/codeql", "{tools}/codeql/packs-v0101", "{java_home}"],
+    "flowdroid": ["{cache}/flowdroid", "{java_home}"],
+    "infer": ["{cache}/infer-osx-arm64-v1.3.0", "{java_home}"],
+    "joern": ["{tools}/joern/x/joern-cli", "{java_home}"],
+    "opentaint": ["{tools}/opentaint/opentaint-models.tar.gz", "{tools}/opentaint/opentaint-project-analyzer.jar",
+                  "{java_home}"],
     "pysa": ["{tools}/pysa/venv"],
     "semgrep": ["{tools}/semgrep/venv"],
 }
@@ -279,23 +280,32 @@ def group_terms(group, args):
             "env": {key: shorten(value) for key, value in group["env"].items()}}
 
 
-def tool_digest(tool, tools):
-    """Hash every installed file a tool runs from, with the JDK, so a changed installation shows."""
-    digest = hashlib.sha256()
-    for name in (*INSTALLED[tool], "{java_home}"):
-        root = Path(expand(name, substitutions(tools))).resolve(strict=True)
+def installed_files(root):
+    """List what is under root, following links, because a link's target is what runs."""
+    if root.is_file():
+        return [root]
+    files, entered = [], set()
+    for folder, folders, names in os.walk(root, followlinks=True):
+        if (real := os.path.realpath(folder)) in entered:
+            folders.clear()
+            continue
+        entered.add(real)
         # Python rewrites its bytecode caches, so they are not part of the installation.
-        paths = [root] if root.is_file() else sorted(
-            path for path in root.rglob("*")
-            if (path.is_symlink() or path.is_file()) and "__pycache__" not in path.parts)
+        folders[:] = sorted(name for name in folders if name != "__pycache__")
+        files += [Path(folder) / name for name in sorted(names)]
+    return files
+
+
+def tool_digest(tool, tools):
+    """Hash every installed file a tool runs from, so a changed installation shows."""
+    digest = hashlib.sha256()
+    for name in INSTALLED[tool]:
+        root = Path(expand(name, substitutions(tools))).resolve(strict=True)
+        files = installed_files(root)
         with ThreadPoolExecutor(8) as pool:
-            for path, content in zip(paths, pool.map(content_id, paths)):
+            for path, content in zip(files, pool.map(sha256, files)):
                 digest.update(f"{name}\0{path.relative_to(root)}\0{content}\n".encode())
     return digest.hexdigest()
-
-
-def content_id(path):
-    return "link:" + os.readlink(path) if path.is_symlink() else sha256(path)
 
 
 def run(group, args):
