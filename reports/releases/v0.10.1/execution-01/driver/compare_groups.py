@@ -44,7 +44,9 @@ def contract_breaches(group, done):
         return ["no contract.json"]
     contract = json.loads(CONTRACT.read_text())
     terms = {row["id"]: row for row in contract["groups"]}.get(group)
-    breaches = [key for key in ("harness_trees", "harness_binary_sha256", "tools") if done.get(key) != contract[key]]
+    breaches = [key for key in ("harness_trees", "harness_binary_sha256") if done.get(key) != contract[key]]
+    if not done.get("tool_digest") or done["tool_digest"] != contract["tools"].get(done["tool"]):
+        breaches.append("tool files")
     if terms is None or done.get("contract_terms") != terms:
         breaches.append("terms")
     if not done["quiet_gate"]["passed"]:

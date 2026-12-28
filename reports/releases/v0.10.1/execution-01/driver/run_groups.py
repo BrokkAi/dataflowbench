@@ -40,6 +40,17 @@ SCALA_SHA256 = {
     "scala-library-2.13.16-sources.jar": "c02edc324e7db59c52115214a6ef36e2d78d0a50dff635eda4dcee5502b1dea5",
     "scala-library-2.13.16.pom": "b25b72ba96eb30934868d86d307298d24d3ac154d362e7a4eeb37ba51ba86853",
 }
+# The files each tool runs from.
+INSTALLED = {
+    "bifrost": ["{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin"],
+    "codeql": ["{tools}/codeql/x/codeql", "{tools}/codeql/packs-v0101"],
+    "flowdroid": ["{cache}/flowdroid"],
+    "infer": ["{cache}/infer-osx-arm64-v1.3.0"],
+    "joern": ["{tools}/joern/x/joern-cli"],
+    "opentaint": ["{tools}/opentaint/opentaint-models.tar.gz", "{tools}/opentaint/opentaint-project-analyzer.jar"],
+    "pysa": ["{tools}/pysa/venv"],
+    "semgrep": ["{tools}/semgrep/venv"],
+}
 TOOL_ORDER = ["bifrost", "semgrep", "opentaint", "infer", "flowdroid", "pysa", "joern", "codeql"]
 # Everything of ours that a run executes or reads. Contracts and results are outside these paths.
 HARNESS = ("src", "scripts", "adapters", "cases", "populations", "Cargo.lock",
@@ -262,16 +273,29 @@ def execute(argv, env, deadline, out):
 
 def group_terms(group, args):
     """What the contract fixes for one group, without this host's paths."""
-    shorten = lambda arg: arg.replace(str(args.tools), "{tools}").replace(str(Path.home()), "{home}")
+    shorten = lambda value: value.replace(str(args.tools), "{tools}").replace(str(Path.home()), "{home}")
     return {"id": group["id"], "tool": group["tool"], "deadline_s": group["deadline_s"],
-            "argv": [shorten(arg) for arg in group["argv"]]}
+            "argv": [shorten(arg) for arg in group["argv"]],
+            "env": {key: shorten(value) for key, value in group["env"].items()}}
 
 
-def tool_digests(tools):
-    return {name: sha256(tools / relative) for name, relative in {
-        "bifrost": "bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost",
-        "codeql": "codeql/x/codeql/codeql", "joern": "joern/x/joern-cli/joern",
-        "opentaint": "opentaint/opentaint-project-analyzer.jar"}.items()}
+def tool_digest(tool, tools):
+    """Hash every installed file a tool runs from, with the JDK, so a changed installation shows."""
+    digest = hashlib.sha256()
+    for name in (*INSTALLED[tool], "{java_home}"):
+        root = Path(expand(name, substitutions(tools))).resolve(strict=True)
+        # Python rewrites its bytecode caches, so they are not part of the installation.
+        paths = [root] if root.is_file() else sorted(
+            path for path in root.rglob("*")
+            if (path.is_symlink() or path.is_file()) and "__pycache__" not in path.parts)
+        with ThreadPoolExecutor(8) as pool:
+            for path, content in zip(paths, pool.map(content_id, paths)):
+                digest.update(f"{name}\0{path.relative_to(root)}\0{content}\n".encode())
+    return digest.hexdigest()
+
+
+def content_id(path):
+    return "link:" + os.readlink(path) if path.is_symlink() else sha256(path)
 
 
 def run(group, args):
@@ -281,6 +305,7 @@ def run(group, args):
     if record := finished(done, args.practice, argv):
         return record
     trees = None if args.practice else harness_trees()
+    installed = None if args.practice else tool_digest(group["tool"], args.tools)
     remove(out)
     out.mkdir(parents=True)
     env = isolate(group, args.out / ".scratch", args.tools)
@@ -300,7 +325,7 @@ def run(group, args):
               "deadline_s": group["deadline_s"], "exit": code, "timed_out": timed_out, "duration_s": duration,
               "started_unix": started, "practice": args.practice, "jobs": args.jobs, "quiet_gate": gate,
               "harness_trees": trees, "harness_binary_sha256": sha256(RUNNER),
-              "contract_terms": group_terms(group, args), "tools": tool_digests(args.tools),
+              "contract_terms": group_terms(group, args), "tool_digest": installed,
               "loadavg_after": os.getloadavg()}
     done.write_text(json.dumps(record, indent=1) + "\n")
     line = {key: record[key] for key in ("group", "exit", "timed_out", "duration_s")}
@@ -314,7 +339,7 @@ def write_contract(path, groups, args):
     contract = {
         "schema": "v0101-execution-contract/v1", "profile": "v0.10.1", "harness_commit": git("rev-parse", "HEAD"),
         "harness_trees": trees, "harness_binary_sha256": sha256(RUNNER), "quiet_gate": GATE,
-        "tools": tool_digests(args.tools),
+        "tools": {tool: tool_digest(tool, args.tools) for tool in sorted({group["tool"] for group in groups})},
         "execution": "serial; one group at a time; deadline per group, its process tree killed on expiry",
         "groups": [group_terms(group, args) for group in groups],
     }
