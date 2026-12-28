@@ -281,7 +281,7 @@ def group_terms(group, args):
 
 
 def installed_files(root):
-    """List what is under root, following links, because a link's target is what runs."""
+    """List the files under root and in linked folders, and the links to folders themselves."""
     if root.is_file():
         return [root]
     files, entered = [], set()
@@ -292,8 +292,15 @@ def installed_files(root):
         entered.add(real)
         # Python rewrites its bytecode caches, so they are not part of the installation.
         folders[:] = sorted(name for name in folders if name != "__pycache__")
-        files += [Path(folder) / name for name in sorted(names)]
+        links = [name for name in folders if os.path.islink(os.path.join(folder, name))]
+        files += [Path(folder) / name for name in sorted(names + links)]
     return files
+
+
+def content_id(path):
+    """Identify a file by its bytes, and a link by where it points as well."""
+    link = f"link:{os.readlink(path)}:" if path.is_symlink() else ""
+    return link + ("folder" if path.is_dir() else sha256(path))
 
 
 def tool_digest(tool, tools):
@@ -303,7 +310,7 @@ def tool_digest(tool, tools):
         root = Path(expand(name, substitutions(tools))).resolve(strict=True)
         files = installed_files(root)
         with ThreadPoolExecutor(8) as pool:
-            for path, content in zip(files, pool.map(sha256, files)):
+            for path, content in zip(files, pool.map(content_id, files)):
                 digest.update(f"{name}\0{path.relative_to(root)}\0{content}\n".encode())
     return digest.hexdigest()
 
