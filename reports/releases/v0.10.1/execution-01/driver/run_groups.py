@@ -304,10 +304,14 @@ def content_id(path):
 
 
 def tool_digest(tool, tools):
-    """Hash every installed file a tool runs from, so a changed installation shows."""
+    return installed_digest(INSTALLED[tool], substitutions(tools))
+
+
+def installed_digest(names, table):
+    """Hash every file of an installation, so a changed one shows."""
     digest = hashlib.sha256()
-    for name in INSTALLED[tool]:
-        root = Path(expand(name, substitutions(tools))).resolve(strict=True)
+    for name in names:
+        root = Path(expand(name, table)).resolve(strict=True)
         files = installed_files(root)
         with ThreadPoolExecutor(8) as pool:
             for path, content in zip(files, pool.map(content_id, files)):

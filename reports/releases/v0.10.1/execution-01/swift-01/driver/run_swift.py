@@ -50,6 +50,15 @@ GROUPS = {
 }
 
 
+def environment(gid):
+    return dict(BASE_ENV, DATAFLOWBENCH_V0101_RELEASE_EXECUTION="1", DATAFLOWBENCH_V0101_GROUP_ID=gid)
+
+
+def java_digest():
+    """The plans pin the analyzers, but not always the JDK the lanes run with."""
+    return shared.installed_digest(["{java_home}"], {"{java_home}": JAVA_HOME})
+
+
 def argv(group):
     return ["python3", group["script"], "execute", "--plan", group["plan"], "--output", group["output"], *group["extra"]]
 
@@ -75,9 +84,10 @@ def run(gid, out, practice):
     if produced.exists():
         raise SystemExit(f"output root already exists, refusing to reuse it: {produced}")
     trees = None if practice else shared.harness_trees()
+    java = None if practice else java_digest()
     shared.remove(target)
     target.mkdir(parents=True)
-    env = dict(BASE_ENV, DATAFLOWBENCH_V0101_RELEASE_EXECUTION="1", DATAFLOWBENCH_V0101_GROUP_ID=gid)
+    env = environment(gid)
     gate = {"passed": False, "skipped": "practice run", "waited_s": 0} if practice else shared.quiet_gate()
     plan_sha256 = shared.sha256(REPO / group["plan"])
     started = time.time()
@@ -94,7 +104,7 @@ def run(gid, out, practice):
         output = str(target / "raw")
         shutil.move(produced, output)
     record = {"group": gid, "tool": group["tool"], "argv": argv(group), "env": env,
-              "plan_sha256": plan_sha256, "harness_trees": trees,
+              "plan_sha256": plan_sha256, "harness_trees": trees, "java_digest": java,
               "deadline_s": group["deadline_s"], "exit": code, "complete": is_complete, "timed_out": timed_out, "duration_s": duration,
               "started_unix": started, "practice": practice, "quiet_gate": gate, "output_root": output,
               "output_sha256": produced_sha256,
@@ -111,10 +121,12 @@ def write_contract(path):
         if plan.get("execution_eligible") is not True:
             raise SystemExit(f"{gid}: the plan is not execution-eligible")
         groups.append({"id": gid, "tool": group["tool"], "deadline_s": group["deadline_s"], "argv": argv(group),
+                       "env": environment(gid),
                        "plan": {"path": group["plan"], "sha256": shared.sha256(REPO / group["plan"])},
                        "identity": plan["identity"], "fresh_qualification": plan["fresh_qualification"]})
     contract = {"schema": "v0101-execution-contract/v1", "profile": "v0.10.1", "addendum": "swift-01",
-                "harness_commit": shared.git("rev-parse", "HEAD"), "harness_trees": trees, "quiet_gate": shared.GATE,
+                "harness_commit": shared.git("rev-parse", "HEAD"), "harness_trees": trees, "java_digest": java_digest(),
+                "quiet_gate": shared.GATE,
                 "execution": "serial; one group at a time; deadline per group, its process tree killed on expiry",
                 "groups": groups}
     path.parent.mkdir(parents=True, exist_ok=True)

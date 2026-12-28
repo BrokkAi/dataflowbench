@@ -101,11 +101,13 @@ def main() -> int:
         if done["practice"] or not done["quiet_gate"]["passed"]:
             raise SystemExit(group + " was not a timed run")
         terms = contract[group]
-        if (done["argv"], done["deadline_s"], done["plan_sha256"]) != (terms["argv"], terms["deadline_s"],
-                                                                       terms["plan"]["sha256"]):
+        if ((done["argv"], done["env"], done["deadline_s"], done["plan_sha256"])
+                != (terms["argv"], terms["env"], terms["deadline_s"], terms["plan"]["sha256"])):
             raise SystemExit(group + " did not run under this contract")
         if done["harness_trees"] != terms_file["harness_trees"]:
             raise SystemExit(group + " ran on a harness that differs from the contract's")
+        if done["java_digest"] != terms_file["java_digest"]:
+            raise SystemExit(group + " ran on a JDK that differs from the contract's")
         raw_root = ROOT / raw_rel
         if not done["output_sha256"] or any(not (raw_root / name).is_file() or sha(raw_root / name) != digest
                                             for name, digest in done["output_sha256"].items()):
