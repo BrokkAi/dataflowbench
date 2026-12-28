@@ -127,7 +127,7 @@ def main():
     parser.add_argument("groups", nargs="*")
     parser.add_argument("--practice", action="store_true")
     parser.add_argument("--contract", type=Path)
-    args = parser.parse_args()
+    args = parser.parse_intermixed_args()  # so options may come between OUT and the groups
     if args.contract:
         return write_contract(args.contract)
     if not args.out:
