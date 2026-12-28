@@ -6,11 +6,13 @@
   "port_operation": "Rewrite only the versioned pack directory path; patch hunks unchanged. Every hunk applies to 6.8.9 with zero fuzz and no offset.",
   "generic_extractor_patch": {
     "path": "adapters/codeql/swift-entry-extractor-v1/repair.patch",
-    "sha256": "e7da7352a8b3a8e7679760e49e8f8abff05d7fa3e16007c7ed2987f49074f26a"
+    "sha256": "e7da7352a8b3a8e7679760e49e8f8abff05d7fa3e16007c7ed2987f49074f26a",
+    "use": "The extractor is built from the CodeQL 2.27.7 source with this patch. Its ql/lib hunks are applied to the pack before the pack patch set."
   },
   "database_schema": {
-    "sha256": "70053fdd5d9077245284d5d8ac2c159d7cd9bceca4d2352b26721c57a71b3e07",
-    "review": "swift.dbscheme is byte-identical in swift-all 6.8.5 and 6.8.9 and in the CLI 2.27.7 Swift extractor."
+    "stock_sha256": "70053fdd5d9077245284d5d8ac2c159d7cd9bceca4d2352b26721c57a71b3e07",
+    "patched_sha256": "a976c843fdba75eb23400266f7b95bba21712fa199b2b7725a48a4ace5793c89",
+    "review": "The stock swift.dbscheme is byte-identical in swift-all 6.8.5 and 6.8.9 and in the CLI 2.27.7 Swift extractor. The extractor patch adds the entry-point relation; the patched extractor and the patched pack carry the same schema."
   },
   "pack_patch_set": [
     {
@@ -85,6 +87,6 @@
       ]
     }
   ],
-  "query_compilation": "2026-12-27: the native, standard and opaque packs pass codeql query compile --check-only on CLI 2.27.7 against the patched 6.8.9 pack.",
-  "status": "ported and compile-checked only; no database has been analyzed, and a v0.10.1 execution plan and fresh qualification are still required"
+  "status": "Qualification evidence belongs to the execution plan that binds this file: adapters/codeql/swift-common-v2/plan-v0101-01.",
+  "build": "reports/releases/v0.10.1/execution-01/swift-01/build_codeql_runtime.sh"
 }
