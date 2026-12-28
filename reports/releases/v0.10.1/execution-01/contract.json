@@ -1,0 +1,1712 @@
+{
+ "schema": "v0101-execution-contract/v1",
+ "profile": "v0.10.1",
+ "harness_commit": "f4998b9cf89511590099b123e348659ed3e6f239",
+ "harness_trees": {
+  "src": "9a72062b46fd25e871a6a3b974379893eb6c4981",
+  "scripts": "8d61447e1174a754c3b233c85962d6d9fcc6ec76",
+  "adapters": "75dced2bcffd695c42719ab468caebd03e5120a1",
+  "cases": "8b4519495bf38eb5f4f5cde91b4621d17911d301",
+  "populations": "11d0b56f90258d7fe4a38de430f21a16932b0641",
+  "Cargo.lock": "e6dbbaaf5e44760661a59af1105cd45c88db5e4c",
+  "reports/releases/v0.10.1/execution-01/driver": "7c769d7f0d946e4ea9ce4337e6f79a1e2d53164b",
+  "reports/releases/v0.10.1/execution-01/swift-01/driver": "fdb43cea370189a1abceb55de3b52dfe806b50d2"
+ },
+ "harness_binary_sha256": "132b74ec83400cc565989f2a1a0209012c050b8a8373b704ca6ff09b631b9f7b",
+ "quiet_gate": {
+  "min_idle_percent": 85.0,
+  "window_s": 120,
+  "sample_every_s": 20,
+  "max_wait_s": 3600
+ },
+ "tools": {
+  "bifrost": "e45a2d00cc98e34c5b25fb8e731cbafc7af97691ddb7662ca114d17fc2ee3ff5",
+  "codeql": "e90121a4cfecad8c8065cb82563159760eafa0299f59293887fda851801cc01c",
+  "flowdroid": "4a5d84c6ba8e8992fdcf13b06c01411ba43810827325fcb7578fb7991d878a2c",
+  "infer": "37d6d89c7d46ae68faeeaac22dcb932a9471df24c345217e4670f4c7666b9180",
+  "joern": "fff1121e7e0166d54a7d53f78944604354d5f4cefa2b5fe14ccc1ef54d2e891a",
+  "opentaint": "f4e3bf7e086e6bda5b3b95923a2c8f7c3640bfd6026240de511c74a8a87a74a7",
+  "pysa": "eb0bd3fd1734ed668129585520c4cd281c15403af8d6ed5a8c4d3096697f9afd",
+  "semgrep": "8bdc8d0775140369c1def6f7c525453eadc25ce75799a8f1459139f8bda19c5e"
+ },
+ "execution": "serial; one group at a time; deadline per group, its process tree killed on expiry",
+ "groups": [
+  {
+   "id": "bifrost-c-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "run-bifrost-c-kernel",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-cpp-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "run-bifrost-cpp-kernel",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-csharp-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "run-bifrost-csharp-kernel",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-go-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "run-bifrost-go-kernel",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-java-kernel",
+   "tool": "bifrost",
+   "deadline_s": 1184,
+   "argv": [
+    "run-bifrost-java-kernel",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-java-modeling",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "run-bifrost-modeling",
+    "--language",
+    "java",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-java-native",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "run-bifrost-native",
+    "--language",
+    "java",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-javascript-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "run-bifrost-javascript-kernel",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-javascript-modeling",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "run-bifrost-modeling",
+    "--language",
+    "javascript",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-javascript-native",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "run-bifrost-native",
+    "--language",
+    "javascript",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-kotlin-kernel",
+   "tool": "bifrost",
+   "deadline_s": 1056,
+   "argv": [
+    "run-bifrost-kotlin-kernel",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-php-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "run-bifrost-php-kernel",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-python-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "run-bifrost-python-kernel",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-python-modeling",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "run-bifrost-modeling",
+    "--language",
+    "python",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-python-native",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "run-bifrost-native",
+    "--language",
+    "python",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-ruby-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "run-bifrost-ruby-kernel",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-rust-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "run-bifrost-rust-kernel",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-scala-kernel",
+   "tool": "bifrost",
+   "deadline_s": 4100,
+   "argv": [
+    "run-bifrost-scala-kernel",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-smoke",
+   "tool": "bifrost",
+   "deadline_s": 706,
+   "argv": [
+    "run-bifrost-smoke",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "bifrost-typescript-kernel",
+   "tool": "bifrost",
+   "deadline_s": 600,
+   "argv": [
+    "run-bifrost-typescript-kernel",
+    "--bifrost",
+    "{tools}/bifrost0174/extracted/bifrost-v0.17.4-universal-apple-darwin/bifrost"
+   ],
+   "env": {
+    "BIFROST_OPEN_PACKS_DISABLE": "1",
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "semgrep-c-kernel",
+   "tool": "semgrep",
+   "deadline_s": 600,
+   "argv": [
+    "run-semgrep-c-kernel",
+    "--semgrep",
+    "{tools}/semgrep/venv/bin/semgrep"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{tools}/semgrep/venv/bin:{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "semgrep-cpp-kernel",
+   "tool": "semgrep",
+   "deadline_s": 600,
+   "argv": [
+    "run-semgrep-cpp-kernel",
+    "--semgrep",
+    "{tools}/semgrep/venv/bin/semgrep"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{tools}/semgrep/venv/bin:{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "semgrep-go-kernel",
+   "tool": "semgrep",
+   "deadline_s": 600,
+   "argv": [
+    "run-semgrep-go-kernel",
+    "--semgrep",
+    "{tools}/semgrep/venv/bin/semgrep"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{tools}/semgrep/venv/bin:{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "semgrep-java-kernel",
+   "tool": "semgrep",
+   "deadline_s": 600,
+   "argv": [
+    "run-semgrep-java-kernel",
+    "--semgrep",
+    "{tools}/semgrep/venv/bin/semgrep"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{tools}/semgrep/venv/bin:{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "semgrep-java-modeling",
+   "tool": "semgrep",
+   "deadline_s": 600,
+   "argv": [
+    "run-semgrep-modeling",
+    "--language",
+    "java",
+    "--semgrep",
+    "{tools}/semgrep/venv/bin/semgrep"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{tools}/semgrep/venv/bin:{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "semgrep-java-native",
+   "tool": "semgrep",
+   "deadline_s": 600,
+   "argv": [
+    "run-semgrep-native",
+    "--language",
+    "java",
+    "--semgrep",
+    "{tools}/semgrep/venv/bin/semgrep"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{tools}/semgrep/venv/bin:{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "semgrep-javascript-kernel",
+   "tool": "semgrep",
+   "deadline_s": 600,
+   "argv": [
+    "run-semgrep-javascript-kernel",
+    "--semgrep",
+    "{tools}/semgrep/venv/bin/semgrep"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{tools}/semgrep/venv/bin:{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "semgrep-javascript-modeling",
+   "tool": "semgrep",
+   "deadline_s": 600,
+   "argv": [
+    "run-semgrep-modeling",
+    "--language",
+    "javascript",
+    "--semgrep",
+    "{tools}/semgrep/venv/bin/semgrep"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{tools}/semgrep/venv/bin:{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "semgrep-javascript-native",
+   "tool": "semgrep",
+   "deadline_s": 600,
+   "argv": [
+    "run-semgrep-native",
+    "--language",
+    "javascript",
+    "--semgrep",
+    "{tools}/semgrep/venv/bin/semgrep"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{tools}/semgrep/venv/bin:{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "semgrep-kotlin-kernel",
+   "tool": "semgrep",
+   "deadline_s": 600,
+   "argv": [
+    "run-semgrep-kotlin-kernel",
+    "--semgrep",
+    "{tools}/semgrep/venv/bin/semgrep"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{tools}/semgrep/venv/bin:{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "semgrep-php-kernel",
+   "tool": "semgrep",
+   "deadline_s": 600,
+   "argv": [
+    "run-semgrep-php-kernel",
+    "--semgrep",
+    "{tools}/semgrep/venv/bin/semgrep"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{tools}/semgrep/venv/bin:{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "semgrep-python-kernel",
+   "tool": "semgrep",
+   "deadline_s": 600,
+   "argv": [
+    "run-semgrep-python-kernel",
+    "--semgrep",
+    "{tools}/semgrep/venv/bin/semgrep"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{tools}/semgrep/venv/bin:{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "semgrep-python-modeling",
+   "tool": "semgrep",
+   "deadline_s": 600,
+   "argv": [
+    "run-semgrep-modeling",
+    "--language",
+    "python",
+    "--semgrep",
+    "{tools}/semgrep/venv/bin/semgrep"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{tools}/semgrep/venv/bin:{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "semgrep-python-native",
+   "tool": "semgrep",
+   "deadline_s": 600,
+   "argv": [
+    "run-semgrep-native",
+    "--language",
+    "python",
+    "--semgrep",
+    "{tools}/semgrep/venv/bin/semgrep"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{tools}/semgrep/venv/bin:{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "semgrep-ruby-kernel",
+   "tool": "semgrep",
+   "deadline_s": 600,
+   "argv": [
+    "run-semgrep-ruby-kernel",
+    "--semgrep",
+    "{tools}/semgrep/venv/bin/semgrep"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{tools}/semgrep/venv/bin:{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "semgrep-rust-kernel",
+   "tool": "semgrep",
+   "deadline_s": 600,
+   "argv": [
+    "run-semgrep-rust-kernel",
+    "--semgrep",
+    "{tools}/semgrep/venv/bin/semgrep"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{tools}/semgrep/venv/bin:{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "semgrep-typescript-kernel",
+   "tool": "semgrep",
+   "deadline_s": 600,
+   "argv": [
+    "run-semgrep-typescript-kernel",
+    "--semgrep",
+    "{tools}/semgrep/venv/bin/semgrep"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{tools}/semgrep/venv/bin:{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "SEMGREP_ENABLE_VERSION_CHECK": "0",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "opentaint-java-kernel",
+   "tool": "opentaint",
+   "deadline_s": 894,
+   "argv": [
+    "run-opentaint-java-kernel",
+    "--analyzer-jar",
+    "{tools}/opentaint/opentaint-project-analyzer.jar",
+    "--models-archive",
+    "{tools}/opentaint/opentaint-models.tar.gz",
+    "--java",
+    "/usr/bin/java",
+    "--javac",
+    "/usr/bin/javac"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "opentaint-java-modeling",
+   "tool": "opentaint",
+   "deadline_s": 600,
+   "argv": [
+    "run-opentaint-modeling",
+    "--language",
+    "java",
+    "--analyzer-jar",
+    "{tools}/opentaint/opentaint-project-analyzer.jar",
+    "--models-archive",
+    "{tools}/opentaint/opentaint-models.tar.gz"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "opentaint-java-native",
+   "tool": "opentaint",
+   "deadline_s": 600,
+   "argv": [
+    "run-opentaint-native",
+    "--language",
+    "java",
+    "--analyzer-jar",
+    "{tools}/opentaint/opentaint-project-analyzer.jar",
+    "--models-archive",
+    "{tools}/opentaint/opentaint-models.tar.gz"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "opentaint-kotlin-kernel",
+   "tool": "opentaint",
+   "deadline_s": 1132,
+   "argv": [
+    "run-opentaint-kotlin-kernel",
+    "--analyzer-jar",
+    "{tools}/opentaint/opentaint-project-analyzer.jar",
+    "--models-archive",
+    "{tools}/opentaint/opentaint-models.tar.gz",
+    "--java",
+    "/usr/bin/java",
+    "--kotlinc",
+    "/opt/homebrew/Cellar/kotlin/2.4.10/bin/kotlinc",
+    "--kotlin-stdlib",
+    "/opt/homebrew/Cellar/kotlin/2.4.10/libexec/lib/kotlin-stdlib.jar"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "infer-c-kernel",
+   "tool": "infer",
+   "deadline_s": 600,
+   "argv": [
+    "run-infer-c-kernel",
+    "--infer",
+    "{home}/.cache/dataflowbench-tools/infer-osx-arm64-v1.3.0/lib/infer/infer/bin/infer"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "infer-cpp-kernel",
+   "tool": "infer",
+   "deadline_s": 600,
+   "argv": [
+    "run-infer-cpp-kernel",
+    "--infer",
+    "{home}/.cache/dataflowbench-tools/infer-osx-arm64-v1.3.0/lib/infer/infer/bin/infer"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "infer-java-kernel",
+   "tool": "infer",
+   "deadline_s": 812,
+   "argv": [
+    "run-infer-java-kernel",
+    "--infer",
+    "{home}/.cache/dataflowbench-tools/infer-osx-arm64-v1.3.0/lib/infer/infer/bin/infer",
+    "--javac",
+    "/usr/bin/javac"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "infer-java-modeling",
+   "tool": "infer",
+   "deadline_s": 600,
+   "argv": [
+    "run-infer-modeling",
+    "--language",
+    "java",
+    "--infer",
+    "{home}/.cache/dataflowbench-tools/infer-osx-arm64-v1.3.0/lib/infer/infer/bin/infer",
+    "--javac",
+    "/usr/bin/javac"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "infer-java-native",
+   "tool": "infer",
+   "deadline_s": 600,
+   "argv": [
+    "run-infer-native",
+    "--language",
+    "java",
+    "--infer",
+    "{home}/.cache/dataflowbench-tools/infer-osx-arm64-v1.3.0/lib/infer/infer/bin/infer"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "flowdroid-java-kernel",
+   "tool": "flowdroid",
+   "deadline_s": 600,
+   "argv": [
+    "run-flowdroid-java-kernel",
+    "--flowdroid-jar",
+    "{home}/.cache/dataflowbench-tools/flowdroid/soot-infoflow-cmd-2.15.1-jar-with-dependencies.jar",
+    "--android-platform",
+    "{home}/.cache/dataflowbench-tools/flowdroid/android-34.jar",
+    "--d8-jar",
+    "{home}/.cache/dataflowbench-tools/flowdroid/r8-8.5.35.jar",
+    "--java",
+    "/usr/bin/java",
+    "--javac",
+    "/usr/bin/javac"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "flowdroid-java-modeling",
+   "tool": "flowdroid",
+   "deadline_s": 600,
+   "argv": [
+    "run-flowdroid-modeling",
+    "--language",
+    "java",
+    "--flowdroid-jar",
+    "{home}/.cache/dataflowbench-tools/flowdroid/soot-infoflow-cmd-2.15.1-jar-with-dependencies.jar",
+    "--android-platform",
+    "{home}/.cache/dataflowbench-tools/flowdroid/android-34.jar",
+    "--d8-jar",
+    "{home}/.cache/dataflowbench-tools/flowdroid/r8-8.5.35.jar",
+    "--java",
+    "/usr/bin/java",
+    "--javac",
+    "/usr/bin/javac"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "flowdroid-java-native",
+   "tool": "flowdroid",
+   "deadline_s": 600,
+   "argv": [
+    "run-flowdroid-native",
+    "--language",
+    "java",
+    "--flowdroid-jar",
+    "{home}/.cache/dataflowbench-tools/flowdroid/soot-infoflow-cmd-2.15.1-jar-with-dependencies.jar",
+    "--android-platform",
+    "{home}/.cache/dataflowbench-tools/flowdroid/android-34.jar"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "flowdroid-kotlin-kernel",
+   "tool": "flowdroid",
+   "deadline_s": 1272,
+   "argv": [
+    "run-flowdroid-kotlin-kernel",
+    "--flowdroid-jar",
+    "{home}/.cache/dataflowbench-tools/flowdroid/soot-infoflow-cmd-2.15.1-jar-with-dependencies.jar",
+    "--android-platform",
+    "{home}/.cache/dataflowbench-tools/flowdroid/android-34.jar",
+    "--d8-jar",
+    "{home}/.cache/dataflowbench-tools/flowdroid/r8-8.5.35.jar",
+    "--java",
+    "/usr/bin/java",
+    "--kotlinc",
+    "/opt/homebrew/Cellar/kotlin/2.4.10/bin/kotlinc",
+    "--kotlin-stdlib",
+    "/opt/homebrew/Cellar/kotlin/2.4.10/libexec/lib/kotlin-stdlib.jar"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "pysa-python-kernel",
+   "tool": "pysa",
+   "deadline_s": 670,
+   "argv": [
+    "run-pysa-python-kernel",
+    "--pyre",
+    "{tools}/pysa/venv/bin/pyre",
+    "--pyre-binary",
+    "{tools}/pysa/venv/bin/pyre.bin",
+    "--pyrefly",
+    "{tools}/pysa/venv/bin/pyrefly"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "pysa-python-modeling",
+   "tool": "pysa",
+   "deadline_s": 600,
+   "argv": [
+    "run-pysa-modeling",
+    "--language",
+    "python",
+    "--pyre",
+    "{tools}/pysa/venv/bin/pyre",
+    "--pyre-binary",
+    "{tools}/pysa/venv/bin/pyre.bin",
+    "--pyrefly",
+    "{tools}/pysa/venv/bin/pyrefly"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "pysa-python-native",
+   "tool": "pysa",
+   "deadline_s": 600,
+   "argv": [
+    "run-pysa-native",
+    "--language",
+    "python",
+    "--pyre",
+    "{tools}/pysa/venv/bin/pyre",
+    "--pyre-binary",
+    "{tools}/pysa/venv/bin/pyre.bin",
+    "--pyrefly",
+    "{tools}/pysa/venv/bin/pyrefly"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "joern-java-kernel",
+   "tool": "joern",
+   "deadline_s": 1408,
+   "argv": [
+    "run-joern-java-kernel",
+    "--joern",
+    "{tools}/joern/x/joern-cli/joern"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "joern-java-modeling",
+   "tool": "joern",
+   "deadline_s": 600,
+   "argv": [
+    "run-joern-modeling",
+    "--language",
+    "java",
+    "--joern",
+    "{tools}/joern/x/joern-cli/joern"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "joern-java-native",
+   "tool": "joern",
+   "deadline_s": 600,
+   "argv": [
+    "run-joern-native",
+    "--language",
+    "java",
+    "--joern",
+    "{tools}/joern/x/joern-cli/joern"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "joern-javascript-kernel",
+   "tool": "joern",
+   "deadline_s": 854,
+   "argv": [
+    "run-joern-javascript-kernel",
+    "--joern",
+    "{tools}/joern/x/joern-cli/joern"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "joern-javascript-modeling",
+   "tool": "joern",
+   "deadline_s": 600,
+   "argv": [
+    "run-joern-modeling",
+    "--language",
+    "javascript",
+    "--joern",
+    "{tools}/joern/x/joern-cli/joern"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "joern-javascript-native",
+   "tool": "joern",
+   "deadline_s": 600,
+   "argv": [
+    "run-joern-native",
+    "--language",
+    "javascript",
+    "--joern",
+    "{tools}/joern/x/joern-cli/joern"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "joern-php-kernel",
+   "tool": "joern",
+   "deadline_s": 844,
+   "argv": [
+    "run-joern-php-kernel",
+    "--joern",
+    "{tools}/joern/x/joern-cli/joern"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "joern-python-kernel",
+   "tool": "joern",
+   "deadline_s": 1030,
+   "argv": [
+    "run-joern-python-kernel",
+    "--joern",
+    "{tools}/joern/x/joern-cli/joern"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "joern-python-modeling",
+   "tool": "joern",
+   "deadline_s": 600,
+   "argv": [
+    "run-joern-modeling",
+    "--language",
+    "python",
+    "--joern",
+    "{tools}/joern/x/joern-cli/joern"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "joern-python-native",
+   "tool": "joern",
+   "deadline_s": 600,
+   "argv": [
+    "run-joern-native",
+    "--language",
+    "python",
+    "--joern",
+    "{tools}/joern/x/joern-cli/joern"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "joern-ruby-kernel",
+   "tool": "joern",
+   "deadline_s": 1308,
+   "argv": [
+    "run-joern-ruby-kernel",
+    "--joern",
+    "{tools}/joern/x/joern-cli/joern"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "joern-rust-kernel",
+   "tool": "joern",
+   "deadline_s": 1064,
+   "argv": [
+    "run-joern-rust-kernel",
+    "--joern",
+    "{tools}/joern/x/joern-cli/joern"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "codeql-c-kernel",
+   "tool": "codeql",
+   "deadline_s": 6840,
+   "argv": [
+    "run-codeql-c-kernel",
+    "--codeql",
+    "{tools}/codeql/x/codeql/codeql",
+    "--codeql-packs",
+    "{tools}/codeql/packs-v0101"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "codeql-cpp-kernel",
+   "tool": "codeql",
+   "deadline_s": 7892,
+   "argv": [
+    "run-codeql-cpp-kernel",
+    "--codeql",
+    "{tools}/codeql/x/codeql/codeql",
+    "--codeql-packs",
+    "{tools}/codeql/packs-v0101"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "codeql-csharp-kernel",
+   "tool": "codeql",
+   "deadline_s": 8524,
+   "argv": [
+    "run-codeql-csharp-kernel",
+    "--codeql",
+    "{tools}/codeql/x/codeql/codeql",
+    "--codeql-packs",
+    "{tools}/codeql/packs-v0101"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "codeql-go-kernel",
+   "tool": "codeql",
+   "deadline_s": 4194,
+   "argv": [
+    "run-codeql-go-kernel",
+    "--codeql",
+    "{tools}/codeql/x/codeql/codeql",
+    "--codeql-packs",
+    "{tools}/codeql/packs-v0101",
+    "--go",
+    "/usr/local/go/bin/go"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "codeql-java-kernel",
+   "tool": "codeql",
+   "deadline_s": 8404,
+   "argv": [
+    "run-codeql-java-kernel",
+    "--codeql",
+    "{tools}/codeql/x/codeql/codeql",
+    "--codeql-packs",
+    "{tools}/codeql/packs-v0101"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "codeql-java-modeling",
+   "tool": "codeql",
+   "deadline_s": 2038,
+   "argv": [
+    "run-codeql-modeling",
+    "--language",
+    "java",
+    "--codeql",
+    "{tools}/codeql/x/codeql/codeql",
+    "--codeql-packs",
+    "{tools}/codeql/packs-v0101"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "codeql-java-native",
+   "tool": "codeql",
+   "deadline_s": 660,
+   "argv": [
+    "run-codeql-native",
+    "--language",
+    "java",
+    "--codeql",
+    "{tools}/codeql/x/codeql/codeql",
+    "--codeql-packs",
+    "{tools}/codeql/packs-v0101"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "codeql-javascript-kernel",
+   "tool": "codeql",
+   "deadline_s": 9530,
+   "argv": [
+    "run-codeql-javascript-kernel",
+    "--codeql",
+    "{tools}/codeql/x/codeql/codeql",
+    "--codeql-packs",
+    "{tools}/codeql/packs-v0101"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "codeql-javascript-modeling",
+   "tool": "codeql",
+   "deadline_s": 3498,
+   "argv": [
+    "run-codeql-modeling",
+    "--language",
+    "javascript",
+    "--codeql",
+    "{tools}/codeql/x/codeql/codeql",
+    "--codeql-packs",
+    "{tools}/codeql/packs-v0101"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "codeql-javascript-native",
+   "tool": "codeql",
+   "deadline_s": 600,
+   "argv": [
+    "run-codeql-native",
+    "--language",
+    "javascript",
+    "--codeql",
+    "{tools}/codeql/x/codeql/codeql",
+    "--codeql-packs",
+    "{tools}/codeql/packs-v0101"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "codeql-kotlin-kernel",
+   "tool": "codeql",
+   "deadline_s": 8866,
+   "argv": [
+    "run-codeql-kotlin-kernel",
+    "--codeql",
+    "{tools}/codeql/x/codeql/codeql",
+    "--codeql-packs",
+    "{tools}/codeql/packs-v0101",
+    "--kotlinc",
+    "/opt/homebrew/Cellar/kotlin/2.4.10/bin/kotlinc"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "codeql-python-kernel",
+   "tool": "codeql",
+   "deadline_s": 4448,
+   "argv": [
+    "run-codeql-python-kernel",
+    "--codeql",
+    "{tools}/codeql/x/codeql/codeql",
+    "--codeql-packs",
+    "{tools}/codeql/packs-v0101"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "codeql-python-modeling",
+   "tool": "codeql",
+   "deadline_s": 1362,
+   "argv": [
+    "run-codeql-modeling",
+    "--language",
+    "python",
+    "--codeql",
+    "{tools}/codeql/x/codeql/codeql",
+    "--codeql-packs",
+    "{tools}/codeql/packs-v0101"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "codeql-python-native",
+   "tool": "codeql",
+   "deadline_s": 600,
+   "argv": [
+    "run-codeql-native",
+    "--language",
+    "python",
+    "--codeql",
+    "{tools}/codeql/x/codeql/codeql",
+    "--codeql-packs",
+    "{tools}/codeql/packs-v0101"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "codeql-ruby-kernel",
+   "tool": "codeql",
+   "deadline_s": 16370,
+   "argv": [
+    "run-codeql-ruby-kernel",
+    "--codeql",
+    "{tools}/codeql/x/codeql/codeql",
+    "--codeql-packs",
+    "{tools}/codeql/packs-v0101"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "codeql-rust-kernel",
+   "tool": "codeql",
+   "deadline_s": 12334,
+   "argv": [
+    "run-codeql-rust-kernel",
+    "--codeql",
+    "{tools}/codeql/x/codeql/codeql",
+    "--codeql-packs",
+    "{tools}/codeql/packs-v0101"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  },
+  {
+   "id": "codeql-typescript-kernel",
+   "tool": "codeql",
+   "deadline_s": 9460,
+   "argv": [
+    "run-codeql-typescript-kernel",
+    "--codeql",
+    "{tools}/codeql/x/codeql/codeql",
+    "--codeql-packs",
+    "{tools}/codeql/packs-v0101"
+   ],
+   "env": {
+    "HOME": "{home}",
+    "JAVA_HOME": "{home}/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "{home}/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp"
+   }
+  }
+ ]
+}
