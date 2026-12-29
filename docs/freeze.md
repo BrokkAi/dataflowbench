@@ -98,16 +98,34 @@ order, because later steps consume what earlier ones fix.
    current upstream version, distance and dated hold reason remains mandatory;
    any changed pin still requires qualification and every slice to rerun.
    Do not update an earlier review's recorded digest to accommodate new prose.
-3. **Re-runs.** Re-run every freeze-bound report that the release must
-   refresh — the bumped adapters from step 2, and any slice deferred by the
+3. **Capability currency.** A new version can ship a feature that our
+   partition still calls `unsupported`, and nothing in a re-run shows it,
+   because unsupported rows are never sent to the tool. For every analyzer,
+   go through each category marked `unsupported` or *to be verified* in the
+   [modeling matrix](modeling-matrix.md#per-tool-capability-partition) and
+   the [tool-native profile](native-profile.md). Read what the release's
+   changelog and documentation say about it. Where they suggest support,
+   probe the exact pinned build on the existing fixtures, with the
+   declaration and without it. Apply the same effort to every analyzer, not
+   only Bifrost. For each category the outcome is exactly one of:
+   - **promote**, through a dated amendment committed before the scored run,
+     with the adapter's model updated and its affected slices re-run; or
+   - **keep**, with a dated reason that names the version checked. "It was
+     unsupported last time" is not a reason.
+
+   Record the outcomes as a dated table next to the pin review of step 2.
+   A probe is never published as a score.
+4. **Re-runs.** Re-run every freeze-bound report that the release must
+   refresh — the bumped adapters from step 2, the
+   categories promoted in step 3, and any slice deferred by the
    freeze rule since the last release — and commit the evidence.
-4. **Amendments.** Confirm every amendment the cycle recorded is in its own
+5. **Amendments.** Confirm every amendment the cycle recorded is in its own
    commit and names which freezes it invalidates.
-5. **Validation.** `cargo run -- validate`, `validate-reports`, then
+6. **Validation.** `cargo run -- validate`, `validate-reports`, then
    `create-freeze` and `validate-freeze` from a clean checkout of the merged
-   `main` — never from the branch that carried the re-runs of step 3, whose
+   `main` — never from the branch that carried the re-runs of step 4, whose
    commits the squash merge discards — as the lifecycle below describes.
-6. **Release notes.** Write `docs/releases/vX.Y.Z.md` from the
+7. **Release notes.** Write `docs/releases/vX.Y.Z.md` from the
    [release-notes template](#release-notes-template), including the pin
    table with each analyzer's distance from upstream latest at freeze time.
 
@@ -219,6 +237,12 @@ table is its summary and lists every analyzer, held or not.
 Every **Held** row repeats its dated reason here, not only in
 `docs/adapters.md`. Distance is stated in upstream releases (or dailies, for
 Joern; commits, for the rules snapshot), never as "recent".
+
+## Capability currency at freeze time
+
+Every category promoted or kept `unsupported` since the last release, per
+analyzer, with the version checked. Link the dated table from step 3 of the
+freeze-prep checklist.
 
 ## Honest negatives
 
