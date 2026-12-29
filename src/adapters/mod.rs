@@ -195,7 +195,7 @@ impl ModelingLanguage {
     pub(crate) fn artifact(self, tool: ModelingTool) -> Option<&'static str> {
         match (tool, self) {
             (ModelingTool::Opentaint, Self::Java) => {
-                Some("adapters/opentaint/rules/model-java.yaml")
+                Some("adapters/opentaint/rules/a40/model-java.yaml")
             }
             (ModelingTool::Opentaint, Self::Javascript | Self::Python) => None,
             (ModelingTool::Bifrost, Self::Java) => {
@@ -228,20 +228,22 @@ impl ModelingLanguage {
             (ModelingTool::Pysa, Self::Python) => Some("adapters/pysa/models/modeling-python.pysa"),
             (ModelingTool::Pysa, Self::Java | Self::Javascript) => None,
             (ModelingTool::Joern, Self::Java) => {
-                Some("adapters/joern/semantics/model-java.semantics")
+                Some("adapters/joern/semantics/a40/model-java.semantics")
             }
             (ModelingTool::Joern, Self::Javascript) => {
-                Some("adapters/joern/semantics/model-javascript.semantics")
+                Some("adapters/joern/semantics/a40/model-javascript.semantics")
             }
             (ModelingTool::Joern, Self::Python) => {
-                Some("adapters/joern/semantics/model-python.semantics")
+                Some("adapters/joern/semantics/a40/model-python.semantics")
             }
-            (ModelingTool::Semgrep, Self::Java) => Some("adapters/semgrep/rules/model-java.yaml"),
+            (ModelingTool::Semgrep, Self::Java) => {
+                Some("adapters/semgrep/rules/a40/model-java.yaml")
+            }
             (ModelingTool::Semgrep, Self::Javascript) => {
-                Some("adapters/semgrep/rules/model-javascript.yaml")
+                Some("adapters/semgrep/rules/a40/model-javascript.yaml")
             }
             (ModelingTool::Semgrep, Self::Python) => {
-                Some("adapters/semgrep/rules/model-python.yaml")
+                Some("adapters/semgrep/rules/a40/model-python.yaml")
             }
         }
     }

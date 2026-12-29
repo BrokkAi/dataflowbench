@@ -8,8 +8,7 @@
 //! the order it is built in are part of the published contract.
 
 use crate::adapters::bifrost::{
-    BIFROST_SCALA_DEPENDENCY_EVIDENCE, BifrostRun, bifrost_modeling_policy_before_a38,
-    bifrost_policy_paths,
+    BIFROST_SCALA_DEPENDENCY_EVIDENCE, BifrostRun, bifrost_policy_paths,
 };
 use crate::adapters::codeql::{
     CFamilyKernel, EcmaKernel, codeql_c_family_configuration_paths,
@@ -30,7 +29,7 @@ use crate::adapters::swift_v2::{SwiftV2Tool, configuration_paths as swift_v2_con
 use crate::adapters::{ModelingLanguage, ModelingTool};
 use crate::cases::{LoadedCases, all_case_paths, schema, validate_value};
 use crate::freeze::required_string;
-use crate::modeling::modeling_configuration_paths;
+use crate::modeling::{earlier_modeling_configuration, modeling_configuration_paths};
 use anyhow::{Context, Result, bail};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -308,18 +307,21 @@ pub(crate) fn configuration_hash_state_for_report(
     if stem == "bifrost-scala-kernel" {
         return bifrost_scala_configuration_hash_state_for_report(tool_version, stamped, case_scan);
     }
-    if let Some(language) = stem
-        .strip_prefix("bifrost-")
-        .and_then(|rest| rest.strip_suffix("-modeling"))
-        .and_then(ModelingLanguage::from_key)
+    if let Some((tool, language)) = stem
+        .strip_suffix("-modeling")
+        .and_then(|rest| rest.rsplit_once('-'))
+        .and_then(|(tool, language)| {
+            let tool = ModelingTool::ALL.iter().find(|t| t.key() == tool)?;
+            Some((*tool, ModelingLanguage::from_key(language)?))
+        })
     {
-        // Checked first: a release published before Amendment A38 has this
-        // policy in its tree and not the one that replaced it.
-        let before_a38 = PathBuf::from(bifrost_modeling_policy_before_a38(language));
-        if before_a38.is_file() && hash_paths(&BTreeSet::from([before_a38]))? == stamped {
-            return Ok(ConfigurationHashState::Historical {
-                revision: "the policy before Amendment A38",
-            });
+        // Checked first: a release published before the amendment has these
+        // files in its tree and not the ones that replaced them.
+        if let Some((paths, revision)) = earlier_modeling_configuration(tool, language)
+            && paths.iter().all(|path| path.is_file())
+            && hash_paths(&paths)? == stamped
+        {
+            return Ok(ConfigurationHashState::Historical { revision });
         }
         return configuration_hash_state(stem, stamped, case_scan);
     }

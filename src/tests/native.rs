@@ -67,10 +67,10 @@ pub(crate) fn flowdroid_native_partition_declines_all_six_on_catalog_evidence() 
     );
     require_no_benchmark_models(ModelingTool::Flowdroid, &activation.arguments).unwrap();
     assert!(activation.configuration_paths.is_empty());
-    // Amendment A22 preregistered OpenTaint's Java row: S, P, and Z.
+    // Amendment A22 preregistered S, P and Z; Amendment A40 added E.
     assert_eq!(
         modeling_supported_templates(ModelingTool::Opentaint).len(),
-        6
+        8
     );
 }
 
@@ -1403,7 +1403,7 @@ pub(crate) fn the_no_benchmark_models_gate_refuses_a_spliced_model_artifact() {
     // summaries directory. Membership, not a pinned total: a new
     // adapter's artifact joins the derived set the moment it is declared,
     // with no literal here to race another pull request for.
-    assert!(artifacts.contains("adapters/opentaint/rules/model-java.yaml"));
+    assert!(artifacts.contains("adapters/opentaint/rules/a40/model-java.yaml"));
     assert!(artifacts.contains(JOERN_MODELING_SCRIPT));
     assert!(artifacts.contains(FLOWDROID_MODELING_SUMMARIES_DIR));
     assert!(artifacts.contains("adapters/pysa/models/modeling-python.pysa"));

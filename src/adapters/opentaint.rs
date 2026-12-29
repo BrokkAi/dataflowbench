@@ -757,7 +757,7 @@ pub(crate) const OPENTAINT_MODEL_RULE_ID: &str = "dfb-opentaint-model";
 /// under the committed modeling rule rather than the kernel template.
 ///
 /// Nothing is templated: the endpoint identities *are* the model, so the
-/// committed `adapters/opentaint/rules/model-java.yaml` states them literally
+/// committed `adapters/opentaint/rules/a40/model-java.yaml` states them literally
 /// and the runner substitutes nothing — the same shape as the Semgrep
 /// modeling arm. The execution plumbing mirrors the kernel's: fixtures are
 /// materialized on their package paths and compiled (`javac`, a harness step

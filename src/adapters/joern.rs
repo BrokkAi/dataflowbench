@@ -57,7 +57,7 @@ pub(crate) const JOERN_RUST_REPORT: &str = "reports/joern-rust-kernel.json";
 /// Joern's modeling query script. Unlike the other three adapters, Joern's
 /// declarations live in two files — one shared script and one per-language
 /// flow-semantics file — so both are hash-bound into the report.
-pub(crate) const JOERN_MODELING_SCRIPT: &str = "adapters/joern/queries/modeling.sc";
+pub(crate) const JOERN_MODELING_SCRIPT: &str = "adapters/joern/queries/modeling-a40.sc";
 
 /// One Joern kernel: a single language, its own case selection, its own
 /// frontend, its own normalized report, and its own retained-evidence root.

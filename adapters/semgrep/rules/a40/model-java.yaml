@@ -1,0 +1,90 @@
+# Benchmark-controlled Semgrep CE taint rule: the DataFlowBench Java
+# taint-modeling matrix.
+#
+# Unlike the kernel rules this file carries no runner-substituted placeholder.
+# A modeling assertion is scored on whether the engine activates the
+# benchmark's *declarations*, so the declarations are written out literally,
+# once, for the whole population — the single per-language artifact
+# docs/modeling-matrix.md's equivalence contract requires.
+#
+# Only what the partition scores for Semgrep CE is declared here: categories S,
+# Z and E, and since Amendment A40 category P and template 7 of category O.
+# Template 8 and category B (persistence) are `unsupported`, and the artifact
+# must not declare those — the partition decides their cells without the tool,
+# so declaring them anyway would smuggle a scored cell past a capability
+# decision made before the run.
+#
+# `taint_assume_safe_functions: true` is the load-bearing-model requirement.
+# Without it the pinned CE engine carries taint from any tainted argument to a
+# call's result, and every category-Z cell would be decided by that default
+# rather than by the `Clean.scrub` declaration.
+rules:
+  - id: dfb-model-java
+    languages: [java]
+    severity: WARNING
+    message: a benchmark-declared model carried input to the declared sink
+    mode: taint
+    options:
+      taint_assume_safe_functions: true
+    pattern-sources:
+      # The benchmark's own canonical source.
+      - pattern: dfb_source(...)
+      # Template 1 — role `source`, entity `Config.fetchRemote`, out: return.
+      # The undeclared sibling `Config.fetchLocal` is deliberately absent.
+      - pattern: Config.fetchRemote(...)
+      # Templates 9 and 10 — role `entry-point`, entities `Handler.onRequest`
+      # and `Handler.onDeclared`, in: 0 tainted on entry. The handler is never
+      # called from the fixture; the declaration is what makes its parameter a
+      # root. The undeclared siblings `onIgnored` and `onUndeclared` are
+      # deliberately absent.
+      - patterns:
+          - pattern: |
+              void onRequest($T $P) { ... }
+          - focus-metavariable: $P
+      - patterns:
+          - pattern: |
+              void onDeclared($T $P) { ... }
+          - focus-metavariable: $P
+    # Amendment A40. `to:` takes a metavariable, so each pattern binds one to the
+    # whole call; that is how CE is told an argument reaches the call's result.
+    pattern-propagators:
+      # Template 3: `carry`, in: 0, out: return. `Opaque.block` is undeclared, which under
+      # taint_assume_safe_functions means no flow.
+      - patterns:
+          - pattern: $DFBTO
+          - metavariable-pattern:
+              metavariable: $DFBTO
+              pattern: Opaque.carry($DFBFROM)
+          - pattern: Opaque.carry($DFBFROM)
+        from: $DFBFROM
+        to: $DFBTO
+      # Template 4: `select`, in: 1, out: return. Position 0 stays unbound.
+      - patterns:
+          - pattern: $DFBTO
+          - metavariable-pattern:
+              metavariable: $DFBTO
+              pattern: Opaque.select($DFBIGNORED, $DFBFROM)
+          - pattern: Opaque.select($DFBIGNORED, $DFBFROM)
+        from: $DFBFROM
+        to: $DFBTO
+      # Template 7: summary of `pass`, in: 0, out: return. `Bridge.hold` has no flow and is
+      # undeclared for the reason given for template 3.
+      - patterns:
+          - pattern: $DFBTO
+          - metavariable-pattern:
+              metavariable: $DFBTO
+              pattern: Bridge.pass($DFBFROM)
+          - pattern: Bridge.pass($DFBFROM)
+        from: $DFBFROM
+        to: $DFBTO
+    pattern-sinks:
+      # The benchmark's own canonical sink.
+      - pattern: dfb_sink(...)
+      # Template 2 — role `sink`, entity `Audit.record`, in: 0. The undeclared
+      # sibling `Audit.discard` is deliberately absent.
+      - pattern: Audit.record(...)
+    pattern-sanitizers:
+      # Templates 5 and 6 — role `sanitizer`, entity `Clean.scrub`, in: 0.
+      # `Clean.sanitize` is a sibling with the same identity body and a name at
+      # least as sanitizer-shaped, and it is not declared.
+      - pattern: Clean.scrub(...)

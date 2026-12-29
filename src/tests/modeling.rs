@@ -1,8 +1,8 @@
 //! Regression tests for `crate::modeling`.
 
 use crate::adapters::bifrost::{
-    BIFROST_JAVA_POLICY, BIFROST_MODELING_CALL_MODELING, bifrost_modeling_policy_before_a38,
-    require_bifrost_modeling_load_bearing, smoke_population_case,
+    BIFROST_JAVA_POLICY, BIFROST_MODELING_CALL_MODELING, require_bifrost_modeling_load_bearing,
+    smoke_population_case,
 };
 use crate::adapters::codeql::{codeql_current_configuration_paths, modeling_codeql_language};
 use crate::adapters::flowdroid::{
@@ -21,7 +21,8 @@ use crate::adapters::{ModelingLanguage, ModelingTool};
 use crate::evidence::AnchorDialect;
 use crate::modeling::{
     MODELING_CASE_COUNT, MODELING_MODEL_PROFILE, MODELING_PARTITION, MODELING_TEMPLATE_IDS,
-    MODELING_TEMPLATE_PREFIX, ModelingCategory, modeling_anchor_dialect, modeling_category,
+    MODELING_TEMPLATE_PREFIX, ModelingCategory, earlier_modeling_configuration,
+    modeling_anchor_dialect, modeling_category, modeling_configuration_paths,
     modeling_partition_outcome, modeling_partition_reason, modeling_supported_templates,
     modeling_unsupported_reason, select_modeling_cases, validate_modeling_cases,
     validate_modeling_population,
@@ -156,12 +157,13 @@ pub(crate) fn modeling_partition_scored_counts_match_the_preregistration() {
         modeling_supported_templates(ModelingTool::Bifrost).len(),
         12
     );
-    // Amendment A3 moved sanitizer-selectivity out of Semgrep's scored set.
-    assert_eq!(modeling_supported_templates(ModelingTool::Semgrep).len(), 5);
+    // Amendment A3 moved sanitizer-selectivity out of Semgrep's scored set and
+    // Amendment A40 moved category P and template 7 into it.
+    assert_eq!(modeling_supported_templates(ModelingTool::Semgrep).len(), 8);
     assert_eq!(modeling_supported_templates(ModelingTool::Codeql).len(), 12);
-    // Amendment A2 moved Joern's propagator and summary categories to
-    // unsupported: FlowSemantic is additive on the pinned 4.0.610.
-    assert_eq!(modeling_supported_templates(ModelingTool::Joern).len(), 8);
+    // Amendment A2 moved Joern's categories P and O to unsupported, and
+    // Amendment A40 restored template 7.
+    assert_eq!(modeling_supported_templates(ModelingTool::Joern).len(), 9);
     // Amendment A13: Infer joins with S, P (template 3 alone — template 4
     // is overridden out on the measured absence of an input-position
     // vocabulary), and Z.
@@ -213,25 +215,22 @@ pub(crate) fn flowdroid_modeling_partition_matches_amendment_a18() {
     );
 }
 
-/// OpenTaint's modeling row (Amendment A22), pinned exactly: categories S,
-/// P, and Z are scored and O, E, and B are declined — a partition decided
+/// OpenTaint's modeling row (Amendments A22 and A40), pinned exactly: S, P, Z
+/// and E are scored and O and B are declined — a partition decided
 /// by executing the pinned analyzer over the committed Java fixtures with
 /// probe declarations, before any scored run, and retained under
 /// reports/raw/opentaint-modeling-surface-probe/.
 #[test]
-pub(crate) fn opentaint_modeling_partition_scores_sources_propagators_and_sanitizers() {
+pub(crate) fn opentaint_modeling_partition_scores_all_but_summaries_and_stores() {
     let mut expected = ModelingCategory::SourcesAndSinks.templates().to_vec();
+    expected.extend(ModelingCategory::EntryPoints.templates());
     expected.extend(ModelingCategory::Propagators.templates());
     expected.extend(ModelingCategory::Sanitizers.templates());
     expected.sort_unstable();
     let mut scored = modeling_supported_templates(ModelingTool::Opentaint);
     scored.sort_unstable();
     assert_eq!(scored, expected);
-    for category in [
-        ModelingCategory::Summaries,
-        ModelingCategory::EntryPoints,
-        ModelingCategory::Persistence,
-    ] {
+    for category in [ModelingCategory::Summaries, ModelingCategory::Persistence] {
         for template in category.templates() {
             let reason = modeling_partition_reason(ModelingTool::Opentaint, template)
                 .unwrap()
@@ -248,7 +247,7 @@ pub(crate) fn opentaint_modeling_partition_scores_sources_propagators_and_saniti
 pub(crate) fn opentaint_modeling_is_java_only() {
     assert_eq!(
         ModelingLanguage::Java.artifact(ModelingTool::Opentaint),
-        Some("adapters/opentaint/rules/model-java.yaml")
+        Some("adapters/opentaint/rules/a40/model-java.yaml")
     );
     assert_eq!(
         ModelingLanguage::Javascript.artifact(ModelingTool::Opentaint),
@@ -260,8 +259,9 @@ pub(crate) fn opentaint_modeling_is_java_only() {
     );
     // The committed modeling rule declares exactly its scored categories:
     // the load-trace-checked id, the propagators category P entitles it
-    // to, the sanitizer category Z entitles it to — and none of the
-    // declined categories' entities.
+    // to, the sanitizer category Z entitles it to, the entry points of
+    // category E (Amendment A40) — and none of the declined categories'
+    // entities.
     let rule = fs::read_to_string(
         ModelingLanguage::Java
             .artifact(ModelingTool::Opentaint)
@@ -271,7 +271,11 @@ pub(crate) fn opentaint_modeling_is_java_only() {
     assert!(rule.contains(&format!("id: {OPENTAINT_MODEL_RULE_ID}")));
     assert!(rule.contains("pattern-propagators"));
     assert!(rule.contains("pattern-sanitizers"));
-    for declined_entity in ["Bridge.", "Handler.", "onRequest", "onDeclared", "Store."] {
+    for declared_entry in [" onRequest(", " onDeclared("] {
+        assert!(rule.contains(declared_entry), "{declared_entry}");
+    }
+    // The undeclared siblings may be named in a comment, never in a pattern.
+    for declined_entity in ["Bridge.", " onIgnored(", " onUndeclared(", "Store."] {
         assert!(
             !rule.contains(declined_entity),
             "the OpenTaint modeling rule declares {declined_entity}, whose category its partition marks unsupported"
@@ -428,49 +432,55 @@ pub(crate) fn bifrost_modeling_partition_scores_every_template() {
     assert_eq!(scored, expected);
 }
 
-/// Reports published before Amendment A38 keep validating against the policy
-/// they hashed, new reports hash the current one, and anything else is drift.
+/// Reports published before Amendments A38 and A40 keep validating against the
+/// declarations they hashed, new reports hash the current ones, and anything
+/// else is drift.
 #[test]
-pub(crate) fn bifrost_modeling_reports_keep_their_own_policy() {
-    for language in [
-        ModelingLanguage::Java,
-        ModelingLanguage::Javascript,
-        ModelingLanguage::Python,
-    ] {
-        let stem = format!("bifrost-{}-modeling", language.key());
-        let hash = |path: &str| hash_paths(&BTreeSet::from([PathBuf::from(path)])).unwrap();
-        let state = |stamped: &str| {
-            configuration_hash_state_for_report(
-                &stem,
-                "bifrost 0.17.4",
-                "0.1.0",
-                stamped,
-                &mut None,
-            )
-            .unwrap()
-        };
-        let current = hash(language.artifact(ModelingTool::Bifrost).unwrap());
-        let before = hash(bifrost_modeling_policy_before_a38(language));
-        assert_ne!(current, before);
-        assert_eq!(state(&current), ConfigurationHashState::Current);
-        assert!(matches!(
-            state(&before),
-            ConfigurationHashState::Historical { .. }
-        ));
-        assert_eq!(
-            state("not-a-policy"),
-            ConfigurationHashState::Drifted { current }
-        );
+pub(crate) fn modeling_reports_keep_their_own_declarations() {
+    let mut checked = 0;
+    for tool in ModelingTool::ALL.iter().copied() {
+        for language in [
+            ModelingLanguage::Java,
+            ModelingLanguage::Javascript,
+            ModelingLanguage::Python,
+        ] {
+            let Some((earlier, _)) = earlier_modeling_configuration(tool, language) else {
+                continue;
+            };
+            checked += 1;
+            let stem = format!("{}-{}-modeling", tool.key(), language.key());
+            let state = |stamped: &str| {
+                configuration_hash_state_for_report(&stem, "any", "0.1.0", stamped, &mut None)
+                    .unwrap()
+            };
+            let paths = modeling_configuration_paths(tool, language)
+                .unwrap()
+                .unwrap();
+            let current = hash_paths(&paths).unwrap();
+            let before = hash_paths(&earlier).unwrap();
+            assert_ne!(current, before);
+            assert_eq!(state(&current), ConfigurationHashState::Current, "{stem}");
+            assert!(
+                matches!(state(&before), ConfigurationHashState::Historical { .. }),
+                "{stem}"
+            );
+            assert_eq!(
+                state("not-a-policy"),
+                ConfigurationHashState::Drifted { current }
+            );
+        }
     }
+    // Three languages for Bifrost, Joern and Semgrep; OpenTaint is Java alone.
+    assert_eq!(checked, 10);
 }
 
-/// Semgrep CE enters with S, Z, and E — three of six, and a larger share
-/// of this matrix than Bifrost, which is the whole reason the tier exists.
+/// Semgrep CE entered with S, Z and E; Amendment A40 added P and template 7.
 #[test]
-pub(crate) fn semgrep_modeling_partition_scores_sources_sanitizers_and_entry_points() {
-    let mut expected = Vec::new();
+pub(crate) fn semgrep_modeling_partition_matches_amendments_a3_and_a40() {
+    let mut expected = vec!["dfb-template-model-summary-through"];
     for category in [
         ModelingCategory::SourcesAndSinks,
+        ModelingCategory::Propagators,
         ModelingCategory::Sanitizers,
         ModelingCategory::EntryPoints,
     ] {
@@ -531,7 +541,7 @@ pub(crate) fn infer_modeling_partition_scores_sources_one_propagator_and_sanitiz
 /// between the scored and `unsupported` partitions.
 #[test]
 pub(crate) fn the_modeling_partition_is_tag_proof() {
-    let template = "dfb-template-model-opaque-propagator";
+    let template = "dfb-template-model-summary-field";
     let baseline =
         modeling_unsupported_reason(ModelingTool::Semgrep, template, WITNESSED_IDENTITY).unwrap();
     assert!(baseline.is_some());
@@ -575,11 +585,11 @@ pub(crate) fn the_modeling_partition_is_tag_proof() {
 pub(crate) fn modeling_unsupported_reasons_are_retained_and_attributed() {
     let reason = modeling_unsupported_reason(
         ModelingTool::Joern,
-        "dfb-template-model-summary-through",
+        "dfb-template-model-summary-field",
         WITNESSED_IDENTITY,
     )
     .unwrap()
-    .expect("category O is unsupported for Joern");
+    .expect("template 8 is unsupported for Joern");
     assert!(reason.starts_with("category O — opaque procedure summaries —"));
     assert!(reason.contains(WITNESSED_IDENTITY));
     assert!(reason.contains("docs/modeling-matrix.md"));
@@ -848,9 +858,8 @@ pub(crate) fn the_joern_modeling_source_kind_is_template_keyed() {
 /// category the tool's partition marks `unsupported`, because the partition
 /// — not the artifact — is what decides those cells. Every language's
 /// Bifrost policy therefore carries source and sink endpoint sets and
-/// nothing else, its Semgrep rule carries sources, sinks, and sanitizers and
-/// no propagator or store vocabulary, and its Joern semantics declares
-/// nothing behind Amendment A2's declined categories P and O.
+/// nothing else, its Semgrep rule and Joern semantics declare template 7 but
+/// nothing for template 8, and the Joern semantics nothing for category P.
 #[test]
 pub(crate) fn the_modeling_artifacts_declare_only_their_scored_categories() {
     for (language, policy_name, rule_name, declined_joern_files) in [
@@ -858,13 +867,13 @@ pub(crate) fn the_modeling_artifacts_declare_only_their_scored_categories() {
             ModelingLanguage::Python,
             "model-python.rqlp",
             "model-python.yaml",
-            ["opaque.py", "bridge.py"],
+            ["\"opaque.py", "deposit"],
         ),
         (
             ModelingLanguage::Javascript,
             "model-javascript.rqlp",
             "model-javascript.yaml",
-            ["Opaque.js", "Bridge.js"],
+            ["\"Opaque.js", "deposit"],
         ),
         // Java's Joern identities are fully qualified method full names
         // rather than file-scoped ones, so the declined categories are
@@ -874,7 +883,7 @@ pub(crate) fn the_modeling_artifacts_declare_only_their_scored_categories() {
             ModelingLanguage::Java,
             "model-java.rqlp",
             "model-java.yaml",
-            ["dataflowbench.taint.Opaque", "dataflowbench.taint.Bridge"],
+            ["\"dataflowbench.taint.Opaque", "deposit"],
         ),
     ] {
         let policy = fs::read_to_string(language.artifact(ModelingTool::Bifrost).unwrap()).unwrap();
@@ -901,24 +910,40 @@ pub(crate) fn the_modeling_artifacts_declare_only_their_scored_categories() {
         let rule = fs::read_to_string(language.artifact(ModelingTool::Semgrep).unwrap()).unwrap();
         require_semgrep_modeling_load_bearing(&rule, rule_name).unwrap();
         assert!(rule.contains("pattern-sanitizers"));
+        // Amendment A40 promoted category P and template 7; `deposit` belongs
+        // to template 8, which stays declined.
         assert!(
-            !rule.contains("pattern-propagators"),
-            "the Semgrep {rule_name} modeling rule declares a propagator, which its partition marks unsupported"
+            rule.contains("pattern-propagators") && !rule.contains("deposit("),
+            "the Semgrep {rule_name} modeling rule must declare category P and template 7 alone"
         );
 
-        // Amendment A2 declines Joern's categories P and O, so the semantics
-        // file must not declare their entities: the cells are decided by the
+        // Joern's category P and template 8 are declined, so the semantics file
+        // must not declare their entities: the cells are decided by the
         // partition, and a declaration behind them would be a claim the
-        // partition does not make.
+        // partition does not make. Template 7 is scored (Amendment A40), so
+        // its two summaries must be there.
         let semantics =
             fs::read_to_string(language.artifact(ModelingTool::Joern).unwrap()).unwrap();
         for declined in declined_joern_files {
             assert!(
-                !semantics.contains(&format!("\"{declined}")),
-                "the Joern {} semantics declares {declined}, whose categories Amendment A2 marks unsupported",
+                !semantics.contains(declined),
+                "the Joern {} semantics declares {declined}, which its partition marks unsupported",
                 language.display_name()
             );
         }
+
+        assert_eq!(
+            semantics
+                .lines()
+                .filter(|line| line.starts_with('"'))
+                .filter(|line| {
+                    [".hold", ":hold", ".pass", ":pass"]
+                        .iter()
+                        .any(|name| line.contains(name))
+                })
+                .count(),
+            2
+        );
 
         // Joern's semantics file fails silently on a blank line or a `//`
         // comment: both parse to an empty model with no error, and every
@@ -1015,7 +1040,7 @@ pub(crate) fn modeling_artifact_and_report_paths_follow_the_convention() {
     // amendment-added artifacts is pinned below — no total is pinned as
     // a literal, so a new adapter's artifact cannot race another's in
     // this assertion.
-    assert!(artifacts.contains("adapters/opentaint/rules/model-java.yaml"));
+    assert!(artifacts.contains("adapters/opentaint/rules/a40/model-java.yaml"));
     assert_eq!(
         ModelingLanguage::Python.artifact(ModelingTool::Pysa),
         Some("adapters/pysa/models/modeling-python.pysa")
@@ -1026,11 +1051,11 @@ pub(crate) fn modeling_artifact_and_report_paths_follow_the_convention() {
     );
     assert_eq!(
         ModelingLanguage::Python.artifact(ModelingTool::Semgrep),
-        Some("adapters/semgrep/rules/model-python.yaml")
+        Some("adapters/semgrep/rules/a40/model-python.yaml")
     );
     assert_eq!(
         ModelingLanguage::Javascript.artifact(ModelingTool::Joern),
-        Some("adapters/joern/semantics/model-javascript.semantics")
+        Some("adapters/joern/semantics/a40/model-javascript.semantics")
     );
     assert_eq!(
         ModelingLanguage::Javascript.artifact(ModelingTool::Codeql),

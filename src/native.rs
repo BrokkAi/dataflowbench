@@ -4,10 +4,7 @@
 //! benchmark-controlled matrix. See docs/native-profile.md.
 
 use crate::adapters::ToolIdentity;
-use crate::adapters::bifrost::{
-    BIFROST_NATIVE_DEFAULT_PACKS_FLAG, bifrost_modeling_policy_before_a38,
-    parse_bifrost_version_banner,
-};
+use crate::adapters::bifrost::{BIFROST_NATIVE_DEFAULT_PACKS_FLAG, parse_bifrost_version_banner};
 use crate::adapters::bifrost_native::{
     BIFROST_NATIVE_PACK_ARGUMENTS, BIFROST_NATIVE_PACK_RECEIPT, BifrostNativePacks,
     run_bifrost_native_case, stage_bifrost_native_packs,
@@ -33,7 +30,9 @@ use crate::evidence::{
     sarif_result_anchor_match, sarif_result_count,
 };
 use crate::freeze::required_string;
-use crate::modeling::{MODELING_TEMPLATE_PREFIX, ModelingCategory, modeling_case};
+use crate::modeling::{
+    MODELING_TEMPLATE_PREFIX, ModelingCategory, earlier_modeling_configuration, modeling_case,
+};
 use crate::report::{normalized_result, write_and_validate_report};
 use crate::runtime::{
     clear_stale_case_timing, now_seconds, witnessed_version_line, write_run_environment,
@@ -2002,7 +2001,9 @@ pub(crate) fn benchmark_model_artifacts() -> BTreeSet<String> {
             if let Some(artifact) = language.artifact(tool) {
                 artifacts.insert(artifact.to_string());
             }
-            artifacts.insert(bifrost_modeling_policy_before_a38(language).to_string());
+            if let Some((earlier, _)) = earlier_modeling_configuration(tool, language) {
+                artifacts.extend(earlier.iter().map(|path| path.display().to_string()));
+            }
         }
     }
     artifacts
