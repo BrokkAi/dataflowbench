@@ -1420,7 +1420,7 @@ fn reviewed_report_contract(schema_version: u64) -> Option<BifrostReportContract
 /// 26, 34 and 35 obligations. Schema 4 is retained for historical reports and focused
 /// adapter fixtures. Missing schema versions are accepted only for the small
 /// unit fixtures that exercise normalization independently of acquisition.
-fn report_contract_errors(value: &Value) -> Vec<String> {
+pub(crate) fn report_contract_errors(value: &Value) -> Vec<String> {
     let Some(schema_version) = value.get("schema_version").and_then(Value::as_u64) else {
         return vec![
             "Bifrost report lacks a numeric schema_version; cannot safely interpret completion semantics"

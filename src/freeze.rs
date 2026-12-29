@@ -3,6 +3,7 @@
 //! never a rewrite.
 
 use crate::adapters::bifrost::bifrost_runner_error_reason;
+use crate::adapters::bifrost_native::bifrost_native_audited_report;
 use crate::cases::validate_value;
 use crate::evidence::sarif_execution_errors;
 use crate::real_project::{REAL_PROJECT_REVIEW, validate_frozen_real_project_review};
@@ -857,7 +858,9 @@ pub(crate) fn validate_raw_evidence(
         let documents = parse_raw_evidence_documents(&raw_bytes)
             .with_context(|| format!("parse raw evidence {raw_path}"))?;
         let outcome = result["outcome"].as_str().expect("result schema validated");
-        if let Some(declared) = documents.iter().find_map(raw_special_outcome)
+        if let Some(declared) = documents
+            .iter()
+            .find_map(|raw| raw_special_outcome_for_case(id, raw))
             && declared != outcome
         {
             bail!(
@@ -887,6 +890,17 @@ pub(crate) fn parse_raw_evidence_documents(raw_bytes: &[u8]) -> Result<Vec<Value
         bail!("raw evidence holds no JSON documents");
     }
     Ok(documents)
+}
+
+/// [`raw_special_outcome`], for a result whose case is known. A tool-native
+/// Bifrost scan also runs the vendor's style rules, which no outcome rests on.
+pub(crate) fn raw_special_outcome_for_case(id: &str, raw: &Value) -> Option<&'static str> {
+    if id.contains("-native-")
+        && let Some(audited) = bifrost_native_audited_report(raw)
+    {
+        return raw_special_outcome(&audited);
+    }
+    raw_special_outcome(raw)
 }
 
 pub(crate) fn raw_special_outcome(raw: &Value) -> Option<&'static str> {

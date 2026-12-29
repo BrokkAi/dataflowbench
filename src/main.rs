@@ -739,17 +739,23 @@ enum Commands {
         #[arg(long, default_value = "javac")]
         javac: PathBuf,
     },
-    /// Run one language's tool-native probe set through Bifrost's complete
-    /// built-in catalog, supplying no models or selectors. Amendment A32
-    /// measured the v0.10.9 `bifrost scan` default: its one shipped taint
-    /// policy binds a servlet source and JDBC sink rather than any identity in
-    /// these templates, so all six remain `unsupported` with retained,
-    /// catalog-grounded rationales.
+    /// Run one language's tool-native probe set through Bifrost's default scan
+    /// with its vendor's public rule and model packs, pinned by digest
+    /// (Amendment A39). A cell no default rule binds stays `unsupported`.
     RunBifrostNative {
         #[arg(long, value_enum)]
         language: ModelingLanguage,
         #[arg(long, default_value = "bifrost")]
         bifrost: PathBuf,
+        /// The `rules` directory of the pinned bifrost-packs rules release.
+        /// Required to run; optional here so that earlier releases' recorded
+        /// commands still parse.
+        #[arg(long)]
+        rule_packs: Option<PathBuf>,
+        /// The extracted `bifrost-semantic-packs` directory of the pinned
+        /// bifrost-packs model release.
+        #[arg(long)]
+        model_packs: Option<PathBuf>,
     },
     /// Run one language's tool-native probe set through CodeQL's shipped
     /// `security-extended` suite, with the `local` threat-model group enabled
@@ -1322,9 +1328,18 @@ fn run_cli(cli: Cli) -> Result<()> {
             flowdroid_jar,
             android_platform,
         } => run_flowdroid_native(&flowdroid_jar, &android_platform, language),
-        Commands::RunBifrostNative { language, bifrost } => {
-            run_native(ModelingTool::Bifrost, &bifrost, language, None)
-        }
+        Commands::RunBifrostNative {
+            language,
+            bifrost,
+            rule_packs,
+            model_packs,
+        } => run_native(
+            ModelingTool::Bifrost,
+            &bifrost,
+            language,
+            None,
+            rule_packs.as_deref().zip(model_packs.as_deref()),
+        ),
         Commands::RunCodeqlNative {
             language,
             codeql,
@@ -1334,12 +1349,13 @@ fn run_cli(cli: Cli) -> Result<()> {
             &codeql,
             language,
             codeql_packs.as_deref(),
+            None,
         ),
         Commands::RunInferNative { language, infer } => {
-            run_native(ModelingTool::Infer, &infer, language, None)
+            run_native(ModelingTool::Infer, &infer, language, None, None)
         }
         Commands::RunJoernNative { language, joern } => {
-            run_native(ModelingTool::Joern, &joern, language, None)
+            run_native(ModelingTool::Joern, &joern, language, None, None)
         }
         Commands::MeasureWarmLatency {
             tool,
@@ -1357,7 +1373,7 @@ fn run_cli(cli: Cli) -> Result<()> {
             },
         ),
         Commands::RunSemgrepNative { language, semgrep } => {
-            run_native(ModelingTool::Semgrep, &semgrep, language, None)
+            run_native(ModelingTool::Semgrep, &semgrep, language, None, None)
         }
         Commands::RunPysaModeling {
             language,

@@ -1786,6 +1786,7 @@ pub(crate) fn run_flowdroid_native(
         language,
         identity,
         None,
+        None,
     )
 }
 
