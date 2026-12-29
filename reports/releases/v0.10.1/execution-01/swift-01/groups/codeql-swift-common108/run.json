@@ -1,0 +1,93 @@
+{
+ "group": "codeql-swift-common108",
+ "tool": "codeql",
+ "argv": [
+  "python3",
+  "scripts/run-swift-common-v0101.py",
+  "execute",
+  "--plan",
+  "adapters/codeql/swift-common-v2/plan-v0101-01/execution-plan.json",
+  "--output",
+  "reports/raw/swift-common-v2/current108-v0101-01",
+  "--query-receipt",
+  "reports/releases/v0.10.1/execution-01/swift-01/qualification/codeql-swift-common108/query-check-01/receipt.json"
+ ],
+ "env": {
+  "HOME": "/Users/dave",
+  "JAVA_HOME": "/Users/dave/.sdkman/candidates/java/21.0.8-tem",
+  "LANG": "en_US.UTF-8",
+  "PATH": "/Users/dave/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+  "PYTHONDONTWRITEBYTECODE": "1",
+  "TMPDIR": "/private/tmp",
+  "DATAFLOWBENCH_V0101_RELEASE_EXECUTION": "1",
+  "DATAFLOWBENCH_V0101_GROUP_ID": "codeql-swift-common108"
+ },
+ "plan_sha256": "431366702b1c5103a281865aea1c819e1483b59ef1291a2fbf4f950e56dbabe3",
+ "harness_trees": {
+  "src": "9a72062b46fd25e871a6a3b974379893eb6c4981",
+  "scripts": "8d61447e1174a754c3b233c85962d6d9fcc6ec76",
+  "adapters": "75dced2bcffd695c42719ab468caebd03e5120a1",
+  "cases": "8b4519495bf38eb5f4f5cde91b4621d17911d301",
+  "populations": "11d0b56f90258d7fe4a38de430f21a16932b0641",
+  "Cargo.lock": "e6dbbaaf5e44760661a59af1105cd45c88db5e4c",
+  "reports/releases/v0.10.1/execution-01/driver": "7c769d7f0d946e4ea9ce4337e6f79a1e2d53164b",
+  "reports/releases/v0.10.1/execution-01/swift-01/driver": "fdb43cea370189a1abceb55de3b52dfe806b50d2"
+ },
+ "java_digest": "94e3a5b23b042f19c41a76be1f93828121e7b49c7fa0dfa3b82c7694d12c3a8a",
+ "deadline_s": 13840,
+ "exit": 0,
+ "complete": true,
+ "timed_out": false,
+ "duration_s": 5932.947,
+ "started_unix": 1798515219.611238,
+ "practice": false,
+ "quiet_gate": {
+  "passed": true,
+  "waited_s": 143.7,
+  "samples": [
+   [
+    3.4,
+    89.7
+   ],
+   [
+    26.7,
+    98.39
+   ],
+   [
+    50.2,
+    98.46
+   ],
+   [
+    73.6,
+    98.5
+   ],
+   [
+    96.9,
+    97.46
+   ],
+   [
+    120.3,
+    97.24
+   ],
+   [
+    143.7,
+    97.15
+   ]
+  ]
+ },
+ "output_root": "reports/raw/swift-common-v2/current108-v0101-01",
+ "output_sha256": {
+  "run.json": "7f5c9b036e72ab8fbd587ee4b7edd695de82f17699ebad20b0ed195940a0fc7c",
+  "normal/audit.json": "c883edee51a4e8aa144ff35ac4d9dff40a6495e6bd0ed254742fc11ce38b098a",
+  "normal/report-0.json": "1d74277202de094c0459e06be4468851e9ac385ba9e3f4b7a27483fda297cc0a",
+  "normal/report-1.json": "7d356f40df7e83ddaa211c2ade78d34e6fc52badbb84406188a90ae2784420a6",
+  "normal/report-2.json": "03a1bbb20ec211be4da977068a541354223ec98efc9f23c5f42ea671c2d92b87",
+  "normal/report-3.json": "0793d617f0ad11c28aa1626e22f1c78b33301cdfeb34f079b186191d3ae957bd",
+  "normal/report-4.json": "7d3d5db0bdd219a9dcb48c19526407d9672d75d909933e46ea86b9be54d981da"
+ },
+ "loadavg_after": [
+  2.52099609375,
+  2.85498046875,
+  2.8505859375
+ ]
+}
