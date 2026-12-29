@@ -1,0 +1,48 @@
+---
+title: Snapshot v0.10.1
+description: All eight analyzers re-run at their latest stable releases, on the same cases as v0.10.0.
+---
+
+import SnapshotBanner from '../../../../components/SnapshotBanner.astro';
+import { snapshots, evidenceUrl } from '../../../../data/snapshots';
+
+export const snapshot = snapshots.find((s) => s.version === 'v0.10.1');
+
+<SnapshotBanner snapshot={snapshot} />
+
+v0.10.1 re-runs all eight analyzers on the same 1,282 cases as v0.10.0, with every
+analyzer at its latest stable release. Counts and rates come from the scorecards;
+analyzer populations keep separate denominators. Inconclusive outcomes preserve
+incomplete proof; unsupported outcomes record declared coverage; runner-error
+outcomes record failed executions. None is converted into a negative finding.
+
+Bifrost was measured at 0.17.4, CodeQL at CLI 2.27.7 with its newest compatible
+query packs, Joern at 4.0.720, Semgrep CE at 1.190.0 with a newer rule snapshot,
+OpenTaint at 0.5.0, and Pysa 0.10.0 with Pyrefly 1.5.3. Infer 1.3.0 and FlowDroid
+2.15.1 were already the latest releases.
+
+Seven kernel results changed from v0.10.0. Bifrost now decides the Python
+map-iteration and Kotlin nested-access-path pairs correctly, and no longer decides
+the C++ alias-propagation pair. CodeQL corrected one Rust result. Swift's CodeQL
+and Joern lanes publish unscored, as before.
+
+No latency corpus or timing supplement is published for this snapshot.
+
+## Claim
+
+- Scope: <code>{snapshot.results.claim.scope}</code>
+- Tracks: {snapshot.results.claim.tracks.map((t) => <code>{t} </code>)}
+- Score tiers: {snapshot.results.claim.score_tiers.map((t) => <code>{t} </code>)}
+- Model profiles: {snapshot.results.claim.model_profiles.map((p) => <code>{p} </code>)}
+- Exclusions: {snapshot.results.claim.exclusions.length === 0 ? 'none' : ''}
+
+## Bound evidence
+
+Freeze ID (manifest SHA-256): <code>{snapshot.results.manifest.sha256}</code>
+
+Freeze manifest: <a href={evidenceUrl(snapshot, snapshot.results.manifest.path)}><code>{snapshot.results.manifest.path}</code></a>
+
+Release notes: <a href={evidenceUrl(snapshot, 'docs/releases/v0.10.1.md')}>v0.10.1</a>
+
+Continue to [analyzers](./analyzers/), [languages](./languages/), [semantic
+templates](./templates/), or [case evidence](./evidence/).

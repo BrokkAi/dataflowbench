@@ -1,10 +1,10 @@
 # Scorecard `joern-swift-language-extension-taint-taint-benchmark-controlled`
 
-Adapter `joern-swift-language-extension`: `joern` `4.0.699` (build `joern-cli:4.0.699;engine:1204437f8f115e919c4776108e4df0db97e359683b15325adc62cbbc30fd5254;frontend:f8cf5be6fdbff08cd1f34f05057bedd33f012ac7d2484a8b3f4f0d688cc56bde`, adapter version `joern-normal-v0100`, configuration `55811dfb618896846b38f29ba3792942ef37d09045e5384dd45e64478b5ce39b`).
+Adapter `joern-swift-language-extension`: `joern` `4.0.720` (build `joern-cli:4.0.720;engine:a6518fdc6e0bbc525004d84411ac061bb0a321ac2c7f8131b521cd1942b2d98e;frontend:a9a0303209f14c87f47b1ca0effa95b0e34a1013b3208ec945e59f07248119bb`, adapter version `joern-normal-v0101`, configuration `8d00959fee08e91d559a67ce32b17177e18854fdcd49b079344e58af48029d15`).
 
 Track `taint`, score dimension `taint`, model profile `benchmark-controlled`. This scorecard is a single result population; it is never pooled with other tracks, dimensions, or model profiles.
 
-Normalized report: `reports/releases/v0.10.0/publication-v1/normal/joern-swift-language-extension.json` (`sha256:45ade09217b9a7eb1e791462f834ccd175950af22cd94da365b91908c9a73d8d`, normalized `sha256:45ade09217b9a7eb1e791462f834ccd175950af22cd94da365b91908c9a73d8d`). Generated from freeze manifest `reports/freeze.json` (`sha256:2cf7f163bd32098593f3106be71c4c163ab9a33857e7bb7d89a23fad4a949692`).
+Normalized report: `reports/releases/v0.10.1/publication-v1/normal/joern-swift-language-extension.json` (`sha256:01948c7479f9696a58921d65ffa7d6a890a142aced1e5ec7b28c032e1d268ce0`, normalized `sha256:01948c7479f9696a58921d65ffa7d6a890a142aced1e5ec7b28c032e1d268ce0`). Generated from freeze manifest `reports/freeze.json` (`sha256:2ee11d1e757f0b8457d7c2e04f99c396e03d40409485acc68d4c50bb755faee9`).
 
 ## Language `swift`, tier `language-extension`
 
@@ -25,5 +25,5 @@ Caveat: `inconclusive` outcomes are excluded from every TPR and FPR denominator 
 
 | Template | Case | Polarity | Outcome | Classification | Raw evidence | Raw SHA-256 |
 | --- | --- | --- | --- | --- | --- | --- |
-| `dfb-template-result-error-propagation` | `dfb-taint-swift-result-error-propagation-negative` | negative | `inconclusive` | inconclusive | `reports/releases/v0.10.0/publication-v1/capture/raw/joern-common-v2/current108-v0100-01/dfb-taint-swift-result-error-propagation-negative/raw.json` | `07de3d9efd8cd0f2db5467630c6f66045615fcb10ad7aa2f21062464433ea371` |
-| `dfb-template-result-error-propagation` | `dfb-taint-swift-result-error-propagation-positive` | positive | `inconclusive` | inconclusive | `reports/releases/v0.10.0/publication-v1/capture/raw/joern-common-v2/current108-v0100-01/dfb-taint-swift-result-error-propagation-positive/raw.json` | `86c650262b6daa2db4b32c1a967b716a253d8c291f00f429167c2bbf8f599eac` |
+| `dfb-template-result-error-propagation` | `dfb-taint-swift-result-error-propagation-negative` | negative | `inconclusive` | inconclusive | `reports/releases/v0.10.1/publication-v1/capture/raw/joern-common-v2/current108-v0101-01/dfb-taint-swift-result-error-propagation-negative/raw.json` | `db7e74bad5a890be86e2639decc4811185016efd106e737da1010a2af842d47b` |
+| `dfb-template-result-error-propagation` | `dfb-taint-swift-result-error-propagation-positive` | positive | `inconclusive` | inconclusive | `reports/releases/v0.10.1/publication-v1/capture/raw/joern-common-v2/current108-v0101-01/dfb-taint-swift-result-error-propagation-positive/raw.json` | `9cb7460f271bc64f9d739deff8dc145fcd5df02ee5686b35bf6717f66ac9018a` |

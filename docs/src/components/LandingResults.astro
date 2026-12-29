@@ -534,7 +534,21 @@ const snapshotPage = `/snapshots/${snapshot.slug}`;
 <h2 id="release">What {snapshot.version} contains</h2>
 <div class="ds-split release">
   <div class="support">
-  {snapshot.version === 'v0.10.0' ? (
+  {snapshot.version === 'v0.10.1' ? (
+    <p>
+      This snapshot re-runs all eight analyzers at their latest stable releases, on the same
+      {' '}{snapshotScale(snapshot.results).cases.toLocaleString('en-US')} cases as v0.10.0: {scorecards.length} report
+      partitions producing {caseCount.toLocaleString('en-US')} outcomes. Bifrost was measured at 0.17.4, CodeQL at CLI
+      2.27.7 with its newest compatible query packs, Joern at 4.0.720, Semgrep CE at 1.190.0
+      with a newer rule snapshot, OpenTaint at 0.5.0 and Pysa with Pyrefly 1.5.3; Infer and
+      FlowDroid were already on their latest releases. Seven kernel results changed. Bifrost now
+      decides the Python map-iteration and Kotlin nested-access-path pairs correctly, but is
+      inconclusive on the C++ alias-propagation pair it answered correctly before. CodeQL
+      corrected one Rust result. Swift's CodeQL and Joern lanes are included and publish
+      unscored. Inconclusive, unsupported and runner-error outcomes stay separate; none becomes
+      a negative finding.
+    </p>
+  ) : snapshot.version === 'v0.10.0' ? (
     <p>
       This snapshot binds the v0.10.0 run on newer analyzer versions: {scorecards.length} report partitions over
       {snapshotScale(snapshot.results).cases} distinct cases, producing
@@ -625,7 +639,7 @@ const snapshotPage = `/snapshots/${snapshot.slug}`;
     model-declaration surface is load-bearing, and the
     <strong>tool-native probes</strong>, which ask what each product decides
     with nothing supplied by us.
-    {snapshot.version === 'v0.10.0' ? (
+    {snapshot.version === 'v0.10.1' || snapshot.version === 'v0.10.0' ? (
       <>No latency corpus or timing supplement exists for these pins. The run records keep each group's duration, but those are single samples, not certified timing.</>
     ) : snapshot.version === 'v0.9.2' ? (
       <>No certified latency corpus is published for these pins. A separate <a href="/snapshots/v0-9-2/timing-20261123-v1/">diagnostic timing supplement</a> records candidate observations without changing the frozen results. The <a href="/snapshots/v0-9-0/latency/">v0.9.0 latency page</a> remains bound to its older pins.</>
@@ -912,7 +926,7 @@ const snapshotPage = `/snapshots/${snapshot.slug}`;
   its own denominator; language-only constructs are reported in separate
   <code>language-extension</code> tiers on the snapshot pages. It does not
   estimate real-project accuracy or other languages' kernel behavior;
-  performance never enters these scores. {snapshot.version === 'v0.9.2' || snapshot.version === 'v0.10.0' ? (
+  performance never enters these scores. {['v0.9.2', 'v0.10.0', 'v0.10.1'].includes(snapshot.version) ? (
     <>Raw durations remain in retained execution evidence, without a published
     latency corpus or certified current timing comparison.</>
   ) : (
@@ -1186,8 +1200,8 @@ const snapshotPage = `/snapshots/${snapshot.slug}`;
 ) : (
   <>
     <h2 id="latency">Current timing evidence</h2>
-    {snapshot.version === 'v0.9.2' ? <TimingOverview /> : snapshot.version === 'v0.10.0' ? <p>
-      No latency corpus or timing supplement is published for {snapshot.version}. The <a href="/snapshots/v0-9-2/timing-20261123-v1/">v0.9.2 diagnostic timing supplement</a> and the <a href="/snapshots/v0-9-0/latency/">v0.9.0 latency page</a> are bound to their older pins and make no timing claim about v0.10.0.
+    {snapshot.version === 'v0.9.2' ? <TimingOverview /> : snapshot.version === 'v0.10.1' || snapshot.version === 'v0.10.0' ? <p>
+      No latency corpus or timing supplement is published for {snapshot.version}. The <a href="/snapshots/v0-9-2/timing-20261123-v1/">v0.9.2 diagnostic timing supplement</a> and the <a href="/snapshots/v0-9-0/latency/">v0.9.0 latency page</a> are bound to their older pins and make no timing claim about {snapshot.version}. The <a href={evidenceUrl(snapshot, `docs/releases/${snapshot.version}-execution-01.md`)}>run notes</a> list how long each group took, as single samples.
     </p> : <p>
       No certified latency corpus is published for {snapshot.version}. The separate <a href="/snapshots/v0-9-2/timing-20261123-v1/">diagnostic timing supplement</a> records candidate observations under its own qualification; it does not make a performance comparison. The <a href="/snapshots/v0-9-0/latency/">v0.9.0 latency page</a> documents timings under its older pins and makes no timing claim about {snapshot.version}.
     </p>}
