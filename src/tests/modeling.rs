@@ -1,8 +1,8 @@
 //! Regression tests for `crate::modeling`.
 
 use crate::adapters::bifrost::{
-    BIFROST_JAVA_POLICY, BIFROST_MODELING_CALL_MODELING, require_bifrost_modeling_load_bearing,
-    smoke_population_case,
+    BIFROST_JAVA_POLICY, BIFROST_MODELING_CALL_MODELING, bifrost_modeling_policy_before_a38,
+    require_bifrost_modeling_load_bearing, smoke_population_case,
 };
 use crate::adapters::codeql::{codeql_current_configuration_paths, modeling_codeql_language};
 use crate::adapters::flowdroid::{
@@ -145,14 +145,17 @@ pub(crate) fn the_modeling_partition_decides_every_tool_and_template() {
 }
 
 /// The scored-template counts are the document's partition summary as
-/// amended, expressed in templates rather than categories: Bifrost 2 of
-/// 12, Semgrep 5 of 12 (Amendment A3), Joern 8 of 12 (Amendment A2), and
+/// amended, expressed in templates rather than categories: Bifrost 12 of
+/// 12 (Amendment A38), Semgrep 5 of 12 (Amendment A3), Joern 8 of 12 (Amendment A2), and
 /// CodeQL 12 of 12.
 #[test]
 pub(crate) fn modeling_partition_scored_counts_match_the_preregistration() {
-    // Amendment A9 promoted Bifrost's category Z: the two sanitizer
-    // templates join the two category-S ones.
-    assert_eq!(modeling_supported_templates(ModelingTool::Bifrost).len(), 4);
+    // Amendment A9 promoted Bifrost's category Z and Amendment A38 the
+    // remaining four, so every template is scored.
+    assert_eq!(
+        modeling_supported_templates(ModelingTool::Bifrost).len(),
+        12
+    );
     // Amendment A3 moved sanitizer-selectivity out of Semgrep's scored set.
     assert_eq!(modeling_supported_templates(ModelingTool::Semgrep).len(), 5);
     assert_eq!(modeling_supported_templates(ModelingTool::Codeql).len(), 12);
@@ -413,37 +416,51 @@ pub(crate) fn pysa_modeling_partition_scores_five_categories_python_only() {
     );
 }
 
-/// Bifrost entered with category S alone — the honest starting position the
-/// preregistration states for a standalone policy CLI whose modeling
-/// surface lives in an embedding — and holds S and Z after Amendment A9
-/// measured the sanitizer stanza as accepted, load-bearing, and selective.
-///
-/// The four cells that stay declined are asserted here as well, because a
-/// promotion is only as honest as the cells it leaves alone: P and O have
-/// adjacent sections the grammar accepts but no demonstration that either
-/// lowers, and E and B have no section at all.
+/// Bifrost entered with category S alone, gained Z by Amendment A9, and gained
+/// P, O, E and B by Amendment A38, which measured each declaration as accepted
+/// and load-bearing on v0.17.4. Every template is therefore scored.
 #[test]
-pub(crate) fn bifrost_modeling_partition_scores_sources_and_sanitizers() {
-    let mut expected = ModelingCategory::SourcesAndSinks.templates().to_vec();
-    expected.extend(ModelingCategory::Sanitizers.templates());
+pub(crate) fn bifrost_modeling_partition_scores_every_template() {
+    let mut expected = MODELING_TEMPLATE_IDS.to_vec();
     expected.sort_unstable();
     let mut scored = modeling_supported_templates(ModelingTool::Bifrost);
     scored.sort_unstable();
     assert_eq!(scored, expected);
-    for category in [
-        ModelingCategory::Propagators,
-        ModelingCategory::Summaries,
-        ModelingCategory::EntryPoints,
-        ModelingCategory::Persistence,
+}
+
+/// Reports published before Amendment A38 keep validating against the policy
+/// they hashed, new reports hash the current one, and anything else is drift.
+#[test]
+pub(crate) fn bifrost_modeling_reports_keep_their_own_policy() {
+    for language in [
+        ModelingLanguage::Java,
+        ModelingLanguage::Javascript,
+        ModelingLanguage::Python,
     ] {
-        for template in category.templates() {
-            assert!(
-                modeling_partition_reason(ModelingTool::Bifrost, template)
-                    .unwrap()
-                    .is_some(),
-                "{template} must be unsupported for Bifrost"
-            );
-        }
+        let stem = format!("bifrost-{}-modeling", language.key());
+        let hash = |path: &str| hash_paths(&BTreeSet::from([PathBuf::from(path)])).unwrap();
+        let state = |stamped: &str| {
+            configuration_hash_state_for_report(
+                &stem,
+                "bifrost 0.17.4",
+                "0.1.0",
+                stamped,
+                &mut None,
+            )
+            .unwrap()
+        };
+        let current = hash(language.artifact(ModelingTool::Bifrost).unwrap());
+        let before = hash(bifrost_modeling_policy_before_a38(language));
+        assert_ne!(current, before);
+        assert_eq!(state(&current), ConfigurationHashState::Current);
+        assert!(matches!(
+            state(&before),
+            ConfigurationHashState::Historical { .. }
+        ));
+        assert_eq!(
+            state("not-a-policy"),
+            ConfigurationHashState::Drifted { current }
+        );
     }
 }
 
@@ -557,15 +574,14 @@ pub(crate) fn the_modeling_partition_is_tag_proof() {
 #[test]
 pub(crate) fn modeling_unsupported_reasons_are_retained_and_attributed() {
     let reason = modeling_unsupported_reason(
-        ModelingTool::Bifrost,
+        ModelingTool::Joern,
         "dfb-template-model-summary-through",
         WITNESSED_IDENTITY,
     )
     .unwrap()
-    .expect("category O is unsupported for Bifrost");
+    .expect("category O is unsupported for Joern");
     assert!(reason.starts_with("category O — opaque procedure summaries —"));
     assert!(reason.contains(WITNESSED_IDENTITY));
-    assert!(reason.contains("External semantic-model activation requires an embedding"));
     assert!(reason.contains("docs/modeling-matrix.md"));
     for tool in ModelingTool::ALL.iter().copied() {
         for template in MODELING_TEMPLATE_IDS {
@@ -871,17 +887,16 @@ pub(crate) fn the_modeling_artifacts_declare_only_their_scored_categories() {
             policy.contains(":sanitizers"),
             "the Bifrost {policy_name} modeling policy declares no sanitizer, which its partition scores (Amendment A9)"
         );
-        for declined in [
-            ":transforms",
-            ":external-models",
-            ":external_models",
-            ":entry-points",
-        ] {
+        // Amendment A38 promoted P, O, E and B, so their sections are required
+        // on the same ground. `:transforms` rewrites labels and backs no
+        // category, so it stays absent.
+        for scored in [":external-models", ":entry-points", ":stores"] {
             assert!(
-                !policy.contains(declined),
-                "the Bifrost {policy_name} modeling policy declares {declined}, which its partition marks unsupported"
+                policy.contains(scored),
+                "the Bifrost {policy_name} modeling policy lacks {scored}, which its partition scores (Amendment A38)"
             );
         }
+        assert!(!policy.contains(":transforms"));
 
         let rule = fs::read_to_string(language.artifact(ModelingTool::Semgrep).unwrap()).unwrap();
         require_semgrep_modeling_load_bearing(&rule, rule_name).unwrap();
@@ -1007,7 +1022,7 @@ pub(crate) fn modeling_artifact_and_report_paths_follow_the_convention() {
     );
     assert_eq!(
         ModelingLanguage::Java.artifact(ModelingTool::Bifrost),
-        Some("adapters/bifrost/policies/model-java.rqlp")
+        Some("adapters/bifrost/policies/a38/model-java.rqlp")
     );
     assert_eq!(
         ModelingLanguage::Python.artifact(ModelingTool::Semgrep),

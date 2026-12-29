@@ -4,7 +4,10 @@
 //! benchmark-controlled matrix. See docs/native-profile.md.
 
 use crate::adapters::ToolIdentity;
-use crate::adapters::bifrost::{BIFROST_NATIVE_DEFAULT_PACKS_FLAG, parse_bifrost_version_banner};
+use crate::adapters::bifrost::{
+    BIFROST_NATIVE_DEFAULT_PACKS_FLAG, bifrost_modeling_policy_before_a38,
+    parse_bifrost_version_banner,
+};
 use crate::adapters::codeql::{
     CODEQL_NATIVE_QUERY_PACKS, CODEQL_NATIVE_SUITE_KIND, CODEQL_NATIVE_THREAT_MODEL,
     check_codeql_native_suite_resolves, run_codeql_native_case, stage_codeql_native_pack_cache,
@@ -1832,6 +1835,7 @@ pub(crate) fn benchmark_model_artifacts() -> BTreeSet<String> {
             if let Some(artifact) = language.artifact(tool) {
                 artifacts.insert(artifact.to_string());
             }
+            artifacts.insert(bifrost_modeling_policy_before_a38(language).to_string());
         }
     }
     artifacts

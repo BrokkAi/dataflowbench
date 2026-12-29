@@ -5,11 +5,11 @@
 //! See adapters/bifrost/README.md for the published capability record, and
 //! docs/adding-an-adapter.md for the shape every adapter follows.
 
-use crate::adapters::ModelingTool;
 use crate::adapters::ToolIdentity;
 use crate::adapters::codeql::{CFamilyKernel, c_family_selected_case, rust_kernel_case};
 use crate::adapters::normalized_report;
 use crate::adapters::pins;
+use crate::adapters::{ModelingLanguage, ModelingTool};
 use crate::cases::{
     LoadedCases, case_paths, csharp_core_case, fixture_revision, go_core_case, java_core_case,
     javascript_core_case, kotlin_core_case, php_core_case, ruby_core_case, scala_core_case,
@@ -100,6 +100,16 @@ pub(crate) const BIFROST_SCALA_DEPENDENCY_EVIDENCE: &str =
 /// positive without the propagator declaration ever being read. A modeling
 /// policy that kept that default would not be measuring activation.
 pub(crate) const BIFROST_MODELING_CALL_MODELING: &str = "require-model";
+/// The modeling policy a language's Bifrost reports hashed before Amendment A38
+/// declared categories P, O, E and B. Published freezes through v0.10.1 bind
+/// these files, so they stay byte-for-byte as they were and no run reads them.
+pub(crate) fn bifrost_modeling_policy_before_a38(language: ModelingLanguage) -> &'static str {
+    match language {
+        ModelingLanguage::Java => "adapters/bifrost/policies/model-java.rqlp",
+        ModelingLanguage::Javascript => "adapters/bifrost/policies/model-javascript.rqlp",
+        ModelingLanguage::Python => "adapters/bifrost/policies/model-python.rqlp",
+    }
+}
 const BIFROST_ACQUISITION_EVIDENCE: &str =
     "reports/releases/v0.10.1/acquisition/bifrost-v0174-01/acquisition-receipt.json";
 

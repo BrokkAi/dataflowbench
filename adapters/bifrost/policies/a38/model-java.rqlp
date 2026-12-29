@@ -1,0 +1,42 @@
+(policy
+  :schema-version 1
+  :id "dataflowbench.taint.model-java"
+  :name "DataFlowBench Java taint-modeling matrix"
+  :message "A benchmark-declared model carried input to the declared sink"
+  :severity warning
+  :analysis (analysis :type taint :mode may
+    :call-modeling (call-modeling :unmodeled require-model)
+    ;; Categories P and O, scored since Amendment A38. `carry` is `in: 0 /
+    ;; out: return`; `select` is `in: 1 / out: return`; the summaries are
+    ;; `pass` (`in: 0 / out: return`), `hold` (an explicit no-flow summary) and
+    ;; `deposit` (`in: 0 / out: 1.payload`). `Opaque.block` is deliberately
+    ;; undeclared, which is what template 3's negative measures.
+    :external-models (endpoint-set :entries [
+      (external-model :id declared-carry :selector (rql :schema-version 1 (language java (call :callee (name "carry")))) :transfers [(transfer :from (argument :index 0) :to return-value :labels [attacker-controlled] :effect propagate)])
+      (external-model :id declared-select :selector (rql :schema-version 1 (language java (call :callee (name "select")))) :transfers [(transfer :from (argument :index 1) :to return-value :labels [attacker-controlled] :effect propagate)])
+      (external-model :id declared-pass :selector (rql :schema-version 1 (language java (call :callee (name "pass")))) :transfers [(transfer :from (argument :index 0) :to return-value :labels [attacker-controlled] :effect propagate)])
+      (external-model :id declared-hold :selector (rql :schema-version 1 (language java (call :callee (name "hold")))) :transfers [(transfer :from (argument :index 0) :to return-value :labels [attacker-controlled] :effect (sanitize :removes [attacker-controlled]))])
+      (external-model :id declared-deposit :selector (rql :schema-version 1 (language java (call :callee (name "deposit")))) :transfers [(transfer :from (argument :index 0) :to (field :name "payload" :of (argument :index 1)) :labels [attacker-controlled] :effect propagate)])])
+    ;; Category E. The siblings `onIgnored` and `onUndeclared` (or their
+    ;; snake_case spellings) are deliberately absent.
+    :entry-points (endpoint-set :entries [
+      (entry-point :id declared-on-request :selector (rql :schema-version 1 (language java (method :name "onRequest"))) :parameter (argument :index 0) :labels [attacker-controlled])
+      (entry-point :id declared-on-declared :selector (rql :schema-version 1 (language java (method :name "onDeclared"))) :parameter (argument :index 0) :labels [attacker-controlled])])
+    ;; Category B. One store whose identity is the receiver, so a write to one
+    ;; instance is not read back from another (template 12).
+    :stores (endpoint-set :entries [
+      (store-write :id declared-put :selector (rql :schema-version 1 (language java (call :callee (name "put")))) :store primary :key (argument :index 0) :instance receiver :input (argument :index 1))
+      (store-read :id declared-get :selector (rql :schema-version 1 (language java (call :callee (name "get")))) :store primary :key (argument :index 0) :instance receiver :output return-value)])
+    :sources (endpoint-set :entries [
+      (source :id input :display-name "benchmark input" :categories [input.user-controlled] :selector (rql :schema-version 1 (language java (call :callee (name "dfb_source")))) :bind return-value :labels [attacker-controlled])
+      (source :id declared-source :display-name "Config.fetchRemote" :categories [input.user-controlled] :selector (rql :schema-version 1 (language java (call :callee (name "fetchRemote")))) :bind return-value :labels [attacker-controlled])])
+    ;; One sanitizer declaration, `in: 0 / out: return`, removing the label the
+    ;; sources add. `Clean.scrub` is declared; the sibling `Clean.sanitize` is
+    ;; deliberately absent, which is what template 6 measures. Category Z is
+    ;; scored for this adapter by Amendment A9
+    ;; (docs/modeling-matrix.md#amendments).
+    :sanitizers (endpoint-set :entries [
+      (sanitizer :id declared-sanitizer :selector (rql :schema-version 1 (language java (call :callee (name "scrub")))) :input (argument :index 0) :output return-value :removes [attacker-controlled])])
+    :sinks (endpoint-set :entries [
+      (sink :id sink :display-name "benchmark sink" :categories [data.sensitive] :selector (rql :schema-version 1 (language java (call :callee (name "dfb_sink")))) :dangerous-operand (argument :index 0) :accepts [attacker-controlled])
+      (sink :id declared-sink :display-name "Audit.record" :categories [data.sensitive] :selector (rql :schema-version 1 (language java (call :callee (name "record")))) :dangerous-operand (argument :index 0) :accepts [attacker-controlled])])) )

@@ -837,6 +837,10 @@ benchmark's — a tool that declines a category simply has no assertions in it.
 > the sentence this table declined it on — *"Sanitizer lowering is a future
 > Bifrost CLI capability."* — was measured and is false. Bifrost's scored set is
 > S and Z, four of the twelve templates. P, O, E, and B are unchanged.
+>
+> **Amended again.** [Amendment A38](#a38--2026-12-29-bifrosts-propagator-summary-entry-point-and-store-categories-are-promoted)
+> promoted P, O, E, and B on Bifrost 0.17.4, so all twelve templates are scored
+> in runs after it. The table below keeps the preregistered reasons as written.
 
 Verified surface: the seventeen committed `.rqlp` policies use exactly
 `:sources` (with `:bind return-value` and `:labels`) and `:sinks` (with
@@ -867,7 +871,8 @@ is the honest starting position for a standalone policy CLI whose modeling
 surface lives in an embedding, and stating it in the preregistration — rather
 than after a run — is the point. It holds **two of six as amended**: A9 moved
 category Z, and moved it on a measurement that contradicted this adapter's own
-documentation rather than on a re-reading of it.
+documentation rather than on a re-reading of it. It holds **six of six** since
+[Amendment A38](#a38--2026-12-29-bifrosts-propagator-summary-entry-point-and-store-categories-are-promoted).
 
 ### CodeQL — CLI 2.26.4
 
@@ -1971,3 +1976,71 @@ moves.
 modeling report — the v0.6.0 manifest froze this adapter's two propagation
 kernels and nothing else — and the scored runs this row entitles land after
 this amendment, as post-freeze live evidence.
+
+### A38 — 2026-12-29: Bifrost's propagator, summary, entry-point and store categories are promoted
+
+**What changed.** Categories P, O, E and B move from `unsupported` to scored for
+Bifrost, in Java, JavaScript and Python. With S and Z that is all six
+categories and all twelve templates. No other adapter's cell moves, and no
+fixture, expectation or denominator changes.
+
+**Why the old reasons no longer hold.** The preregistration found no
+declaration surface for E and B, and Amendment A9 found sections for P and O
+whose lowering was unshown. Bifrost has since gained all four, and the
+partition was not rechecked when it was re-pinned. A declined cell is never
+sent to the analyzer, so no re-run could have shown the gap; the capability
+currency step in [the freeze checklist](freeze.md) now exists for that reason.
+
+**What is declared.** `adapters/bifrost/policies/a38/model-<language>.rqlp`
+extends each language's earlier policy with three sections, and keeps
+`:unmodeled require-model`:
+
+- `:external-models` — `carry` (`in: 0 / out: return`), `select` (`in: 1 / out:
+  return`), `pass` or Python's `pass_through` (`in: 0 / out: return`), `hold`
+  (an explicit no-flow summary) and `deposit` (`in: 0 / out: 1.payload`).
+- `:entry-points` — parameter `0` of `onRequest` and `onDeclared`.
+- `:stores` — `put` and `get` on one store, keyed by argument `0` and bound to
+  the receiver instance.
+
+The undeclared siblings `block`, `onIgnored` and `onUndeclared` stay
+undeclared. As in the earlier policies, a selector names the member and the
+language, not the declaring type.
+
+**What was measured.** `scripts/probe-bifrost-modeling-activation.py` ran the 48
+fixtures of these categories on the pinned 0.17.4 binary, with the committed
+policy and with the category's section removed. The summary, with the digest of
+every raw report, is `adapters/bifrost/policies/a38/activation-probe.json`. In
+23 of the 24 template and language pairs, removing the section changes the
+result of at least one cell, so the declaration is load-bearing there.
+
+The exception is Python's `summary-field`. Both cells are inconclusive with and
+without the declaration, although the same declaration works in Java and
+JavaScript. The pair is scored regardless: the unmodeled-call default does not
+decide it, and `inconclusive` is the engine's own answer. Declining it would
+hide a Bifrost gap behind `unsupported`.
+
+The criterion is per pair, not per cell. In `summary-through` both bodies are the
+identity function by design, so an engine that reads bodies also gets the
+positive right. What shows that the summaries are active there is the negative,
+where `hold`'s no-flow summary has to override the body.
+
+**What to expect.** The scored runner, run once on 0.17.4 for this amendment,
+gave the following. These are not published results; the next release's scored
+run is.
+
+| Language | Correct before | Correct now | Inconclusive now | Wrong |
+| --- | ---: | ---: | ---: | ---: |
+| Java | 7 / 24 | 22 / 24 | 2 | 0 |
+| JavaScript | 4 / 24 | 12 / 24 | 12 | 0 |
+| Python | 7 / 24 | 20 / 24 | 4 | 0 |
+
+**Freezes invalidated.** None. Reports published through v0.10.1 hashed the
+earlier `adapters/bifrost/policies/model-<language>.rqlp`. Those files are
+unchanged, and `validate-reports` checks such a report against them.
+
+**A note on whose engine this is.** DataFlowBench is published by Bifrost's
+vendor, and this amendment favors Bifrost. The same recheck is owed to every
+other adapter whose declined cells rest on an older version.
+
+**Templates and languages touched.** Templates 3, 4 and 7 to 12, for Java,
+JavaScript and Python, for Bifrost alone.
