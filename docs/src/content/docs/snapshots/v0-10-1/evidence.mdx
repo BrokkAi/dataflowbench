@@ -12,8 +12,8 @@ Every result names its raw-evidence artifact, digest-bound in the
 <a href={evidenceUrl(snapshot, snapshot.results.manifest.path)}>freeze manifest</a>.
 Inconclusive and unsupported results
 retain separate coverage classifications; runner-error results retain their
-failed-execution classification. None becomes a clean negative. No latency
-corpus or timing supplement is attached to this snapshot.
+failed-execution classification. None becomes a clean negative. Per-case
+timings are on the [latency page](../latency/).
 
 {snapshot.results.scorecards.map((scorecard) =>
   scorecard.languages.map((language) =>

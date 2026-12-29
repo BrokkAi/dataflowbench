@@ -83,6 +83,13 @@ const ranking = latencyRanking(model);
 // The axis is computed across *every* view, including the kernel views this
 // render may not draw, so the same duration sits at the same place on the
 // landing page and on the tier page.
+// Analyzers that ran a kernel but have every timing there left out (Amendment
+// A41). They have no row, and that must not read as "does not cover it".
+const leftOut = (language: string): string[] =>
+  model.excluded
+    .filter((row) => row.excluded === row.timed)
+    .filter((row) => row.run.endsWith(`-${language}-kernel`))
+    .map((row) => row.run.slice(0, -`-${language}-kernel`.length));
 const panelsToRender = kernelViews ? ranking.views : ranking.views.slice(0, 1);
 
 // ---- Geometry -------------------------------------------------------------
@@ -576,13 +583,26 @@ const belowThreshold = overheadPublished.filter(
               The <code>{panel.view.label}</code> kernel's{' '}
               {panel.view.population} benchmark-controlled <code>core</code>{' '}
               assertions, the same no-pooling population the correctness
-              sections read. {panel.view.entries.length} of the{' '}
+              sections read. {panel.view.entries.length + leftOut(panel.view.id).length} of the{' '}
               {general.entries.length} analyzers invoked here at all; the rest
               do not cover this kernel and are{' '}
-              <strong>absent from this view rather than drawn at zero</strong>.
+              <strong>absent from this view rather than drawn at zero</strong>.{' '}
+              {leftOut(panel.view.id).length > 0 && (
+                <><strong>{leftOut(panel.view.id).map(vendorName).join(' and ')}</strong>{' '}
+                ran this kernel but is not drawn, because the machine lost mains
+                power during most of its cases and all of its timings here are{' '}
+                <a href={`${latencyPage}#untimed`}>left out</a>.{' '}</>
+              )}
               Where a row's count is below {panel.view.population}, the
-              remaining assertions were declined before any subprocess was
-              spawned and so have nothing to time.
+              remaining assertions{' '}
+              {model.excluded.length > 0 ? (
+                <>were declined before any subprocess was spawned, or ran while
+                the machine had lost mains power and are{' '}
+                <a href={`${latencyPage}#untimed`}>left out</a>.</>
+              ) : (
+                <>were declined before any subprocess was
+                spawned and so have nothing to time.</>
+              )}
             </>
           )}
         </p>

@@ -1156,3 +1156,60 @@ The [accepted diagnostic costs](../reports/timing/v0.9.2/reconciliation-20261123
 and separate receipt now retain 96 unchanged invocation-cost rows after all
 108 corrected report rows passed the frozen comparison. Certification remains
 false, and the four partial invocations remain explicit.
+
+### A41 — 2026-12-29: v0.10.1 publishes cold timings, without cases that ran on battery
+
+**What changed.** The v0.10.1 site gets a latency page. Its numbers are the
+per-case timings the scored run already recorded. No analyzer was run for it,
+and no result, denominator or freeze changes. The v0.10.1 pages said that no
+latency corpus existed; the timings did, and had not been published.
+
+**What it does not have.** Warm marginal cost
+([A15](#a15--2026-09-01-warm-marginal-cost-is-measured-as-a-separate-labelled-figure-and-the-cold-rows-stay-the-headline),
+[A21](#a21--2026-09-01-the-warm-marginal-is-published-as-a-range-over-retained-repeats-superseding-a15s-point-figures-and-its-semgrep-withhold))
+and per-invocation overhead
+([A24](#a24--2026-09-01-per-invocation-overhead-is-estimated-for-every-adapter-from-a-trivial-no-flow-fixture-and-labelled-an-estimate-everywhere-it-appears))
+were not measured on these pins. The page leaves both out and says so.
+
+**Which timings are left out.** The charger dropped out for a few seconds at a
+time during the run, and on battery this Mac slows down. The
+[hygiene rule](#measurement-hygiene) excludes timings taken under broken
+conditions, so:
+
+1. A case is affected if its analyzer ran within 5 seconds of a battery
+   interval. The interval comes from the macOS power log; the case's window is
+   its timing file's modification time and the wall-clock in it.
+2. An affected case's timing is left out.
+3. If more than half of a group's timed cases are affected, the whole group is
+   left out, because a median over what remains would describe a handful of
+   cases.
+
+| Group | Timed | Affected | Left out |
+| --- | ---: | ---: | ---: |
+| Joern Ruby kernel | 84 | 79 | 84 |
+| Joern JavaScript kernel | 84 | 68 | 84 |
+| Joern Python kernel | 84 | 55 | 84 |
+| Joern Java kernel | 84 | 36 | 36 |
+| Joern PHP kernel | 84 | 29 | 29 |
+| Joern Rust kernel | 70 | 22 | 22 |
+| Joern JavaScript modeling | 16 | 11 | 16 |
+| Joern Python modeling | 16 | 10 | 16 |
+| Joern Java modeling | 16 | 8 | 8 |
+| FlowDroid Java modeling | 14 | 11 | 14 |
+| FlowDroid Java kernel | 84 | 9 | 9 |
+| Bifrost Kotlin kernel | 84 | 7 | 7 |
+
+That leaves 3,316 of 3,725 timings. Both Swift lanes also lost power, but they
+record no per-case timing file, so they were never part of this corpus.
+
+**This rule was written after the timings existed**, unlike the rest of the
+tier. It reads the power log and never an analyzer's name, and what it removes
+is mostly Joern's slowed-down cases, so it does not favor the vendor that
+publishes this benchmark.
+
+**Where it is.** `scripts/v0101_latency_corpus.py` rebuilds the corpus from the
+run evidence archived in `evidence-delivery/v0.10.1-run-evidence-01`. It accepts
+a timing only if the raw report beside it has the digest the freeze binds. The
+intervals and the excluded cases are in `reports/releases/v0.10.1/latency-01/`.
+
+**Freezes invalidated.** None.

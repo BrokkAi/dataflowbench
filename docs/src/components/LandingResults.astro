@@ -20,6 +20,7 @@ import {
 import SnapshotEvolution from './SnapshotEvolution.astro';
 import AnalyzerLandscape from './AnalyzerLandscape.astro';
 import DecisionLandscape from './DecisionLandscape.astro';
+import { latencyModel } from '../data/latency';
 import LatencyRanking from './LatencyRanking.astro';
 import TimingOverview from './TimingOverview.astro';
 
@@ -639,7 +640,9 @@ const snapshotPage = `/snapshots/${snapshot.slug}`;
     model-declaration surface is load-bearing, and the
     <strong>tool-native probes</strong>, which ask what each product decides
     with nothing supplied by us.
-    {snapshot.version === 'v0.10.1' || snapshot.version === 'v0.10.0' ? (
+    {snapshot.version === 'v0.10.1' ? (
+      <>Beside them sits the <strong>latency tier</strong>: how long each case took in the timed v0.10.1 run, on one stated machine, kept strictly beside the correctness results.</>
+    ) : snapshot.version === 'v0.10.0' ? (
       <>No latency corpus or timing supplement exists for these pins. The run records keep each group's duration, but those are single samples, not certified timing.</>
     ) : snapshot.version === 'v0.9.2' ? (
       <>No certified latency corpus is published for these pins. A separate <a href="/snapshots/v0-9-2/timing-20261123-v1/">diagnostic timing supplement</a> records candidate observations without changing the frozen results. The <a href="/snapshots/v0-9-0/latency/">v0.9.0 latency page</a> remains bound to its older pins.</>
@@ -926,7 +929,7 @@ const snapshotPage = `/snapshots/${snapshot.slug}`;
   its own denominator; language-only constructs are reported in separate
   <code>language-extension</code> tiers on the snapshot pages. It does not
   estimate real-project accuracy or other languages' kernel behavior;
-  performance never enters these scores. {['v0.9.2', 'v0.10.0', 'v0.10.1'].includes(snapshot.version) ? (
+  performance never enters these scores. {['v0.9.2', 'v0.10.0'].includes(snapshot.version) ? (
     <>Raw durations remain in retained execution evidence, without a published
     latency corpus or certified current timing comparison.</>
   ) : (
@@ -1195,12 +1198,20 @@ const snapshotPage = `/snapshots/${snapshot.slug}`;
       against the correctness sections above, not through them.
     </p>
 
+    {latencyModel(snapshot).excluded.length > 0 && (
+      <p>
+        One rule was added after this release's timings existed: cases that ran
+        while the machine had lost mains power are left out, whichever analyzer
+        they belong to. The latency page <a href={`/snapshots/${snapshot.slug}/latency/#untimed`}>lists them</a>.
+      </p>
+    )}
+
     <LatencyRanking kernelViews={false} stamp />
   </>
 ) : (
   <>
     <h2 id="latency">Current timing evidence</h2>
-    {snapshot.version === 'v0.9.2' ? <TimingOverview /> : snapshot.version === 'v0.10.1' || snapshot.version === 'v0.10.0' ? <p>
+    {snapshot.version === 'v0.9.2' ? <TimingOverview /> : snapshot.version === 'v0.10.0' ? <p>
       No latency corpus or timing supplement is published for {snapshot.version}. The <a href="/snapshots/v0-9-2/timing-20261123-v1/">v0.9.2 diagnostic timing supplement</a> and the <a href="/snapshots/v0-9-0/latency/">v0.9.0 latency page</a> are bound to their older pins and make no timing claim about {snapshot.version}. The <a href={evidenceUrl(snapshot, `docs/releases/${snapshot.version}-execution-01.md`)}>run notes</a> list how long each group took, as single samples.
     </p> : <p>
       No certified latency corpus is published for {snapshot.version}. The separate <a href="/snapshots/v0-9-2/timing-20261123-v1/">diagnostic timing supplement</a> records candidate observations under its own qualification; it does not make a performance comparison. The <a href="/snapshots/v0-9-0/latency/">v0.9.0 latency page</a> documents timings under its older pins and makes no timing claim about {snapshot.version}.

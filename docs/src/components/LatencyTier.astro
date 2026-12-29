@@ -127,6 +127,16 @@ interface Props {
   uses that phrase.
 </p>
 
+{model.excluded.length > 0 && (
+  <p>
+    <strong>One rule came later.</strong> Leaving out cases that ran while the
+    machine had lost mains power was decided after this release's timings
+    existed, in{' '}
+    <a href="https://github.com/BrokkAi/dataflowbench/blob/main/docs/latency-tier.md#a41--2026-12-29-v0101-publishes-cold-timings-without-cases-that-ran-on-battery">Amendment A41</a>.
+    It goes by the machine's power log, not by analyzer.
+  </p>
+)}
+
 <ul>
   <li>
     <strong>Latency is never pooled with correctness.</strong> There is no
@@ -144,10 +154,15 @@ interface Props {
     repeated trials, no warm-up iterations, and no steady-state harness in the
     cold figures below. The case population is the sample and its spread is the
     statistics. The distribution columns below are that spread — not error bars
-    on a measurement that was repeated, because it was not. (The{' '}
-    <a href="#warm-marginal">warm-marginal section</a> is the one place a series
-    is measured more than once. It says so, retains every repeat, and publishes
-    the range they span rather than averaging them into a statistic.)
+    on a measurement that was repeated, because it was not.{' '}
+    {warm.measurements.length > 0 ? (
+      <>(The <a href="#warm-marginal">warm-marginal section</a> is the one place a series
+      is measured more than once. It says so, retains every repeat, and publishes
+      the range they span rather than averaging them into a statistic.)</>
+    ) : (
+      <>Warm marginal cost and per-invocation overhead were not measured for
+      this release, so every figure is a cold start.</>
+    )}
   </li>
   <li>
     <strong>These are the conditions the numbers were produced under:</strong>
@@ -1274,6 +1289,36 @@ interface Props {
   account for the whole bound population with no remainder.
 </p>
 
+{model.excluded.length > 0 && (<>
+<p>
+  <strong>Some cases above did run and were timed, but their timings are left
+  out because the Mac briefly lost mains power</strong> while they ran, and it
+  slows down on battery. A run that lost more than half its cases this way is
+  left out whole. Outcomes are not affected.
+</p>
+
+<div class="table-scroll ds-table">
+  <table>
+    <thead>
+      <tr>
+        <th>Run</th>
+        <th>Cases timed</th>
+        <th>Timings left out</th>
+      </tr>
+    </thead>
+    <tbody>
+      {model.excluded.map((row) => (
+        <tr>
+          <td><code>{row.run}</code></td>
+          <td>{row.timed}</td>
+          <td>{row.excluded}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+</>)}
+
 </>)}
 
 {section === 'provenance' && (<>
@@ -1286,10 +1331,12 @@ interface Props {
   <code>{model.manifestSha256.slice(0, 12)}…</code>. Snapshot pages select this
   bundle explicitly: advancing the current correctness freeze cannot add a
   case, replace a timing, or relabel an analyzer on a historical page.
-  The warm and invocation-overhead amendments are likewise read from a
-  checked-in auxiliary bundle pinned to commit
-  <code>{auxiliaryEvidence.evidence_ref}</code>; they never read the mutable
-  working-tree artifact directories.
+  {Object.keys(auxiliaryEvidence.artifacts).length > 0 && (
+    <>The warm and invocation-overhead amendments are likewise read from a
+    checked-in auxiliary bundle pinned to commit
+    <code>{auxiliaryEvidence.evidence_ref}</code>; they never read the mutable
+    working-tree artifact directories.</>
+  )}
 </p>
 
 <p>
