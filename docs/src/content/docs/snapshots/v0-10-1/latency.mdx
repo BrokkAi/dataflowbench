@@ -1,0 +1,39 @@
+---
+title: Latency — v0.10.1
+description: How long each analyzer took per case in the timed v0.10.1 run, cold start included.
+---
+
+import LatencyTier from '../../../../components/LatencyTier.astro';
+
+These timings come from the same timed run as the v0.10.1 results: one cold
+start per case, one analyzer at a time. They stand beside the correctness
+results and never enter them.
+
+Warm marginal cost and per-invocation overhead were not measured for this
+release. Timings taken while the Mac had lost mains power are left out and
+[listed below](#untimed). Cache state was not controlled, and nothing here
+shows that one release is faster than another.
+
+## What these numbers are, and what they are not \{#scope\}
+<LatencyTier snapshotVersion="v0.10.1" section="scope" />
+
+## Environment stamp \{#environment\}
+<LatencyTier snapshotVersion="v0.10.1" section="environment" />
+
+## The granularity is unequal, and that is the point \{#granularity\}
+<LatencyTier snapshotVersion="v0.10.1" section="granularity" />
+
+## Analyzer-invocation wall-clock, per adapter \{#cross-adapter\}
+<LatencyTier snapshotVersion="v0.10.1" section="cross-adapter" />
+
+## Phase decomposition, within each adapter that has one \{#phases\}
+<LatencyTier snapshotVersion="v0.10.1" section="phases" />
+
+## Per-slice medians \{#slices\}
+<LatencyTier snapshotVersion="v0.10.1" section="slices" />
+
+## Cases with no latency number \{#untimed\}
+<LatencyTier snapshotVersion="v0.10.1" section="untimed" />
+
+## Provenance and freeze guarantees \{#provenance\}
+<LatencyTier snapshotVersion="v0.10.1" section="provenance" />

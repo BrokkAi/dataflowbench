@@ -1,3 +1,4 @@
+import v0101Evidence from './archive/v0-10-1-latency-evidence.json';
 import v090Evidence from './archive/v0-9-0-latency-evidence.json';
 import v080Evidence from './archive/v0-8-0-latency-evidence.json';
 import v071Evidence from './archive/v0-7-1-latency-evidence.json';
@@ -105,6 +106,8 @@ export interface LatencyModel {
   totalUntimed: number;
   /** Outcomes those untimed cases carry, including incomplete coverage. */
   untimedOutcomes: { outcome: string; cases: number }[];
+  /** Runs with timings left out because power dropped, most affected first. */
+  excluded: { run: string; timed: number; excluded: number }[];
 }
 
 interface ArchivedLatencyEvidence {
@@ -115,6 +118,8 @@ interface ArchivedLatencyEvidence {
   manifest_sha256: string;
   timings: Record<string, { phases: TimingPhase[] }>;
   environments: Record<string, any | null>;
+  /** Per run folder, timings left out because power dropped (Amendment A41). */
+  excluded?: Record<string, { timed: number; excluded: number }>;
 }
 
 interface LatencySource {
@@ -126,6 +131,10 @@ const latencyEvidenceByRelease: Record<
   string,
   { evidenceRef: string; evidence: ArchivedLatencyEvidence }
 > = {
+  'v0.10.1': {
+    evidenceRef: 'aaec219065c2783b1dde1ee7d48f0fde98a8f429',
+    evidence: v0101Evidence as ArchivedLatencyEvidence,
+  },
   'v0.9.0': {
     evidenceRef: '301dd3de146337fdda5fc409c711bf4b133e4d3c',
     evidence: v090Evidence as ArchivedLatencyEvidence,
@@ -494,6 +503,12 @@ export function latencyModel(
     untimedOutcomes: [...untimed.entries()]
       .map(([outcome, cases]) => ({ outcome, cases }))
       .sort((left, right) => right.cases - left.cases),
+    excluded: Object.entries(evidence.excluded ?? {})
+      .map(([folder, counts]) => ({
+        run: folder.slice(folder.lastIndexOf('/') + 1),
+        ...counts,
+      }))
+      .sort((left, right) => right.excluded - left.excluded),
   };
 }
 

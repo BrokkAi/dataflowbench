@@ -147,6 +147,7 @@ export const snapshots: Snapshot[] = [
     publicationRef: 'v0.10.1',
     slug: 'v0-10-1',
     evidenceRef: currentResults.benchmark.revision,
+    latencyEvidenceRelease: latencyEvidenceRelease('v0.10.1'),
     current: true,
     results: currentResults as unknown as ResultsModel,
   },

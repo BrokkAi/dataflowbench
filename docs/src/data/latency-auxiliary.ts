@@ -15,10 +15,24 @@ interface AuxiliaryEvidence {
   artifacts: Record<string, any>;
 }
 
+/** A release that measured neither warm marginals nor invocation overhead. */
+function coldOnly(release: string, evidenceRef: string) {
+  return {
+    evidenceRef,
+    evidence: {
+      schema_version: 1,
+      evidence_ref: evidenceRef,
+      latency_release: release,
+      artifacts: {},
+    },
+  };
+}
+
 const evidenceByRelease: Record<
   string,
   { evidenceRef: string; evidence: AuxiliaryEvidence }
 > = {
+  'v0.10.1': coldOnly('v0.10.1', 'aaec219065c2783b1dde1ee7d48f0fde98a8f429'),
   'v0.9.0': {
     evidenceRef: '301dd3de146337fdda5fc409c711bf4b133e4d3c',
     evidence: v090Evidence as AuxiliaryEvidence,

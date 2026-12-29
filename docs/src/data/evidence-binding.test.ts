@@ -153,12 +153,30 @@ for (const [version, slug, freezePath] of [
     assert.equal(snapshot.results.benchmark.release, version);
     assert.equal(snapshot.evidenceRef, snapshot.results.benchmark.revision);
     assert.equal(snapshot.results.manifest.sha256, createHash('sha256').update(freeze).digest('hex'));
-    assert.equal(hasLatencyEvidence(snapshot), false);
+    assert.equal(hasLatencyEvidence(snapshot), version === 'v0.10.1');
     const raw = `reports/releases/${version}/publication-v1/capture/raw/`;
     assert.equal(evidenceUrl(snapshot, `${raw}a/b c/raw.json`), `/evidence/${slug}/a/b%20c/raw.json`);
     assert.ok(evidenceUrl(snapshot, `${raw}../escape.json`).startsWith('https://github.com/'));
   });
 }
+
+test('v0.10.1 cold latency binds its freeze and leaves out what A41 excludes', () => {
+  const read = (path: string) => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf8'));
+  const cold = read('./archive/v0-10-1-latency-evidence.json');
+  const { folders } = read('../../../reports/releases/v0.10.1/latency-01/exclusions.json');
+  const { results } = snapshotByVersion('v0.10.1');
+  assert.equal(cold.release, 'v0.10.1');
+  assert.equal(cold.manifest_sha256, results.manifest.sha256);
+  assert.equal(cold.evidence_ref, results.benchmark.revision);
+  assert.equal(Object.keys(cold.timings).length, 3316);
+  assert.deepEqual(Object.keys(cold.excluded), Object.keys(folders));
+  for (const [folder, entry] of Object.entries<any>(folders)) {
+    assert.deepEqual(cold.excluded[folder], { timed: entry.timed, excluded: entry.excluded.length });
+    // More than half affected leaves out the whole run; otherwise only the affected cases go.
+    assert.equal(entry.excluded.length, 2 * entry.affected > entry.timed ? entry.timed : entry.affected);
+    for (const path of entry.excluded) assert.equal(cold.timings[path], undefined);
+  }
+});
 
 test('v0.10.1 is the current snapshot', () => {
   assert.equal(currentSnapshot.version, 'v0.10.1');
