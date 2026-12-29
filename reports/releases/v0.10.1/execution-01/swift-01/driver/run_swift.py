@@ -71,8 +71,13 @@ def scored_files(root):
 def complete(root):
     """A lane that stops early still exits 0, so look at what it produced."""
     run_file = root / "run.json"
-    return (run_file.is_file() and not (root / "stop.json").exists()
-            and len(json.loads(run_file.read_text()).get("results", [])) == 108)
+    if not run_file.is_file() or (root / "stop.json").exists():
+        return False
+    try:
+        results = json.loads(run_file.read_text())["results"]
+    except (ValueError, KeyError):  # the lane was killed while it rewrote the file
+        return False
+    return len(results) == 108
 
 
 def run(gid, out, practice):

@@ -98,6 +98,9 @@ def published_wall(group):
 
 def score(out):
     ids = [row["id"] for row in json.loads(compare_groups.CONTRACT.read_text())["groups"]]
+    roster = [row["id"] for row in json.loads((HERE / "driver/groups.json").read_text())]
+    if sorted(ids) != sorted(roster):
+        raise SystemExit(f"not scored: the contract does not cover the full roster: {sorted(set(ids) ^ set(roster))}")
     unfinished = [group for group in ids if not (out / group / "done.json").exists()]
     if unfinished or not all([compare_groups.compare(group, out / group) for group in ids]):
         raise SystemExit(f"not scored: a group is unsound or missing {unfinished}")
