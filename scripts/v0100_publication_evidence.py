@@ -27,6 +27,7 @@ SCOPE = "reports/releases/v0.10.0/publication-v1"
 CAPTURE = f"{SCOPE}/capture"
 BUNDLE = "evidence-delivery/v0.10.0-publication-01/detail"
 SITE_EVIDENCE = "docs/public/evidence/v0-10-0"  # git-ignored build output
+SCHEMA = "dataflowbench-v0.10.0-publication-evidence/v1"
 JOERN_PLAN = "adapters/joern/swift-common-v2/plan-v0100-02/execution-plan-qualified.json"
 # Later layers replace a group's report from an earlier one. Each names the prefix of its host
 # manifest keys and the worktree directory those keys are relative to.
@@ -158,7 +159,7 @@ def bundled_digests(root: Path) -> dict[str, str]:
 
 def expected_manifest(listed: list[dict], published: dict[str, bytes], root: Path) -> dict:
     return {
-        "schema": "dataflowbench-v0.10.0-publication-evidence/v1",
+        "schema": SCHEMA,
         "bundle": {"path": BUNDLE, "index_sha256": sha256((root / BUNDLE / "bundle.json").read_bytes())},
         "reports": [{"path": f"{SCOPE}/normal/{item['name']}.json", "sha256": sha256(published[item["name"]]),
                      "source": item["source"], "source_sha256": sha256(item["data"])} for item in listed],
