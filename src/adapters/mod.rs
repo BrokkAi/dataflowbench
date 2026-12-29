@@ -23,6 +23,7 @@
 //! enforce them.
 
 pub(crate) mod bifrost;
+pub(crate) mod bifrost_native;
 pub(crate) mod codeql;
 pub(crate) mod flowdroid;
 pub(crate) mod infer;

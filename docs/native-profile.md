@@ -641,6 +641,11 @@ will produce about any tool.
 
 ### Bifrost — v0.10.9, shipped policy packs
 
+> **Amended.** From Bifrost 0.17.4 on, the activation is the default
+> `bifrost scan` with the vendor's public rule and model packs, pinned by digest:
+> [A39](#a39--2026-12-29-bifrosts-native-row-runs-its-vendors-public-rule-and-model-packs).
+> The text below describes earlier releases.
+
 **Activation contract, as amended by
 [A32](#a32--2026-09-04-bifrosts-native-row-is-re-grounded-on-the-shipped-scan-entry-point-and-the-shipped-security-pack-and-its-activation-becomes-the-products-own-default).**
 The shipped product's own zero-configuration entry point, `bifrost scan
@@ -1186,6 +1191,8 @@ until shown otherwise.
 > gives them their own amendment rows, so the runner's rationale strings say
 > what those amendments decided. Every cell for every language with no
 > amendment row is still the cell below.
+> [A39](#a39--2026-12-29-bifrosts-native-row-runs-its-vendors-public-rule-and-model-packs)
+> scores Bifrost 0.17.4 on Python's six templates and five of Java's.
 
 | # | Template | Cat. | Bifrost v0.10.9 | CodeQL 2.26.4 | Joern 4.0.617 | Semgrep CE 1.176.0 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -2541,3 +2548,77 @@ the freeze was taken; that is the historical record, kept as written. The
 corrected rationale strings and the shipped-default activation land with the
 evidence re-run that follows this amendment as its own commit, per the
 [amendment contract](#preregistration-and-immutability)'s fourth clause.
+
+### A39 — 2026-12-29: Bifrost's native row runs its vendor's public rule and model packs
+
+**What changed.** The tool-native run for Bifrost 0.17.4 activates the public
+packs from `BrokkAi/bifrost-packs`: `rules/v0.25.0` and `packs/v0.26.0`. Eleven
+cells move from `unsupported` to scored: all six Python templates, and Java's
+except the entry-point one. JavaScript's six and Java's entry-point cell stay
+`unsupported`, on new grounds. No other tool's cell moves.
+
+**Why the packs count as shipped.** Bifrost stopped carrying rules inside its
+binary, and `bifrost scan --help` says so: "The core engine ships no rules. A
+host acquires verified rules from bifrost-packs." By default the program
+fetches them itself. This profile measures the product as a user gets it, and
+has run it with `BIFROST_OPEN_PACKS_DISABLE=1` since v0.9.2, which leaves
+nothing to measure. The packs are the vendor's and no benchmark-authored model
+is involved, so [the activation rule](#the-activation-rule) holds. Kernel,
+modeling and precision runs still disable the packs.
+
+**Activation contract.** `run-bifrost-native` takes `--rule-packs` and
+`--model-packs`. It refuses a directory whose files are not byte for byte the
+release pinned in `adapters/bifrost/native-packs/v0.17.4.json`, installs the
+models into a cache of its own, and runs `bifrost scan` offline with no rule
+selection.
+
+**Which cells are scored.** The test is the one
+[A8](#a8--2026-08-27-semgrep-ces-six-python-cells-are-promoted-to-scored-and-the-partition-gains-a-language-dimension)
+used for Semgrep: a rule the activation runs must bind the template's own
+platform endpoints.
+
+| Language | Binding rule (`bifrost.security.…`) | Decision |
+| --- | --- | --- |
+| Python | `python.process-input-to-os-system` | Six scored: it takes both the environment and the argument vector. |
+| Java | `java.system-getenv-to-runtime-exec` | Five scored. Its only source is `System.getenv`, so the entry-point cell is declined. |
+| JavaScript | none by default | Six declined. `javascript.process-input-to-child-process-command` is `activation: opt-in`, so the default scan never runs it. |
+
+**Scoring.** Only the shipped security packs count, as CodeQL's arm is a
+security suite. The default scan also runs style and correctness rules, and one
+of them fires on a discarded `os.system` status in positive and negative cells
+alike.
+
+- `inconclusive`: the scan exits as unreliable, a security rule that ran is
+  unfinished, the binding rule did not run, or the only finding on the sink
+  callsite is less than definite.
+- `reached`: otherwise, a definite finding on the sink callsite.
+- `not-reached`: otherwise, no finding there.
+
+A rule is finished when its run is `complete` or `proven_by_summary`. One that
+Bifrost reports as `not_run` could not bind its own library in the fixture and
+has no say, unless it is the binding rule.
+
+**What was measured.** One run for this amendment, in
+`adapters/bifrost/native-packs/activation-trial.json`. These are not published
+results; the next release's scored run is.
+
+| Language | Scored | Correct | Inconclusive | Wrong | Unsupported |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Python | 12 | 5 | 7 | 0 | 0 |
+| Java | 10 | 0 | 10 | 0 | 2 |
+| JavaScript | 0 | 0 | 0 | 0 | 12 |
+
+Every Java cell is inconclusive because the packs do not cover the body of
+`Runtime.exec`. That is the vendor's coverage, and it is what this profile
+exists to show.
+
+**Freezes invalidated.** None. Reports published through v0.10.1 ran with packs
+disabled and keep their `unsupported` cells; the reasons for those releases
+stay in `src/native.rs`.
+
+**A note on whose engine this is.** DataFlowBench is published by Bifrost's
+vendor. The change makes Bifrost's row measurable, and exposes it to misses it
+could not show before.
+
+**Templates and languages touched.** All six native templates, for Java,
+JavaScript and Python, for Bifrost alone.

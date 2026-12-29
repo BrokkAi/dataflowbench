@@ -8,6 +8,10 @@ use crate::adapters::bifrost::{
     BIFROST_NATIVE_DEFAULT_PACKS_FLAG, bifrost_modeling_policy_before_a38,
     parse_bifrost_version_banner,
 };
+use crate::adapters::bifrost_native::{
+    BIFROST_NATIVE_PACK_ARGUMENTS, BIFROST_NATIVE_PACK_RECEIPT, BifrostNativePacks,
+    run_bifrost_native_case, stage_bifrost_native_packs,
+};
 use crate::adapters::codeql::{
     CODEQL_NATIVE_QUERY_PACKS, CODEQL_NATIVE_SUITE_KIND, CODEQL_NATIVE_THREAT_MODEL,
     check_codeql_native_suite_resolves, run_codeql_native_case, stage_codeql_native_pack_cache,
@@ -209,6 +213,10 @@ impl BifrostProbedRelease {
         ])
     }
 }
+
+/// Amendment A39's activation: the default scan with the pinned public packs.
+pub(crate) const BIFROST_NATIVE_PACK_ACTIVATION_IDENTITY: &str =
+    "default `bifrost scan`; BrokkAi/bifrost-packs rules/v0.25.0 and packs/v0.26.0; offline";
 
 pub(crate) const BIFROST_PROBED_NATIVE_ACTIVATION_IDENTITY: &str =
     "standalone engine; empty shipped policy catalog; open-pack acquisition disabled";
@@ -1114,6 +1122,18 @@ pub(crate) const NATIVE_PARTITION: &[NativePartitionCell] = &[
     },
 ];
 
+/// Why Amendment A39 leaves Java's entry-point cell declined.
+const BIFROST_JAVA_ENTRYPOINT_REASON: &str = "the one shipped Java rule that reaches \
+     `Runtime.exec` from the process, `bifrost.security.java.system-getenv-to-runtime-exec`, \
+     takes `System.getenv` as its only source; no shipped rule treats the `main(String[])` \
+     arguments as one (Amendment A39)";
+
+/// Why Amendment A39 leaves JavaScript declined.
+const BIFROST_JAVASCRIPT_NATIVE_REASON: &str = "the one shipped JavaScript rule for \
+     `child_process.execSync`, `bifrost.security.javascript.process-input-to-child-process-command`, \
+     is `activation: opt-in`, so the default scan this profile measures never runs it, and its \
+     only source is `process.argv` (Amendment A39)";
+
 /// Dated amendments to `NATIVE_PARTITION`, one row per amended cell.
 ///
 /// The preregistered partition is language-agnostic, because it was written
@@ -1133,7 +1153,7 @@ pub(crate) const NATIVE_PARTITION_AMENDMENTS: [(
     ModelingLanguage,
     &str,
     Option<&'static str>,
-); 18] = [
+); 36] = [
     // Amendment A8 (2026-08-27) — Semgrep CE 1.174.0 × Python, all six
     // templates promoted to scored on the evidence of the vendored snapshot
     // (semgrep/semgrep-rules @ 40b8c63f, `python/lang/security/`), read as rule
@@ -1335,6 +1355,118 @@ pub(crate) const NATIVE_PARTITION_AMENDMENTS: [(
              execution-confirmed by A27's zero-finding field run)",
         ),
     ),
+    // Amendment A39 (2026-12-29) — Bifrost 0.17.4 with its vendor's public rule
+    // and model packs. A cell is scored where a rule the default scan runs binds
+    // the template's own endpoints; these rows hold for that release only
+    // (`bifrost_native_packs_apply`).
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Python,
+        NATIVE_TEMPLATE_IDS[0],
+        None,
+    ),
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Python,
+        NATIVE_TEMPLATE_IDS[1],
+        None,
+    ),
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Python,
+        NATIVE_TEMPLATE_IDS[2],
+        None,
+    ),
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Python,
+        NATIVE_TEMPLATE_IDS[3],
+        None,
+    ),
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Python,
+        NATIVE_TEMPLATE_IDS[4],
+        None,
+    ),
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Python,
+        NATIVE_TEMPLATE_IDS[5],
+        None,
+    ),
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Java,
+        NATIVE_TEMPLATE_IDS[0],
+        None,
+    ),
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Java,
+        NATIVE_TEMPLATE_IDS[1],
+        None,
+    ),
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Java,
+        NATIVE_TEMPLATE_IDS[2],
+        None,
+    ),
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Java,
+        NATIVE_TEMPLATE_IDS[3],
+        None,
+    ),
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Java,
+        NATIVE_TEMPLATE_IDS[4],
+        Some(BIFROST_JAVA_ENTRYPOINT_REASON),
+    ),
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Java,
+        NATIVE_TEMPLATE_IDS[5],
+        None,
+    ),
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Javascript,
+        NATIVE_TEMPLATE_IDS[0],
+        Some(BIFROST_JAVASCRIPT_NATIVE_REASON),
+    ),
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Javascript,
+        NATIVE_TEMPLATE_IDS[1],
+        Some(BIFROST_JAVASCRIPT_NATIVE_REASON),
+    ),
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Javascript,
+        NATIVE_TEMPLATE_IDS[2],
+        Some(BIFROST_JAVASCRIPT_NATIVE_REASON),
+    ),
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Javascript,
+        NATIVE_TEMPLATE_IDS[3],
+        Some(BIFROST_JAVASCRIPT_NATIVE_REASON),
+    ),
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Javascript,
+        NATIVE_TEMPLATE_IDS[4],
+        Some(BIFROST_JAVASCRIPT_NATIVE_REASON),
+    ),
+    (
+        ModelingTool::Bifrost,
+        ModelingLanguage::Javascript,
+        NATIVE_TEMPLATE_IDS[5],
+        Some(BIFROST_JAVASCRIPT_NATIVE_REASON),
+    ),
 ];
 
 /// The decision for one tool × language × native template: `None` when the
@@ -1356,6 +1488,16 @@ pub(crate) fn native_partition_reason(
     {
         return Ok(*decision);
     }
+    preregistered_native_reason(tool, template)
+}
+
+/// Whether a witnessed Bifrost release is the one Amendment A39 pins packs for.
+pub(crate) fn bifrost_native_packs_apply(identity: &str) -> bool {
+    identity == BIFROST_V0_17_4_VERSION
+}
+
+/// The preregistered decision alone, before any amendment.
+fn preregistered_native_reason(tool: ModelingTool, template: &str) -> Result<Option<&'static str>> {
     NATIVE_PARTITION
         .iter()
         .find(|cell| cell.tool == tool && cell.template == template)
@@ -1373,25 +1515,38 @@ pub(crate) fn native_partition_reason(
 /// names the template, its category, and the tool identity **the run
 /// witnessed**, so the reason is auditable without opening the document.
 ///
-/// The Bifrost native row declines all six templates in every language and
-/// therefore never hands a fixture to the binary. That is a property of the
-/// *cells*, not of the run: the run still reads the binary's own version once
-/// ([`witness_tool_identity`]) so that these twelve retained rationales name a
-/// build that exists rather than one a constant remembers.
+/// A row that declines all six templates never hands a fixture to the binary.
+/// That is a property of the *cells*, not of the run: the run still reads the
+/// binary's own version once ([`witness_tool_identity`]) so that its retained
+/// rationales name a build that exists rather than one a constant remembers.
 pub(crate) fn native_unsupported_reason(
     tool: ModelingTool,
     language: ModelingLanguage,
     template: &str,
     identity: &str,
 ) -> Result<Option<String>> {
-    let Some(reason) = native_partition_reason(tool, language, template)? else {
+    // Amendment A39's rows describe one Bifrost release and its packs. An
+    // earlier release keeps the decline it was published with.
+    let reason = if tool == ModelingTool::Bifrost && !bifrost_native_packs_apply(identity) {
+        preregistered_native_reason(tool, template)?
+    } else {
+        native_partition_reason(tool, language, template)?
+    };
+    let Some(reason) = reason else {
         return Ok(None);
     };
     let category = native_category(template).expect("partition resolved the category");
     let probed_release = (tool == ModelingTool::Bifrost)
         .then(|| bifrost_probed_release(identity))
         .flatten();
-    let (provenance, retained_reason) = if let Some(release) = probed_release {
+    let (provenance, retained_reason) = if tool == ModelingTool::Bifrost
+        && bifrost_native_packs_apply(identity)
+    {
+        (
+            format!("Read from the pinned packs in `{BIFROST_NATIVE_PACK_RECEIPT}`: "),
+            reason.to_string(),
+        )
+    } else if let Some(release) = probed_release {
         (
             format!(
                 "Acquisition probes for the exact witnessed `{}` build are recorded under `{}`: `{}` is schema version 2 with `packs: []`, `{}` records the default `--policy` and explicit `--policy-file` boundary, and `{}` witnesses build `{}`. The prospective profile `{}` sets `{}={}` to disable automatic open-pack acquisition, keeping host-supplied packs outside this shipped-catalog activation. The report also binds the acquired binary receipt `{}`: ",
@@ -1596,8 +1751,8 @@ pub(crate) fn native_activation(
         // surface as `--policy` with no selector. The exact historical v0.12.0
         // identity retains its generic activation; v0.13.0, v0.14.0, v0.14.4,
         // v0.15.1, v0.15.5, v0.16.0 and v0.17.4 have separate empty-catalog evidence. Unknown
-        // versions fail closed. Host-supplied Bifrost-packs are a separate product
-        // profile and are never injected here.
+        // versions fail closed. Since Amendment A39, v0.17.4 runs the vendor's
+        // public packs, pinned by digest; no earlier version does.
         ModelingTool::Bifrost => {
             let is_v0120 = is_bifrost_v0_12_0(identity);
             let is_v0140 = is_bifrost_v0_14_0(identity);
@@ -1628,7 +1783,9 @@ pub(crate) fn native_activation(
                 );
             }
             NativeActivation {
-                identity: if probed.is_some() {
+                identity: if bifrost_native_packs_apply(identity) {
+                    format!("{identity} — {BIFROST_NATIVE_PACK_ACTIVATION_IDENTITY}")
+                } else if probed.is_some() {
                     format!(
                         "{identity} — {BIFROST_PROBED_NATIVE_ACTIVATION_IDENTITY}; {}={}",
                         pins::BIFROST_OPEN_PACKS_DISABLE_ENV,
@@ -1657,8 +1814,18 @@ pub(crate) fn native_activation(
                 } else {
                     format!("{identity} built-in policy packs")
                 },
-                arguments: vec![BIFROST_NATIVE_DEFAULT_PACKS_FLAG.to_string()],
-                configuration_paths: if let Some(release) = probed {
+                arguments: if bifrost_native_packs_apply(identity) {
+                    BIFROST_NATIVE_PACK_ARGUMENTS.map(str::to_string).to_vec()
+                } else {
+                    vec![BIFROST_NATIVE_DEFAULT_PACKS_FLAG.to_string()]
+                },
+                configuration_paths: if let Some(release) =
+                    probed.filter(|_| bifrost_native_packs_apply(identity))
+                {
+                    let mut paths = release.configuration_paths();
+                    paths.insert(PathBuf::from(BIFROST_NATIVE_PACK_RECEIPT));
+                    paths
+                } else if let Some(release) = probed {
                     release.configuration_paths()
                 } else if is_v0151 {
                     BTreeSet::from([
@@ -2080,6 +2247,9 @@ pub(crate) struct NativeRunPlan {
     /// download and passed as `--common-caches`, so the shipped suite and its
     /// locked dependencies never resolve from the host's `~/.codeql` (#316).
     pub(crate) codeql_common_caches: Option<PathBuf>,
+    /// Bifrost only: the vendor's rule and model packs, verified against their
+    /// pinned digests and staged for this run (Amendment A39).
+    pub(crate) bifrost_packs: Option<BifrostNativePacks>,
 }
 
 /// Select and validate one language's tool-native population.
@@ -2141,6 +2311,7 @@ pub(crate) fn plan_native_run(
         report: native_report_path(tool, language),
         raw_dir: native_raw_dir(tool, language),
         codeql_common_caches: None,
+        bifrost_packs: None,
     })
 }
 
@@ -2426,6 +2597,7 @@ pub(crate) fn run_native(
     binary: &Path,
     language: ModelingLanguage,
     codeql_packs: Option<&Path>,
+    bifrost_packs: Option<(&Path, &Path)>,
 ) -> Result<()> {
     if let Some(packs) = codeql_packs
         && !packs.is_dir()
@@ -2475,8 +2647,27 @@ pub(crate) fn run_native(
     } else {
         None
     };
+    // Only the release whose row runs the packs needs them; an earlier one
+    // declines every cell and still runs from its binary alone.
+    let bifrost_packs = if tool == ModelingTool::Bifrost
+        && bifrost_native_packs_apply(witnessed_version_line(&identity.version))
+    {
+        let (rules, models) = bifrost_packs.context(
+            "run-bifrost-native needs --rule-packs and --model-packs: the pinned pack releases",
+        )?;
+        Some(stage_bifrost_native_packs(binary, rules, models)?)
+    } else {
+        None
+    };
     let staged = codeql_common_caches.clone();
-    let result = run_native_with_identity(tool, binary, language, identity, codeql_common_caches);
+    let result = run_native_with_identity(
+        tool,
+        binary,
+        language,
+        identity,
+        codeql_common_caches,
+        bifrost_packs,
+    );
     if let Some(staged) = staged {
         fs::remove_dir_all(&staged).ok();
     }
@@ -2493,12 +2684,14 @@ pub(crate) fn run_native_with_identity(
     language: ModelingLanguage,
     witnessed: ToolIdentity,
     codeql_common_caches: Option<PathBuf>,
+    bifrost_packs: Option<BifrostNativePacks>,
 ) -> Result<()> {
     // The witnessed banner is retained whole in the run-environment stamp; the
     // plan, the report, and every rationale it stamps name the version line
     // alone.
     let mut plan = plan_native_run(tool, language, witnessed_version_line(&witnessed.version))?;
     plan.codeql_common_caches = codeql_common_caches;
+    plan.bifrost_packs = bifrost_packs;
     let scored_templates = native_supported_templates(plan.tool, plan.language);
 
     fs::create_dir_all(&plan.raw_dir)?;
@@ -2544,7 +2737,8 @@ pub(crate) fn run_native_with_identity(
                 // for the languages whose Semgrep cells are still `unsupported`,
                 // because the partition above answers those before this match.
                 ModelingTool::Semgrep => run_semgrep_native_case(binary, path, case, &plan)?,
-                // Bifrost, Infer, and Joern decline every one of the six
+                ModelingTool::Bifrost => run_bifrost_native_case(binary, path, case, &plan)?,
+                // Infer and Joern decline every one of the six
                 // templates, so the partition arm above answers each of their
                 // cells and this arm is unreachable for them today. It stays a
                 // hard error rather than a synthesized outcome: an amendment
@@ -2558,8 +2752,7 @@ pub(crate) fn run_native_with_identity(
                 // likewise decline all six templates, so a scored cell
                 // reaching this generic arm is the same unwired promotion
                 // this error exists to catch.
-                ModelingTool::Bifrost
-                | ModelingTool::Infer
+                ModelingTool::Infer
                 | ModelingTool::Joern
                 | ModelingTool::Flowdroid
                 | ModelingTool::Opentaint => bail!(

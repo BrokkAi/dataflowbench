@@ -1,0 +1,293 @@
+{
+ "schema_version": 1,
+ "amendment": "A39",
+ "date": "2026-12-29",
+ "status": "trial run for the amendment, not a published result",
+ "tool_version": "bifrost 0.17.4",
+ "packs": "adapters/bifrost/native-packs/v0.17.4.json",
+ "cells": [
+  {
+   "case_id": "dfb-taint-java-native-entrypoint-negative",
+   "expected": "not-reached",
+   "outcome": "unsupported"
+  },
+  {
+   "case_id": "dfb-taint-java-native-entrypoint-positive",
+   "expected": "reached",
+   "outcome": "unsupported"
+  },
+  {
+   "case_id": "dfb-taint-java-native-persistence-negative",
+   "expected": "not-reached",
+   "outcome": "inconclusive",
+   "diagnostics": [
+    "shipped rule bifrost.security.java.system-getenv-to-runtime-exec is undecided: inconclusive (partial_discovery)",
+    "the binding rule bifrost.security.java.system-getenv-to-runtime-exec gave no verdict"
+   ],
+   "raw_sha256": "38097f66af6177e09f8c2fb0370812d7939fec70ae32bafd5691043903550710"
+  },
+  {
+   "case_id": "dfb-taint-java-native-persistence-positive",
+   "expected": "reached",
+   "outcome": "inconclusive",
+   "diagnostics": [
+    "shipped rule bifrost.security.java.system-getenv-to-runtime-exec is undecided: inconclusive (partial_discovery)",
+    "the binding rule bifrost.security.java.system-getenv-to-runtime-exec gave no verdict"
+   ],
+   "raw_sha256": "0264f51b66e408a6617ec9ca1a8c8e09f3116c8e849c30355c180b3e7115e41f"
+  },
+  {
+   "case_id": "dfb-taint-java-native-propagator-negative",
+   "expected": "not-reached",
+   "outcome": "inconclusive",
+   "diagnostics": [
+    "shipped rule bifrost.security.java.system-getenv-to-runtime-exec is undecided: inconclusive (partial_discovery)",
+    "the binding rule bifrost.security.java.system-getenv-to-runtime-exec gave no verdict"
+   ],
+   "raw_sha256": "d57d3f4fd53f552eaa19e64debbda5f5f3a15b9615c5f803550f71e93bedd997"
+  },
+  {
+   "case_id": "dfb-taint-java-native-propagator-positive",
+   "expected": "reached",
+   "outcome": "inconclusive",
+   "diagnostics": [
+    "shipped rule bifrost.security.java.system-getenv-to-runtime-exec is undecided: inconclusive (partial_discovery)",
+    "the binding rule bifrost.security.java.system-getenv-to-runtime-exec gave no verdict"
+   ],
+   "raw_sha256": "8d0b9067658552c4dcfa8bf68a5229b8d711f4e2c1f543d6254ceecc70b4a063"
+  },
+  {
+   "case_id": "dfb-taint-java-native-sanitizer-negative",
+   "expected": "not-reached",
+   "outcome": "inconclusive",
+   "diagnostics": [
+    "shipped rule bifrost.security.java.system-getenv-to-runtime-exec is undecided: inconclusive (partial_discovery)",
+    "the binding rule bifrost.security.java.system-getenv-to-runtime-exec gave no verdict"
+   ],
+   "raw_sha256": "83f7986fd7137da74a8c02a63ebaa3ef479587e914359607688e26d29a359c80"
+  },
+  {
+   "case_id": "dfb-taint-java-native-sanitizer-positive",
+   "expected": "reached",
+   "outcome": "inconclusive",
+   "diagnostics": [
+    "shipped rule bifrost.security.java.system-getenv-to-runtime-exec is undecided: inconclusive (partial_discovery)",
+    "shipped rule bifrost.security.java.system-getenv-to-runtime-exec reports the sink callsite (possible, run inconclusive)",
+    "the binding rule bifrost.security.java.system-getenv-to-runtime-exec gave no verdict"
+   ],
+   "raw_sha256": "d5dc0cdc67307eefee336f4c76e17abb6c6a016f79b65711c1e84c80bb48440a"
+  },
+  {
+   "case_id": "dfb-taint-java-native-source-sink-negative",
+   "expected": "not-reached",
+   "outcome": "inconclusive",
+   "diagnostics": [
+    "shipped rule bifrost.security.java.system-getenv-to-runtime-exec is undecided: inconclusive (partial_discovery)",
+    "the binding rule bifrost.security.java.system-getenv-to-runtime-exec gave no verdict"
+   ],
+   "raw_sha256": "f187faf5aac66789d068471b3d541e2b56c94a666443da6cfa6d071fb467c638"
+  },
+  {
+   "case_id": "dfb-taint-java-native-source-sink-positive",
+   "expected": "reached",
+   "outcome": "inconclusive",
+   "diagnostics": [
+    "shipped rule bifrost.security.java.system-getenv-to-runtime-exec is undecided: inconclusive (partial_discovery)",
+    "shipped rule bifrost.security.java.system-getenv-to-runtime-exec reports the sink callsite (possible, run inconclusive)",
+    "the binding rule bifrost.security.java.system-getenv-to-runtime-exec gave no verdict"
+   ],
+   "raw_sha256": "b7d367c8452a0b21c5fd10c0c939c0a65ab8542b5e81a22222f796ada20350a0"
+  },
+  {
+   "case_id": "dfb-taint-java-native-summary-negative",
+   "expected": "not-reached",
+   "outcome": "inconclusive",
+   "diagnostics": [
+    "shipped rule bifrost.security.java.system-getenv-to-runtime-exec is undecided: inconclusive (partial_discovery)",
+    "the binding rule bifrost.security.java.system-getenv-to-runtime-exec gave no verdict"
+   ],
+   "raw_sha256": "b4181ad1acdf9de9d0a0f3dce726c86e6de024bd60983333003a32647caf5ca8"
+  },
+  {
+   "case_id": "dfb-taint-java-native-summary-positive",
+   "expected": "reached",
+   "outcome": "inconclusive",
+   "diagnostics": [
+    "shipped rule bifrost.security.java.system-getenv-to-runtime-exec is undecided: inconclusive (partial_discovery)",
+    "the binding rule bifrost.security.java.system-getenv-to-runtime-exec gave no verdict"
+   ],
+   "raw_sha256": "c946a8d288493fafcd1a28c9a4d3ca49ceb10825f7ee05c5276a10f300703094"
+  },
+  {
+   "case_id": "dfb-taint-javascript-native-entrypoint-negative",
+   "expected": "not-reached",
+   "outcome": "unsupported"
+  },
+  {
+   "case_id": "dfb-taint-javascript-native-entrypoint-positive",
+   "expected": "reached",
+   "outcome": "unsupported"
+  },
+  {
+   "case_id": "dfb-taint-javascript-native-persistence-negative",
+   "expected": "not-reached",
+   "outcome": "unsupported"
+  },
+  {
+   "case_id": "dfb-taint-javascript-native-persistence-positive",
+   "expected": "reached",
+   "outcome": "unsupported"
+  },
+  {
+   "case_id": "dfb-taint-javascript-native-propagator-negative",
+   "expected": "not-reached",
+   "outcome": "unsupported"
+  },
+  {
+   "case_id": "dfb-taint-javascript-native-propagator-positive",
+   "expected": "reached",
+   "outcome": "unsupported"
+  },
+  {
+   "case_id": "dfb-taint-javascript-native-sanitizer-negative",
+   "expected": "not-reached",
+   "outcome": "unsupported"
+  },
+  {
+   "case_id": "dfb-taint-javascript-native-sanitizer-positive",
+   "expected": "reached",
+   "outcome": "unsupported"
+  },
+  {
+   "case_id": "dfb-taint-javascript-native-source-sink-negative",
+   "expected": "not-reached",
+   "outcome": "unsupported"
+  },
+  {
+   "case_id": "dfb-taint-javascript-native-source-sink-positive",
+   "expected": "reached",
+   "outcome": "unsupported"
+  },
+  {
+   "case_id": "dfb-taint-javascript-native-summary-negative",
+   "expected": "not-reached",
+   "outcome": "unsupported"
+  },
+  {
+   "case_id": "dfb-taint-javascript-native-summary-positive",
+   "expected": "reached",
+   "outcome": "unsupported"
+  },
+  {
+   "case_id": "dfb-taint-python-native-entrypoint-negative",
+   "expected": "not-reached",
+   "outcome": "not-reached",
+   "diagnostics": [],
+   "raw_sha256": "f6c2310978329e64f1b7ad2b8ff139d071a4911d70a636690ecef131e961f529"
+  },
+  {
+   "case_id": "dfb-taint-python-native-entrypoint-positive",
+   "expected": "reached",
+   "outcome": "reached",
+   "diagnostics": [
+    "shipped rule bifrost.security.python.process-input-to-os-system reports the sink callsite (definite, run proven_by_summary)"
+   ],
+   "raw_sha256": "f460506be494f47ae6f8dde26b3ebc5d2c4bcec39dd0a1cd6d1c572a80d64cd8"
+  },
+  {
+   "case_id": "dfb-taint-python-native-persistence-negative",
+   "expected": "not-reached",
+   "outcome": "inconclusive",
+   "diagnostics": [
+    "shipped rule bifrost.security.python.process-input-to-os-system is undecided: inconclusive (partial_discovery)",
+    "the binding rule bifrost.security.python.process-input-to-os-system gave no verdict"
+   ],
+   "raw_sha256": "a0a5da3fef40f7365d0516b8a2058dad310f025579bfaff6de8297bc7c695b18"
+  },
+  {
+   "case_id": "dfb-taint-python-native-persistence-positive",
+   "expected": "reached",
+   "outcome": "inconclusive",
+   "diagnostics": [
+    "shipped rule bifrost.security.python.process-input-to-os-system is undecided: inconclusive (partial_discovery)",
+    "the binding rule bifrost.security.python.process-input-to-os-system gave no verdict"
+   ],
+   "raw_sha256": "438880806c3d61ce1efcde95b2e0c60d0b722cff721edaac2baafc9c3a32253a"
+  },
+  {
+   "case_id": "dfb-taint-python-native-propagator-negative",
+   "expected": "not-reached",
+   "outcome": "inconclusive",
+   "diagnostics": [
+    "shipped rule bifrost.security.python.process-input-to-os-system is undecided: inconclusive (partial_discovery)",
+    "the binding rule bifrost.security.python.process-input-to-os-system gave no verdict"
+   ],
+   "raw_sha256": "4712a6e4f3cfba04db6a735aa9b9a0cc4f973780b8cef037525234608cf8df31"
+  },
+  {
+   "case_id": "dfb-taint-python-native-propagator-positive",
+   "expected": "reached",
+   "outcome": "inconclusive",
+   "diagnostics": [
+    "shipped rule bifrost.security.python.process-input-to-os-system is undecided: inconclusive (partial_discovery)",
+    "the binding rule bifrost.security.python.process-input-to-os-system gave no verdict"
+   ],
+   "raw_sha256": "4eb573e547fee7f279fe303e541fca7109e802bb187aea86ed250c2e04c0c2c4"
+  },
+  {
+   "case_id": "dfb-taint-python-native-sanitizer-negative",
+   "expected": "not-reached",
+   "outcome": "inconclusive",
+   "diagnostics": [
+    "shipped rule bifrost.security.python.process-input-to-os-system is undecided: inconclusive (partial_discovery)",
+    "the binding rule bifrost.security.python.process-input-to-os-system gave no verdict"
+   ],
+   "raw_sha256": "f7b540cbf94dbe96cd5fb3fcc69cb7e8a8ef5cd93bb964294a6e81121bb4d746"
+  },
+  {
+   "case_id": "dfb-taint-python-native-sanitizer-positive",
+   "expected": "reached",
+   "outcome": "reached",
+   "diagnostics": [
+    "shipped rule bifrost.security.python.process-input-to-os-system reports the sink callsite (definite, run proven_by_summary)"
+   ],
+   "raw_sha256": "f3722c93cbfa77ef0b9a9f904255a531aa9f65f0a0171236ef5cba37e11d1406"
+  },
+  {
+   "case_id": "dfb-taint-python-native-source-sink-negative",
+   "expected": "not-reached",
+   "outcome": "not-reached",
+   "diagnostics": [],
+   "raw_sha256": "6075d98d26e9a68d79d31777e3f5f62d9264addc91524238dab367b4487eae57"
+  },
+  {
+   "case_id": "dfb-taint-python-native-source-sink-positive",
+   "expected": "reached",
+   "outcome": "reached",
+   "diagnostics": [
+    "shipped rule bifrost.security.python.process-input-to-os-system reports the sink callsite (definite, run proven_by_summary)"
+   ],
+   "raw_sha256": "e632055bb86d810ca5bae996c1b5728e513994f31756c5a404ee334b0d1f6bfe"
+  },
+  {
+   "case_id": "dfb-taint-python-native-summary-negative",
+   "expected": "not-reached",
+   "outcome": "inconclusive",
+   "diagnostics": [
+    "shipped rule bifrost.security.python.process-input-to-os-system is undecided: inconclusive (partial_discovery)",
+    "the binding rule bifrost.security.python.process-input-to-os-system gave no verdict"
+   ],
+   "raw_sha256": "97444a4c56df1c931a3895c0d5e8153f69115df818bdd8ecb24c3ee2a5d97df7"
+  },
+  {
+   "case_id": "dfb-taint-python-native-summary-positive",
+   "expected": "reached",
+   "outcome": "inconclusive",
+   "diagnostics": [
+    "shipped rule bifrost.security.python.process-input-to-os-system is undecided: inconclusive (partial_discovery)",
+    "the binding rule bifrost.security.python.process-input-to-os-system gave no verdict"
+   ],
+   "raw_sha256": "17fd8134f18fc86a37149d9278c200117956ca2ba16842b62bf741f3061c0e9a"
+  }
+ ]
+}

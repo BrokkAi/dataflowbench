@@ -3,6 +3,10 @@
 use crate::adapters::bifrost::{
     BIFROST_JAVA_POLICY, BIFROST_NATIVE_DEFAULT_PACKS_FLAG, smoke_population_case,
 };
+use crate::adapters::bifrost_native::{
+    BIFROST_NATIVE_PACK_ARGUMENTS, BIFROST_NATIVE_PACK_RECEIPT, bifrost_native_binding_rule,
+    native_bifrost_outcome, verify_bifrost_native_pack,
+};
 use crate::adapters::codeql::{CODEQL_NATIVE_QUERY_PACKS, CODEQL_NATIVE_SUITE_KIND};
 use crate::adapters::flowdroid::{
     FLOWDROID_MODELING_SUMMARIES_DIR, FLOWDROID_NATIVE_CATALOG_ARGUMENT,
@@ -12,13 +16,14 @@ use crate::adapters::pysa::{PYSA_NATIVE_SINK_MODEL, PYSA_NATIVE_SUITE_RELATIVE};
 use crate::adapters::semgrep::{SEMGREP_NATIVE_UPSTREAM, SEMGREP_NATIVE_V0101_DIR};
 use crate::adapters::{ModelingLanguage, ModelingTool};
 use crate::evidence::SarifAnchorMatch;
+use crate::freeze::raw_special_outcome_for_case;
 use crate::modeling::{
     MODELING_MODEL_PROFILE, MODELING_TEMPLATE_IDS, MODELING_TEMPLATE_PREFIX, ModelingCategory,
     modeling_case, modeling_supported_templates, validate_modeling_cases,
 };
 use crate::native::{
-    BIFROST_PROBED_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_12_0_VERSION,
-    BIFROST_V0_13_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_13_VERSION,
+    BIFROST_NATIVE_PACK_ACTIVATION_IDENTITY, BIFROST_PROBED_NATIVE_ACTIVATION_IDENTITY,
+    BIFROST_V0_12_0_VERSION, BIFROST_V0_13_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_13_VERSION,
     BIFROST_V0_14_0_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_14_0_VERSION,
     BIFROST_V0_14_4_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_14_4_VERSION,
     BIFROST_V0_15_1_NATIVE_ACTIVATION_IDENTITY, BIFROST_V0_15_1_VERSION, BIFROST_V0_15_5_VERSION,
@@ -231,7 +236,18 @@ pub(crate) fn native_partition_scored_counts_match_the_preregistration() {
             native_supported_templates(ModelingTool::Codeql, language),
             NATIVE_TEMPLATE_IDS.to_vec()
         );
-        assert!(native_supported_templates(ModelingTool::Bifrost, language).is_empty());
+        // Amendment A39: scored where a rule the default scan runs binds the
+        // template's endpoints. Java's rule has no entry-point source, and
+        // JavaScript's rule is opt-in.
+        let bifrost = native_supported_templates(ModelingTool::Bifrost, language);
+        match language {
+            ModelingLanguage::Python => assert_eq!(bifrost, NATIVE_TEMPLATE_IDS.to_vec()),
+            ModelingLanguage::Java => {
+                assert_eq!(bifrost.len(), 5);
+                assert!(!bifrost.contains(&"dfb-template-native-entrypoint"));
+            }
+            ModelingLanguage::Javascript => assert!(bifrost.is_empty()),
+        }
         assert!(native_supported_templates(ModelingTool::Joern, language).is_empty());
         // Amendment A14: Infer declines all six on a measured silence. The
         // partition decides every language's cells, but only Java has an
@@ -423,7 +439,18 @@ pub(crate) fn bifrost_v013_native_amendment_is_exact_and_version_scoped() {
         ModelingLanguage::Javascript,
         ModelingLanguage::Python,
     ] {
-        assert!(native_supported_templates(ModelingTool::Bifrost, language).is_empty());
+        for template in NATIVE_TEMPLATE_IDS {
+            assert!(
+                native_unsupported_reason(
+                    ModelingTool::Bifrost,
+                    language,
+                    template,
+                    BIFROST_V0_13_VERSION
+                )
+                .unwrap()
+                .is_some()
+            );
+        }
     }
 
     let v013_reason = native_unsupported_reason(
@@ -883,13 +910,11 @@ pub(crate) fn bifrost_v0174_native_activation_binds_acquisition_probes_and_env()
     .unwrap();
     assert_eq!(
         v0174.identity,
-        format!(
-            "{BIFROST_V0_17_4_VERSION} — {BIFROST_PROBED_NATIVE_ACTIVATION_IDENTITY}; BIFROST_OPEN_PACKS_DISABLE=1"
-        )
+        format!("{BIFROST_V0_17_4_VERSION} — {BIFROST_NATIVE_PACK_ACTIVATION_IDENTITY}")
     );
     assert_eq!(
         v0174.arguments,
-        vec![BIFROST_NATIVE_DEFAULT_PACKS_FLAG.to_string()]
+        BIFROST_NATIVE_PACK_ARGUMENTS.map(str::to_string).to_vec()
     );
     let acquisition = "reports/releases/v0.10.1/acquisition/bifrost-v0174-01";
     let expected_paths = BTreeSet::from([
@@ -899,26 +924,37 @@ pub(crate) fn bifrost_v0174_native_activation_binds_acquisition_probes_and_env()
         PathBuf::from(format!("{acquisition}/help.stdout.txt")),
         PathBuf::from(format!("{acquisition}/acquisition-receipt.json")),
         PathBuf::from("adapters/pins/v0.10.1.json"),
+        PathBuf::from(BIFROST_NATIVE_PACK_RECEIPT),
     ]);
     assert_eq!(v0174.configuration_paths, expected_paths);
     assert!(v0174.configuration_paths.iter().all(|path| path.is_file()));
 
-    let reason = native_unsupported_reason(
-        ModelingTool::Bifrost,
-        ModelingLanguage::Python,
+    let reason = |language, template| {
+        native_unsupported_reason(
+            ModelingTool::Bifrost,
+            language,
+            template,
+            BIFROST_V0_17_4_VERSION,
+        )
+        .unwrap()
+    };
+    assert_eq!(
+        reason(ModelingLanguage::Python, "dfb-template-native-source-sink"),
+        None
+    );
+    let java = reason(ModelingLanguage::Java, "dfb-template-native-entrypoint").unwrap();
+    assert!(java.contains("no shipped rule treats the `main(String[])`"));
+    let javascript = reason(
+        ModelingLanguage::Javascript,
         "dfb-template-native-source-sink",
-        BIFROST_V0_17_4_VERSION,
     )
-    .unwrap()
-    .expect("the empty v0.17.4 catalog still declines the native cell");
-    assert!(reason.contains("schema version 2 with `packs: []`"));
-    assert!(reason.contains("BIFROST_OPEN_PACKS_DISABLE=1"));
-    assert!(reason.contains("unsupported"));
-    assert!(reason.contains("bifrost-v0174-01"));
-    assert!(reason.contains("747382f2fe1d435ecf3aa337b9944b0a904f7c8a"));
-    assert!(!reason.contains("bifrost-v0160-01"));
-    assert!(!reason.contains("bifrost-v0155-01"));
-    assert!(!reason.contains("bifrost-v0151-01"));
+    .unwrap();
+    assert!(javascript.contains("`activation: opt-in`"));
+    for reason in [java, javascript] {
+        assert!(reason.contains(BIFROST_NATIVE_PACK_RECEIPT));
+        assert!(!reason.contains("packs: []"));
+        assert!(!reason.contains("BIFROST_OPEN_PACKS_DISABLE=1"));
+    }
 
     // A near-match identity cannot borrow the v0.17.4 probes.
     assert!(
@@ -1658,6 +1694,7 @@ pub(crate) fn codeql_native_runs_resolve_packs_from_their_own_staged_cache() {
         std::path::Path::new("/nonexistent/codeql"),
         ModelingLanguage::Java,
         None,
+        None,
     )
     .unwrap_err()
     .to_string();
@@ -1686,4 +1723,162 @@ pub(crate) fn codeql_native_runs_resolve_packs_from_their_own_staged_cache() {
     std::fs::remove_dir_all(&packs).ok();
     std::fs::remove_dir_all(&elsewhere).ok();
     std::fs::remove_dir_all(&staged).ok();
+}
+
+/// The scoring rule for Bifrost's shipped scan: security rules only, definite
+/// findings only, and a silence that counts only when the binding rule decided.
+#[test]
+pub(crate) fn bifrost_native_outcome_follows_the_binding_rule() {
+    let (path, case) = select_native_cases(ModelingLanguage::Python)
+        .unwrap()
+        .into_iter()
+        .find(|(_, case)| case["id"] == "dfb-taint-python-native-source-sink-positive")
+        .expect("the case exists");
+    let anchor = native_sink_anchor_locations(&path, &case)
+        .unwrap()
+        .remove(0);
+    let rule = bifrost_native_binding_rule(ModelingLanguage::Python).unwrap();
+    let other = "bifrost.security.python.xml-bomb";
+    let lint = "bifrost.correctness.ignored-status-result";
+    let finding = |certainty: &str, line: usize| {
+        json!({"certainty": {"type": certainty},
+               "primary": {"path": anchor.file, "region": {"start_line": line}}})
+    };
+    let run = |id: &str, completion: &str, findings: Vec<Value>| {
+        let mut run = json!({"policy_id": id, "analysis_type": "taint",
+            "completion": {"type": completion}, "findings": findings,
+            "obligations": [], "obligations_truncated": false,
+            "omitted_obligations_lower_bound": 0});
+        if completion == "inconclusive" {
+            run["completion"]["reasons"] = json!(["partial_discovery"]);
+            run["completion"]["scope"] =
+                json!({"type": "files", "files": [anchor.file], "truncated": false});
+        }
+        run
+    };
+    let line = anchor.marker_line as usize;
+    let template: Value = json!({"schema_version": 35});
+    let id = case["id"].as_str().unwrap();
+    let outcome = |runs: Vec<Value>, status: Option<i32>| {
+        let mut report = template.clone();
+        report["runs"] = Value::Array(runs);
+        let outcome = native_bifrost_outcome(&path, &case, &report, status, rule).0;
+        // A freeze must accept every outcome this function gives.
+        if let Some(declared) = raw_special_outcome_for_case(id, &report) {
+            assert_eq!(outcome, declared, "{report}");
+        }
+        outcome
+    };
+    let hit = |certainty: &str| vec![finding(certainty, line)];
+
+    for (expected, runs) in [
+        (
+            "reached",
+            vec![run(rule, "proven_by_summary", hit("definite"))],
+        ),
+        ("reached", vec![run(rule, "complete", hit("definite"))]),
+        (
+            "inconclusive",
+            vec![run(rule, "inconclusive", hit("definite"))],
+        ),
+        (
+            "inconclusive",
+            vec![run(rule, "proven_by_summary", hit("possible"))],
+        ),
+        ("not-reached", vec![run(rule, "proven_by_summary", vec![])]),
+        (
+            "not-reached",
+            vec![run(rule, "complete", vec![finding("definite", line + 1)])],
+        ),
+        ("inconclusive", vec![run(rule, "inconclusive", vec![])]),
+        // A style rule on the anchor is no evidence of a flow.
+        (
+            "not-reached",
+            vec![
+                run(rule, "complete", vec![]),
+                run(lint, "complete", hit("definite")),
+            ],
+        ),
+        // Another security rule that could not bind has no say; one that ran
+        // and did not finish does; and the binding rule itself must run.
+        (
+            "not-reached",
+            vec![run(rule, "complete", vec![]), run(other, "not_run", vec![])],
+        ),
+        (
+            "inconclusive",
+            vec![
+                run(rule, "complete", vec![]),
+                run(other, "inconclusive", vec![]),
+            ],
+        ),
+        ("inconclusive", vec![run(rule, "not_run", vec![])]),
+        ("inconclusive", vec![run(other, "complete", vec![])]),
+        // Another rule's hit does not stand in for the binding rule's verdict.
+        (
+            "inconclusive",
+            vec![
+                run(rule, "not_run", vec![]),
+                run(other, "complete", hit("definite")),
+            ],
+        ),
+        (
+            "inconclusive",
+            vec![run(other, "complete", hit("definite"))],
+        ),
+        ("runner-error", vec![run(rule, "failed", vec![])]),
+        // An unfinished style rule decides nothing; an unfinished security rule
+        // outweighs a definite finding.
+        (
+            "reached",
+            vec![
+                run(rule, "complete", hit("definite")),
+                run(lint, "inconclusive", vec![]),
+            ],
+        ),
+        (
+            "inconclusive",
+            vec![
+                run(rule, "complete", hit("definite")),
+                run(other, "inconclusive", vec![]),
+            ],
+        ),
+    ] {
+        assert_eq!(outcome(runs.clone(), Some(0)), expected, "{runs:?}");
+    }
+    assert_eq!(
+        outcome(vec![run(rule, "complete", vec![])], None),
+        "runner-error"
+    );
+    assert_eq!(
+        outcome(vec![run(rule, "complete", vec![])], Some(2)),
+        "inconclusive"
+    );
+    let mut terminated = template.clone();
+    terminated["runs"] = json!([run(rule, "complete", vec![])]);
+    terminated["execution"] = json!({"termination": {"type": "error"}});
+    assert_eq!(
+        native_bifrost_outcome(&path, &case, &terminated, Some(0), rule).0,
+        "runner-error"
+    );
+}
+
+/// A pack directory that differs from the pinned release in any byte or file
+/// is refused before the analyzer runs.
+#[test]
+pub(crate) fn bifrost_native_packs_are_refused_unless_they_match_the_pin() {
+    let root = unique_test_dir("dataflowbench-native-bifrost-pack-test");
+    fs::create_dir_all(root.join("a")).unwrap();
+    fs::write(root.join("a/rule.rqlp"), "x").unwrap();
+    // sha256("a/rule.rqlp" NUL sha256("x") LF)
+    let receipt = |files: u64| {
+        json!({"rules": {"files": files, "directory": "rules", "repository": "r", "tag": "t",
+               "tree_sha256": "87e93b24c0b9f72eb735865c78534cc969ac62165ea23aa2d7ecabbf3efe5c45"}})
+    };
+    verify_bifrost_native_pack(&root, "rules", &receipt(1)).unwrap();
+    assert!(verify_bifrost_native_pack(&root, "rules", &receipt(2)).is_err());
+    assert!(verify_bifrost_native_pack(&root, "models", &receipt(1)).is_err());
+    fs::write(root.join("a/rule.rqlp"), "y").unwrap();
+    assert!(verify_bifrost_native_pack(&root, "rules", &receipt(1)).is_err());
+    fs::remove_dir_all(&root).unwrap();
 }
