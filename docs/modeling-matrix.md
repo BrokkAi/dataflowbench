@@ -952,6 +952,9 @@ observation.
 > **Amended.** Categories P and O were moved to unsupported activation by
 > Amendment A2 after the first wave-M1 run measured `FlowSemantic` as
 > additive rather than restrictive; Joern's scored set is S, Z, E, B.
+>
+> **Amended again.** [Amendment A40](#a40--2026-12-29-declined-categories-of-joern-semgrep-ce-and-opentaint-are-rechecked-on-the-current-pins)
+> returned template 7 to the scored set on Joern 4.0.720.
 
 
 Verified surface: the OSS data-flow engine ships a flow-semantics loader —
@@ -984,6 +987,10 @@ scoped to a separate `modeling.sc` so the kernel script is untouched.
 > activation by Amendment A3: the mandated safe-function assumption and
 > selectivity cannot coexist in one invocation. Semgrep's scored set is
 > five templates.
+>
+> **Amended again.** [Amendment A40](#a40--2026-12-29-declined-categories-of-joern-semgrep-ce-and-opentaint-are-rechecked-on-the-current-pins)
+> added category P and template 7 on Semgrep CE 1.190.0, which makes eight. The
+> table below keeps the preregistered reasons as written.
 
 
 This partition is **verified by execution** against the pinned CE binary
@@ -1108,6 +1115,9 @@ decide what the activation is worth.
 > fixtures with hand-written probe declarations, before any scored run, and the
 > evidence is retained under `reports/raw/opentaint-modeling-surface-probe/`
 > (`scripts/probe-opentaint-modeling-surface.sh`).
+>
+> **Amended.** [Amendment A40](#a40--2026-12-29-declined-categories-of-joern-semgrep-ce-and-opentaint-are-rechecked-on-the-current-pins)
+> added category E on OpenTaint 0.5.0.
 
 **Language scope.** This row is for **Java alone**. OpenTaint analyzes JVM
 bytecode only, so JavaScript and Python — wave M1's other two languages — have
@@ -1176,7 +1186,7 @@ category, and each row's amendment carries the evidence.
 | Infer v1.3.0 ([A13](#a13--2026-09-01-infer-joins-the-modeling-matrix-with-a-field-evaluated-partition-row), Java only) | supported | supported (T4 unsupported) | supported | unsupported | unsupported | unsupported | 3 / 6 |
 | Pysa 0.10.0 + Pyrefly 1.2.0 ([A16](#a16--2026-09-01-pysa-joins-the-modeling-matrix-with-a-measured-partition-row), Python only) | supported | supported | supported | supported | supported | unsupported | 5 / 6 |
 | FlowDroid 2.15.1 ([A18](#a18--2026-09-01-flowdroid-joins-the-modeling-matrix-with-a-java-only-partition-row), Java only) | supported | supported | T5 only | supported | unsupported | unsupported | 4 / 6 |
-| OpenTaint 2026.08.27 ([A22](#a22--2026-09-01-opentaint-joins-the-modeling-matrix-with-a-preregistered-java-partition-row), Java only) | supported | supported | supported | unsupported | unsupported | unsupported | 3 / 6 |
+| OpenTaint 2026.08.27 ([A22](#a22--2026-09-01-opentaint-joins-the-modeling-matrix-with-a-preregistered-java-partition-row), Java only) | supported | supported | supported | unsupported | supported since [A40](#a40--2026-12-29-declined-categories-of-joern-semgrep-ce-and-opentaint-are-rechecked-on-the-current-pins) | unsupported | 4 / 6 |
 
 These counts are categories, not scores. A tool with six of six has six
 categories' worth of assertions it can get wrong, and a tool with one of six has
@@ -2044,3 +2054,78 @@ other adapter whose declined cells rest on an older version.
 
 **Templates and languages touched.** Templates 3, 4 and 7 to 12, for Java,
 JavaScript and Python, for Bifrost alone.
+
+### A40 — 2026-12-29: declined categories of Joern, Semgrep CE and OpenTaint are rechecked on the current pins
+
+**What changed.** Six declined template decisions move to scored. No fixture,
+expectation or denominator changes.
+
+| Adapter | Pin | Newly scored | Languages |
+| --- | --- | --- | --- |
+| Semgrep CE | 1.190.0 | Templates 3 and 4 (P), template 7 (O) | Java, JavaScript, Python |
+| Joern | 4.0.720 | Template 7 (O) | Java, JavaScript, Python |
+| OpenTaint | 0.5.0 | Templates 9 and 10 (E) | Java |
+
+This is the recheck [A38](#a38--2026-12-29-bifrosts-propagator-summary-entry-point-and-store-categories-are-promoted)
+said was owed after it promoted Bifrost's cells.
+
+**Why the old reasons no longer hold.**
+
+- **Semgrep, P and template 7.** The preregistration found that `to:` takes a
+  metavariable and not a call. It does, but a metavariable can be bound to the
+  whole call: `pattern: $TO`, a `metavariable-pattern` that matches `$TO`
+  against the call, and the call itself. With `taint_assume_safe_functions` on,
+  that declaration alone decides each pair. Template 7 is the same declaration
+  on `pass`; the summarized body is in another file, and CE does not read it.
+- **Joern, template 7.** A2 found flow semantics additive over the default
+  pass-through. That still holds for a propagator, but a summary with no
+  mappings stops the engine reading the callee's body, so `hold`'s no-flow
+  summary decides the negative.
+- **OpenTaint, E.** The 0.4 rule front end dropped a method-definition source.
+  0.5.0 honors one, provided the return type is a metavariable: it refuses
+  `void`.
+
+**A naming detail for Joern and JavaScript.** The frontend names an
+object-literal member by a structural type with spaces in it, and the
+semantics-file parser strips spaces. `adapters/joern/queries/modeling-a40.sc`
+therefore declares an entry again under any graph name that differs from it in
+whitespace alone. It records those names in the raw evidence.
+
+**What stays declined, rechecked on the same pins.**
+
+| Adapter | Declined | What the recheck found |
+| --- | --- | --- |
+| Joern | Templates 3 and 4 (P) | Declaring `carry` changes neither cell, and with `select` declared both cells report. |
+| Joern | Template 8 | A mapping names an argument, not a field of one: both fields report. |
+| Semgrep CE | Template 8 | `to: $H` reports both fields and `to: $H.payload` neither. |
+| Semgrep CE | Template 6 (A3), B | Not reopened: the option conflict and the missing interprocedural engine are unchanged. |
+| OpenTaint | O, B | The arms of `scripts/probe-opentaint-modeling-surface.sh` give the results A22 recorded. They ran on 0.5.0 from a copy with that release's digests, model paths and load-report flag; published records pin the script itself. |
+
+Infer and FlowDroid are still on the versions their reasons were measured on.
+Pysa's declined category B was not rechecked.
+
+**Where the declarations are.** `adapters/semgrep/rules/a40/`,
+`adapters/joern/semantics/a40/` with `adapters/joern/queries/modeling-a40.sc`,
+and `adapters/opentaint/rules/a40/`.
+
+**What was measured.** `scripts/probe-modeling-declarations-a40.py` ran every
+pair above for Joern and Semgrep, and the promoted ones for OpenTaint, with and
+without the declaration. Every promoted pair separates only with it. The counts
+and the digest of every raw report are in
+`adapters/evidence/a40-modeling-declarations.json`.
+
+**What to expect.** The scored runners, run once for this amendment, gave the
+following. These are not published results; the next release's scored run is.
+
+| Adapter and language | Correct before | Correct now | Wrong before | Wrong now |
+| --- | ---: | ---: | ---: | ---: |
+| Semgrep CE, each of three | 10 / 24 | 16 / 24 | 0 | 0 |
+| Joern, each of three | 14 / 24 | 16 / 24 | 2 | 2 |
+| OpenTaint, Java | 12 / 24 | 16 / 24 | 0 | 0 |
+
+**Freezes invalidated.** None. Reports published through v0.10.1 hashed the
+earlier files, which are unchanged, and `validate-reports` checks such a report
+against them.
+
+**Templates and languages touched.** Templates 3, 4, 7, 9 and 10, for the
+adapters and languages in the first table.

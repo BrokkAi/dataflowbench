@@ -1,0 +1,636 @@
+{
+  "schema": "dataflowbench-modeling-declaration-probe-v1",
+  "amendment": "A40",
+  "tools": {
+    "joern": "4.0.720",
+    "semgrep": "1.190.0",
+    "opentaint": {
+      "jar": "8dcd5bf3e341322e8d0fc5c866d61c832a1eee054dcb0a9c27c7966a00f3dc21",
+      "models": "9761d0320a017b34a839d33c41d0439fdd4b64a175ef4ce6594bff3d2c1e469c"
+    }
+  },
+  "pairs": {
+    "joern java summary-through": {
+      "decision": "scored",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 0
+        },
+        "absent": {
+          "positive": 1,
+          "negative": 1
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "e8e3cbebd66af3c8286334342978d9ca9666dcc99e9ddf33623166e86eb1f9b9",
+          "negative": "1101c0bd5f6c40372d7c3ac4244157fa1b3fee490c3f1c343c835bc242a733dc"
+        },
+        "absent": {
+          "positive": "bdb5a45eb5ab0c9a0a1a427d7ee57b9857459f497694da275d967040bf4f2f29",
+          "negative": "236a32548a7d54bbf46922e609af69e4c900fdfc2d28bc016c794ff4f85acf4d"
+        }
+      }
+    },
+    "joern java opaque-propagator": {
+      "decision": "declined",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 1
+        },
+        "absent": {
+          "positive": 1,
+          "negative": 1
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "9438e51b38b9a2f96c9d67aa574efb195ec53313a7030c2442f5f8e9aeb2a976",
+          "negative": "e7bd705c549eccfda9767b6ca956ad9021cca10e54b7afee2b8dceffea72a47d"
+        },
+        "absent": {
+          "positive": "c29f3bccbbad569ac801d0d40e894d848e9944d6c835d2742fb2ac142b6ff028",
+          "negative": "dc5bd2f330f52d80fb3c68793c49d08cdd7e1b608a731a2729f3152a1e9d7daa"
+        }
+      }
+    },
+    "joern java propagator-position": {
+      "decision": "declined",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 1
+        },
+        "absent": {
+          "positive": 1,
+          "negative": 0
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "4fa61864c3902c6f7d4efc2252e28fb6ab3791e77d74d939b79dc9b029a95685",
+          "negative": "24ee80985c3f10d78399a9f35159ec5b7abbc4fd37893143f8ec8a8f65f18e73"
+        },
+        "absent": {
+          "positive": "e6ddce7c2dc5b6f30306ceb88bedc5cef37e564028ceb4529d91906b79d64403",
+          "negative": "fbef48f3dcf5ac2770aadc21c0d9d64c995b705b7f38d1a6ed82d01bcde36fde"
+        }
+      }
+    },
+    "joern java summary-field": {
+      "decision": "declined",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 1
+        },
+        "absent": {
+          "positive": 1,
+          "negative": 1
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "2a46bb15e3a97063ab9b9b58fa9f93713e7604ac81fb0b266b1820dde077bf04",
+          "negative": "8bbb6db3eaf6b21af7a7bb87eb0dfeed36351879032ec8f92c10a0e452d98507"
+        },
+        "absent": {
+          "positive": "501a3e453dc6461959f7aad0c05b114ded3421e1ed42cacd4a7e3a22ebc17cb0",
+          "negative": "260058b3aebc8f379f0b760ea6591bfc2a8eccf47058c6831a78430c02747edc"
+        }
+      }
+    },
+    "semgrep java opaque-propagator": {
+      "decision": "scored",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 0
+        },
+        "absent": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "b344ecfbcf23b79a10adae0f7821b4fc8d39d648a10c98f86e363d1a792e5947",
+          "negative": "7dd1d203ff925ef501486e893882bc26df08702ceb3943772cbdf8b863819cb1"
+        },
+        "absent": {
+          "positive": "b0f076dd4cd70f199896034834bf4438ee20d62b86ca3aebeb42a335857c1d41",
+          "negative": "d607b10eee33651cd209b10e4d664aca733db9ef5f3a050475e0524eb28ef2e0"
+        }
+      }
+    },
+    "semgrep java propagator-position": {
+      "decision": "scored",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 0
+        },
+        "absent": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "c342bfa9c2182c88096d6a65ffcfc4bf4c2e063981b29b1fa0c0cc0e4cc5c3a6",
+          "negative": "ef41fc3dfe70853ae82253354994fbb71065641576804b739107d51212f26cf2"
+        },
+        "absent": {
+          "positive": "9a3b20e5136872eb039cea0e81f3f3c4dd4d66dcf2a120e594467bd920073f6a",
+          "negative": "a4396b23c0997b67b1ec22eee1cb06dbececda99ff5d54b0016456fcd7ea6288"
+        }
+      }
+    },
+    "semgrep java summary-through": {
+      "decision": "scored",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 0
+        },
+        "absent": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "00979a4c01acbb1c586807b73c38d5a81fe2676156c42ca36b4c9963d4efebbd",
+          "negative": "8bed16c451475db89175262d90247be19fbb3242131f914612acb5ec54ee4767"
+        },
+        "absent": {
+          "positive": "e901e5a9a06d9ce661c4df679dc451eeb865eae0039ba3ec6b69cec205d8a730",
+          "negative": "12388c65babb1de6880929e003ef056e043027a6634a5a318f9fb1b116fcdd48"
+        }
+      }
+    },
+    "semgrep java summary-field": {
+      "decision": "declined",
+      "findings": {
+        "absent": {
+          "positive": 0,
+          "negative": 0
+        },
+        "declared-object": {
+          "positive": 1,
+          "negative": 1
+        },
+        "declared-field": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "raw_sha256": {
+        "absent": {
+          "positive": "c815285637ecdf0ffc9205376c21f7994ceb6ca24c8626d2a8999afc57673cd0",
+          "negative": "58240d27135ecedc6a69bd4dc822157f802ebeb55524dba93afd95c16206aa57"
+        },
+        "declared-object": {
+          "positive": "fdd91d24537bb3d183e5a7cc647096505038cdcf69ce80ee972f4f583b1a39c2",
+          "negative": "ae928c66178fe7ccd587c6b96bd72399121e9b07b8dd08bf32863c29f5f1cc42"
+        },
+        "declared-field": {
+          "positive": "7ddfbed232bd14a07c16d49fa6a834c0ebeaf12ac110a0e4e284f40807a6a3ed",
+          "negative": "99fe9f43e296b9062b44ffde1090e9610cdda02f7a809ffe47d0df25801b1c95"
+        }
+      }
+    },
+    "joern javascript summary-through": {
+      "decision": "scored",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 0
+        },
+        "absent": {
+          "positive": 1,
+          "negative": 1
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "8557c7f189aab2515861107bfb8d85fc9603015012feac3f41b8a0a8ff47078d",
+          "negative": "064d8a39e93e95d402095f7ccac32142d236c64b026dd07eea16ffdc1d565834"
+        },
+        "absent": {
+          "positive": "6f637edd75c65bf7d8eace4fee39816d3a8363c5fd9c86c038bbefe2fe17f416",
+          "negative": "bde7d7399bf59eadd198877b0eb7869e54aad6df9fb55eac4344dec017aaab42"
+        }
+      }
+    },
+    "joern javascript opaque-propagator": {
+      "decision": "declined",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 1
+        },
+        "absent": {
+          "positive": 1,
+          "negative": 1
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "53812254804be12c4e823b53565f3ac982e3a17c6bfe6fe13ada3167309b7c2f",
+          "negative": "6ca77f1a17d6fb2bcafda04b1cf18ae21cbefb6ffe4191659cd8b17a49d13883"
+        },
+        "absent": {
+          "positive": "e6b6496adfe51b5a989b627719e38f0da724a44c9502c985176cc1dcab7e6abb",
+          "negative": "30bf64e9f2b4d62f9788fb24083f9cf9401719f6dc17a3de1dd108ec46f41642"
+        }
+      }
+    },
+    "joern javascript propagator-position": {
+      "decision": "declined",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 1
+        },
+        "absent": {
+          "positive": 1,
+          "negative": 1
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "987020a21b38cd336fba6a0721323ac3206b1c6e066486fa5ca6fc62d7d29a28",
+          "negative": "874b8fc13e561c06725196d7bace766a3f857c873ffb4837da6773d49c0c564e"
+        },
+        "absent": {
+          "positive": "82910caa50639b8f40fb4b0d58ed2d26875b54a383dfde16c50eb23637664149",
+          "negative": "751302ea6842d48e94f5e24f4bbcc336541314240f201f06929250bcf1cc75ab"
+        }
+      }
+    },
+    "joern javascript summary-field": {
+      "decision": "declined",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 1
+        },
+        "absent": {
+          "positive": 1,
+          "negative": 1
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "4281a4293648f7b3bad5add42bc68b5e4e81207bc8ac4bd79d28d47bca9d0ebd",
+          "negative": "920ad195ce876b52de53335e45b306d2a29bd32a89d74de56af7929e099a62e8"
+        },
+        "absent": {
+          "positive": "92e259d7e603428990b16c0bf507b40c5d59038b643d5d08e34ad35235e99444",
+          "negative": "a30316da6da13ad2dc89de76441baeee335cc4af3950dcda89ae9ab9d7c2c25f"
+        }
+      }
+    },
+    "semgrep javascript opaque-propagator": {
+      "decision": "scored",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 0
+        },
+        "absent": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "12a6870aca3556aa91c3a972d7d583fcba91898b728c2f08b09fbf34517ae39e",
+          "negative": "6f6c1199c55a04ebb0a2e18bba04891b88ad770bd248b824e71e052ade781f00"
+        },
+        "absent": {
+          "positive": "e3ed31ed8bdbba9e805b0ef51760f73dbd35219e8075db4cd9ae1d1c710fb1c1",
+          "negative": "c8be7e7a38a18973f7d5661183bd4bfe4e84f8a045dfb5f261363fbdac7fdccb"
+        }
+      }
+    },
+    "semgrep javascript propagator-position": {
+      "decision": "scored",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 0
+        },
+        "absent": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "6a18bfb45d3a4a25878058a9b823b862f6604656dfcba59660eb9117cb47f1da",
+          "negative": "f85d3dedd6485dc8d3f022b315f89a16b38ad0969335b74206e453acb9724745"
+        },
+        "absent": {
+          "positive": "6188da7e4938ced0e8ca83900bd39e7d03e894c8ad6aae4ec7fd2f60b83eb172",
+          "negative": "daa72dbf8f9faa40bd4c5212395fac23cc8053bf3a4534fd2e87f9adde18452f"
+        }
+      }
+    },
+    "semgrep javascript summary-through": {
+      "decision": "scored",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 0
+        },
+        "absent": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "d80c06f39b4d56269b87122b40ab0afc4614abfc404cadeff99e7f442a829222",
+          "negative": "c23bf6d9e0bae9f4c4fda6b72b9f6f6c711734cea47a526d1119fa9b95c3e5fd"
+        },
+        "absent": {
+          "positive": "9edd3f0715373744a29c7986c5b67c5f7de76074f7da5389f44de3d96fb5ebeb",
+          "negative": "d1e899cb3743d49f09be9e784643103a2ca2435391e73f0823a3836039e725a9"
+        }
+      }
+    },
+    "semgrep javascript summary-field": {
+      "decision": "declined",
+      "findings": {
+        "absent": {
+          "positive": 0,
+          "negative": 0
+        },
+        "declared-object": {
+          "positive": 1,
+          "negative": 1
+        },
+        "declared-field": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "raw_sha256": {
+        "absent": {
+          "positive": "1860b038175130ab513d112b92047a67131c7ca3180cb7b4f4a3bceca627441d",
+          "negative": "009c5f5cd0439263456c6fe315fe0f47ef6f6fde7aa73e88c6a9f112dae3fc14"
+        },
+        "declared-object": {
+          "positive": "5621147b296279ce948584004f2371bc8668b1fa9b43b6b8fc1d2b0d1afe04cb",
+          "negative": "6c7b009e7ac35ed1f182b16e209e5fd297b83f13bb3fdeae41ec8bc126921e92"
+        },
+        "declared-field": {
+          "positive": "80a368745a9e444c4124d1a2503135acf40592d793b770b3c0b2720fba6733a1",
+          "negative": "baa883624535d610e9de993302f4ed2a1a6b4b13f079fb7162366a7ec737ca65"
+        }
+      }
+    },
+    "joern python summary-through": {
+      "decision": "scored",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 0
+        },
+        "absent": {
+          "positive": 1,
+          "negative": 1
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "1c5b313881f19383354542e8a0af791ee23d71191d4204fb62f001b32c90e88b",
+          "negative": "0c2a53e934b9b041547e0af9d2a0a67ee058791125f54da4bda7951136ab0264"
+        },
+        "absent": {
+          "positive": "59a437797a455f99acd12d99b95f2396efa28db3c3a0bc42cf696579c8268c96",
+          "negative": "999aee2a584839d46c37b1c8e19d7bb07e0f2103a1a80ac746fa97e98aed2a2a"
+        }
+      }
+    },
+    "joern python opaque-propagator": {
+      "decision": "declined",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 1
+        },
+        "absent": {
+          "positive": 1,
+          "negative": 1
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "c77410ab71c38bf3c95545198d80f910f9ab2d8df64e28a5b7e0a38e90e3e40e",
+          "negative": "f6e3b76e5a7acf791c5e12f053fc7bb2b9504b8f70a5a19bf29414d3e87cdb4f"
+        },
+        "absent": {
+          "positive": "b1384ed9827e87035a2dc0e8c9103e1ecb4259a753c568d9816082451b358726",
+          "negative": "60a9edf61e7aae5e43d0bd56deb843538e75a2aafbc6199b16c8560460ce7050"
+        }
+      }
+    },
+    "joern python propagator-position": {
+      "decision": "declined",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 1
+        },
+        "absent": {
+          "positive": 1,
+          "negative": 1
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "de91b5cd0d06f74b6529fd30e1fc17e9c2e3c5ad1cc4dddf7817890f30f963f4",
+          "negative": "b45d83c8250ee956d34a04af063fdbe9746e9a9e0304e4ce60093bc6587df6b8"
+        },
+        "absent": {
+          "positive": "7bd595f96ae106e37cc659ac5b73ec168cd4b0c98b3531ce7b3c5f756e186504",
+          "negative": "ac835bb3d3437ba18bad50e90da0be4fd22b9f0df00a9f943e793d99d4f9e680"
+        }
+      }
+    },
+    "joern python summary-field": {
+      "decision": "declined",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 1
+        },
+        "absent": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "0799972d2878cb3c0353b99ef46aed388a290f088c8f33850a7e97936551ed79",
+          "negative": "1b7fd5ef7bdb8ce80b8fcbf52d1d7c593228c4db9c12755aab25d4526894093a"
+        },
+        "absent": {
+          "positive": "392fc9ad430fc2d6ee6c9b8890b9aaba8409dc5b533425cc90da671ea5ca65a9",
+          "negative": "7524d07ece659042a3f615dd0e5dc6872f2c76dbcbeeb322342e6b4b3658d31b"
+        }
+      }
+    },
+    "semgrep python opaque-propagator": {
+      "decision": "scored",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 0
+        },
+        "absent": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "fc80eb288578cc7eb44d94bbd12b984f37155e1fb0aaeb006aa6d98c4bd95b03",
+          "negative": "d3da86f38e7f87bac37f203d93e21ffc38ae8ea426b53c41708cacc467bf0d7d"
+        },
+        "absent": {
+          "positive": "3d78bd082571ddb1df85509d6589d98dbf5df2fcec438fba30ec8db7d8b01970",
+          "negative": "062bb1f8f1e3355dbe747a1bcfe2da2bb6db526a7e73a1590e78a87fa2721224"
+        }
+      }
+    },
+    "semgrep python propagator-position": {
+      "decision": "scored",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 0
+        },
+        "absent": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "65009cc01f4859d87b950d5f717e3654c1cc5956f2d82bce8564fbd3ad9a6d7a",
+          "negative": "bcbaacf9d766b1f75b4bd75477a63e9fbec097489c4fdd3832430946862a00ea"
+        },
+        "absent": {
+          "positive": "4835b3a3a1f3c00777e13b1f3ad8bcc82e88a02b6610d81c14ed9c3cba216060",
+          "negative": "29242d3140886c1cb23a3c3f0f5787ae7ad9f821ec70560a55ee77835fcc5b13"
+        }
+      }
+    },
+    "semgrep python summary-through": {
+      "decision": "scored",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 0
+        },
+        "absent": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "c7132fb992a6bef3e047f9b88b1d43c8dc2369577009d23b736481cf46f6903a",
+          "negative": "aee9982df4bfbc4216b78688fa792d73809d875b51b3c81c31879ec95b4d9a1a"
+        },
+        "absent": {
+          "positive": "9df79089537ecb1c97e7af183ebe0bee56c47b185d17ea0a84922f6a23d5b0a0",
+          "negative": "0591c7aff36421595a1288fba8f8789f010fc87222b80fb166093e75be41a422"
+        }
+      }
+    },
+    "semgrep python summary-field": {
+      "decision": "declined",
+      "findings": {
+        "absent": {
+          "positive": 0,
+          "negative": 0
+        },
+        "declared-object": {
+          "positive": 1,
+          "negative": 1
+        },
+        "declared-field": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "raw_sha256": {
+        "absent": {
+          "positive": "4fe3e6a78c13dcd2b00b94ef6628c82728bf9b68a653c489094e85c24ff5502d",
+          "negative": "30cf07d27ff2eeb0383aa94133c2c1e80ee181d2f6f7e26ce94c84af0a190a96"
+        },
+        "declared-object": {
+          "positive": "d68e00d42cb9a987890cb2e5b26b477ed34ce97ff88cb01f257dcdfa22d87735",
+          "negative": "a044a99771c62ceeca79319909d766be59f3b5a8ee039b0795dec3d7154ab3cd"
+        },
+        "declared-field": {
+          "positive": "08420344740bcb5719295bdd9e6a4126b8d332ea255bda7b48adfba0fab9afea",
+          "negative": "6782660a472f5030e911800f0dc0b9046c4164aca1e9f2e5138ef0f2ea315894"
+        }
+      }
+    },
+    "opentaint java entrypoint-parameter": {
+      "decision": "scored",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 0
+        },
+        "absent": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "0a12d5041e55cbd0a33a4c51d2222c8842f6cf3f35087a16cc572e21fa5e07df",
+          "negative": "92c93aa2303630d426f88f36758267af598f0c89f94d0b83d9648d8e3a1df5f0"
+        },
+        "absent": {
+          "positive": "0bb36673a7fdbf61eb79d9c67b4632838d78c1b0ab755f2e4cd5dc7b081b4742",
+          "negative": "3dc1b619156b4595015f937dc4c1ecb1664a4392cbe76330ad99a22e3497b3b0"
+        }
+      }
+    },
+    "opentaint java entrypoint-selectivity": {
+      "decision": "scored",
+      "findings": {
+        "declared": {
+          "positive": 1,
+          "negative": 0
+        },
+        "absent": {
+          "positive": 0,
+          "negative": 0
+        }
+      },
+      "raw_sha256": {
+        "declared": {
+          "positive": "b62e72e8d4618ec60e5e6e519b970c60ad907dffa0a8b6651bc939a0f9813efe",
+          "negative": "02fffa8c7eaa2c469bd6b148f14615c6d1060906c4a227c3c3d8fd13aaac0656"
+        },
+        "absent": {
+          "positive": "28298765991f2acdf4deab05743253acd57a77516220bc278866086be3aeea24",
+          "negative": "6ae6289d0dab3cddd7cd310f7d005c3f3718f268672a6387c33e68a992babe46"
+        }
+      }
+    }
+  }
+}

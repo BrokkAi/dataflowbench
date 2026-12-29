@@ -3,7 +3,10 @@
 //! reason a flow is found, and the tier's run planner. See
 //! docs/modeling-matrix.md.
 
-use crate::adapters::bifrost::{require_bifrost_modeling_load_bearing, run_bifrost_modeling_case};
+use crate::adapters::bifrost::{
+    bifrost_modeling_policy_before_a38, require_bifrost_modeling_load_bearing,
+    run_bifrost_modeling_case,
+};
 use crate::adapters::codeql::{
     codeql_current_configuration_paths, modeling_codeql_language, run_codeql_case_for_language,
 };
@@ -408,7 +411,8 @@ pub(crate) const MODELING_PARTITION: &[ModelingPartitionCell] = &[
             "the pulse-taint configuration surface defines sources, sinks, sanitizers, propagators, policies, and data-flow kinds and nothing else — no store-write/store-read vocabulary and no key discrimination (the binary's own enumeration is retained as amendment A13 evidence) — and `Store.put`/`Store.get` have empty bodies, so nothing else can carry the roundtrip",
         ),
     },
-    // Joern — 4.0.628: 4 / 6 (Amendment A2 moved P and O to unsupported).
+    // Joern — Amendment A2 moved P and O to unsupported; Amendment A40 restored
+    // template 7 of O.
     ModelingPartitionCell {
         tool: ModelingTool::Joern,
         category: ModelingCategory::SourcesAndSinks,
@@ -422,10 +426,11 @@ pub(crate) const MODELING_PARTITION: &[ModelingPartitionCell] = &[
         // restrict it, so a propagator declaration is not load-bearing — the
         // default decides the cell with or without the model.
         unsupported_reason: Some(
-            "Joern 4.0.610 FlowSemantic mappings are additive over the \
+            "rechecked on Joern 4.0.720 (Amendment A40): declaring `carry` changes \
+             neither cell of template 3, and with `select` declared both cells of \
+             template 4 report, because FlowSemantic mappings are additive over the \
              default unmodeled-call pass-through and cannot restrict it; a \
-             propagator model is not load-bearing on the pinned version \
-             (Amendment A2)",
+             propagator model is not load-bearing (Amendment A2)",
         ),
     },
     ModelingPartitionCell {
@@ -436,16 +441,9 @@ pub(crate) const MODELING_PARTITION: &[ModelingPartitionCell] = &[
     ModelingPartitionCell {
         tool: ModelingTool::Joern,
         category: ModelingCategory::Summaries,
-        // Amendment A2: same additivity, and the field-destination access
-        // path of a summary (arg -> field of arg) is ignored — the whole
-        // object is tainted — so a summary model is likewise not
-        // load-bearing on the pinned version.
-        unsupported_reason: Some(
-            "Joern 4.0.610 ignores a summary's field-destination access path \
-             and its FlowSemantic cannot restrict the default pass-through; \
-             a summary model is not load-bearing on the pinned version \
-             (Amendment A2)",
-        ),
+        // Amendment A40: on 4.0.720 a no-flow summary overrides the body, so
+        // template 7 is scored. Template 8 is overridden below.
+        unsupported_reason: None,
     },
     ModelingPartitionCell {
         tool: ModelingTool::Joern,
@@ -457,7 +455,7 @@ pub(crate) const MODELING_PARTITION: &[ModelingPartitionCell] = &[
         category: ModelingCategory::Persistence,
         unsupported_reason: None,
     },
-    // Semgrep CE — 1.176.0 (`--oss-only`): 3 / 6 categories, and Amendment A3
+    // Semgrep CE (`--oss-only`): Amendment A40 added P and template 7. A3
     // splits category Z at the template level (see MODELING_TEMPLATE_OVERRIDES).
     ModelingPartitionCell {
         tool: ModelingTool::Semgrep,
@@ -467,9 +465,9 @@ pub(crate) const MODELING_PARTITION: &[ModelingPartitionCell] = &[
     ModelingPartitionCell {
         tool: ModelingTool::Semgrep,
         category: ModelingCategory::Propagators,
-        unsupported_reason: Some(
-            "verified twice over. First, `pattern-propagators` binds `to:` to a **metavariable**, not to a call's return value: a propagator written `pattern: prop($A,$B) / from: $B / to: prop(...)` produced no finding when the default pass-through was disabled. Second, with the default enabled, CE reports the sink whether taint sits at the declared position 1 or the undeclared position 0 — so both cells of template 4 are decided by the default, not the model, and the load-bearing-model requirement is violated either way. Arg→return propagation is outside CE's propagator vocabulary",
-        ),
+        // Amendment A40: a metavariable bound to the whole call is a valid `to:`,
+        // so argument-to-return propagation is expressible after all.
+        unsupported_reason: None,
     },
     ModelingPartitionCell {
         tool: ModelingTool::Semgrep,
@@ -479,9 +477,9 @@ pub(crate) const MODELING_PARTITION: &[ModelingPartitionCell] = &[
     ModelingPartitionCell {
         tool: ModelingTool::Semgrep,
         category: ModelingCategory::Summaries,
-        unsupported_reason: Some(
-            "template 7 needs arg→return summary semantics, which P has already established CE cannot express, and puts the summarized procedure in a separate file, which CE's intra-file engine does not cross. Template 8's destination is a *field* of an argument; `to: $L` reaches the whole object, and the pinned CE documents only \"Experimental support for basic field-sensitive taint tracking\" — so the field-separation negative would be decided by CE's heap approximation rather than by the summary",
-        ),
+        // Amendment A40: template 7 is the same declaration on another callee.
+        // Template 8 is overridden below.
+        unsupported_reason: None,
     },
     ModelingPartitionCell {
         tool: ModelingTool::Semgrep,
@@ -577,9 +575,8 @@ pub(crate) const MODELING_PARTITION: &[ModelingPartitionCell] = &[
     ModelingPartitionCell {
         tool: ModelingTool::Opentaint,
         category: ModelingCategory::EntryPoints,
-        unsupported_reason: Some(
-            "the pinned rule front end silently drops method-definition-shaped `pattern-sources` — both the focus-metavariable and the pattern-inside encodings — and the rule degenerates to sink-existence matching that flags constant-argument callsites in both cells (probe arms `e-def-pattern-*`, `e-inside-pattern-*`, against the `e-sink-only-control` arm), so no entry-root declaration is expressible; the invocation's all-methods entry-point selector analyzes the uncalled handlers but nothing can declare their parameters tainted on entry (Amendment A22)",
-        ),
+        // Amendment A40: 0.5.0 honors a method-definition source pattern.
+        unsupported_reason: None,
     },
     ModelingPartitionCell {
         tool: ModelingTool::Opentaint,
@@ -609,7 +606,7 @@ pub(crate) const MODELING_PARTITION: &[ModelingPartitionCell] = &[
 /// any-argument default, not the declared position. Unknown configuration
 /// fields are silently ignored on the pinned build, so no spelling can be
 /// trusted to bind the position either.
-pub(crate) const MODELING_TEMPLATE_OVERRIDES: [(ModelingTool, &str, &str); 3] = [
+pub(crate) const MODELING_TEMPLATE_OVERRIDES: [(ModelingTool, &str, &str); 5] = [
     (
         ModelingTool::Semgrep,
         "dfb-template-model-sanitizer-selectivity",
@@ -644,6 +641,22 @@ pub(crate) const MODELING_TEMPLATE_OVERRIDES: [(ModelingTool, &str, &str); 3] = 
          class, so the declared scrub kill also suppresses the flow through \
          the undeclared sanitizer-lookalike and the positive is undecidable \
          by construction (Amendment A18)",
+    ),
+    (
+        ModelingTool::Joern,
+        "dfb-template-model-summary-field",
+        "a FlowSemantic maps an argument to an argument and has no spelling for \
+         one field of it: measured on Joern 4.0.720, declaring `deposit` leaves \
+         both the declared field and its sibling reported, so the summary's \
+         field destination cannot be declared (Amendment A40)",
+    ),
+    (
+        ModelingTool::Semgrep,
+        "dfb-template-model-summary-field",
+        "a propagator's `to:` reaches a whole object or nothing: measured on \
+         Semgrep CE 1.190.0, `to: $H` reports both the declared field and its \
+         sibling, and `to: $H.payload` reports neither, so the summary's field \
+         destination cannot be declared (Amendment A40)",
     ),
 ];
 
@@ -700,8 +713,8 @@ pub(crate) fn modeling_unsupported_reason(
 
 /// The templates a tool is entitled to score, in preregistered order. The
 /// counts are the document's partition summary **as amended**: Bifrost 12
-/// (Amendments A9 and A38), Semgrep 5 (Amendment A3), CodeQL 12, Joern 8
-/// (Amendment A2), Infer 5 (Amendment A13).
+/// (Amendments A9 and A38), Semgrep 8 (Amendments A3 and A40), CodeQL 12,
+/// Joern 9 (Amendments A2 and A40), Infer 5 (Amendment A13).
 pub(crate) fn modeling_supported_templates(tool: ModelingTool) -> Vec<&'static str> {
     MODELING_TEMPLATE_IDS
         .into_iter()
@@ -1012,6 +1025,42 @@ pub(crate) fn plan_modeling_run(
 /// shared between [`plan_modeling_run`] and the validate-reports drift check
 /// so the planner and the comparator can never disagree. `None` when the tool
 /// has no modeling denominator for the language at all.
+/// The configuration a report hashed before its adapter's declarations moved to
+/// a new file (Amendments A38 and A40), with the name of that revision.
+/// Published freezes bind these files, so they stay byte-for-byte as they were
+/// and no run reads them.
+pub(crate) fn earlier_modeling_configuration(
+    tool: ModelingTool,
+    language: ModelingLanguage,
+) -> Option<(BTreeSet<PathBuf>, &'static str)> {
+    const BEFORE_A40: &str = "the declarations before Amendment A40";
+    language.artifact(tool)?;
+    let key = language.key();
+    let (paths, revision) = match tool {
+        ModelingTool::Bifrost => (
+            vec![bifrost_modeling_policy_before_a38(language).to_string()],
+            "the policy before Amendment A38",
+        ),
+        ModelingTool::Joern => (
+            vec![
+                format!("adapters/joern/semantics/model-{key}.semantics"),
+                "adapters/joern/queries/modeling.sc".to_string(),
+            ],
+            BEFORE_A40,
+        ),
+        ModelingTool::Semgrep => (
+            vec![format!("adapters/semgrep/rules/model-{key}.yaml")],
+            BEFORE_A40,
+        ),
+        ModelingTool::Opentaint => (
+            vec![format!("adapters/opentaint/rules/model-{key}.yaml")],
+            BEFORE_A40,
+        ),
+        _ => return None,
+    };
+    Some((paths.into_iter().map(PathBuf::from).collect(), revision))
+}
+
 pub(crate) fn modeling_configuration_paths(
     tool: ModelingTool,
     language: ModelingLanguage,
