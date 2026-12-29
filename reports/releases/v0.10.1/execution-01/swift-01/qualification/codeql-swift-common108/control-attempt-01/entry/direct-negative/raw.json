@@ -1,0 +1,235 @@
+{
+  "capture_output_dir": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/candidate-versions-patch-900ed9/reports/releases/v0.10.1/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-negative",
+  "capture_root": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/candidate-versions-patch-900ed9",
+  "capture_state": "complete",
+  "commands": [
+    {
+      "path": "reports/releases/v0.10.1/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-negative/database-create.command.json",
+      "sha256": "ca0d15d0393c20bd09b39376835e3d377273f9725e64587f2b2aa7fc54054060"
+    },
+    {
+      "path": "reports/releases/v0.10.1/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-negative/resolve-database.command.json",
+      "sha256": "75443db0898e55b3ba0b38a35a2cac5c3c040d577549d653f61e2801bbbb5552"
+    },
+    {
+      "path": "reports/releases/v0.10.1/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-negative/entry-query.command.json",
+      "sha256": "3ee5049c4ccd638d93992b355d27a4591a1fd6b12e46a21861bc7985d3a5ac79"
+    },
+    {
+      "path": "reports/releases/v0.10.1/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-negative/entry-decode.command.json",
+      "sha256": "51b644b2931c6af27049105354bf08b9b25ffb6f621ba97a8a92aeeeef6fbca9"
+    },
+    {
+      "path": "reports/releases/v0.10.1/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-negative/diagnostics-query.command.json",
+      "sha256": "4822085182c2cbb881fd5f15e2863c685e3b9c4ba817f668f47580cdddfd2b5a"
+    },
+    {
+      "path": "reports/releases/v0.10.1/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-negative/diagnostics-decode.command.json",
+      "sha256": "d17df28c8078bf87dcfdaf310e4d514950dbcaa8decbf3f7a9a70df1ecf7c278"
+    },
+    {
+      "path": "reports/releases/v0.10.1/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-negative/kernel-flow-query.command.json",
+      "sha256": "02ee6b9c7debe542951adaa9a3c1b72fe901c6a397901389e1ed1aa6396a5374"
+    },
+    {
+      "path": "reports/releases/v0.10.1/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-negative/kernel-flow-decode.command.json",
+      "sha256": "8d74e60d14518d6f2bb20a1ea8c196490fda051ce5aa3e2729261ba271bae776"
+    }
+  ],
+  "control_id": "direct-negative",
+  "entry_rows": [
+    [
+      "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/candidate-versions-patch-900ed9/reports/releases/v0.10.1/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-negative/source/main.swift",
+      "DataFlowBenchTaintSwift",
+      0,
+      12,
+      1,
+      5
+    ]
+  ],
+  "exact_endpoint_rows": [
+    [
+      "main.swift",
+      3,
+      31,
+      "source",
+      1,
+      0,
+      1,
+      1,
+      1,
+      "Swift:print(_:separator:terminator:)"
+    ],
+    [
+      "main.swift",
+      3,
+      31,
+      "sink",
+      1,
+      0,
+      1,
+      1,
+      1,
+      "Swift:print(_:separator:terminator:)"
+    ],
+    [
+      "main.swift",
+      6,
+      18,
+      "source",
+      1,
+      1,
+      1,
+      1,
+      1,
+      "DataFlowBenchTaintSwift:dfb_source()"
+    ],
+    [
+      "main.swift",
+      6,
+      18,
+      "sink",
+      1,
+      0,
+      0,
+      0,
+      0,
+      "DataFlowBenchTaintSwift:dfb_source()"
+    ],
+    [
+      "main.swift",
+      9,
+      5,
+      "source",
+      1,
+      0,
+      1,
+      1,
+      1,
+      "DataFlowBenchTaintSwift:dfb_sink(_:)"
+    ],
+    [
+      "main.swift",
+      9,
+      5,
+      "sink",
+      1,
+      1,
+      1,
+      1,
+      1,
+      "DataFlowBenchTaintSwift:dfb_sink(_:)"
+    ],
+    [
+      "main.swift",
+      12,
+      1,
+      "source",
+      1,
+      0,
+      1,
+      1,
+      1,
+      "DataFlowBenchTaintSwift:run()"
+    ],
+    [
+      "main.swift",
+      12,
+      1,
+      "sink",
+      1,
+      0,
+      0,
+      0,
+      0,
+      "DataFlowBenchTaintSwift:run()"
+    ]
+  ],
+  "execution_plan_projection_sha256": "64fe83719419771f9703249dd249a13caa93de049f932a6c42201fecd311705a",
+  "fixture_sha256": "4a3f6f70eb5953f2db6f1687872f1d941ec3140815f5545d23ddf2b047330503",
+  "flow_rows": [],
+  "group_id": "codeql-swift-common108",
+  "identity": {
+    "adapter_version": "swift-normal-v0101",
+    "tool": "codeql",
+    "tool_build_identity": "codeql:f04a867048320276218e1eb3f1d5c376540de039;swift-extractor:d7e3013fa1d4845275c9fd2bdf65a37d9a5820b36012bf9e896c1e9175d18800;schema:a976c843fdba75eb23400266f7b95bba21712fa199b2b7725a48a4ace5793c89;packs:6d7d3f133fd0a39190a7d4a24dd0f30c71ad051cac7433c6846f48ef76377df2",
+    "tool_version": "2.27.7"
+  },
+  "identity_components": [
+    {
+      "name": "codeql-cli",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/candidate-versions-patch-900ed9/execution-state/v0101/tools/codeql/x/codeql/codeql",
+      "sha256": "4cc0b30cb027a9e162bb7b2ae71a8de688ba5cb71b06fa46e5903d538e5e119c"
+    },
+    {
+      "kind": "runtime-tree-manifest",
+      "name": "codeql-swift-extractor",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/candidate-versions-patch-900ed9/reports/releases/v0.10.1/execution-01/swift-01/runtime-manifests/codeql/codeql-swift-extractor.json",
+      "sha256": "53aa12515f4c1ae63829de8c2db428b0c76379d84de6ae45d24b33584459a93e"
+    },
+    {
+      "name": "codeql-swift-schema",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/candidate-versions-patch-900ed9/execution-state/v0101/swift/candidate-extractor/swift/swift.dbscheme",
+      "sha256": "a976c843fdba75eb23400266f7b95bba21712fa199b2b7725a48a4ace5793c89"
+    },
+    {
+      "kind": "runtime-tree-manifest",
+      "name": "codeql-swift-packs",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/candidate-versions-patch-900ed9/reports/releases/v0.10.1/execution-01/swift-01/runtime-manifests/codeql/codeql-swift-packs.json",
+      "sha256": "0d085b0663a3b37cb9e14d3a4d81a9dc92bf73b2dfd5d96f059a3fea707da2cb"
+    },
+    {
+      "kind": "runtime-tree-manifest",
+      "name": "swift-toolchain",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/candidate-versions-patch-900ed9/reports/releases/v0.10.1/execution-01/swift-01/runtime-manifests/codeql/swift-toolchain.json",
+      "sha256": "409421f8475206536404edf669895757221704714bd9fd4345d4797e16c1b1db"
+    },
+    {
+      "kind": "runtime-tree-manifest",
+      "name": "swift-sdk",
+      "path": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/candidate-versions-patch-900ed9/reports/releases/v0.10.1/execution-01/swift-01/runtime-manifests/codeql/swift-sdk.json",
+      "sha256": "fcdc6d09cbdc80f2e0d8a012e1f2b5f79290b5388a04cb8eb25b76f2ac8c0d34"
+    }
+  ],
+  "observation": {
+    "diagnostic": "not-reached",
+    "entry_owner": {
+      "file": "/Users/dave/Workspace/BrokkAi/dataflowbench/.claude/worktrees/candidate-versions-patch-900ed9/reports/releases/v0.10.1/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-negative/source/main.swift",
+      "module": "DataFlowBenchTaintSwift"
+    },
+    "reason": null,
+    "scored": false,
+    "sink_anchor": {
+      "column": 5,
+      "file": "main.swift",
+      "line": 9
+    },
+    "source_anchor": {
+      "column": 18,
+      "file": "main.swift",
+      "line": 6
+    },
+    "status": "DIAGNOSTIC"
+  },
+  "query_outputs": {
+    "diagnostics": {
+      "path": "reports/releases/v0.10.1/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-negative/diagnostics.json",
+      "sha256": "d4652645cf22da59db6d42ffdbe3f5d8f1221252d3941602be068b52396ad8c9"
+    },
+    "entry": {
+      "path": "reports/releases/v0.10.1/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-negative/entry.json",
+      "sha256": "6eee869008a72980158e2ec0a0d11b716998acda611c812e51182a5cc71091ce"
+    },
+    "kernel-flow": {
+      "path": "reports/releases/v0.10.1/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/entry/direct-negative/kernel-flow.json",
+      "sha256": "d0c6c4d00dc03993ce6a346eb900b63ab0ea4c2f4822af09c234a6c87044a7c9"
+    }
+  },
+  "schema": "codeql-entry-control-raw/v0101",
+  "source_files": {
+    "main.swift": {
+      "path": "adapters/codeql/swift-entry-extractor-v1/controls/direct-negative/main.swift",
+      "sha256": "4a3f6f70eb5953f2db6f1687872f1d941ec3140815f5545d23ddf2b047330503"
+    }
+  }
+}

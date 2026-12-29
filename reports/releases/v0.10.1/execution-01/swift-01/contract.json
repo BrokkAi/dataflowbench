@@ -1,0 +1,104 @@
+{
+ "schema": "v0101-execution-contract/v1",
+ "profile": "v0.10.1",
+ "addendum": "swift-01",
+ "harness_commit": "f4998b9cf89511590099b123e348659ed3e6f239",
+ "harness_trees": {
+  "src": "9a72062b46fd25e871a6a3b974379893eb6c4981",
+  "scripts": "8d61447e1174a754c3b233c85962d6d9fcc6ec76",
+  "adapters": "75dced2bcffd695c42719ab468caebd03e5120a1",
+  "cases": "8b4519495bf38eb5f4f5cde91b4621d17911d301",
+  "populations": "11d0b56f90258d7fe4a38de430f21a16932b0641",
+  "Cargo.lock": "e6dbbaaf5e44760661a59af1105cd45c88db5e4c",
+  "reports/releases/v0.10.1/execution-01/driver": "7c769d7f0d946e4ea9ce4337e6f79a1e2d53164b",
+  "reports/releases/v0.10.1/execution-01/swift-01/driver": "fdb43cea370189a1abceb55de3b52dfe806b50d2"
+ },
+ "java_digest": "94e3a5b23b042f19c41a76be1f93828121e7b49c7fa0dfa3b82c7694d12c3a8a",
+ "quiet_gate": {
+  "min_idle_percent": 85.0,
+  "window_s": 120,
+  "sample_every_s": 20,
+  "max_wait_s": 3600
+ },
+ "execution": "serial; one group at a time; deadline per group, its process tree killed on expiry",
+ "groups": [
+  {
+   "id": "joern-swift-common108",
+   "tool": "joern",
+   "deadline_s": 1368,
+   "argv": [
+    "python3",
+    "scripts/run-joern-common-v0101-capability.py",
+    "execute",
+    "--plan",
+    "adapters/joern/swift-common-v2/plan-v0101-01/execution-plan-qualified.json",
+    "--output",
+    "reports/raw/joern-common-v2/current108-v0101-01"
+   ],
+   "env": {
+    "HOME": "/Users/dave",
+    "JAVA_HOME": "/Users/dave/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "/Users/dave/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp",
+    "DATAFLOWBENCH_V0101_RELEASE_EXECUTION": "1",
+    "DATAFLOWBENCH_V0101_GROUP_ID": "joern-swift-common108"
+   },
+   "plan": {
+    "path": "adapters/joern/swift-common-v2/plan-v0101-01/execution-plan-qualified.json",
+    "sha256": "f417330ee6fdb3e802a02c6fe7fd48c491c4ce3534b61ef210032b3812085102"
+   },
+   "identity": {
+    "adapter_version": "joern-normal-v0101",
+    "tool": "joern",
+    "tool_build_identity": "joern-cli:4.0.720;engine:a6518fdc6e0bbc525004d84411ac061bb0a321ac2c7f8131b521cd1942b2d98e;frontend:a9a0303209f14c87f47b1ca0effa95b0e34a1013b3208ec945e59f07248119bb",
+    "tool_version": "4.0.720"
+   },
+   "fresh_qualification": {
+    "path": "reports/releases/v0.10.1/execution-01/swift-01/qualification/joern-swift-common108/control-attempt-01/qualification-receipt.json",
+    "sha256": "52e7abab5759135353e9a2136457f6c581af6f4f57a7631eeaef8e806ca38b41"
+   }
+  },
+  {
+   "id": "codeql-swift-common108",
+   "tool": "codeql",
+   "deadline_s": 13840,
+   "argv": [
+    "python3",
+    "scripts/run-swift-common-v0101.py",
+    "execute",
+    "--plan",
+    "adapters/codeql/swift-common-v2/plan-v0101-01/execution-plan.json",
+    "--output",
+    "reports/raw/swift-common-v2/current108-v0101-01",
+    "--query-receipt",
+    "reports/releases/v0.10.1/execution-01/swift-01/qualification/codeql-swift-common108/query-check-01/receipt.json"
+   ],
+   "env": {
+    "HOME": "/Users/dave",
+    "JAVA_HOME": "/Users/dave/.sdkman/candidates/java/21.0.8-tem",
+    "LANG": "en_US.UTF-8",
+    "PATH": "/Users/dave/.sdkman/candidates/java/21.0.8-tem/bin:/opt/homebrew/bin:/usr/local/bin:/usr/local/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "TMPDIR": "/private/tmp",
+    "DATAFLOWBENCH_V0101_RELEASE_EXECUTION": "1",
+    "DATAFLOWBENCH_V0101_GROUP_ID": "codeql-swift-common108"
+   },
+   "plan": {
+    "path": "adapters/codeql/swift-common-v2/plan-v0101-01/execution-plan.json",
+    "sha256": "431366702b1c5103a281865aea1c819e1483b59ef1291a2fbf4f950e56dbabe3"
+   },
+   "identity": {
+    "adapter_version": "swift-normal-v0101",
+    "tool": "codeql",
+    "tool_build_identity": "codeql:f04a867048320276218e1eb3f1d5c376540de039;swift-extractor:d7e3013fa1d4845275c9fd2bdf65a37d9a5820b36012bf9e896c1e9175d18800;schema:a976c843fdba75eb23400266f7b95bba21712fa199b2b7725a48a4ace5793c89;packs:6d7d3f133fd0a39190a7d4a24dd0f30c71ad051cac7433c6846f48ef76377df2",
+    "tool_version": "2.27.7"
+   },
+   "fresh_qualification": {
+    "path": "reports/releases/v0.10.1/execution-01/swift-01/qualification/codeql-swift-common108/control-attempt-01/qualification-receipt.json",
+    "sha256": "f881e25b6154a514521b7afe0180988fcc8ee6505993f8fce41ab5793e32e775"
+   }
+  }
+ ]
+}
