@@ -29,7 +29,10 @@ def published(group):
 
 
 def rows(report):
-    return {row["case_id"]: row for row in report["results"]}
+    found = {row["case_id"]: row for row in report["results"]}
+    if len(found) != len(report["results"]):
+        raise SystemExit(f"{report['tool']} {report['tool_version']}: a case has more than one row")
+    return found
 
 
 def verdict(case, outcome):
