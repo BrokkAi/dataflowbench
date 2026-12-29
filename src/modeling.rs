@@ -221,13 +221,13 @@ pub(crate) struct ModelingPartitionCell {
 /// Cells the document marks *to be verified* are recorded here as
 /// `unsupported`, per the rule stated at the head of each of its tables:
 /// unverifiable is unsupported until shown otherwise, and promoting one is a
-/// dated amendment. That is why Bifrost entered with one scored category rather
-/// than four, and why its second — category Z — arrived as
-/// [Amendment A9](../docs/modeling-matrix.md#amendments) with a measurement
-/// behind it rather than as an edit to this array.
+/// dated amendment. That is why Bifrost entered with one scored category, why its
+/// second — category Z — arrived as Amendment A9, and why the last four arrived
+/// as Amendment A38 (docs/modeling-matrix.md#amendments), each with a
+/// measurement behind it rather than as an edit to this array.
 pub(crate) const MODELING_PARTITION: &[ModelingPartitionCell] = &[
-    // Bifrost — preregistered 1 / 6; 2 / 6 as amended, after Amendment A9
-    // promoted category Z.
+    // Bifrost — preregistered 1 / 6; 2 / 6 after Amendment A9 promoted category
+    // Z; 6 / 6 after Amendment A38 measured P, O, E and B on v0.17.4.
     ModelingPartitionCell {
         tool: ModelingTool::Bifrost,
         category: ModelingCategory::SourcesAndSinks,
@@ -236,9 +236,8 @@ pub(crate) const MODELING_PARTITION: &[ModelingPartitionCell] = &[
     ModelingPartitionCell {
         tool: ModelingTool::Bifrost,
         category: ModelingCategory::Propagators,
-        unsupported_reason: Some(
-            "to be verified — unsupported until shown: no committed policy declares a propagator or transform, and the adapter README makes no propagator claim. Additionally, every committed policy sets `:unmodeled optimistic`, so the modeling policy must also be shown to accept `require-model` before either P cell is load-bearing. Both must be demonstrated on the pinned build",
-        ),
+        // Amendment A38.
+        unsupported_reason: None,
     },
     ModelingPartitionCell {
         tool: ModelingTool::Bifrost,
@@ -256,23 +255,20 @@ pub(crate) const MODELING_PARTITION: &[ModelingPartitionCell] = &[
     ModelingPartitionCell {
         tool: ModelingTool::Bifrost,
         category: ModelingCategory::Summaries,
-        unsupported_reason: Some(
-            "the adapter README: \"External semantic-model activation requires an embedding with an explicit catalog, so the modeled-external case is reported as `unsupported` by this CLI adapter with an explicit retained reason. It is not a negative result.\" The existing `dfb-taint-java-modeled-external` calibration case already carries that retained reason in the frozen smoke report",
-        ),
+        // Amendment A38.
+        unsupported_reason: None,
     },
     ModelingPartitionCell {
         tool: ModelingTool::Bifrost,
         category: ModelingCategory::EntryPoints,
-        unsupported_reason: Some(
-            "to be verified — unsupported until shown: nothing in the repository or the README describes an entry-root declaration for the policy CLI",
-        ),
+        // Amendment A38.
+        unsupported_reason: None,
     },
     ModelingPartitionCell {
         tool: ModelingTool::Bifrost,
         category: ModelingCategory::Persistence,
-        unsupported_reason: Some(
-            "to be verified — unsupported until shown: no persistence-boundary vocabulary is described anywhere for any adapter, Bifrost included",
-        ),
+        // Amendment A38.
+        unsupported_reason: None,
     },
     // CodeQL — CLI 2.27.0: 6 / 6.
     ModelingPartitionCell {
@@ -703,8 +699,8 @@ pub(crate) fn modeling_unsupported_reason(
 }
 
 /// The templates a tool is entitled to score, in preregistered order. The
-/// counts are the document's partition summary **as amended**: Bifrost 4
-/// (Amendment A9), Semgrep 5 (Amendment A3), CodeQL 12, Joern 8
+/// counts are the document's partition summary **as amended**: Bifrost 12
+/// (Amendments A9 and A38), Semgrep 5 (Amendment A3), CodeQL 12, Joern 8
 /// (Amendment A2), Infer 5 (Amendment A13).
 pub(crate) fn modeling_supported_templates(tool: ModelingTool) -> Vec<&'static str> {
     MODELING_TEMPLATE_IDS

@@ -8,7 +8,8 @@
 //! the order it is built in are part of the published contract.
 
 use crate::adapters::bifrost::{
-    BIFROST_SCALA_DEPENDENCY_EVIDENCE, BifrostRun, bifrost_policy_paths,
+    BIFROST_SCALA_DEPENDENCY_EVIDENCE, BifrostRun, bifrost_modeling_policy_before_a38,
+    bifrost_policy_paths,
 };
 use crate::adapters::codeql::{
     CFamilyKernel, EcmaKernel, codeql_c_family_configuration_paths,
@@ -306,6 +307,21 @@ pub(crate) fn configuration_hash_state_for_report(
     }
     if stem == "bifrost-scala-kernel" {
         return bifrost_scala_configuration_hash_state_for_report(tool_version, stamped, case_scan);
+    }
+    if let Some(language) = stem
+        .strip_prefix("bifrost-")
+        .and_then(|rest| rest.strip_suffix("-modeling"))
+        .and_then(ModelingLanguage::from_key)
+    {
+        // Checked first: a release published before Amendment A38 has this
+        // policy in its tree and not the one that replaced it.
+        let before_a38 = PathBuf::from(bifrost_modeling_policy_before_a38(language));
+        if before_a38.is_file() && hash_paths(&BTreeSet::from([before_a38]))? == stamped {
+            return Ok(ConfigurationHashState::Historical {
+                revision: "the policy before Amendment A38",
+            });
+        }
+        return configuration_hash_state(stem, stamped, case_scan);
     }
     configuration_hash_state(stem, stamped, case_scan)
 }

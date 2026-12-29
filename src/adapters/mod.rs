@@ -198,13 +198,13 @@ impl ModelingLanguage {
             }
             (ModelingTool::Opentaint, Self::Javascript | Self::Python) => None,
             (ModelingTool::Bifrost, Self::Java) => {
-                Some("adapters/bifrost/policies/model-java.rqlp")
+                Some("adapters/bifrost/policies/a38/model-java.rqlp")
             }
             (ModelingTool::Bifrost, Self::Javascript) => {
-                Some("adapters/bifrost/policies/model-javascript.rqlp")
+                Some("adapters/bifrost/policies/a38/model-javascript.rqlp")
             }
             (ModelingTool::Bifrost, Self::Python) => {
-                Some("adapters/bifrost/policies/model-python.rqlp")
+                Some("adapters/bifrost/policies/a38/model-python.rqlp")
             }
             (ModelingTool::Codeql, Self::Java) => Some("adapters/codeql/queries/JavaModeling.ql"),
             (ModelingTool::Codeql, Self::Javascript) => {

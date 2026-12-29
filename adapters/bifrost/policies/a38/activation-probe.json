@@ -1,0 +1,876 @@
+{
+  "schema": "dataflowbench-bifrost-modeling-activation-probe/v1",
+  "tool_version": "bifrost 0.17.4",
+  "binary_sha256": "537de0e24fa0fb0728aa7f76a873144e2054c2037884911adc586babbffa42ca",
+  "policies": {
+    "java": "2156fe9fba7aece6a57eedf9384e63f7aefd41a80dfbb1635c2f9abd0d1c465e",
+    "javascript": "5216c5e7fad9dc4a6437ecbd4b2d22a8e347e1a82007e118925aa1579a6fec0b",
+    "python": "f3b12dd592552776576c79b9986385a0fcb0f102aaf0606a73375652b8e7d6c7"
+  },
+  "templates": [
+    {
+      "language": "java",
+      "template": "opaque-propagator",
+      "section": "external-models",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "java-opaque-propagator-positive-with.json",
+            "report_sha256": "3eb2504a300318a04792a012cc4f815e76a8feb27c523ccd6d36498d23f02fd6"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "java-opaque-propagator-positive-without.json",
+            "report_sha256": "9fe4d98c8b01d543dc5f07c7dc9b27071a0c036608a462b3da735287916538c1"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "java-opaque-propagator-negative-with.json",
+            "report_sha256": "52870c736e93c4daa632d3e613f615e03cdd46bb205b6e9bb7618e55327e6f48"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "java-opaque-propagator-negative-without.json",
+            "report_sha256": "454315ee98e8b699652b07e06acbf627cb97bf10b12ed1cb4a8f11bd0cf7cd27"
+          }
+        }
+      }
+    },
+    {
+      "language": "java",
+      "template": "propagator-position",
+      "section": "external-models",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "java-propagator-position-positive-with.json",
+            "report_sha256": "e7504b544534453b4ce1ff1c3593b134d027e62b4df768788ef57c890bbedfff"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "java-propagator-position-positive-without.json",
+            "report_sha256": "64c4588ac0ff95f2a31d9ea2d311f2ef7dae346192ddd1eeb61f5915a642f1c4"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "java-propagator-position-negative-with.json",
+            "report_sha256": "46b4b39f47753a59aff25d33e3c13b4907ef64f0edc3bbecb70ecfb3c672c59b"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "java-propagator-position-negative-without.json",
+            "report_sha256": "6a50d3ddd48ba15e8887bc2ed7f68caee8701f8b41c11ed075f05ef8e6df3f3f"
+          }
+        }
+      }
+    },
+    {
+      "language": "java",
+      "template": "summary-through",
+      "section": "external-models",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "java-summary-through-positive-with.json",
+            "report_sha256": "b3ff4fd90d689fe240a735fa33a647bd8b3a98f95f5a0fcd4268fbc03a338d82"
+          },
+          "without": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "java-summary-through-positive-without.json",
+            "report_sha256": "6416cbb95725c7fb5e09f6e677071ff4c38b0a07c1f361177d772d4863960395"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "java-summary-through-negative-with.json",
+            "report_sha256": "b8b40c0178c54f71e3866530927a80b14a544c16dff7b9d6138dd3caba2edc14"
+          },
+          "without": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "java-summary-through-negative-without.json",
+            "report_sha256": "09f436b3aa28745f8d3beaa2e71376adba92fd0d9927e2bc52f19bcc0e1c3590"
+          }
+        }
+      }
+    },
+    {
+      "language": "java",
+      "template": "summary-field",
+      "section": "external-models",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "java-summary-field-positive-with.json",
+            "report_sha256": "b0a40f146170b708712f302ab86d89a7d75e20981ab6177663b5ccb8b77f3209"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "java-summary-field-positive-without.json",
+            "report_sha256": "ea60ef27cb3db0052130750dd57e82e5bc29b0e5ab58dc633940c0b52a1d2c50"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "java-summary-field-negative-with.json",
+            "report_sha256": "c32ab2244b3d4e7ac783c5f6952f467a4cd73e66ef98dd3764b1f4a04800e4f5"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "java-summary-field-negative-without.json",
+            "report_sha256": "79c3045dcc93e28d01062f59950d851f521c11984271fb1a28a8c425c64b953c"
+          }
+        }
+      }
+    },
+    {
+      "language": "java",
+      "template": "entrypoint-parameter",
+      "section": "entry-points",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "java-entrypoint-parameter-positive-with.json",
+            "report_sha256": "bcd9aee5743a773e60614d525212f8b0b56533daf4d3499fd68c44163075d77c"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "java-entrypoint-parameter-positive-without.json",
+            "report_sha256": "0f2a3cd9f878b9be1c6a8f4f6802b5daa192cafb64f545578a47ea5c8fb142bd"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "java-entrypoint-parameter-negative-with.json",
+            "report_sha256": "00238434f1a27346cd48bf854b9802bf322b8f4bf371c6bf807a0bf903b3defc"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "java-entrypoint-parameter-negative-without.json",
+            "report_sha256": "0f2a3cd9f878b9be1c6a8f4f6802b5daa192cafb64f545578a47ea5c8fb142bd"
+          }
+        }
+      }
+    },
+    {
+      "language": "java",
+      "template": "entrypoint-selectivity",
+      "section": "entry-points",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "java-entrypoint-selectivity-positive-with.json",
+            "report_sha256": "efa72cd07759301132a7e66da6d97b3b15c72c05fedfb22564e264867eff3ee8"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "java-entrypoint-selectivity-positive-without.json",
+            "report_sha256": "63fa826d521e679740ec5a52f2c767cae6569a542cd9440c2f18ce6b7cda4a59"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "java-entrypoint-selectivity-negative-with.json",
+            "report_sha256": "bf7b5dd5d55b857e54c68492af0b4c03d4db00c05d928fbf66590e9403d3804b"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "java-entrypoint-selectivity-negative-without.json",
+            "report_sha256": "63fa826d521e679740ec5a52f2c767cae6569a542cd9440c2f18ce6b7cda4a59"
+          }
+        }
+      }
+    },
+    {
+      "language": "java",
+      "template": "store-roundtrip",
+      "section": "stores",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "java-store-roundtrip-positive-with.json",
+            "report_sha256": "2b7a57a47fb80c767a341235b63fad920eb2b702e4d9a04918bbb99aad280904"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "java-store-roundtrip-positive-without.json",
+            "report_sha256": "56754a57c689a09819187203a1d8ae2312ac5c197493c155e66fa0638a197a17"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "java-store-roundtrip-negative-with.json",
+            "report_sha256": "849c3527f84db74cb2de9e7302158c8c98dd5069006bc1c4da74c6b75dc91ac7"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "java-store-roundtrip-negative-without.json",
+            "report_sha256": "97f361411a37311b502fe061c000b72dab307c8e7cbda8bf64edd76f3d51874d"
+          }
+        }
+      }
+    },
+    {
+      "language": "java",
+      "template": "store-separation",
+      "section": "stores",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "java-store-separation-positive-with.json",
+            "report_sha256": "bf215858e8919a136fe4f952d117889667b77f663e3a5a74098cbc02a4ca7d74"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "java-store-separation-positive-without.json",
+            "report_sha256": "a2702c6bc1611fee52584b93f6653d73654cf174ef6345fd2c1174d7aba65638"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "java-store-separation-negative-with.json",
+            "report_sha256": "a981228ae7ca5afaef5d0f65b67384bce44c5a84c4a94216ddbd3d15e7bd5e31"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "java-store-separation-negative-without.json",
+            "report_sha256": "8f960978991ee4cc0ab11cda2d1527570e704417a07c758d5dc724499ab86d28"
+          }
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "template": "opaque-propagator",
+      "section": "external-models",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "inconclusive",
+            "report": "javascript-opaque-propagator-positive-with.json",
+            "report_sha256": "a5f568e33d11af50f8f7b2fd404d0e8a49263d51ad322079e1bcc6117d822057"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "javascript-opaque-propagator-positive-without.json",
+            "report_sha256": "3dfc56b2158f24ab4cee77c5f6e1ba11a83fc17bfe27ef23ee7db0788f236423"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "javascript-opaque-propagator-negative-with.json",
+            "report_sha256": "b3adf5dd828d9421f8f40b43d4677556b45fbca695e95b53b606f08eeb6be9b2"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "javascript-opaque-propagator-negative-without.json",
+            "report_sha256": "9a450d117b15e97b68e45a51a8fbe254f3c88b1a7d4996326cfbbc27c47a00c0"
+          }
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "template": "propagator-position",
+      "section": "external-models",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "inconclusive",
+            "report": "javascript-propagator-position-positive-with.json",
+            "report_sha256": "f2218f0c70bd0a882342b8298fdfb46488e9666a76c5f3b1ab01167f1d58cf7a"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "javascript-propagator-position-positive-without.json",
+            "report_sha256": "3a640c782abb99b18d95555d807b93ad19515002847504fae6fc1f67a1b58b8d"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "javascript-propagator-position-negative-with.json",
+            "report_sha256": "8572d97531aae26dfe8f9725461978693b4481544d04207f7d65f4e94115bc4f"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "javascript-propagator-position-negative-without.json",
+            "report_sha256": "ce8ed1ef8d491c33060261f7f4f308600cd41041ee0ef7bd16afeba3f668abb3"
+          }
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "template": "summary-through",
+      "section": "external-models",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "javascript-summary-through-positive-with.json",
+            "report_sha256": "a22f34eb391ba0be4a8bd3dd91d3188b1397e0b1b9bcdbcce69ea1de9305f95d"
+          },
+          "without": {
+            "findings": 1,
+            "completion": "inconclusive",
+            "report": "javascript-summary-through-positive-without.json",
+            "report_sha256": "b3fea1d07629e85d64417342d460f0a0c718a78947bfeafee7077258bd62fe4f"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "javascript-summary-through-negative-with.json",
+            "report_sha256": "f56b5215a5f1ce2a28c132c5160a4d4c2ecdb098091d4f4f1c97c9ae7845801a"
+          },
+          "without": {
+            "findings": 1,
+            "completion": "inconclusive",
+            "report": "javascript-summary-through-negative-without.json",
+            "report_sha256": "180ec925b9a19a25d07de20d2b96b4e25ac00ea6408eddfcd3884cd3f406f56c"
+          }
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "template": "summary-field",
+      "section": "external-models",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "inconclusive",
+            "report": "javascript-summary-field-positive-with.json",
+            "report_sha256": "e5ab7886f1cc6365c0fc3726b4afc153bf4e9b66e08a3673861996591482bc46"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "javascript-summary-field-positive-without.json",
+            "report_sha256": "cb7f7daa555ad16e370f95acbf9439738fd8847b63840f60459466575a881e65"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "javascript-summary-field-negative-with.json",
+            "report_sha256": "adfa1f887002e26a252f21fcf1a9beef25a770d0e7bd686cacbd43d1a27b3439"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "javascript-summary-field-negative-without.json",
+            "report_sha256": "cb026f8f97a5d1f2bb5ff4871c35235026dabd88af1bfb878b4eefcda2f167d2"
+          }
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "template": "entrypoint-parameter",
+      "section": "entry-points",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "javascript-entrypoint-parameter-positive-with.json",
+            "report_sha256": "11c3fcb354d5e91e1ceb395eaa9548f7a00580ac1ef6ab89359c16074919ffe5"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "javascript-entrypoint-parameter-positive-without.json",
+            "report_sha256": "6b2d57422d002f2d5446228733a5181c2b3536a4fe8aac38ec2827d613f4d6eb"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "javascript-entrypoint-parameter-negative-with.json",
+            "report_sha256": "5f0f7ae8dee3e247feb6eab9874e6f07e1798182e4bec9644ed3cf846bf3e707"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "javascript-entrypoint-parameter-negative-without.json",
+            "report_sha256": "6b2d57422d002f2d5446228733a5181c2b3536a4fe8aac38ec2827d613f4d6eb"
+          }
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "template": "entrypoint-selectivity",
+      "section": "entry-points",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "javascript-entrypoint-selectivity-positive-with.json",
+            "report_sha256": "badd5cde322ca2bfbc1f2e3f3ab784a8a2ecd7d8fb89855156659cdec455297c"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "javascript-entrypoint-selectivity-positive-without.json",
+            "report_sha256": "4601afe5d9da674aabd556827221985eb184dff17bb94db0760af1c41465739c"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "javascript-entrypoint-selectivity-negative-with.json",
+            "report_sha256": "65cc81ca38024a3b1ba86e9f95d8907c2df8fba66241d2ebec8b0b804ec6ef2c"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "javascript-entrypoint-selectivity-negative-without.json",
+            "report_sha256": "0206cb8856b23bc91b61a37375fb24d7951d08c456b871f7343e044b6193e8ed"
+          }
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "template": "store-roundtrip",
+      "section": "stores",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "javascript-store-roundtrip-positive-with.json",
+            "report_sha256": "babcc91ecee835f99cafea89f55b083e03bfaa43350d0be5c09d4ce399a5a1b8"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "javascript-store-roundtrip-positive-without.json",
+            "report_sha256": "005e729da085f4049586b805cd19f010cbaf677bec37aeac32dd9a4068201e5c"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "javascript-store-roundtrip-negative-with.json",
+            "report_sha256": "78f45d3d1a372e3a5d10d2cf64bb15b7ad93c74da66e308b108683209113e47a"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "javascript-store-roundtrip-negative-without.json",
+            "report_sha256": "005e729da085f4049586b805cd19f010cbaf677bec37aeac32dd9a4068201e5c"
+          }
+        }
+      }
+    },
+    {
+      "language": "javascript",
+      "template": "store-separation",
+      "section": "stores",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "inconclusive",
+            "report": "javascript-store-separation-positive-with.json",
+            "report_sha256": "cb19bfd2d94d73e71c7e0f8162143d32c1d46252d018256485de3bdf9c4ac048"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "javascript-store-separation-positive-without.json",
+            "report_sha256": "356c8eca0846c649dd086d5880990b5c6957ededfadf27c1bc38a5dec62871ab"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "javascript-store-separation-negative-with.json",
+            "report_sha256": "f7f64db7abb1ac7ee9e85ef80adf6ed518632f2c220191750274aae8540e8df7"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "javascript-store-separation-negative-without.json",
+            "report_sha256": "29f964882b91f2ec6abbacfd260417ae13b5de57d84c25e2595b51ec3b60859f"
+          }
+        }
+      }
+    },
+    {
+      "language": "python",
+      "template": "opaque-propagator",
+      "section": "external-models",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "python-opaque-propagator-positive-with.json",
+            "report_sha256": "3606c2a17fba23b014340743b786b665a07526fbacffeab141f896fe0624a7e4"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "python-opaque-propagator-positive-without.json",
+            "report_sha256": "751fa2a48d857c78e5b37ba0a3ff24fbb32bba52cd7ff9fd850c21b1ae65048f"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "python-opaque-propagator-negative-with.json",
+            "report_sha256": "a66fadc3f791caf1ddbcb4a78a8612557ea0fb490eeb1dee86759265d5f101c8"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "python-opaque-propagator-negative-without.json",
+            "report_sha256": "0560df845491cbaf9d0352bdb356431a7ac0037cb4ee0194f5859969eb8bf3b5"
+          }
+        }
+      }
+    },
+    {
+      "language": "python",
+      "template": "propagator-position",
+      "section": "external-models",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "python-propagator-position-positive-with.json",
+            "report_sha256": "cf0b037ff83994f0d75882fd93dc0dd1bbe6372eb2bf2264cfc240ac3f84ea91"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "python-propagator-position-positive-without.json",
+            "report_sha256": "ea7546f92516646b8b916ec47e12f7c04cb28fce103136b3418781f134f877d5"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "python-propagator-position-negative-with.json",
+            "report_sha256": "5d3c8840f9af20b171647021ce73c05ce4a1740de6755468898c592f8a929f98"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "python-propagator-position-negative-without.json",
+            "report_sha256": "7006045aacac98036c3ee8a167482eb916c76acf6fd4d29844cf8a6074c8fb06"
+          }
+        }
+      }
+    },
+    {
+      "language": "python",
+      "template": "summary-through",
+      "section": "external-models",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "python-summary-through-positive-with.json",
+            "report_sha256": "0bbb24d5a7bb4b7aa8257edd3730ae4358cbe7f727f4e4bd53ff1a2e1806ffa7"
+          },
+          "without": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "python-summary-through-positive-without.json",
+            "report_sha256": "05b0f75f3660d6806fe79bd2fac1f4d44089ea7400c49dee9ae96e77ba17f68f"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "python-summary-through-negative-with.json",
+            "report_sha256": "f5d6091a9b7c615ae8aecf323f5a15bce2e34d1a313c7422eb2d5d192c546cdc"
+          },
+          "without": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "python-summary-through-negative-without.json",
+            "report_sha256": "054e839a84251facd93c8c12828bf7c7ee4679922d7d390b9c9e5e53c618ee8b"
+          }
+        }
+      }
+    },
+    {
+      "language": "python",
+      "template": "summary-field",
+      "section": "external-models",
+      "load_bearing": false,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "python-summary-field-positive-with.json",
+            "report_sha256": "8549f6f9f302cc20c525483f41e3ef411c5035595a6620b7ae118d3323958473"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "python-summary-field-positive-without.json",
+            "report_sha256": "da2c4c7e24a7449e308166b64eff0620a970b0d5b0b19ba159d43a995c846137"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "python-summary-field-negative-with.json",
+            "report_sha256": "622e6c77eff2dfe6b6c446ca718487837b976e9a047f21f803fb0ad277235127"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "python-summary-field-negative-without.json",
+            "report_sha256": "bc3d4cf80c859c1407309715db1731508e88eaf0d65c1ce7a1b73308acf65823"
+          }
+        }
+      }
+    },
+    {
+      "language": "python",
+      "template": "entrypoint-parameter",
+      "section": "entry-points",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "python-entrypoint-parameter-positive-with.json",
+            "report_sha256": "ebd8a8fe423b0de97a0c6a7b2e18348125fd9ff9889d8cb73d5ea2e7d8ba9c34"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "python-entrypoint-parameter-positive-without.json",
+            "report_sha256": "436c38d0f0792b5f8a3380252f7491036dde0e8cbc6bca55a36bbe106a6f106f"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "python-entrypoint-parameter-negative-with.json",
+            "report_sha256": "b20f2081b41d5ae7a413c9fa5d2d05419bff0b50bbc1ccd7a4e8ec765ab43e95"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "python-entrypoint-parameter-negative-without.json",
+            "report_sha256": "436c38d0f0792b5f8a3380252f7491036dde0e8cbc6bca55a36bbe106a6f106f"
+          }
+        }
+      }
+    },
+    {
+      "language": "python",
+      "template": "entrypoint-selectivity",
+      "section": "entry-points",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "python-entrypoint-selectivity-positive-with.json",
+            "report_sha256": "c56d044a9da3c5a9cfdfa895e80015315eacc7d1b896c057d2955246d329926f"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "python-entrypoint-selectivity-positive-without.json",
+            "report_sha256": "d299448c052aba2c9daac2af46878fb8b93156d4bfe6a7f033eabe6fcfbe311d"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "python-entrypoint-selectivity-negative-with.json",
+            "report_sha256": "517fa899f5d21d487819dbfae14dabb6576ab86acb29967aa80ff858c4535e50"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "python-entrypoint-selectivity-negative-without.json",
+            "report_sha256": "81d331f048f79eaeb7d379fb63c993cd8945093de970554efcfcb97711090a2f"
+          }
+        }
+      }
+    },
+    {
+      "language": "python",
+      "template": "store-roundtrip",
+      "section": "stores",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "python-store-roundtrip-positive-with.json",
+            "report_sha256": "3336a5668589eeeb1456b1a8d4840f108c72917ff245222c4751800ebfa6fe30"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "python-store-roundtrip-positive-without.json",
+            "report_sha256": "156baf4e32c90eb3ba1f1fb39b382d28bc6af508545d5c626dfcee96b967611d"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "python-store-roundtrip-negative-with.json",
+            "report_sha256": "0020b98c7dea1c42c125ad49d9bfd42ead907ca0c39a5049f69d8105412b1ef8"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "python-store-roundtrip-negative-without.json",
+            "report_sha256": "156baf4e32c90eb3ba1f1fb39b382d28bc6af508545d5c626dfcee96b967611d"
+          }
+        }
+      }
+    },
+    {
+      "language": "python",
+      "template": "store-separation",
+      "section": "stores",
+      "load_bearing": true,
+      "cells": {
+        "positive": {
+          "with": {
+            "findings": 1,
+            "completion": "complete",
+            "report": "python-store-separation-positive-with.json",
+            "report_sha256": "3ef6930a5bf5c78d1e87c62c8416a500c3e1d0d933651588bed04de7c73fe1ea"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "python-store-separation-positive-without.json",
+            "report_sha256": "7cb326af4b1fd0e17ad94ff499b305266dfe2e23e9bea57557d6d0d927804168"
+          }
+        },
+        "negative": {
+          "with": {
+            "findings": 0,
+            "completion": "complete",
+            "report": "python-store-separation-negative-with.json",
+            "report_sha256": "e22dd366ecc654045dc21b2a9ec2ae7c5e39eacac865014eae4bce02622b3c5a"
+          },
+          "without": {
+            "findings": 0,
+            "completion": "inconclusive",
+            "report": "python-store-separation-negative-without.json",
+            "report_sha256": "8ba0543545e6137c451487d6228ba19c2939139caaf73c09e6eeab43ca7a1cbf"
+          }
+        }
+      }
+    }
+  ]
+}
