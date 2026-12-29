@@ -27,7 +27,7 @@ OLD_RESULTS = "results/results.json"
 RETAINED_V090_FREEZE = "reports/releases/v0.9.0/freeze.json"
 RETAINED_V090_RESULTS = "docs/src/data/archive/v0-9-0-results.json"
 # Releases published after the history migration. Each has its own release gate.
-SUCCESSOR_RELEASES = ("v0.9.2", "v0.10.0")
+SUCCESSOR_RELEASES = ("v0.9.2", "v0.10.0", "v0.10.1")
 REVISION_RE = re.compile(r"^[0-9a-f]{40}$")
 
 

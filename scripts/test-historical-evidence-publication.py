@@ -84,6 +84,11 @@ class SuccessorPublicationTests(unittest.TestCase):
         for step in (publication.verify, publication.hydrate):
             self.assertEqual(step(self.fixture.root)["current_release_validation"], "pending-v0.10.0-release-gate")
 
+    def test_v0101_uses_the_same_historical_proof(self) -> None:
+        self._prepare_successor(release="v0.10.1")
+        for step in (publication.verify, publication.hydrate):
+            self.assertEqual(step(self.fixture.root)["current_release_validation"], "pending-v0.10.1-release-gate")
+
     def test_v092_hydrate_restores_only_selected_files_and_keeps_release_files(self) -> None:
         old_freeze, old_results = self._prepare_successor()
         current_freeze = (self.fixture.root / "reports/freeze.json").read_bytes()

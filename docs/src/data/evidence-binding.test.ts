@@ -106,7 +106,6 @@ test('v0.9.0 timing archives retain recorder paths and the exact release binding
 
 test('v0.9.2 archived model binds its own release revision without latency evidence', () => {
   const archived = snapshotByVersion('v0.9.0');
-  assert.equal(currentSnapshot.version, 'v0.10.0');
   const v092 = snapshotByVersion('v0.9.2');
   assert.equal(v092.current, false);
   const v092Freeze = fs.readFileSync(new URL('../../../reports/releases/v0.9.2/freeze.json', import.meta.url));
@@ -142,16 +141,27 @@ test('v0.9.2 archived model binds its own release revision without latency evide
   assert.equal(hasLatencyEvidence(archived), true);
 });
 
-test('v0.10.0 is current and binds its own release, freeze and raw evidence', () => {
-  const freeze = fs.readFileSync(new URL('../../../reports/freeze.json', import.meta.url));
-  assert.equal(currentSnapshot.version, 'v0.10.0');
-  assert.equal(currentSnapshot.publicationRef, 'v0.10.0');
-  assert.equal(currentSnapshot.results.benchmark.release, 'v0.10.0');
-  assert.equal(currentSnapshot.results.manifest.sha256, createHash('sha256').update(freeze).digest('hex'));
-  assert.equal(hasLatencyEvidence(currentSnapshot), false);
-  const raw = 'reports/releases/v0.10.0/publication-v1/capture/raw/';
-  assert.equal(evidenceUrl(currentSnapshot, `${raw}a/b c/raw.json`), '/evidence/v0-10-0/a/b%20c/raw.json');
-  assert.ok(evidenceUrl(currentSnapshot, `${raw}../escape.json`).startsWith('https://github.com/'));
+for (const [version, slug, freezePath] of [
+  ['v0.10.1', 'v0-10-1', 'reports/freeze.json'],
+  ['v0.10.0', 'v0-10-0', 'reports/releases/v0.10.0/freeze.json'],
+]) {
+  test(`${version} binds its own release, freeze and raw evidence`, () => {
+    const snapshot = snapshotByVersion(version);
+    const freeze = fs.readFileSync(new URL(`../../../${freezePath}`, import.meta.url));
+    assert.equal(snapshot.current, version === 'v0.10.1');
+    assert.equal(snapshot.publicationRef, version);
+    assert.equal(snapshot.results.benchmark.release, version);
+    assert.equal(snapshot.evidenceRef, snapshot.results.benchmark.revision);
+    assert.equal(snapshot.results.manifest.sha256, createHash('sha256').update(freeze).digest('hex'));
+    assert.equal(hasLatencyEvidence(snapshot), false);
+    const raw = `reports/releases/${version}/publication-v1/capture/raw/`;
+    assert.equal(evidenceUrl(snapshot, `${raw}a/b c/raw.json`), `/evidence/${slug}/a/b%20c/raw.json`);
+    assert.ok(evidenceUrl(snapshot, `${raw}../escape.json`).startsWith('https://github.com/'));
+  });
+}
+
+test('v0.10.1 is the current snapshot', () => {
+  assert.equal(currentSnapshot.version, 'v0.10.1');
 });
 
 test('v0.9.2 raw capture routes encode adapter and filename path segments', () => {

@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BUNDLE = "evidence-delivery/v0.10.0-publication-01/detail"
 TAG = "v0.10.0"
+PUBLICATION = "scripts/v0100_publication_evidence.py"
 
 
 def run(clone: Path, *command: str) -> str:
@@ -36,11 +37,11 @@ def main() -> None:
                 raise SystemExit(f"these files differ from the released {TAG} tag:\n{changed}")
         else:
             run(clone, "git", "tag", TAG)
-        run(clone, sys.executable, "-B", "scripts/v0100_publication_evidence.py", "hydrate",
+        run(clone, sys.executable, "-B", PUBLICATION, "hydrate",
             "--bundle", str(ROOT / BUNDLE))
         run(clone, binary, "validate-freeze")
         run(clone, binary, "generate-results", "--output-directory", "results", "--check")
-    print("v0.10.0 freeze and generated results are valid")
+    print(f"{TAG} freeze and generated results are valid")
 
 
 if __name__ == "__main__":
